@@ -31,7 +31,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
-| [0017 · Search and retrieval](research/0017-search-and-retrieval.md) | How can researchers and agents find relevant evidence without exposing private records or confusing similarity with proof? |
+| [0017 · Search and retrieval](research/0017-search-and-retrieval.md) | Initial release includes optional semantic retrieval and hybrid search. How do we protect privacy and distinguish relevance from proof? |
 | [0016 · Background jobs](research/0016-durable-execution.md) | How can work resume safely after an interruption without duplicate changes, unauthorized access, or repeat charges? |
 | [0015 · Logging and observability](research/0015-logging.md) | How can we diagnose failures, recover safely, and monitor health and costs without exposing family records? |
 | [0014 · Portability and preservation](research/0014-portability-and-preservation.md) | What survives exchange with another program, and how can a family read its research decades later? |

@@ -1,6 +1,7 @@
 # Search, indexing and evidence retrieval
 
-- Status: Research recommendation
+- Accepted scope: Include optional semantic retrieval and hybrid search in the initial release.
+- Open: Review of the twelve principles as a set, additional safeguards, technology choices and whether to include AI-generated answers.
 - Related: [Research and review](../adrs/0001-research-and-review.md),
   [provider rights](../adrs/0002-provider-data.md), [identity](../adrs/0003-reversible-identity.md),
   [historical context](../adrs/0004-historical-context.md), [privacy](../adrs/0008-authorization-and-privacy.md),
@@ -52,8 +53,8 @@ offers useful precedents for spelling patterns and principal roles.
    truncation and unavailable search capabilities without revealing hidden
    material. Preserve permitted search parameters and scope in the research
    log when requested. Zero hits alone cannot establish absence.
-9. Add optional semantic retrieval only where it improves discovery of
-   narrative evidence. Compare against the same authorized keyword results.
+9. Offer optional semantic retrieval and hybrid search in the initial
+   release. Compare both with keyword search over the same permitted records.
    Preserve exact identifiers and explicit filters. Keep relevance,
    identity confidence and evidentiary weight separate.
 10. Make embedding, remote storage, external generation and MCP disclosure
@@ -145,6 +146,38 @@ Preserve contradictory accounts even when less similar.
   injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) and
   [embedding risks](https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/).
 
+## Proposed safeguards from a four-branch family history investigation
+
+Use a fictional project exploring when four families first appear in
+the same city. Keep the number of branches, household structures and
+starting locations configurable through the research question.
+
+1. Preserve the original query and show each relaxed constraint. Compare
+   a birth surname, married surname and spouse-based reference separately.
+   Keep a strict search reproducible even when hybrid retrieval is enabled.
+2. Record coverage per collection, period and access method. Distinguish
+   an index miss, an unavailable image, a page actually read and a range
+   never searched. If embeddings are incomplete or offline, report the
+   methods used and keep authorized conventional search available.
+3. Group copies by underlying source. Keep the strongest competing
+   household and evidence against the leading candidate visible even when
+   several derivative accounts occupy the highest ranks. Revisit rejected
+   candidates when their supporting evidence or exclusion reason changes.
+4. Keep testimony as provenance, uncertainty as an assessment and human
+   acceptance as a separate decision. Cite the earliest documented presence
+   without inferring arrival. Shared streets alone cannot establish contact.
+5. Save a protected handoff per branch with the question, findings,
+   rejected alternatives, barriers and next concrete search. Resume from
+   current permissions and revisions. Keep story drafts linked to the
+   evidence so a corrected identity flags affected passages for review.
+
+For a test, give two same-name households overlapping dates. Provide
+several copies of one obituary and one contrary register entry under a
+different surname. Repeat with semantic search disabled, enabled and
+partially indexed. Check whether the researcher can find both households,
+inspect the contrary entry, identify dependent copies and tell what remains
+unsearched. No mode should silently accept a relationship.
+
 ## Proposed evaluation order
 
 1. Test structured, word and bounded fuzzy retrieval on fictional namesakes,
@@ -154,7 +187,7 @@ Preserve contradictory accounts even when less similar.
    indexes and restored backups. Require no unauthorized results or changes
    to visible ranking from hidden content. Verify D1 export and recovery.
 3. Measure additional relevant passages, contradiction coverage, storage,
-   indexing cost and query cost before adopting vectors. Test RAG separately
+   indexing cost and query cost when comparing vector options. Test RAG separately
    for citation accuracy, unsupported claims, abstention and malicious text.
 
 Only the local FTS5 examples above were exercised. D1, fuzzy scoring,
