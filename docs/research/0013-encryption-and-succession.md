@@ -1,6 +1,6 @@
 # Encryption, secure collaboration, recovery, and succession
 
-- Status: Research recommendation
+- Outcome: [Accepted with safeguards](../adrs/0009-recovery-and-succession.md)
 - Related: [Privacy](../adrs/0008-authorization-and-privacy.md),
   [collaboration](../adrs/0007-family-collaboration.md), and
   [provider rights](../adrs/0002-provider-data.md)
@@ -33,7 +33,7 @@ verified client and update path, trusted device enrollment, and protection
 against substituted recipient keys. An unlocked compromised endpoint or
 an authorized recipient can still disclose the records.
 
-## Proposed principles
+## Encryption and succession principles
 
 1. Show who can decrypt a collection before import, sharing, or changing
    protection. Treat moving information to server processing as a new
@@ -134,7 +134,7 @@ was involved. These primitives have not been selected for production.
 | A replacement login had no recovery key | Opening the recovery envelope returned OperationError. | The designated recovery key recovered the second revision. |
 | A successor had a grant for the family record | They read that record. Opening the owner's private envelope returned OperationError. | The owner could read the note. Explicitly wrapping its key for the successor made it readable to them too. |
 
-## Proposed deletion and undo policy
+## Deletion and undo policy
 
 Use the least destructive action that expresses the researcher's intent.
 Show the affected records, other users' work, retention deadline, and
@@ -145,7 +145,7 @@ history or trash view after the notification disappears.
 | --- | --- | --- |
 | Correct a fact, mistaken match, or import | Record a compensating revision. Preview dependencies and preserve unrelated later work. | Review changes since the original operation. Resolve conflicting edits separately. |
 | Detach a parent or citation | Remove that link. Keep the other person's profile and separately authorized uses of the source. | Restore the link after validation. |
-| Delete ordinary local research | Move it to restricted trash for a proposed 30 days where retention is allowed. Keep the original expiry across restores of older backups. | Restore at current permissions after checking references, conflicts, and ownership. |
+| Delete ordinary local research | Default to 30 days in restricted trash where retention is allowed. Keep the original expiry across restores of older backups. | Restore at current permissions after checking references, conflicts, and ownership. |
 | Remove a local copy or leave a shared tree | Remove local access and purge copies as required. | A new grant may be needed. Do not delete the originating tree. |
 | Revoke a share, device, or credential | Block access and pending actions immediately at the authority. Rotate affected keys as needed. | Issue fresh authority. Undo never reactivates credentials. |
 | Erase permanently or satisfy a required purge | Skip ordinary trash. Block use immediately and track removal from controlled storage. | No application undo. Explain retained exceptions, old backups, and unreachable copies. |
@@ -181,11 +181,11 @@ archive cannot be recalled by deleting the original.
 
 Test restoring a family after a later edit, purging one of two uses of
 a document, revoking a helper before Undo, and reconnecting an old device
-after erasure. No retention period or deletion implementation is selected.
+after erasure. Other retention periods and implementation details remain open.
 
 ## Acceptance checks across recovery and deletion
 
-Treat these as proposed checks on the principles, not additional features.
+Use these scenarios to verify the accepted safeguards.
 
 | Scenario | Expected result |
 | --- | --- |

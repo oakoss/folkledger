@@ -21,6 +21,7 @@ This project is in research and architecture. The aim is a free, open-source app
 | [0006](adrs/0006-relationships-and-kinship.md) | Preserve relationship evidence and independent paths. Share contributions without requiring a tree merge. |
 | [0007](adrs/0007-family-collaboration.md) | Share selected research across independent trees and distinguish assistance from direct contributions. |
 | [0008](adrs/0008-authorization-and-privacy.md) | Enforce purpose-specific access and privacy throughout research and target ASVS Level 3. |
+| [0009](adrs/0009-recovery-and-succession.md) | Separate decryption, recovery, and succession. Make ordinary mistakes reversible and respect erasure. |
 
 ## Research
 
