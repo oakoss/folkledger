@@ -1,7 +1,7 @@
 # Historical names, dates, calendars, and geography
 
 - Date: 2026-12-18
-- Status: Research recommendation
+- Outcome: [Accepted historical context principles](../adrs/0004-historical-context.md)
 - Related: [Reversible identity](../adrs/0003-reversible-identity.md)
 
 ## Question
