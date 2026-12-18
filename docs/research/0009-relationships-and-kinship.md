@@ -78,7 +78,37 @@ either path. Keep Dan searchable as an associate.
     researcher open a question on one step. Recheck access and invalidate
     affected answers after changes to identities, links, or evidence.
 
-### Naming a path
+## Finding a relative's contributions
+
+FamilySearch assigns [different IDs](https://articles.familysearch.org/hc/en-us/articles/41092225770011-What-are-ID-numbers-used-for-in-Family-Tree)
+when two people independently enter the same living relative. Those
+[private copies cannot be merged across users](https://articles.familysearch.org/hc/en-us/articles/41746650270619-Can-I-merge-duplicates-of-living-and-confidential-people-in-Family-Tree).
+A [family group copy](https://articles.familysearch.org/hc/en-us/articles/41489405404315-Can-I-share-access-to-living-and-confidential-people-in-Family-Tree)
+has its own ID too. A contributor can use
+[My Contributions](https://articles.familysearch.org/hc/en-us/articles/41013007161499-How-do-I-see-my-contributions-to-Family-Tree)
+to locate their work and [share a deceased ancestor's ID](https://articles.familysearch.org/hc/en-us/articles/41599815640475-How-do-I-share-information-in-Family-Tree).
+The recipient can review [Latest Changes](https://articles.familysearch.org/hc/en-us/articles/41818464482459-How-do-I-see-what-changes-were-made-about-a-person-in-Family-Tree)
+on that profile. These features do not establish API access to a relative's
+activity.
+
+14. Distinguish a contributor account, a local person, and each provider
+    profile in its tree and access context. Allow a person to identify
+    their own profile voluntarily. Never infer account ownership, disclose
+    another private copy, or grant access through an identity match.
+15. Let a collaborator share selected work or a branch directly. Offer
+    a view of permitted contributions by author and branch, including
+    citations and revisions. Preserve original credit separately from who
+    imported or reviewed the work. Keep private paths to a shared ancestor
+    private. Review any proposed link independently of a profile merge.
+
+For example, a parent shares a citation on a deceased grandparent. The
+recipient can open the citation from the contributor view without joining
+either living profile. If the same grandparent is already linked, show
+the change once. If two IDs might represent the same grandparent, offer
+an evidence comparison. If access ends, recompute every derived view,
+including search results and counts, under the remaining permissions.
+
+## Naming a path
 
 Let a and b count parent steps from the two people to the meeting point.
 For ordinary English cousin terms, use the
