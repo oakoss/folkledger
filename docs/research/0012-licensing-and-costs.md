@@ -151,4 +151,25 @@ can incur charges beyond its free allowance. Keep metered media storage
 opt-in. Verify representative import, search, media, and backup workloads
 before promising a zero-cost hosted deployment.
 
+## Small invitation-only installation
+
+Keep public registration off. One installation can serve several relatives
+with separate accounts. Test two routes with synthetic data.
+
+- For private network access, use existing hardware, local media and
+  backups, and a private connection such as [Tailscale Serve](https://tailscale.com/kb/1312/serve).
+  The [Personal plan](https://tailscale.com/pricing) covers up to six
+  users. Restrict invitees to the app. Budget for power and backup storage.
+- For browser-only access, [protect production and preview URLs](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/)
+  with Cloudflare Access and allow only invited addresses. The login
+  endpoint is internet-facing. Check [Access seats](https://www.cloudflare.com/plans/zero-trust-services/),
+  [Worker CPU limits](https://developers.cloudflare.com/workers/platform/limits/),
+  and [D1 database size](https://developers.cloudflare.com/d1/platform/limits/)
+  before moving real records.
+
+Keep recurring agent jobs and paid services off initially. Do not share
+the owner's inference budget by default. [Workers spending limits](https://developers.cloudflare.com/billing/manage/spend-management/)
+do not cap R2 or other products. Test a large import and backup restore
+before relying on either route.
+
 The license, release process, and hosting defaults remain open.
