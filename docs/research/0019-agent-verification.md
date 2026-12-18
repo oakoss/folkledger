@@ -1,6 +1,6 @@
 # Agent orchestration, independent verification and research quality
 
-- Status: Research recommendation
+- Outcome: [Accepted with nine safeguards](../adrs/0016-agent-verification.md)
 - Related: [Research and review](../adrs/0001-research-and-review.md),
   [durable execution](../adrs/0013-durable-execution.md),
   [Four Families](../adrs/0014-search-and-retrieval.md) and
@@ -34,7 +34,7 @@ the additional work could resolve before authorizing it.
   guides the human assessment of research, citations, analysis, conflicts
   and written conclusions. Automated checks cover only parts of that work.
 
-## Proposed principles
+## Accepted principles
 
 1. Start with one application-controlled plan, a manual path and at most
    one active researcher per dependent question by default. Use existing
