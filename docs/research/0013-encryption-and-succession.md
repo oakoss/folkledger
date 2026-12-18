@@ -183,6 +183,24 @@ Test restoring a family after a later edit, purging one of two uses of
 a document, revoking a helper before Undo, and reconnecting an old device
 after erasure. No retention period or deletion implementation is selected.
 
+## Acceptance checks across recovery and deletion
+
+Treat these as proposed checks on the principles, not additional features.
+
+| Scenario | Expected result |
+| --- | --- |
+| A record enters trash while an agent is drafting a report | Invalidate the draft's access to the input. Check again before saving or sending. Undo cannot retract a prior transmission or authorize a new one. |
+| A family shares a scan and one person requests erasure | Distinguish removing a citation from removing protected content in the scan itself. Restrict the shared original while reviewing affected uses. Preserve independent evidence and avoid destroying keys that protect unrelated records. |
+| Someone restores an item while its purge is queued | Recheck the item revision, authorization, and deadline at execution. A successful restore cancels the stale purge. Once irreversible removal begins, disable restore. Retry incomplete cleanup without deleting a newer revision. |
+| A server sleeps past the trash deadline | Deny normal recovery after expiry even before cleanup runs. Show pending removal until verified. A backup can still contain the item after the trash window ends. |
+| A successor has only an old backup | Restore into isolation. Keep the separately prepared legacy archive usable offline within its terms. A disaster backup cannot establish current sharing authority or prove that later erasures were applied. |
+
+Follow [OWASP's final authorization check](https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html)
+for consequential actions. Distinguish application removal from
+[media sanitization](https://csrc.nist.gov/pubs/sp/800/88/r2/final).
+Show the recovery deadline, known backup retention, and unverified copies
+separately. Do not promise complete erasure based on a successful row delete.
+
 ## Open questions
 
 Should the host be trusted with ordinary records, or must every collection
