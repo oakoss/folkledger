@@ -6,17 +6,33 @@
 
 ## License choice
 
-Recommend Apache-2.0 for original software and accompanying project
-documentation. The goal is a free application that families can use,
-modify, and host without asking permission. The
-[Open Source Definition](https://opensource.org/osd) allows commercial
-use. The project can remain free even if someone offers paid hosting.
+Recommend AGPL-3.0 for the application, including its backend and MCP
+server. Keep official releases free and make original authorship clear.
+The [Open Source Definition](https://opensource.org/osd) allows commercial
+use. Even a correctly attributed, unmodified copy can be sold.
 
 | License | Consequence for someone building on the project |
 | --- | --- |
 | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) | Permits proprietary modifications and includes an express contributor patent license. Redistribution requires the license, notices of changed files, and applicable attribution notices. |
 | [MIT](https://opensource.org/license/mit) | Short permissive terms. Preserve copyright and permission notices in copies or substantial portions. |
 | [AGPL-3.0](https://opensource.org/license/agpl-v3) | Section 13 requires a modified network-interactive version to offer its corresponding source to users interacting remotely. Choose this if hosted modifications should remain available to those users. |
+
+## Credit and official identity
+
+Keep accurate copyright notices, a visible credits and license page, and
+a link to the official free release. Consider narrow additional terms
+under [AGPL section 7(b) and (c)](https://opensource.org/license/agpl-v3)
+for material whose copyright holders authorize them. These can preserve
+reasonable attribution, prohibit misrepresenting origin, and require
+reasonable marking of changes. Review the wording before adoption.
+Section 13 alone does not require every hosted copy to advertise the
+original project or send changes upstream.
+
+Once the project has a name, publish guidance distinguishing official
+releases from independently operated services. Allow accurate references
+to the project and address misleading claims of endorsement. See the
+[USPTO overview](https://www.uspto.gov/trademarks/basics/what-trademark)
+for the scope of US trademark rights.
 
 Keep imported trees, family media, research, and provider material outside
 the project's license grant. Review dependencies and bundled assets before
