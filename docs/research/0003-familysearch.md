@@ -19,6 +19,9 @@ Could a free, open-source application distributed for Docker and Cloudflare obta
 
 ## Temple ordinances
 
+See [Temple and family history workflows](0008-temple-and-family-history.md)
+for a comparison of existing tools and a proposed research handoff.
+
 Member access through FamilySearch and third-party API authorization are
 separate. The [ordinance compatibility checklist](https://developers.familysearch.org/main/docs/compatibility-checklist)
 lists read and tree-write compatibility and a signed ordinance addendum

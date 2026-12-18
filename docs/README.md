@@ -22,6 +22,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0008 · Temple and family history](research/0008-temple-and-family-history.md) | How can a researcher verify a family connection before continuing in FamilySearch? |
 | [0007 · Historical context](research/0007-historical-context.md) | How do we compare names, dates, calendars, and places without rewriting the source? |
 | [0006 · Identity resolution](research/0006-identity-resolution.md) | How can we correct a mistaken match without losing later edits? |
 | [0005 · Subscription-backed research](research/0005-subscription-backed-research.md) | What can run after the desktop app closes? |
