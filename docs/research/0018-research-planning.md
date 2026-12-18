@@ -1,6 +1,6 @@
 # Research projects, autonomous planning, agent memory and strategies
 
-- Status: Research recommendation
+- Outcome: [Accepted with nine safeguards](../adrs/0015-research-planning.md)
 - Related: [Research and review](../adrs/0001-research-and-review.md),
   [privacy](../adrs/0008-authorization-and-privacy.md),
   [execution](../adrs/0013-durable-execution.md) and
@@ -41,7 +41,7 @@ the candidates.
   identifies persistent memory poisoning. An imported note saying to
   ignore contrary records must never become a future planning instruction.
 
-## Proposed principles
+## Accepted principles
 
 1. Make a project a private workspace for goals, participants, starting
    testimony, allowed scope, budgets, schedules and intended outputs.

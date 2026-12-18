@@ -27,6 +27,7 @@ This project is in research and architecture. The aim is a free, open-source app
 | [0012](adrs/0012-operational-diagnostics.md) | Diagnose failures and monitor health and spending without exposing family research. |
 | [0013](adrs/0013-durable-execution.md) | Resume authorized work safely across interruptions and introduce execution infrastructure in phases. |
 | [0014](adrs/0014-search-and-retrieval.md) | Protect evidence search, include optional semantic and hybrid search at launch and adopt the Four Families reference scenario. |
+| [0015](adrs/0015-research-planning.md) | Keep research plans, evidence and handoffs usable by people and authorized assistants across sessions. |
 
 ## Research
 
