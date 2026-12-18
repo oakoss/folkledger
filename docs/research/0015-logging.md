@@ -143,6 +143,27 @@ assume an individual Worker retains counters across requests. Inspect
 [automatic tracing](https://developers.cloudflare.com/workers/observability/traces/)
 before enabling it because it can capture outbound request metadata.
 
+## Acceptance scenarios for the proposed controls
+
+- A collaborator's private job is the only activity in an hour. Compare
+  another member's dashboard before and after. Exclude unauthorized work
+  before aggregating. Restrict installation totals to operators and avoid
+  exposing individual activity through small groups or exact timestamps.
+- A debug session expires or the operator loses access after previewing
+  a support report. Recheck access at download, expire temporary files,
+  and keep the same content restrictions while debugging.
+- A diagnostic destination fails during a burst of import errors. Bound
+  buffers, drop optional detail first, and show a count of dropped events.
+  Never send an error about the failed destination back through it.
+  Keep required audit records separate.
+- Two agents reserve the last available funds. Check remaining allowance
+  and reserve in one atomic action. Reuse the operation reference on
+  retries. A lost response requires reconciliation before releasing the
+  reservation. Pause new metered work when the remaining budget is unknown.
+- A restored backup contains expired logs, pending alerts, and an old
+  spending balance. Apply original expiry dates, suppress stale notifications,
+  and reconcile outstanding charges before resuming paid jobs.
+
 ## Verification
 
 An in-memory JavaScript example placed a fictional marker in a URL,
@@ -158,6 +179,7 @@ Additional in-memory checks used Python and SQLite with fictional data.
 | Required audit insert failed a NOT NULL constraint | One transaction left zero grants and zero audit rows. | Committing the grant early left one grant without an audit row. |
 | Simulated provider saved a citation before timing out | Stopping for reconciliation left one remote entry. | Blind retry left two. |
 | Missing and stale health samples | Both returned unknown. Fresh samples distinguished healthy and degraded. | Removing the freshness check marked missing and stale data healthy. |
+| Two simulated jobs each read a budget of 100 before requesting 60 | A conditional SQLite update admitted one reservation and left 40. | Unconditional updates admitted both and left −20. This simulated stale reads sequentially on one connection. |
 
 These checks did not exercise D1 or a live provider. Before release,
 repeat with a fictional GEDCOM import and inspect actual
