@@ -21,10 +21,11 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0007 · Historical context](research/0007-historical-context.md) | How do we compare names, dates, calendars, and places without rewriting the source? |
 | [0006 · Identity resolution](research/0006-identity-resolution.md) | How can we correct a mistaken match without losing later edits? |
 | [0005 · Subscription-backed research](research/0005-subscription-backed-research.md) | What can run after the desktop app closes? |
 | [0004 · Provenance and privacy](research/0004-provenance-and-privacy.md) | Which information can a person, assistant, or provider receive? |
-| [0003 · FamilySearch](research/0003-familysearch.md) | What would approval require for a self-hosted application with MCP support? |
+| [0003 · FamilySearch](research/0003-familysearch.md) | What separate approvals apply to tree access, AI, and temple ordinances? |
 | [0002 · Genealogy models](research/0002-genealogy-models.md) | How can we preserve what a record says when an identity match changes? |
 | [0001 · Genealogical Proof Standard](research/0001-genealogical-proof-standard.md) | What makes a proposed conclusion ready for review? |
 

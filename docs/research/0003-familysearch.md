@@ -17,6 +17,34 @@ Could a free, open-source application distributed for Docker and Cloudflare obta
 
 **Access is capability-specific.** The [compatibility checklist](https://developers.familysearch.org/main/docs/compatibility-checklist) separates reads, source contributions, adding people, and full tree edits. Record hints do not supply general historical record search. Keep discovery providers independent of tree synchronization.
 
+## Temple ordinances
+
+Member access through FamilySearch and third-party API authorization are
+separate. The [ordinance compatibility checklist](https://developers.familysearch.org/main/docs/compatibility-checklist)
+lists read and tree-write compatibility and a signed ordinance addendum
+for standard ordinance read access. It also says new scanning, capture,
+and reporting approvals are suspended. Limited reads may be considered
+case by case. The listed write features do not establish availability.
+
+For now, help researchers verify relationships, compare possible duplicates,
+and prepare citations from authorized material. Direct users to
+[FamilySearch for reservations](https://articles.familysearch.org/hc/en-us/articles/57925750227099-How-do-I-request-or-reserve-temple-ordinances-in-Family-Tree)
+and [Ordinances Ready](https://www.familysearch.org/en/church/ordinances-ready).
+Leave permission and eligibility determinations there, including the
+[110-year guidance](https://articles.familysearch.org/hc/en-us/articles/41614394633755-How-do-I-request-ordinances-for-an-ancestor-who-was-born-in-the-last-110-years).
+Avoid generating ordinance status lists or inferring availability.
+
+The [data security practices](https://developers.familysearch.org/main/docs/compatibility-review-process)
+distinguish permitted identifiers and limited boolean caching from the
+underlying ordinance data. They require session permission checks for
+display of those flags. Do not assume permission to retain, export,
+share, or send these data to AI. A proxy ordinance cannot establish
+[historical presence](0007-historical-context.md).
+
+Open question for Developer Support: would a human viewing one selected
+person qualify for limited read access in an independently hosted app
+with MCP isolated from provider data? Ask which prerequisites apply.
+
 ## Recommendation
 
 Develop against synthetic fixtures. If eligible, investigate human-facing reads and source attachment first. Verify allowed retention, session limits, and [conditional updates](https://developers.familysearch.org/main/docs/caching) before implementing synchronization. Recheck the applicable terms before any live integration.
