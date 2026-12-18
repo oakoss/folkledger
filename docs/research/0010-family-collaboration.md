@@ -130,6 +130,48 @@ server connections to approved destinations. See OWASP guidance on
 [uploads](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html)
 and [server requests](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html).
 
+## Delegated tree access
+
+FamilySearch's [Help Others](https://articles.familysearch.org/hc/en-us/articles/40960512414619-How-do-I-use-the-Help-Others-link-in-Family-Tree)
+shows a helper banner and attributes changes publicly to the assisted
+person while tracking the helper internally. Its
+[Planner](https://articles.familysearch.org/hc/en-us/articles/41160553617819-How-do-I-add-or-delete-a-person-from-my-list-in-the-Planner)
+supports invitations and one year of access unless renewed.
+[Helper access and third-party access](https://articles.familysearch.org/hc/en-us/articles/41211247492379-How-do-I-revoke-access-from-helpers-and-third-party-products)
+are separate. This precedent supplies no permission for an external
+application to act on a FamilySearch account.
+
+13. Invite a named helper using their own login on the host. Let the
+    owner select people, branch, project, or whole tree, preview the
+    helper's view, and choose expiration. Show the active tree and role
+    throughout the session. Allow a relative without their own server
+    to participate. Never collect a FamilySearch helper number or password.
+14. Offer simple presets with explicit permissions. Viewer can inspect
+    authorized material. Researcher can also attach proposed evidence
+    and suggest changes. Editor can directly revise permitted records
+    with history. Reserve merges, bulk deletion, access management,
+    and external publication for separate decisions. Never let an edit
+    expand the helper's own scope by adding a relationship.
+15. Make copying a separate permission for every preset. Require the
+    source to allow transfer and retention and the destination to allow
+    import. Show the selected facts, citations, and dependencies before
+    staging them for local review. A helper with proposal rights can
+    offer material to the host without receiving permission to take
+    copies home. Neither direction implies the other.
+16. Show authorized reviewers the actual helper, represented tree,
+    original contributor, and approver where applicable. Provide a
+    change history and reversible corrections respecting later edits.
+    On expiration or revocation, stop delegated sessions and queued
+    actions. Recheck permissions at save and transfer. Never inherit
+    the owner's provider sessions, temple permissions, or AI credentials.
+
+For example, a parent invites a child to review one branch and enables
+copying two citations. The child may bring those citations into a separate
+tree after local review. A consultant with editor access but no copy
+permission can correct a transcription on the parent's server without
+an in-app transfer option. Neither role prevents manual copying of visible
+content. An owner should see that limitation before sending the invitation.
+
 ## Synthetic reconciliation checks
 
 An in-memory JavaScript exercise used two senders, each with item 7,
@@ -150,9 +192,9 @@ test real permissions, transport, archives, persistence, or recovery.
 
 ## Open questions
 
-Should relatives without installations be able to review through a guest
-account on the sender's server? What protections should be required for
-portable copies? How much shared editing belongs in the first release?
+What expiration should a helper invitation suggest? What protections
+should be required for portable copies? How much shared editing belongs
+in the first release?
 Before selecting a format or transport, test interrupted delivery, a return
 through a third relative, a peer restored from backup, revoked access while
 offline, and equivalent review outcomes across Docker and Cloudflare.
