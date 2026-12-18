@@ -32,6 +32,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0018 · Research planning](research/0018-research-planning.md) | How can an investigation adapt, remember its evidence and resume safely with another researcher or assistant? |
 | [0017 · Search and retrieval](research/0017-search-and-retrieval.md) | Initial release includes optional semantic retrieval and hybrid search. How do we protect privacy and distinguish relevance from proof? |
 | [0016 · Background jobs](research/0016-durable-execution.md) | How can work resume safely after an interruption without duplicate changes, unauthorized access, or repeat charges? |
 | [0015 · Logging and observability](research/0015-logging.md) | How can we diagnose failures, recover safely, and monitor health and costs without exposing family records? |
@@ -63,6 +64,7 @@ remain open.
 | Exchange and preservation | Which versions and applications preserve each feature in round-trip tests? Can a successor verify and read an archive offline? |
 | Privacy and collaboration | Which defaults protect living relatives across shared trees, derived views, and AI clients? |
 | Agent execution | Can a subscription-backed worker resume research without additional spending or elevated access? |
+| Research planning | Can a bounded planner find contrary evidence across branches and hand off an interrupted investigation as reliably as a human checklist? |
 | Background execution | How much work fits in one step on Docker and Cloudflare, and where does a separate worker become necessary? |
 | Search and retrieval | Can we isolate ranking, restore indexes and improve evidence discovery beyond keyword search within a family's budget? |
 | Review experience | How can a researcher inspect evidence and approve a specific change through an accessible interface? |
