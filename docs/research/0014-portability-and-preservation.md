@@ -1,6 +1,6 @@
 # Data portability, GEDCOM exchange, and archival preservation
 
-- Status: Research recommendation
+- Outcome: [Accepted with additional safeguards](../adrs/0010-portability-and-preservation.md)
 - Related: [Historical context](../adrs/0004-historical-context.md),
   [collaboration](../adrs/0007-family-collaboration.md),
   [privacy](../adrs/0008-authorization-and-privacy.md), and
@@ -57,7 +57,11 @@ any single interchange format.
   and shared-tree synchronization as separate operations. Importing a
   file does not grant permission to use provider content with AI.
 
-## Proposed principles
+## Basis for principles 1–14
+
+The [decision record](../adrs/0010-portability-and-preservation.md)
+also covers inspection, repeat imports, media provenance, returning
+evidence, and independent archive recovery in principles 15–25.
 
 1. Select destination, audience, scope, and purpose before preparing any
    output. Use equivalent previews and policy checks in the UI and MCP.

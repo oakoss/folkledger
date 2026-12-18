@@ -22,6 +22,7 @@ This project is in research and architecture. The aim is a free, open-source app
 | [0007](adrs/0007-family-collaboration.md) | Share selected research across independent trees and distinguish assistance from direct contributions. |
 | [0008](adrs/0008-authorization-and-privacy.md) | Enforce purpose-specific access and privacy throughout research and target ASVS Level 3. |
 | [0009](adrs/0009-recovery-and-succession.md) | Separate decryption, recovery, and succession. Make ordinary mistakes reversible and respect erasure. |
+| [0010](adrs/0010-portability-and-preservation.md) | Make imports reversible, disclose exchange losses, and preserve readable research independently of the application. |
 
 ## Research
 
@@ -53,7 +54,7 @@ remain open.
 | --- | --- |
 | Identity and revisions | If a census entry belongs to a different namesake, which conclusions survive reversing the match? |
 | Historical records | How do names, dates, jurisdictions, households, and relationships retain their historical context? |
-| Exchange and preservation | What survives a GEDCOM round trip? How do we preserve citations, media, and research history? |
+| Exchange and preservation | Which versions and applications preserve each feature in round-trip tests? Can a successor verify and read an archive offline? |
 | Privacy and collaboration | Which defaults protect living relatives across shared trees, derived views, and AI clients? |
 | Agent execution | Can a subscription-backed worker resume research without additional spending or elevated access? |
 | Review experience | How can a researcher inspect evidence and approve a specific change through an accessible interface? |
