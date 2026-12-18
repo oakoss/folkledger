@@ -27,7 +27,7 @@ what the helper can do.
 10. Revalidate at execution, before transmission, and at mutation. Invalidate dependent work when authority changes.
 11. Support independent offline Docker research as a design goal. Respect online-only access and retention terms.
 12. Explain decisions to authorized users and retain a minimal, protected authorization history.
-13. Target applicable OWASP ASVS 5.0.0 requirements through Level 3. Track evidence and unresolved gaps.
+13. Target applicable OWASP ASVS 5.0.0 requirements through Level 3. Track evidence and unresolved gaps using the [phased verification plan](0011-phased-security.md).
 14. Apply W3C Privacy Principles and NIST privacy risk management throughout the data lifecycle.
 15. Default to private, invitation-only installations.
 16. Prioritize phishing-resistant authentication and secure account recovery.

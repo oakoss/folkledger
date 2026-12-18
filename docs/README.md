@@ -23,6 +23,7 @@ This project is in research and architecture. The aim is a free, open-source app
 | [0008](adrs/0008-authorization-and-privacy.md) | Enforce purpose-specific access and privacy throughout research and target ASVS Level 3. |
 | [0009](adrs/0009-recovery-and-succession.md) | Separate decryption, recovery, and succession. Make ordinary mistakes reversible and respect erasure. |
 | [0010](adrs/0010-portability-and-preservation.md) | Make imports reversible, disclose exchange losses, and preserve readable research independently of the application. |
+| [0011](adrs/0011-phased-security.md) | Verify security in phases as exposure grows, from personal use to optional public access. |
 
 ## Research
 
