@@ -24,6 +24,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0010 · Family collaboration](research/0010-family-collaboration.md) | How can relatives exchange selected work across installations and keep independent conclusions? |
 | [0009 · Relationships and kinship](research/0009-relationships-and-kinship.md) | Which paths explain a family connection, and what can a household record establish? |
 | [0008 · Temple and family history](research/0008-temple-and-family-history.md) | How can a researcher verify a family connection before continuing in FamilySearch? |
 | [0007 · Historical context](research/0007-historical-context.md) | How do we compare names, dates, calendars, and places without rewriting the source? |
