@@ -1,6 +1,6 @@
 # Relationships, households, family groups, and kinship
 
-- Status: Research recommendation
+- Outcome: [Accepted](../adrs/0006-relationships-and-kinship.md)
 - Related: [Identity](../adrs/0003-reversible-identity.md),
   [historical context](../adrs/0004-historical-context.md), and
   [temple workflows](../adrs/0005-temple-workflows.md)
