@@ -60,6 +60,12 @@ each publisher holds.
 
 ## Cases that should change the result
 
+- **A documented cousin with an approximate birth year.** Explain the
+  relationship and preserve the date uncertainty. Never turn a date estimate
+  into a countdown or an indication that permission is unnecessary. The
+  [General Handbook, sections 28.1 and 28.3](https://www.churchofjesuschrist.org/study/manual/general-handbook/28?lang=eng)
+  distinguishes submitting a relative's name from the timing, permission,
+  and special circumstances that may apply.
 - **Two incomplete profiles.** A fictional baptism identifies Marie's
   parents. A marriage identifies her spouse but omits her parents.
   Search for a third record connecting the households before joining them.
@@ -78,7 +84,14 @@ each publisher holds.
 ## Integration boundary
 
 FamilySearch's [compatibility checklist](https://developers.familysearch.org/main/docs/compatibility-checklist)
-still lists a suspension covering new ordinance scanning, capture, and
+includes analysis of FamilySearch person information for temple preparation
+under Ordinance Read. Even a report based only on names, relationships, and
+sources can raise this question. Before using FamilySearch data for that
+purpose, confirm the proposed use with FamilySearch. A local copy retains
+its provenance. [AI use](https://developers.familysearch.org/main/docs/ai-disclosure-addendum)
+requires separate prior written permission for FamilySearch content.
+
+The checklist still lists a suspension covering new ordinance scanning, capture, and
 reporting applications. Limited read requests may be considered. Ask
 whether a user-initiated single-person view is eligible before designing
 one. Keep reservations, cards, sharing, and eligibility decisions in
