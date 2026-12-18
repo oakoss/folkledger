@@ -1,6 +1,6 @@
 # Logging, observability, error handling, monitoring, and diagnostics
 
-- Status: Research recommendation
+- Outcome: [Accepted with five safeguards](../adrs/0012-operational-diagnostics.md)
 - Related: [Attribution](../adrs/0007-family-collaboration.md),
   [privacy](../adrs/0008-authorization-and-privacy.md), and
   [recovery](../adrs/0009-recovery-and-succession.md),
@@ -21,7 +21,7 @@ a fresh support reference so the owner can correlate a sanitized event.
 | Research history | Authorized revisions, evidence, reviewer decisions, helper attribution, and operation groups for Undo. | Follow source rights and deletion policy. Diagnostic rotation never controls undo. |
 | Agent activity | Initiator, approved purpose, run, tools, permitted input references, spend, results, and approvals. | Keep provenance with permitted research. Expire transient diagnostics separately. |
 
-## Proposed controls
+## Logging and audit controls
 
 1. Separate diagnostics, security auditing, research revisions, and agent
    activity by audience and retention. Keep debugging optional and local.
@@ -143,7 +143,7 @@ assume an individual Worker retains counters across requests. Inspect
 [automatic tracing](https://developers.cloudflare.com/workers/observability/traces/)
 before enabling it because it can capture outbound request metadata.
 
-## Acceptance scenarios for the proposed controls
+## Acceptance scenarios for the safeguards
 
 - A collaborator's private job is the only activity in an hour. Compare
   another member's dashboard before and after. Exclude unauthorized work

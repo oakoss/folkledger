@@ -24,6 +24,7 @@ This project is in research and architecture. The aim is a free, open-source app
 | [0009](adrs/0009-recovery-and-succession.md) | Separate decryption, recovery, and succession. Make ordinary mistakes reversible and respect erasure. |
 | [0010](adrs/0010-portability-and-preservation.md) | Make imports reversible, disclose exchange losses, and preserve readable research independently of the application. |
 | [0011](adrs/0011-phased-security.md) | Verify security in phases as exposure grows, from personal use to optional public access. |
+| [0012](adrs/0012-operational-diagnostics.md) | Diagnose failures and monitor health and spending without exposing family research. |
 
 ## Research
 
