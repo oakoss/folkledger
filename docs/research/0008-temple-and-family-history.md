@@ -1,7 +1,7 @@
 # Temple and family history workflows
 
 - Date: 2026-12-18
-- Status: Research recommendation
+- Outcome: [Accepted with six safeguards](../adrs/0005-temple-workflows.md)
 - Related: [Provider approval](0003-familysearch.md),
   [identity](../adrs/0003-reversible-identity.md), and
   [event roles](../adrs/0004-historical-context.md)

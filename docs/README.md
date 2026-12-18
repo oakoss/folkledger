@@ -17,6 +17,7 @@ This project is in research and architecture. The aim is a free, open-source app
 | [0002](adrs/0002-provider-data.md) | Track permitted uses by origin and compare local and remote changes against a common baseline. |
 | [0003](adrs/0003-reversible-identity.md) | Treat identity as a reversible conclusion and preserve later work when correcting a match. |
 | [0004](adrs/0004-historical-context.md) | Preserve historical names, dates, calendars, places, and event roles through research and exchange. |
+| [0005](adrs/0005-temple-workflows.md) | Support optional temple preparation through independent research and a human handoff to FamilySearch. |
 
 ## Research
 
