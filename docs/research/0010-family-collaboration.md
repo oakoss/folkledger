@@ -1,6 +1,6 @@
 # Family collaboration and independent tree reconciliation
 
-- Status: Research recommendation
+- Outcome: [Accepted with assisted attribution and eight additional principles](../adrs/0007-family-collaboration.md)
 - Related: [Research review](../adrs/0001-research-and-review.md),
   [provider data](../adrs/0002-provider-data.md),
   [identity](../adrs/0003-reversible-identity.md), and
