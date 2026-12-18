@@ -1,4 +1,4 @@
-# Genealogy docs
+# Genealogy research and architecture
 
 This project is in research and architecture. The aim is a free, open-source application where a researcher can ask an assistant to investigate a family history question, inspect the evidence, and decide what belongs in their tree.
 
@@ -20,14 +20,29 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0005 · Subscription-backed research](research/0005-subscription-backed-research.md) | What can run after the desktop app closes? |
 | [0004 · Provenance and privacy](research/0004-provenance-and-privacy.md) | Which information can a person, assistant, or provider receive? |
 | [0003 · FamilySearch](research/0003-familysearch.md) | What would approval require for a self-hosted application with MCP support? |
 | [0002 · Genealogy models](research/0002-genealogy-models.md) | How can we preserve what a record says when an identity match changes? |
 | [0001 · Genealogical Proof Standard](research/0001-genealogical-proof-standard.md) | What makes a proposed conclusion ready for review? |
 
-## Next investigation
+## Research roadmap
 
-**Identity resolution and reversible merging.** Start with two people who share a name. If a census entry was linked to the wrong person, which conclusions need review and which remain independently supported?
+The directory name `genealogy` and tracker key `GEN` are provisional.
+The following questions guide research. Implementation scope and order
+remain open.
+
+| Track | Question |
+| --- | --- |
+| Identity and revisions | If a census entry belongs to a different namesake, which conclusions survive reversing the match? |
+| Historical records | How do names, dates, jurisdictions, households, and relationships retain their historical context? |
+| Exchange and preservation | What survives a GEDCOM round trip? How do we preserve citations, media, and research history? |
+| Privacy and collaboration | Which defaults protect living relatives across shared trees, derived views, and AI clients? |
+| Agent execution | Can a subscription-backed worker resume research without additional spending or elevated access? |
+| Review experience | How can a researcher inspect evidence and approve a specific change through an accessible interface? |
+| Application services | Which operations should MCP and the UI share? How should offline edits and provider changes reconcile? |
+| Storage and deployment | Can a local Worker safely resume interrupted D1 migrations and handle concurrent initialization? |
+| Recovery | Can a researcher restore a Cloudflare installation on Docker without losing permitted research or access controls? |
 
 ## Adding documentation
 
