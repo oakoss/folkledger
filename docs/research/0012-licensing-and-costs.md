@@ -6,8 +6,10 @@
 
 ## License choice
 
-Allow self-hosting and modification. The maintainer also wants to prevent
-monetary gain from the software. An enforceable noncommercial restriction
+The maintainer leans toward “prohibiting monetization of the application
+itself while allowing reasonable expense recovery and independent
+professional services.” Keep self-hosting and modification available.
+An enforceable restriction on selling the application
 would mean describing the project as source-available. The
 [Open Source Definition](https://opensource.org/osd) allows commercial
 use. Even a correctly attributed, unmodified open-source copy can be sold.
@@ -32,6 +34,39 @@ apply only to this option.
 | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) | Permits proprietary modifications and includes an express contributor patent license. Redistribution requires the license, notices of changed files, and applicable attribution notices. |
 | [MIT](https://opensource.org/license/mit) | Short permissive terms. Preserve copyright and permission notices in copies or substantial portions. |
 | [AGPL-3.0](https://opensource.org/license/agpl-v3) | Section 13 requires a modified network-interactive version to offer its corresponding source to users interacting remotely. Choose this if hosted modifications should remain available to those users. |
+
+## Genealogy projects compared
+
+| Project | Published terms and practical difference |
+| --- | --- |
+| [TreeMonk](https://github.com/n1kozor/Tree-Monk/blob/main/LICENSE) | PolyForm Noncommercial 1.0.0 with an introductory statement against resale and paid services. It directs commercial users to seek a separate license. The statement goes beyond the standard text's express distribution wording. |
+| [Gramps Web](https://github.com/gramps-project/gramps-web/blob/main/LICENSE) and [API](https://github.com/gramps-project/gramps-web-api/blob/master/LICENSE) | AGPL v3. [Grampshub](https://www.grampshub.com/) sells managed hosting. Source availability and paid access coexist. |
+| [webtrees](https://github.com/fisharebest/webtrees) | GPL v3 or later. [GPL section 4](https://opensource.org/license/gpl-3-0) permits charging for copies. |
+| [Genea](https://github.com/genea-app/genea-app/blob/main/LICENSE) | MIT permits sale with the required notices. |
+| [Family Tree by rzpmaster](https://github.com/rzpmaster/familytree/blob/main/LICENSE) | CC BY-NC-SA 4.0. [Creative Commons](https://creativecommons.org/faq/) advises against using its licenses for software. |
+| [Ancestral Quest for Windows](https://ancquest.com/policies/win-eula.htm) | Its end-user agreement restricts charging for unregistered copies and prohibits modification. Too restrictive for community forks. |
+
+[RootsMagic](https://www.rootsmagic.com/RootsMagic) offers a free edition
+and a one-time purchase. [Goldie May](https://www.goldiemay.com/terms)
+offers a free plan and subscriptions. Those pricing pages alone establish
+no right to modify or redistribute the software.
+
+## Policy examples for review
+
+Ask what the customer receives. A genealogist can charge for a cited
+research report while using the software internally. A paid login bundled
+with a nominal report would still sell access. A family could divide
+documented hosting and storage bills without markup. Consider allowing
+optional setup, training, and migration on a customer's own installation
+when the customer keeps access after the engagement ends.
+
+No reviewed license clearly covers every example. The [Commons Clause](https://commonsclause.com/)
+can reach consulting and hosting fees and has no express cost-sharing
+exception. The [Elastic License 2.0](https://www.elastic.co/licensing/elastic-license)
+restricts qualifying hosted services even without fees. Before selecting
+terms, review explicit permissions for family hosting, shared expenses,
+and paid labor alongside restrictions on sale, paid access, and paid forks.
+Keep application rights separate from restrictions on third-party records.
 
 ## Credit and official identity
 
