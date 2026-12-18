@@ -133,6 +133,59 @@ search and a second edition were excluded. Removing the completion,
 method and edition checks individually produced 60, 100 and 80 images
 respectively. These tests exercised supplied rules only.
 
+## Proposed intake routes for third-party records
+
+Use a common review inbox for acquisitions. Each provider adapter declares
+supported operations, permitted fields, credentials, quotas, citation mapping
+and refresh behavior. Enforce current rights separately. Default to read-only
+access and keep credentials on the installation. Agents request a named
+operation with bounded filters. Never hand an agent a provider credential.
+
+| Source | First operation to evaluate | Fallback |
+| --- | --- | --- |
+| Public data portal | Inspect schema and scope, then request selected fields for a bounded query | Import a permitted CSV or JSON extract with its dataset version and field mapping |
+| Archive API or published package | Discover descriptions, select records and fetch authorized representations separately | Use the institution's finding aid or [published bulk files](https://www.archives.gov/research/catalog/catalog-bulk-downloads) where appropriate |
+| Search-only website or subscription | Prepare a search for the authorized person and offer a citation form | Keep a permitted reference or observation when copying is restricted |
+| Local clerk, church or restricted registry | Prepare a request or visit checklist for review | Log an inspected record or accept an authorized scan, including page and custody details |
+
+For example, [Louisiana State Archives](https://www.sos.la.gov/archives/vital-records-index)
+offers historical index searches and separate copy orders. The
+[Louisiana Department of Health](https://ldh.la.gov/page/649) describes
+confidentiality periods for birth and death records. Recheck the applicable
+route and eligibility at request time. Leave proof of identity and payment
+with the issuing institution. Public access alone does not settle reuse.
+[NARA](https://www.archives.gov/global-pages/privacy.html) notes restrictions
+on some donated materials.
+
+Save pasted URLs as references first. Restrict server retrieval to approved
+destinations, check redirects and isolate file processing. Follow OWASP
+guidance on [remote requests](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html)
+and [uploads](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html).
+Treat OCR and imported instructions as untrusted. Keep restricted items out
+of AI and MCP responses unless explicitly permitted.
+
+Stage permitted source material with a durable batch ID, provider and
+dataset identifiers, retrieval time, source revision or permitted digest,
+field mapping, rights and exact locator. Preserve original values alongside
+normalized observations. Match on stable provider record IDs within their
+scope where available. Flag uncertain duplicates for comparison. On refresh,
+distinguish unchanged, revised, missing and inaccessible entries. Never
+silently delete evidence or replace a conclusion. Preview candidate links,
+conflicts and omissions before human acceptance. Retain a reversible batch
+history under the applicable retention rules.
+
+## Public endpoint check
+
+On 2026-12-18, a read-only curl request to the [NYC Open Data metadata
+endpoint](https://data.cityofnewyork.us/api/views/797j-9xvg.json) identified
+dataset 797j-9xvg and nine fields, including county, number and year.
+A second curl request to the [aggregate endpoint](https://data.cityofnewyork.us/resource/797j-9xvg.json?%24select=count%28%2A%29%20as%20total)
+returned `[{"total":"3725986"}]`. That is a row count for an
+[index to digitized death certificates](https://data.cityofnewyork.us/d/797j-9xvg).
+It establishes neither unique people nor completeness. No individual rows
+were requested. Per-record identifiers, document access, reuse and refresh
+behavior still need verification.
+
 ## Evaluation order
 
 Start with manual catalog entries, offline handoffs, citations and coverage
@@ -143,6 +196,6 @@ renumbered pages, missing leaves, restricted holdings, expired access,
 repeated pagination and corrected metadata. Measure relevant collections
 found, unsupported coverage claims, usable citations and effort.
 
-Only public descriptions and documentation were reviewed. No record
+The review used public descriptions, documentation and the NYC endpoint check. No record
 request, authenticated API call, real-person search, download of family
 records or provider integration was performed.
