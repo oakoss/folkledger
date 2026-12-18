@@ -124,6 +124,51 @@ actor. Add an invisible relative and verify unchanged visible outputs.
 Race revocation against writes and outbound requests on both deployment
 targets. Test backup restoration and a disconnected recipient separately.
 
+## Proposed verification target
+
+Treat a small invitation-only tree as sensitive. A compromised relative's
+account, a curious helper, a lost device, a malicious import, or a leaked
+backup can expose people who have never used the application.
+
+Target all applicable [OWASP ASVS 5.0.0](https://owasp.org/www-project-application-security-verification-standard/)
+requirements through [Level 3](https://github.com/OWASP/ASVS/blob/master/5.0/en/0x03-What-is-the-ASVS.md).
+Track each versioned requirement, evidence, gaps, and reasons for exclusions
+by deployment. No implementation has been assessed. Review privacy
+separately using the [W3C Privacy Principles](https://www.w3.org/TR/privacy-principles/)
+and [NIST Privacy Framework](https://www.nist.gov/privacy-framework).
+For each data flow document affected people, purpose, minimum information,
+recipients, retention, correction, withdrawal, and deletion.
+
+| Risk | Proposed release check using synthetic records |
+| --- | --- |
+| Account takeover | Require phishing-resistant sign-in and fresh verification for exports, grants, and recovery changes. Verify an email invitation alone cannot restore access. Test lost-device recovery and revocation. |
+| Silent disclosure | In local-only mode, open a tree, map, document, and imported remote image. Verify no unsolicited external requests from browser or server. Bundle assets, restrict outbound requests, and suppress referrers. |
+| Shared devices | Sign out, switch accounts, and try history, media URLs, cached pages, and offline storage. Verify protected content stays inaccessible. Exclude private responses from shared caches and service-worker caches. |
+| Inference | Insert a hidden adoption link. Compare visible paths, counts, search order, exports, notifications, and MCP results before and after. |
+| Lost backup | Encrypt backups with keys kept separately. Restore with authorized recovery material and verify revoked access stays closed. Document what loss of all keys means. |
+| Incident | Rehearse disabling a compromised helper, stopping pending exports and agents, and determining the affected scope without logging raw family records. |
+
+Use [NIST authentication guidance](https://pages.nist.gov/800-63-4/sp800-63b.html)
+to distinguish phishing-resistant sign-in from an AAL3 claim, which also
+requires a non-exportable key and other controls. For browser checks see
+[content security policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP)
+and [referrer policy](https://developer.mozilla.org/en-US/docs/Web/Security/Practical_implementation_guides/Referrer_policy).
+
+## Who can read the records?
+
+For a family that trusts its own server, evaluate a private network and
+local storage first. Plan for updates, device security, and backup recovery.
+[Cloudflare D1](https://developers.cloudflare.com/d1/reference/data-security/)
+uses provider-managed keys. Neither deployment alone protects plaintext
+from an administrator controlling the running application.
+
+If the server operator must be unable to read selected research, evaluate
+client-side encryption with independently trusted client delivery and
+user-controlled keys before settling search, sharing, and recovery. A
+server controlling the browser code could change what it does with keys.
+Server-side matching and background agents need a separate design for
+protected records. Map what metadata remains visible in either case.
+
 ## Remaining decisions
 
 Define who may authorize living-person exceptions, how consent is recorded
