@@ -1,6 +1,6 @@
 # Collection catalogs, repository discovery, source acquisition and coverage
 
-- Status: Research recommendation
+- Outcome: [Accepted with eight safeguards and clarifications](../adrs/0017-archival-discovery.md)
 - Related: [Provider rights](../adrs/0002-provider-data.md), [historical context](../adrs/0004-historical-context.md),
   [search](../adrs/0014-search-and-retrieval.md), [planning](../adrs/0015-research-planning.md)
   and [verification](../adrs/0016-agent-verification.md)
@@ -41,7 +41,7 @@ Three additional cases expose different gaps.
 | [FamilySearch](https://articles.familysearch.org/hc/en-us/articles/41693898891931-What-are-the-image-restrictions-in-Historical-Records) | Human discovery of catalog and image access options | Some images require a center, affiliate or third party. Keep integration unconfirmed. The [AI addendum](https://developers.familysearch.org/main/docs/ai-disclosure-addendum) requires express prior written permission for AI use of FamilySearch content. |
 | Local archives, churches, courthouses and family holdings | Original registers, finding aids, offline material and interviews | Permit manual entry and visit notes without a URL. Contact, orders, purchases and uploads require separate authority. |
 
-## Proposed principles
+## Accepted principles
 
 1. Keep a local catalog of relevant, permitted descriptions and private
    research notes. Start with manual entries and links. Discover remote
@@ -106,7 +106,7 @@ Three additional cases expose different gaps.
     citations, flag changed scope or broken links and suggest a targeted
     revisit. Never silently transfer inspections to a new edition.
 
-## Proposed acquisition and review workflow
+## Acquisition and review workflow
 
 | Step | What the project may claim |
 | --- | --- |
@@ -133,7 +133,7 @@ search and a second edition were excluded. Removing the completion,
 method and edition checks individually produced 60, 100 and 80 images
 respectively. These tests exercised supplied rules only.
 
-## Proposed intake routes for third-party records
+## Intake routes for third-party records
 
 Use a common review inbox for acquisitions. Each provider adapter declares
 supported operations, permitted fields, credentials, quotas, citation mapping

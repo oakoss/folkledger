@@ -29,6 +29,7 @@ This project is in research and architecture. The aim is a free, open-source app
 | [0014](adrs/0014-search-and-retrieval.md) | Protect evidence search, include optional semantic and hybrid search at launch and adopt the Four Families reference scenario. |
 | [0015](adrs/0015-research-planning.md) | Keep research plans, evidence and handoffs usable by people and authorized assistants across sessions. |
 | [0016](adrs/0016-agent-verification.md) | Coordinate bounded assignments and distinguish fresh review from independent evidence. |
+| [0017](adrs/0017-archival-discovery.md) | Discover archival material, acquire permitted sources and report exactly what was inspected. |
 
 ## Research
 
