@@ -31,6 +31,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0017 · Search and retrieval](research/0017-search-and-retrieval.md) | How can researchers and agents find relevant evidence without exposing private records or confusing similarity with proof? |
 | [0016 · Background jobs](research/0016-durable-execution.md) | How can work resume safely after an interruption without duplicate changes, unauthorized access, or repeat charges? |
 | [0015 · Logging and observability](research/0015-logging.md) | How can we diagnose failures, recover safely, and monitor health and costs without exposing family records? |
 | [0014 · Portability and preservation](research/0014-portability-and-preservation.md) | What survives exchange with another program, and how can a family read its research decades later? |
@@ -62,6 +63,7 @@ remain open.
 | Privacy and collaboration | Which defaults protect living relatives across shared trees, derived views, and AI clients? |
 | Agent execution | Can a subscription-backed worker resume research without additional spending or elevated access? |
 | Background execution | How much work fits in one step on Docker and Cloudflare, and where does a separate worker become necessary? |
+| Search and retrieval | Can we isolate ranking, restore indexes and improve evidence discovery beyond keyword search within a family's budget? |
 | Review experience | How can a researcher inspect evidence and approve a specific change through an accessible interface? |
 | Application services | Which operations should MCP and the UI share? How should offline edits and provider changes reconcile? |
 | Storage and deployment | Can a local Worker safely resume interrupted D1 migrations and handle concurrent initialization? |
