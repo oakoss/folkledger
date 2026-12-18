@@ -1,7 +1,7 @@
 # Identity resolution and reversible merging
 
 - Date: 2026-12-18
-- Status: Research recommendation
+- Outcome: [Accepted identity principles and safeguards](../adrs/0003-reversible-identity.md)
 - Related: [Genealogy models](0002-genealogy-models.md),
   [research and review](../adrs/0001-research-and-review.md),
   [provider data](../adrs/0002-provider-data.md)
