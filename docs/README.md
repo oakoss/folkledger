@@ -20,6 +20,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0006 · Identity resolution](research/0006-identity-resolution.md) | How can we correct a mistaken match without losing later edits? |
 | [0005 · Subscription-backed research](research/0005-subscription-backed-research.md) | What can run after the desktop app closes? |
 | [0004 · Provenance and privacy](research/0004-provenance-and-privacy.md) | Which information can a person, assistant, or provider receive? |
 | [0003 · FamilySearch](research/0003-familysearch.md) | What would approval require for a self-hosted application with MCP support? |
