@@ -1,0 +1,40 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "tm hook session-start codex",
+            "statusMessage": "tm: priming the session"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "tm hook heartbeat codex",
+            "async": true,
+            "statusMessage": "tm: renewing Claims"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "tm hook session-end codex",
+            "timeout": 3,
+            "statusMessage": "tm: releasing Claims"
+          }
+        ]
+      }
+    ]
+  }
+}
