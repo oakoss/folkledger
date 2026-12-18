@@ -31,6 +31,9 @@ If access changes, invalidate affected views and queued work. Distinguish loss o
 
 ## Open questions
 
+[Authorization and privacy](0011-authorization-and-privacy.md) proposes
+defaults for review.
+
 - Should each installation explicitly enable each external inference provider?
 - Should living and unknown-status people be excluded from AI by default, including for the owner?
 - Should a fully offline Docker research workflow be a long-term goal?
