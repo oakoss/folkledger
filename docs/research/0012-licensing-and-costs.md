@@ -6,10 +6,26 @@
 
 ## License choice
 
-Recommend AGPL-3.0 for the application, including its backend and MCP
-server. Keep official releases free and make original authorship clear.
-The [Open Source Definition](https://opensource.org/osd) allows commercial
-use. Even a correctly attributed, unmodified copy can be sold.
+Allow self-hosting and modification. The maintainer also wants to prevent
+monetary gain from the software. An enforceable noncommercial restriction
+would mean describing the project as source-available. The
+[Open Source Definition](https://opensource.org/osd) allows commercial
+use. Even a correctly attributed, unmodified open-source copy can be sold.
+
+If restricting commercial use takes priority, evaluate
+[PolyForm Noncommercial 1.0.0](https://spdx.org/licenses/PolyForm-Noncommercial-1.0.0.html).
+It permits noncommercial use and modification, including personal hobbies
+and religious observance without anticipated commercial application.
+It allows broad use by specified institutions. Its distribution grant
+does not expressly prohibit charging for copies. It requires passing
+along specified notices but lacks AGPL's network source offer.
+Review resale, paid hosting, professional research, donations, and cost
+recovery explicitly before selecting terms.
+
+If maintaining open-source status takes priority, prefer AGPL for the
+application, backend, and MCP server. Sections 7 and 10 preclude adding
+a binding noncommercial restriction. The AGPL-specific proposals below
+apply only to this option.
 
 | License | Consequence for someone building on the project |
 | --- | --- |
