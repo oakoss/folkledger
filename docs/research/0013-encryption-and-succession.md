@@ -134,6 +134,55 @@ was involved. These primitives have not been selected for production.
 | A replacement login had no recovery key | Opening the recovery envelope returned OperationError. | The designated recovery key recovered the second revision. |
 | A successor had a grant for the family record | They read that record. Opening the owner's private envelope returned OperationError. | The owner could read the note. Explicitly wrapping its key for the successor made it readable to them too. |
 
+## Proposed deletion and undo policy
+
+Use the least destructive action that expresses the researcher's intent.
+Show the affected records, other users' work, retention deadline, and
+whether recovery is possible. Offer immediate Undo and a keyboard-accessible
+history or trash view after the notification disappears.
+
+| Intent | Effect | Recovery |
+| --- | --- | --- |
+| Correct a fact, mistaken match, or import | Record a compensating revision. Preview dependencies and preserve unrelated later work. | Review changes since the original operation. Resolve conflicting edits separately. |
+| Detach a parent or citation | Remove that link. Keep the other person's profile and separately authorized uses of the source. | Restore the link after validation. |
+| Delete ordinary local research | Move it to restricted trash for a proposed 30 days where retention is allowed. Keep the original expiry across restores of older backups. | Restore at current permissions after checking references, conflicts, and ownership. |
+| Remove a local copy or leave a shared tree | Remove local access and purge copies as required. | A new grant may be needed. Do not delete the originating tree. |
+| Revoke a share, device, or credential | Block access and pending actions immediately at the authority. Rotate affected keys as needed. | Issue fresh authority. Undo never reactivates credentials. |
+| Erase permanently or satisfy a required purge | Skip ordinary trash. Block use immediately and track removal from controlled storage. | No application undo. Explain retained exceptions, old backups, and unreachable copies. |
+
+An account closure must distinguish membership, personal data, and
+stewardship of shared research. Resolve authorized transfers separately.
+Require fresh authentication and an impact preview for destructive bulk
+actions and tree erasure. Keep local decisions separate from provider
+deletions. Agents may propose destructive changes for human review.
+
+Hide trashed material immediately from ordinary reads, sharing, search,
+counts, media, jobs, MCP, and AI. Give recovery its own authorization.
+Protect trash with the original encryption and any stricter current rules.
+Never extend retention beyond provider or consent limits. Purge old
+versions, caches, thumbnails, OCR, embeddings, and derived reports within
+scope. Recompute surviving conclusions from independent permitted sources.
+Audit only the minimal permitted action metadata.
+
+Retain a minimal deletion marker where permitted, separate from the
+restorable payload. Check offline changes and restored backups against
+current deletion and revocation state held outside the rollback boundary.
+If freshness cannot be established, isolate the restore and require
+reconciliation before normal access. Expire obsolete sync state and require
+a fresh authorized snapshot from long-offline clients.
+
+[D1 Time Travel](https://developers.cloudflare.com/d1/reference/time-travel/)
+retains prior database states for seven days on Free and thirty on Paid.
+[R2 lifecycle expiration](https://developers.cloudflare.com/r2/buckets/object-lifecycles/)
+is asynchronous. [SQLite deletion](https://www.sqlite.org/pragma.html#pragma_secure_delete)
+also needs storage-specific review. Report active removal, pending cleanup,
+and backup expiry separately. A downloaded copy or a successor's offline
+archive cannot be recalled by deleting the original.
+
+Test restoring a family after a later edit, purging one of two uses of
+a document, revoking a helper before Undo, and reconnecting an old device
+after erasure. No retention period or deletion implementation is selected.
+
 ## Open questions
 
 Should the host be trusted with ordinary records, or must every collection
