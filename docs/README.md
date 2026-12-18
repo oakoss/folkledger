@@ -27,6 +27,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0014 · Portability and preservation](research/0014-portability-and-preservation.md) | What survives exchange with another program, and how can a family read its research decades later? |
 | [0013 · Encryption and succession](research/0013-encryption-and-succession.md) | Who can decrypt a record after a device loss, revoked invitation, server move, or death? |
 | [0012 · Licensing and costs](research/0012-licensing-and-costs.md) | How can the project stay open source and free to use without a maintainer-funded service? |
 | [0011 · Authorization and privacy](research/0011-authorization-and-privacy.md) | Which parts of a family record can a person, helper, or agent use for a particular purpose? |
