@@ -66,6 +66,21 @@ license grants [FamilySearch access](0003-familysearch.md).
   flag some open-source distribution models as likely to be rejected.
   Confirm eligibility before committing to an integration.
 
+## Authorship and release verification
+
+Keep the development history that shows human-authored code, revisions,
+and creative choices. The [US Copyright Office](https://www.copyright.gov/newsnet/2025/1060.html)
+distinguishes human expression in assisted work from prompting alone.
+Avoid assuming that every generated element carries enforceable copyright.
+
+Give families one published location for free official downloads. Identify
+the official repository, release version, and matching source there.
+Consider [immutable releases](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases)
+for archives and [build attestations](https://docs.github.com/en/actions/concepts/security/artifact-attestations)
+for container images. These can verify origin. Anyone can redistribute
+a genuine build, so verification alone cannot establish endorsement of
+a hosting service.
+
 ## Proposed cost boundary
 
 Make local use on existing hardware possible with local storage and no
