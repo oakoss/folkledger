@@ -1,7 +1,6 @@
 # Search, indexing and evidence retrieval
 
-- Accepted scope: Include optional semantic retrieval and hybrid search in the initial release.
-- Open: Review of the twelve principles as a set, additional safeguards, technology choices and whether to include AI-generated answers.
+- Outcome: [Accepted with nine safeguards and the Four Families reference scenario](../adrs/0014-search-and-retrieval.md)
 - Related: [Research and review](../adrs/0001-research-and-review.md),
   [provider rights](../adrs/0002-provider-data.md), [identity](../adrs/0003-reversible-identity.md),
   [historical context](../adrs/0004-historical-context.md), [privacy](../adrs/0008-authorization-and-privacy.md),
@@ -16,7 +15,7 @@ unlinked witness should be discoverable without creating a tree person.
 [FamilySearch's record search](https://articles.familysearch.org/hc/en-us/articles/41733936221083-Search-Instructions-for-Historical-Records)
 offers useful precedents for spelling patterns and principal roles.
 
-## Proposed principles
+## Accepted principles
 
 1. Share a typed search request across UI, API and MCP. Include target,
    filters, role, scope, match mode, sort and result limit. Explain every
@@ -146,7 +145,7 @@ Preserve contradictory accounts even when less similar.
   injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) and
   [embedding risks](https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/).
 
-## Proposed safeguards from a four-branch family history investigation
+## Five scenario safeguards
 
 Use a fictional project exploring when four families first appear in
 the same city. Keep the number of branches, household structures and

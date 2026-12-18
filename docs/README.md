@@ -26,6 +26,7 @@ This project is in research and architecture. The aim is a free, open-source app
 | [0011](adrs/0011-phased-security.md) | Verify security in phases as exposure grows, from personal use to optional public access. |
 | [0012](adrs/0012-operational-diagnostics.md) | Diagnose failures and monitor health and spending without exposing family research. |
 | [0013](adrs/0013-durable-execution.md) | Resume authorized work safely across interruptions and introduce execution infrastructure in phases. |
+| [0014](adrs/0014-search-and-retrieval.md) | Protect evidence search, include optional semantic and hybrid search at launch and adopt the Four Families reference scenario. |
 
 ## Research
 
