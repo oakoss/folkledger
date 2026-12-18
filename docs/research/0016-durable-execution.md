@@ -1,6 +1,6 @@
 # Background jobs, scheduling, queues, and durable workflows
 
-- Status: Research recommendation
+- Outcome: [Accepted with eight additions and phased implementation](../adrs/0013-durable-execution.md)
 - Related: [Subscription-backed research](0005-subscription-backed-research.md),
   [privacy](../adrs/0008-authorization-and-privacy.md),
   [recovery](../adrs/0009-recovery-and-succession.md),
@@ -70,7 +70,7 @@ than operating an extra service. None was deployed or benchmarked.
 These are documented limits and illustrative arithmetic. They establish
 neither throughput nor zero-cost operation for a specific installation.
 
-## Proposed principles
+## Original principles
 
 1. Use one job lifecycle and stable operation references across deployments,
    UI, API, and MCP. Record the actor, represented account, scope, purpose,
