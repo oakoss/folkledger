@@ -39,6 +39,33 @@ the project's license grant. Review dependencies and bundled assets before
 distribution. Do not bundle provider credentials or assume a software
 license grants [FamilySearch access](0003-familysearch.md).
 
+## Before accepting contributions or distributing builds
+
+- Prefer [AGPL-3.0-only](https://spdx.org/licenses/AGPL-3.0-only.html)
+  if the project wants to review future license versions before adopting
+  them. The “or later” option lets recipients choose a later published
+  version. Decide before outside contributions arrive.
+- Credit the actual authors and copyright holders. A GitHub organization
+  name alone does not document ownership. Propose contributions under the
+  published project terms without requiring copyright assignment. See
+  [GitHub's contribution terms](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service)
+  and the [US Copyright Office overview](https://www.copyright.gov/what-is-copyright/).
+- Keep the standard license text intact. If adopting section 7 terms,
+  state them or point to them in each affected source file. Avoid
+  compulsory advertising, exclusive branding, and resale restrictions.
+- Ship each downloadable build with access to its matching source,
+  build scripts, and installation instructions. Include a visible source
+  link for that version. A modified server used remotely by relatives
+  can trigger the same source offer as a commercial service. Provide a
+  way for operators to publish their modified source separately from
+  credentials, local configuration values, and family data. See
+  [AGPL sections 1, 2, 6, 7, 13, and 14](https://opensource.org/license/agpl-v3).
+- Check dependencies, copied UI components, fonts, and assets for
+  redistribution compatibility and required notices. Keep external
+  integrations optional. FamilySearch's [review criteria](https://developers.familysearch.org/main/docs/compatibility-review-process)
+  flag some open-source distribution models as likely to be rejected.
+  Confirm eligibility before committing to an integration.
+
 ## Proposed cost boundary
 
 Make local use on existing hardware possible with local storage and no
