@@ -20,6 +20,7 @@ This project is in research and architecture. The aim is a free, open-source app
 | [0005](adrs/0005-temple-workflows.md) | Support optional temple preparation through independent research and a human handoff to FamilySearch. |
 | [0006](adrs/0006-relationships-and-kinship.md) | Preserve relationship evidence and independent paths. Share contributions without requiring a tree merge. |
 | [0007](adrs/0007-family-collaboration.md) | Share selected research across independent trees and distinguish assistance from direct contributions. |
+| [0008](adrs/0008-authorization-and-privacy.md) | Enforce purpose-specific access and privacy throughout research and target ASVS Level 3. |
 
 ## Research
 

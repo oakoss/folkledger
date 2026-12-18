@@ -1,6 +1,6 @@
 # Authorization and privacy across family research
 
-- Status: Research recommendation
+- Outcome: [Accepted with additional safeguards](../adrs/0008-authorization-and-privacy.md)
 - Related: [Collaboration](../adrs/0007-family-collaboration.md),
   [provider rights](../adrs/0002-provider-data.md), and
   [privacy questions](0004-provenance-and-privacy.md)

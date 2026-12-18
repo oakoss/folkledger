@@ -29,11 +29,9 @@ Check user, client, tree, operation, provenance, affected people, and destinatio
 
 If access changes, invalidate affected views and queued work. Distinguish loss of access from a factual correction. Plan for backups and restored installations to honor revocations.
 
-## Open questions
+## Accepted defaults
 
-[Authorization and privacy](0011-authorization-and-privacy.md) proposes
-defaults for review.
-
-- Should each installation explicitly enable each external inference provider?
-- Should living and unknown-status people be excluded from AI by default, including for the owner?
-- Should a fully offline Docker research workflow be a long-term goal?
+[Authorization and privacy](../adrs/0008-authorization-and-privacy.md)
+requires installation opt-in for external inference providers, excludes
+living and unknown-status people from AI by default even for owners, and
+sets independent offline Docker research as a goal.
