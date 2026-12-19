@@ -80,13 +80,35 @@ returned HTTP 200, `image/png`, 266,188 bytes, a PNG signature and
 data. The image response permits four hours of public caching. This
 check shows access with a known URL, not how someone could discover it.
 
-Before considering real material, restrict access to rendered images
-and assets, address existing cached copies and repeat the check. Use
-a fictional frame and compare signed-out, unrelated-account and
-authorized requests to the same URL, including after a cache hit and
-access revocation. Verify the first two receive no image bytes and the
-authorized user can still render the frame. Check the editor, prototype,
-desktop and MCP connections after any hosting change.
+The hosted deployment now checks frame access at the Coolify proxy.
+Traefik asks an internal, unexposed Nginx service to verify the incoming
+session through Doop's view-authorized frame versions route. The check
+runs before serving PNG, JPEG or cropped frame requests. Errors block
+the request. Direct screenshot and PDF exports retain application
+authorization. These routes send private, no-store responses. Cloudflare
+bypasses caching for frame images, assets and API requests. The purge
+for those three prefixes succeeded. Copies already saved or cached on
+client devices cannot be recalled.
+
+Only the ten existing font assets are exempt. The raw asset route checks
+for a session on other uploads. It cannot confirm per-canvas permission
+for those files. The proxy does not protect direct internal container
+access. Keep the workspace fictional. Do not add real records or reuse
+this setup as the application's media policy.
+
+A signed-in Chrome session displayed the 2720 × 1732 comparison. The
+same URL without credentials returned 401 before and after the signed-in
+read. Anonymous JPEG and screenshot requests also returned 401. In a
+separate internal network, the deployed app image and matching proxy
+checks used a fresh database with fictional accounts. The owner got 200.
+The second account got 403, then 200 after a view grant and 403 after
+revocation. The owner still got 200 and anonymous access returned 401.
+
+The check service is a separate Compose deployment on the proxy host.
+Retain its configuration, the dynamic routing file and the cache rule
+with the deployment. Repeat the denial, authorized rendering and font
+tests after restoring, upgrading or replacing the Coolify service. A
+replacement can change the service name used by the proxy.
 
 ## Editor adoption trial
 
@@ -839,21 +861,32 @@ frames. The local comparison gallery loaded ten renders at both widths.
 ### Interactive Bell prototype
 
 While signed in, open Home on desktop or phone in the Bell prototype.
-The player starts on desktop by default. Each layout
-has its own routes. Use the research menu to change sections.
+The player starts on desktop by default. Each layout has its own routes.
+Compare cousins now exposes Home, Tree, Research, Sources and Family
+directly. Full-screen documents on phones hide the underlying controls.
+The research menu remains available for Help.
 
-**Navigation gap.** Compare cousins puts Home, Tree, Research, Sources
-and Family behind Menu. The companion screens show these destinations
-directly. Test whether people can switch sections and return to the same
-question without losing their place. Compare a persistent navigation
-bar at desktop width with the compact menu on phones.
+**Current hosted revision.** The eight comparison, census, missing-image
+and undo states now say “The census lists Alex as 19. Age alone can’t
+identify which cousin lived here.” Both age ranges remain. The shared
+wordmark uses the approved oak and serif lettering in 20 instances.
+Earlier interaction counts below describe the original trials.
 
-**Evidence wording.** Eight desktop and phone frames share the sentence
-“That fits Ruth’s son”. The age ranges explain the inference, but this
-phrasing could lead participants. Proposed copy for Compare cousins,
-Read census, Missing image and Saved · Undo is “The census lists Alex
-as 19. Age alone can’t identify which cousin lived here.” Keep both
-ranges visible. Check the wording before a neutral first-use test.
+The revised prototype retains all 295 previous frame and action pairs.
+The 40 new navigation bindings bring the total to 335 interactions.
+All explicit targets resolved. Adding a nonexistent target to
+the check produced one failure. Doop reported no layout problems across
+38 views, five component frames and 21 [identity boards](0084-name-screen.md#bell-fixture-differences).
+Signed-in Chrome reached Sources, Jo’s photo-only preview and Research
+on desktop. In the phone layout the census opened, the citation preview
+saved to the question and Undo returned to the unresolved comparison.
+
+The refreshed offline player repeated both paths with desktop clicks
+and emulated phone taps without network requests. The expanded views
+passed light and dark width checks. At 320 px with doubled navigation
+text, all ten phone layouts containing primary navigation passed the
+overlap and width checks. Two hide navigation under a full-screen viewer.
+These checks do not measure physical device behavior or comprehension.
 
 In Chrome at 1360 × 900 with pointer input and 390 × 844 with emulated
 touch, the following paths reached the expected frames.

@@ -85,9 +85,9 @@ leave usability and accessibility checks outstanding.
 ## Design editor
 
 The owner chose self-hosted Doop on Coolify as the official design editor.
-Use fictional content only. A [signed-out frame request](../research/0083-doop-trial.md#frame-image-access)
-returned the complete comparison image. Maintain
-one primary editable canvas for the Bell prototype. The
+Use fictional content only. The [media access check](../research/0083-doop-trial.md#frame-image-access)
+protects frame images at the proxy. Raw uploads need stronger isolation.
+Maintain one primary editable canvas for the Bell prototype. The
 [editor trial](../research/0083-doop-trial.md#editor-adoption-trial)
 showed that designers and agents can share the workspace and refresh
 components while preserving label overrides. Imported controls can lose

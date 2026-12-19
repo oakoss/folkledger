@@ -451,15 +451,14 @@ federal sample.
 
 ## Bell fixture differences
 
-The historical identity studies are visual comparisons. Do not reuse
-their copy as evidence or permission fixtures. A review of all 21 hosted
-frames found the following differences from the [Bell desk](0083-doop-trial.md#five-companion-screens).
+The hosted identity studies now use the [Bell desk](0083-doop-trial.md#interactive-bell-prototype)
+fixture. Earlier exports can contain the following differences.
 
-| Study | What the example shows |
-| --- | --- |
-| 04 | The four research layouts use 1871 and 1874. Four invitations make Jo the sole approver. |
-| 05 | Three comparison boards use 1884 and 1887. |
-| 06 | Applications repeats 1884 and 1887 and makes Jo the inviter. |
+| Study | Original finding | Hosted correction |
+| --- | --- | --- |
+| 04 | Four research layouts used 1871 and 1874. Four invitations made Jo the approver. | Updated the dates and made Sam the inviter and approver. |
+| 05 | Three comparison boards used 1884 and 1887. | Updated the dates, identified each cousin by parent and showed all five destinations. |
+| 06 | Applications repeated 1884 and 1887 and made Jo the inviter. | Updated the dates, made Sam the inviter and showed all five destinations. |
 
 For new screens use 1891 for Ruth’s son, 1893 for Henry’s son and age 19
 for the census entry. Keep the address unresolved. Jo may annotate Print
