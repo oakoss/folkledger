@@ -200,6 +200,44 @@ another person and edit their record. Interrupt one file, then retry it.
 Verify the edit survives, other files progress and each photo appears
 once on the intended person. Repeat after screen lock and reopening.
 
+### Large batches on intermittent connections
+
+A family must be able to finish a large import across repeated outages
+without restarting the batch or losing completed work. Keep navigation
+and editing responsive throughout. The following approach is proposed.
+
+1. Build the file list incrementally. Keep a stable batch and item ID,
+   destination, source identity and progress per item. Save pending work
+   locally and reconcile with server checkpoints when online. Bound memory
+   and concurrent transfers independently of the number of selected files.
+2. Show verified files, confirmed bytes, items waiting for connectivity
+   and items needing help. Pause network attempts during outages. Retry
+   transient failures automatically with bounded backoff and jitter. Reduce
+   concurrency on unstable links and increase it gradually after recovery.
+3. Retry a small file individually. For a large file, retain confirmed
+   part numbers and receipts. After a lost response, check for an already
+   completed object or accepted part before resending. Avoid duplicate
+   attachments, processing jobs and charges for repeated submissions.
+4. Recheck permissions before renewing an expired upload URL. If access
+   was revoked, stop the affected work. Leave completed items intact.
+   A changed source must never supply the remaining parts of an older file.
+5. Distinguish an expired URL from an expired multipart upload.
+   [R2's default lifecycle](https://developers.cloudflare.com/r2/buckets/object-lifecycles/)
+   expires incomplete uploads seven days after initiation. Check the actual
+   policy and warn before expiry. If parts are gone, explain the extra
+   transfer and restart only that file within the approved budget.
+6. On return, resume eligible transfers automatically when source files
+   remain accessible. Allow bulk reselection and verify matches before
+   resuming. Keep unmatched items, conflicts and exhausted retries in one
+   review list. Never claim a local queue entry protects the original file.
+
+For a device test, queue 1,000 photos and a large video, cut connectivity
+repeatedly, drop the final acknowledgement and reopen the app. Also test
+expired parts, a replaced file and a revoked grant. Measure bytes resent,
+peak memory and editor responsiveness. Verify that completed photos are
+never resent, retained video parts are reused, each intended attachment
+appears once and every unfinished item has a clear next action.
+
 ## Candidate offline workflow with TanStack
 
 Evaluate [TanStack Start with Vite](https://tanstack.com/start/latest/docs/framework/react/build-from-scratch)
