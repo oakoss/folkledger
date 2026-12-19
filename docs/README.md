@@ -165,9 +165,9 @@ while the comparison is underway.
    private access through Tailscale, Headscale, NetBird or WireGuard,
    and Cloudflare Zero Trust or Tunnel. Keep independent installations
    possible. Defer multiple hosts until one agent is reliable.
-5. **Review the [validator integration results](research/0069-validator-integrations.md).**
-   Decide where to precompile. Verify the combined Start and Workers build,
-   regional input parsing, assistive feedback and offline reload before release.
+5. **Review the [ten validator recommendations](research/0069-validator-integrations.md#ten-recommendations-under-review).**
+   Local combined builds passed. Before release, check deployed behavior,
+   spoken feedback, regional editing and recovery of real draft revisions.
 6. **Verify release readiness.** Exercise offline revocation, interrupted
    uploads, archive round trips, install costs, restore across hosts and
    [D1 migration recovery](research/0050-database-trials.md) (GEN-4).

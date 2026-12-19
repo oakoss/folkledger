@@ -88,3 +88,119 @@ No deployed Worker, real account or production traffic was involved.
   module worked, consistent with [ArkType codecs](https://arktype.io/docs/codecs).
   [Zod codecs](https://zod.dev/codecs) worked in both packages. Use these
   conversions for known instants only. Preserve original historical wording.
+
+## Six follow-up investigations
+
+These disposable fixtures used synthetic data in a two-package pnpm
+12.30.1 workspace. They extend the separate Node and Worker tests above.
+
+### 1. Combined Start and Workers build
+
+Cloudflare Vite plugin 2.2.0 rejected the Wrangler-only configuration.
+Using [cloudflare.config.ts](https://developers.cloudflare.com/workers/configuration/cloudflare-config/)
+with the Start server entry under worker, the ssr environment and
+nodejs_compat worked. The plugin order was Cloudflare, Start, ArkType
+precompilation where applicable, then React.
+
+Vite build produced both browser and Worker output. Vite preview served
+the production build locally. In headless Chrome, node browser.mjs
+verified Arabic SSR, hydration, rejection of a string year by a Start
+server function and confirmation of the parsed integer 1841. Both POST
+responses had HTTP status 200, so test the function result as well.
+No Cloudflare deployment or live database was involved.
+
+| Variant | Route JS gzip | Shared JS gzip |
+| --- | ---: | ---: |
+| ArkType AOT | 36.09 kB | 111.85 kB |
+| Zod Mini | 38.56 kB | 111.85 kB |
+
+These Vite figures apply only to the two client chunks in this form.
+The small difference alone does not justify a library switch.
+
+### 2. Regional input
+
+Node region.mjs tested @internationalized/number 3.6.10 with Intl formatting
+and @internationalized/date 3.12.4. US, German, French and Egyptian Arabic
+forms of 1234.5 round-tripped. The US parser also interpreted 12,34 as
+1234, 1e3 as 1000 and French 1 234,5 as 12345. A strict formatting
+comparison caught all three but would also reject reasonable input such
+as ungrouped digits. Use field-specific syntax and confirm ambiguous
+values. Avoid silent punctuation removal or locale guessing.
+
+With explicit Gregorian field order, 03/04/2024 meant March 4 in en-US
+and April 3 in en-GB. The date parser rejected February 29 in 1900 and
+accepted it in 2000. The browser accepted Arabic digits ١٨٤١. Preserve
+source text and calendar independently. Partial dates, uncertain readings
+and historical conversions need separate rules. The four-digit fixture
+is unsuitable as a historical date editor.
+
+### 3. Keyboard and assistive feedback
+
+In both builds Tab reached Save. Enter on invalid input moved focus
+back to the field. Chrome exposed its Arabic label, invalid state and
+translated description. Removing aria-describedby in a control removed
+the accessible description. Reopening the page did not steal focus.
+Follow [WAI form feedback guidance](https://www.w3.org/WAI/tutorials/forms/notifications/).
+Still check actual speech with VoiceOver and NVDA, including repeated
+submissions, changed language, error summaries and multiple fields.
+The accessibility tree alone cannot verify announcements.
+
+### 4. Offline reload
+
+The [service worker](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers)
+cached just the synthetic public shell and two GET assets. After a
+controlled online reload, both builds reloaded offline. Removing the
+cache caused ERR_FAILED. IndexedDB restored an error code and version,
+which rendered in Arabic and changed to French. Correcting the input
+cleared the error on the next reload.
+
+Two pitfalls surfaced. The raw field was intentionally absent on restart,
+so replaying its error marked a blank field invalid. Restore only errors
+bound to a matching authorized draft, record, revision and schema, then
+revalidate. Discard stale errors. Never cache a personalized SSR response
+as a shared shell. Also, navigator.onLine returned true while a request
+failed. The revised fixture reported an unconfirmed submission separately
+from successful local validation. Keep server acknowledgment distinct
+from local persistence. This did not exercise real draft synchronization.
+
+### 5. Schema evolution
+
+Node probe.mjs tested strict v1 and v2 contracts in each library. V2 added
+an optional note and changed the version tag. Neither version accepted
+the other's payload directly. An explicit reader validated before
+migration, revalidated the result and preserved a current note on replay.
+Both rejected future versions, a string year, a v1 note and a private
+extra field. Weakening the old reader to check only integer year admitted
+the future version and invalid v1 note, breaking the assertion.
+
+Version persisted drafts, jobs and externally visible payloads. Retain
+the original until migration succeeds. Preserve unsupported drafts for
+recovery and block submission until a supported reader is available.
+Keep retry identity stable and recheck permissions before replay.
+
+### 6. Workspace compilation
+
+The web package imported a linked TypeScript contracts package using
+workspace:* and [ArkType's ark.aot opt-in](https://arktype.io/docs/precompile/options).
+The separate esbuild probe listed the contract source and arktype/runtime.
+The browser and server shared the numeric contract. Keep Drizzle and
+dynamic schema construction outside browser exports.
+
+Strict tsc on assign.mts caught TS2339 in both contract helpers despite
+successful Vite builds. Standard Schema validation can return a promise.
+Await the result before reading issues. After correction the focused
+type check and both browser runs passed. Keep type checking independent
+of bundling. Published package layouts and full project checks remain open.
+
+## Ten recommendations under review
+
+1. Retain ArkType as the primary validator under ADR 0038.
+2. Precompile eligible static contracts selectively.
+3. Keep Drizzle schema generation on the server.
+4. Separate browser-safe contracts from server-only imports.
+5. Centralize the Standard Schema MCP adapter and await validation.
+6. Map issues to typed application codes and approved field references.
+7. Render localized feedback with Paraglide for the current viewer.
+8. Use explicit codecs for known serialized types.
+9. Limit recursive depth and input size independently of schema validity.
+10. Track production bundle sizes and validation performance in tests.
