@@ -58,6 +58,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0063 · Deployment and recovery](research/0063-deployment-and-recovery.md) | How can one family deploy on Workers or Docker and recover on another host without restoring revoked access? |
 | [0062 · Testing trials](research/0062-testing-trials.md) | Which tests catch a broken permission rule, shared state and invalid translation inputs? |
 | [0061 · Message libraries](research/0061-message-libraries.md) | How do Paraglide and Lingui support [regional preferences](research/0061-message-libraries.md#account-menu-and-regional-preferences), RTL, type safety and translated approvals? |
 | [0060 · Testing architecture](research/0060-testing-architecture.md) | Which automated checks and human reviews protect evidence, privacy and recovery? |
@@ -161,7 +162,7 @@ remain open.
 | Application services | Can Start, HTTP and MCP preserve scoped results and safe retries across upgrades? How should provider changes reconcile? |
 | Developer workflow | Can a clean checkout run the same synthetic family workflow on Workers and Node without private dependencies or credentials? |
 | Quality assurance | Can the same two-relative scenario detect an omitted permission check, lost evidence and an incorrect translated approval across hosts? |
-| Storage and deployment | Can a local Worker safely resume interrupted D1 migrations and can other hosts restore equivalent evidence and permissions? |
+| Storage and deployment | Can an interrupted migration or media copy resume safely, and can a previous release still read the upgraded database? |
 | Recovery | Can a researcher restore a Cloudflare installation on Docker without losing permitted research or access controls? |
 
 ## Adding documentation
