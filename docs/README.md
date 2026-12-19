@@ -42,6 +42,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0030 · DNA providers](research/0030-dna-providers.md) | Which DNA services allow investigative matching, and what rights accompany an export? |
 | [0029 · Genetic genealogy](research/0029-genetic-genealogy.md) | What can DNA matches and shared segments establish, and who may see the evidence? |
 | [0028 · Media integrations](research/0028-media-integrations.md) | How can families reuse a gallery or choose local or hosted storage without losing evidence or control of costs? |
 | [0027 · Family media](research/0027-family-media.md) | Can a family identify a photograph, preserve its original context and recover a permitted collection offline? |

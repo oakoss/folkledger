@@ -101,6 +101,11 @@ unassigned if the evidence cannot distinguish the paths.
 
 ## Provider and privacy checks
 
+See the [five-provider comparison](0030-dna-providers.md) for export
+limits, investigative matching choices and restrictions on storage and AI.
+Treat the file examples above as format research only. Defer real imports
+until the relevant permissions have been established.
+
 - [Ancestry groups and filters](https://help.ancestry.com/hc/en-us/articles/53933279950611-Grouping-and-Filtering-AncestryDNA-Matches) suggest a practical match inbox. [FamilyTreeDNA's chromosome browser](https://help.familytreedna.com/hc/en-us/articles/360004684575-Chromosome-Browser-Guide) illustrates segment fields and downloads. Availability does not establish permission to import, redistribute or submit a report to AI. Evaluate terms for each provider and operation before adding a connector.
 - [FamilyTreeDNA's test guide](https://help.familytreedna.com/hc/en-us/articles/5540798323343-DNA-Test-Options) distinguishes inheritance paths. [DNA Painter's Shared cM Project](https://dnapainter.com/tools/sharedcmv4) describes important limits around endogamy and pedigree collapse. Show warnings where a model's assumptions fail. Review licensing and calibration before incorporating tables or probabilities.
 - [BCG on tester privacy](https://bcgcertification.org/respecting-the-privacy-of-dna-test-takers) and [NHGRI on consent and re-identification](https://www.genome.gov/about-genomics/policy-issues/Informed-Consent/Required-Elements-of-Consent-Form) inform the privacy design. Treat aliases and relationship summaries as sensitive. Review applicable law, hosting, processor access and consent separately before handling real reports.
