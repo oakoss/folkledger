@@ -122,9 +122,8 @@ Schema JSON input export also allowed B when used alone. Direct
 `toJsonSchema()` on the narrowed schema threw a predicate conversion error
 in `node wrap71.mjs`.
 
-Keep executable validation on the server. Verify TypeScript inference and
-deployed Workers behavior before adopting the wrapper. These trials used
-in-process HTTP requests with synthetic IDs.
+Keep executable validation on the server. The [validator comparison](0067-validator-comparison.md)
+checks inference and local Workers behavior. Deployed Workers remain unverified.
 
 ## First release experiment
 
