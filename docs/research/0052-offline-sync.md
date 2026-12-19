@@ -1,6 +1,7 @@
 # Keep family research usable through disconnection and conflicting edits
 
 - Status: Open research recommendation
+- Follow-up: [Browser trial, engine comparison and six design questions](0053-offline-trials.md)
 - Reviewed: 2026-12-18
 - Related: [Family collaboration](../adrs/0007-family-collaboration.md), [privacy](../adrs/0008-authorization-and-privacy.md), [mobile and offline work](../adrs/0024-family-media.md#mobile-and-offline-work) and [database requirements](../adrs/0036-database-architecture.md)
 

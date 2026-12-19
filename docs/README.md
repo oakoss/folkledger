@@ -54,6 +54,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0053 · Offline trials](research/0053-offline-trials.md) | What survives closing two offline tabs, and which sync options fit private family hosting? |
 | [0052 · Offline research](research/0052-offline-sync.md) | How can TanStack DB support disconnected research, safe retries and competing evidence? |
 | [0051 · Performance and privacy](research/0051-database-performance-and-privacy.md) | Which Drizzle and Better Auth optimizations preserve immediate revocation and minimize private data? |
 | [0050 · Database trials](research/0050-database-trials.md) | Which queries, migration paths and retry rules preserve family scope and reduce database work? |
