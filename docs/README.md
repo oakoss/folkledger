@@ -168,7 +168,7 @@ The following questions guide research and implementation sequencing.
 
 Start with the [verification priorities](verification.md#priority-and-release-boundaries).
 Before choosing a design tool, check the [Bell component workflow](verification.md#design).
-Compare the [first visual studies](research/0083-doop-trial.md#three-visual-identities) with the [nine-name screen](research/0084-name-screen.md) before committing to a name.
+Compare the [first visual studies](research/0083-doop-trial.md#three-visual-identities) with the [nine-name screen and matched comparison](research/0084-name-screen.md#matched-comparison-after-review) before committing to a name.
 Before scaffolding, define the [synthetic investigation and build checks](verification.md#scaffold).
 Keep the [public access review](verification.md#public-access) separate from
 the first stable self-hosted release.

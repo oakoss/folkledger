@@ -4,10 +4,11 @@
 - Status: Open. No name, mark, domain or editor selected.
 - Related: [First identity trial](0083-doop-trial.md#three-visual-identities) and [design system](../adrs/0028-design-system.md)
 
-**Recommendation.** Keep Folkledger and Kinstrand for a family test.
-Folkledger pairs a familiar book with a family tree. Kinstrand puts the
-relationship first. Keep the oak in the mark to connect either product
-to Oakoss without requiring a family to recognize the organization.
+**Recommendation.** Test Folkledger first, Oakbound second and Kinstrand
+third. Folkledger pairs people and records with an oak growing from a book.
+Oakbound has a clear small icon but less family meaning and an existing
+studio name. Kinstrand signals family but risks suggesting DNA services.
+These are hypotheses for participants, not a selection.
 
 ## International meaning and spoken names
 
@@ -101,10 +102,45 @@ Local Chrome measured 1,000 × 740 for each print and email pair and
 1,000 × 530 for each dark screen without document overflow. These static
 mockups do not demonstrate accessibility, mail delivery or print fidelity.
 
+## Matched comparison after review
+
+Fable had seen the recommendation before ranking the names. Its preference
+for Folkledger and suggestion to reopen Oakbound are informed review,
+not blind recognition evidence. The first two color studies varied palette,
+type and name together. Their research screens use the [alternative navigation](0079-user-journeys.md#proposed-screen-architecture).
+The second study’s invitation omitted the product name.
+
+Study 03 in the same Doop canvas holds Georgia, forest, parchment, gold,
+layout and copy constant. Compare the words alone in the offline gallery
+before adding the marks. Oakbound uses the closed volume. Kinstrand returns
+to its earlier woven lines because the sprig suggested a medical emblem
+to the reviewer. The new invitations say “Jo invited you to [name].”
+The screens use [Home, Tree, Research, Sources and Family](0076-release-review.md#4-organize-navigation-around-tasks).
+The marks still vary and the gallery order is fixed. Use these screens
+to judge presentation, not to measure unaided name preference.
+
+Doop reported zero problems across seven new frames. Chrome found
+accessible labels on 27, 88 and 30 inline SVGs in the three galleries
+after the label corrections. Screen reader behavior remains untested.
+
+The base accent against its own ink gives the first ratio below. Chrome
+computed different SVG colors in the second study’s dark research headers.
+The second ratio uses the rendered accent against the header background,
+calculated from [relative luminance](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html).
+Keep the light variants on dark surfaces. This checks individual pairs only.
+
+| Candidate | Base pair | Header accent on ink | Header ratio |
+| --- | --- | --- | --- |
+| Folkledger | 3.29 | #eec37c on #153f32 | 7.12 |
+| Gleanfield | 1.81 | #ffd18a on #494f29 | 6.06 |
+| Kinstrand | 2.64 | #80e2cb on #273266 | 7.88 |
+| Kithfolio | 2.24 | #f6ae88 on #54283e | 6.47 |
+
 ## Blind recognition remains unmeasured
 
 Use the separate offline first-impressions file before showing the
-comparison. Assign each unfamiliar participant either names or symbols.
+comparison. The participant chooses names or symbols. Only item order
+is shuffled. Assign the set separately if comparing groups.
 Show all nine in random order, without the organization, tagline or
 product category. Ask what the product does, then collect unaided recall.
 Use a separate group for hearing and spelling. Read each name once
@@ -116,3 +152,11 @@ Both form paths were exercised with synthetic responses. Each produced
 nine entries and a recall answer, with no network requests observed.
 The participant chooses whether to save a local file. Nobody was
 contacted and no human recognition results are available.
+
+For a first spoken pilot, read the three names once each to about ten
+unfamiliar listeners. Rotate the order. Ask what each does and how to
+spell it before showing any artwork or giving examples. Ask for recall
+after a distraction. Four accounting guesses in ten would justify a closer
+look at Oakbound. Compare its own misreadings and spelling errors before
+switching. This proposed trigger is a discussion aid, not a decision rule.
+Native-speaker reactions and trademark clearance remain open.
