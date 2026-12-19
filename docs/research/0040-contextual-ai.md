@@ -1,8 +1,8 @@
 # Explain a selection and keep the researcher in control
 
-- Status: Research recommendation
+- Outcome: [Refinements and clarifications accepted](../adrs/0029-ai-interaction.md)
 - Reviewed: 2026-12-18
-- Related: [15 AI interaction proposals](0039-ai-interaction.md#fifteen-proposed-principles), [document anchors](../adrs/0019-document-intelligence.md), [UX](../adrs/0027-genealogy-ux.md), [design](../adrs/0028-design-system.md) and [browser assistance](0037-browser-assistance.md)
+- Related: [15 AI interaction principles](0039-ai-interaction.md#fifteen-accepted-principles), [document anchors](../adrs/0019-document-intelligence.md), [UX](../adrs/0027-genealogy-ux.md), [design](../adrs/0028-design-system.md) and [browser assistance](0037-browser-assistance.md)
 
 Give a reader a direct way to ask about the words under their pointer.
 Keep the selection, explanation and source together. Selecting, hovering
@@ -163,7 +163,7 @@ Fall back to a readable, cited list when a visualization is unsupported.
 Recheck rights on every render, revision and export. Use synthetic data
 before considering external interactive clients.
 
-## Ten proposed refinements
+## Ten accepted refinements
 
 1. Offer “Explain selection” with equivalent pointer, keyboard, touch and passage-level routes.
 2. Keep selection local until explicit invocation. Bind it to a reviewed revision and minimize outbound context.
@@ -176,7 +176,7 @@ before considering external interactive clients.
 9. Branch hypotheses without transferring permissions, approvals or evidentiary weight.
 10. Render validated data with trusted components. Retain accessible text and human-controlled actions.
 
-## Evaluation before acceptance
+## Evaluation during implementation
 
 Test a single word, a multiline quotation, an ambiguous abbreviation and
 a passage with a living person's name just outside the selection. Verify
@@ -194,9 +194,9 @@ unauthorized reference. Neither may disclose the material through labels,
 counts or exports. These are proposed trials. No live family data,
 provider calls, UI implementation or usability tests were involved.
 
-### Cases to settle before implementation
+## Six accepted clarifications
 
-These proposed checks apply the [research planning](../adrs/0015-research-planning.md),
+These cases apply the [research planning](../adrs/0015-research-planning.md),
 [verification](../adrs/0016-agent-verification.md) and [interaction](../adrs/0027-genealogy-ux.md)
 decisions to a conversation that changes over time.
 

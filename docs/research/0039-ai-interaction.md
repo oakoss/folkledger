@@ -1,6 +1,6 @@
 # AI assistance, human review and agent experience
 
-- Status: Research recommendation
+- Outcome: [Principles accepted](../adrs/0029-ai-interaction.md)
 - Follow-up: [Explain a selection, manage interruptions and compare hypotheses](0040-contextual-ai.md)
 - Reviewed: 2026-12-18
 - Related: [Research review](../adrs/0001-research-and-review.md), [provider rights](../adrs/0002-provider-data.md), [authorization](../adrs/0008-authorization-and-privacy.md), [durable execution](../adrs/0013-durable-execution.md), [planning](../adrs/0015-research-planning.md), [verification](../adrs/0016-agent-verification.md), [transparency](../adrs/0025-genetic-genealogy.md), [citations](../adrs/0026-citations-and-reporting.md), [UX](../adrs/0027-genealogy-ux.md) and [design](../adrs/0028-design-system.md)
@@ -22,10 +22,10 @@ subscription disappears.
 | [Anthropic’s tool design guidance](https://www.anthropic.com/research/writing-tools-for-agents) advocates focused tools, concise results and actionable errors. The [MCP tools specification](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) describes structured results and human oversight. | Give agents precise tasks with bounded results, limitations and safe ways to recover. |
 | [OpenAI’s human review guidance](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals) describes pausing before sensitive operations. [GOV.UK’s review pattern](https://design-system.service.gov.uk/patterns/check-answers/) lets users change individual answers before submitting. | Persist review requests, show the exact effect, allow edits and recheck the revised proposal. |
 
-These studies and patterns inform the proposal. Their effectiveness in
+These studies and patterns inform the decision. Their effectiveness in
 family history research needs testing. No agent framework is selected.
 
-## Fifteen proposed principles
+## Fifteen accepted principles
 
 1. **Keep help optional and in context.** Offer “Ask about this record”, “Compare readings” and “Plan next steps” beside the relevant material. Let people inspect, edit, cite and report without AI. A dismissed conversation leaves the current task in place.
 2. **Show the scope before sending.** Identify the tree, question, selected records, allowed history, model, operator, account, retention limits, cost and destination. Let users remove context before the first external call. Check the prompt itself for disclosure risk. Keep prohibited content out even with personal keys.
