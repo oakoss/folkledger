@@ -97,3 +97,12 @@ Make foreground recovery sufficient. Do not promise uploads after app closure.
 - Compare encrypted IndexedDB and SQLite over OPFS for startup, space, large family navigation and key expiry. Inspect browser storage for plaintext, including cached responses and search data.
 - Simulate lost acknowledgments, reordered pages, expired checkpoints, host restore, revoked access and concurrent edits on each backend. Require one accepted effect per operation and no cross-account replay.
 - Measure repeated reads, writes and polling cost on Workers Free and Paid before adding push delivery or a separate sync service. Decide pack size, offline lifetime and receipt retention together.
+
+### Time and storage trials
+
+Use [A48 item 23](../adrs/0048-product-defaults.md#technical-directions-to-verify)
+to test a seven-day grant, 30 days of receipts and a 250 MB pack together.
+Disconnect during a save, withdraw the grant on the host and retry both
+before and after receipt expiry. Check for exactly one effect, no stale
+access and no silent draft loss. Repeat near the device quota. Record
+[the measurements](../adrs/0048-product-defaults.md#consequences) before setting limits.

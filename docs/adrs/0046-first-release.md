@@ -69,7 +69,7 @@ whichever comes first.
 
 ## Consequences
 
-Use the [acceptance matrix](../research/0076-release-review.md#7-verify-all-45-decisions-at-the-relevant-milestone)
-for the preceding 45 records and verify this decision at each milestone.
+Use the [acceptance matrix](../research/0076-release-review.md#7-verify-decisions-by-milestone)
+to verify all applicable decisions at each milestone.
 Acceptance establishes the scope. It does not establish readiness, grant
 provider access or authorize implementation.

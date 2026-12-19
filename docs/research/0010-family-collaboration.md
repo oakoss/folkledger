@@ -193,8 +193,11 @@ test real permissions, transport, archives, persistence, or recovery.
 
 ## Transfer decisions and remaining tests
 
-[A48](../adrs/0048-product-defaults.md) defines invitation and helper expiry and default
-protection for portable copies. The [release inventory](0076-release-review.md#3-bound-the-first-release-by-capability)
+[A48](../adrs/0048-product-defaults.md#consequences) sets a seven-day response window for
+unused invitations and 30 days of access for named helpers after acceptance.
+These are product defaults. Test expiry on either side of acceptance,
+immediate revocation, renewal and the encrypted portable copy preview.
+The [release inventory](0076-release-review.md#3-bound-the-first-release-by-capability)
 requires scoped contributions and review. Automatic reconciliation comes later.
 Before selecting a format or transport, test interrupted delivery, a return
 through a third relative, a peer restored from backup, revoked access while

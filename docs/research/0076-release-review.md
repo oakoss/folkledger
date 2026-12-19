@@ -220,7 +220,7 @@ Ship one UI implementation per control, one write path per operation
 and one retry owner per job. Keep manual evidence capture, comparison,
 reports and recovery usable if every optional integration is disabled.
 
-## 7. Verify all 45 decisions at the relevant milestone
+## 7. Verify decisions by milestone
 
 Use the [five demonstrations](0075-first-release.md#12-sequence-delivery-by-demonstrated-outcomes).
 A is manual research, B family review, C continuity, D optional assistance
@@ -278,11 +278,14 @@ and recovery work before handling real family data or issuing invitations.
 | [0043 · Validation](../adrs/0043-validation-and-hydration.md) | A | Reject malformed input, verify function results and effects even on HTTP 200 and verify matching hydration across locales. |
 | [0044 · State](../adrs/0044-state-management.md) | C | Reopen A after B with changed access. Late responses, cache and undo cannot restore old private content. |
 | [0045 · Services](../adrs/0045-application-services.md) | C | Fail a dependent write and verify rollback. Fail dispatch after commit and verify a single retry. |
+| [0046 · First release](../adrs/0046-first-release.md) | A–E | Remove one prerequisite at each milestone and confirm the next exposure stays blocked. Carry earlier checks forward. |
+| [0047 · Product experience](../adrs/0047-product-experience.md#verification) | A, B, C, E | Correct the cousins’ link, revoke a photo share during an offline edit and reopen the archive with the cited address and disputed parentage intact. |
+| [0048 · Product defaults](../adrs/0048-product-defaults.md) | A–E | Verify passkeys and MFA before protected alpha use and again before invitations. Exercise grant expiry, offline recovery, spending limits and each [service fallback](../adrs/0048-product-defaults.md#graceful-degradation). |
 
 ### Verification still required
 
 The [verification audit](../verification.md) links the evidence and gaps
-for these rows and the subsequent release and product experience decisions.
+for these rows and the [acceptance map](../acceptance.md) expands the requirements.
 Use its stage priorities alongside this matrix. The stage of a demonstration
 does not delay safeguards required before an earlier exposure.
 

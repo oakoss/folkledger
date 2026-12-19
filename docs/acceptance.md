@@ -34,8 +34,9 @@ A successful split alone cannot pass the concurrency check.
 
 ## Coverage
 
-Use the [demonstration matrix](research/0076-release-review.md#7-verify-all-45-decisions-at-the-relevant-milestone)
-for A01–45 and the milestone checks in A46–47. Apply the earliest relevant
+Use the [demonstration matrix](research/0076-release-review.md#7-verify-decisions-by-milestone)
+for A01–48 and the [product defaults and fallback checks](verification.md#product-defaults-and-fallbacks).
+Apply the earliest relevant
 [exposure boundary](verification.md#priority-and-release-boundaries).
 A deferred feature still needs a check that it stays disabled.
 

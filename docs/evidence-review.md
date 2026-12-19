@@ -45,10 +45,28 @@ quotation, price, license or community report.
 | --- | --- |
 | Can a family installation use FamilySearch with an agent? | The [application](https://www.familysearch.org/innovate/apply) and [compatibility review](https://developers.familysearch.org/main/docs/compatibility-review-process) do not establish eligibility for this deployment. The [AI addendum](https://developers.familysearch.org/main/docs/ai-disclosure-addendum) distinguishes notice for AI-assisted submissions from prior written permission to use FamilySearch content with AI. Keep provider access, MCP and AI use separately gated. |
 | Can a subscription run unattended research? | [Sign-in terms](https://openai.com/policies/sign-in-with-chatgpt-terms/) address expressly authorized automation. [Preview limitations](https://developers.openai.com/siwc/token-sharing-open-source/preview-limitations) exclude the background request field and hosted MCP. Check [project eligibility](https://developers.openai.com/siwc/token-sharing-open-source) separately. GEN-1 tests a separate signed-in Codex CLI path. |
-| Which login did the trial use? | [Codex CLI authentication](https://learn.chatgpt.com/docs/auth) is separate from integrating Sign in with ChatGPT. The [integration terms](https://openai.com/policies/sign-in-with-chatgpt-terms/) distinguish user-controlled execution from persistent token storage. Do not persist integration tokens on a remote VM. |
+| What does CLI authentication establish? | [Codex CLI authentication](https://learn.chatgpt.com/docs/auth) is separate from integrating Sign in with ChatGPT. The [integration terms](https://openai.com/policies/sign-in-with-chatgpt-terms/) distinguish user-controlled execution from persistent token storage. Do not persist integration tokens on a remote VM. |
 | Does the preferred license qualify? | The [Open Source Definition](https://opensource.org/osd) requires free redistribution and forbids field-of-use discrimination. A ban on selling the application conflicts with it. Keep licensing open and avoid relying on open-source eligibility. |
 | Do the budget examples still apply? | Rechecked [Workers](https://developers.cloudflare.com/workers/platform/pricing/), [D1](https://developers.cloudflare.com/d1/platform/pricing/) and [R2](https://developers.cloudflare.com/r2/pricing/). [R76](research/0076-release-review.md#5-estimate-cloudflare-capacity-and-cost) models both R2 rates and effective dates. The replay checks the calculation only. Verify subscription class and actual usage before deployment. |
 | Which adapter should a trial exercise? | The [Better Auth guide](https://better-auth.com/docs/adapters/drizzle) distinguishes the default relations adapter from the explicit `@better-auth/drizzle-adapter/relations-v2` entry point. Inspect generated SQL and run enrollment, revocation and rollback before relying on either path. |
+
+### External source checks
+
+On 19 December 2026, the [FamilySearch security link](https://developers.familysearch.org/main/docs/compatibility-review-process#data-security-practices)
+resolved to a page with the heading “Data Security Practices”. The HTML
+contained exactly one matching ID. To repeat the fragment check, inspect
+the returned markup independently of the displayed heading.
+
+```sh
+curl -fsSL 'https://developers.familysearch.org/main/docs/compatibility-review-process' |
+  python3 -c 'import sys; print(sys.stdin.read().count("id=\"data-security-practices\""))'
+```
+
+The same day, the [Codex authentication guide](https://learn.chatgpt.com/docs/auth)
+listed both ChatGPT sign-in and API keys for local CLI use. Check the
+sign-in methods section when repeating this review. The guide describes
+supported methods. It cannot verify a specific account, unattended
+execution rights or billing behavior for GEN-1.
 
 ## Dependency drift
 

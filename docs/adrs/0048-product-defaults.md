@@ -4,16 +4,30 @@
 - Date: 2026-12-19
 - Scope: [First release](0046-first-release.md) and [capability inventory](../research/0076-release-review.md#3-bound-the-first-release-by-capability)
 
+## Context
+
+A relative may take several days to accept help. A researcher may lose
+connectivity during an archive visit. In both cases the application must
+limit stale access while preserving authorized work. The
+[collaboration review](../research/0010-family-collaboration.md#transfer-decisions-and-remaining-tests)
+and [offline trials to run](../research/0052-offline-sync.md#time-and-storage-trials)
+identify these risks. The durations and sizes below are project choices.
+The research did not establish optimal values.
+
 ## Decision
 
-Adopt the following 42 items. The release rules in 39–41 govern the
-timing of items 1–38. Accepting a technical direction commits us to
-testing it. It does not establish compatibility or authorize a live service.
+Adopt all 42 items. Items 39–41 define what ships in the first stable
+release. Earlier deadlines in items 1–38 and the [exposure phases](0011-phased-security.md)
+still apply. Follow the earliest applicable deadline. Accepting a technical
+direction commits us to testing it. It does not establish compatibility
+or authorize a live service.
 
 ## Product defaults
 
 1. Prefer passkeys with user verification. Require passkeys and MFA
-   support for protected use. A password fallback must also require TOTP.
+   support before protected personal use in alpha. Repeat verification
+   before beta invitations and on both clean stable installations under
+   [A34](0034-account-access.md). A password fallback must also require TOTP.
 2. Give each person an independent account. Separate the account ID,
    authenticators, notification addresses, recovery methods and tree
    profiles. A shared address grants no shared authority.
@@ -114,7 +128,8 @@ testing it. It does not establish compatibility or authorize a live service.
 
 ## Release placement
 
-39. **Stable commitments.** Require passkeys, MFA, independent recovery,
+39. **Stable commitments.** Retain verified passkeys and MFA from protected
+    alpha onward. Require independent recovery,
     living-status controls, grouped and individual approvals, citation
     history and research health indicators. Include GEDZIP and the three
     initial media profiles as options tested on and off. Preserve the
@@ -145,3 +160,23 @@ testing it. It does not establish compatibility or authorize a live service.
 | Internet | Continue authorized offline work within its grant. |
 | FamilySearch | Continue independent research without implying synchronization. |
 | Home infrastructure | Continue normal Cloudflare operation and report delayed backups. |
+
+## Consequences
+
+The invitation and helper periods are accepted defaults. Expire an unused
+invitation after seven days to allow a full week to respond while limiting
+the life of a forwarded link. Give an authorized helper 30 days for several
+research sessions before asking the owner to renew access. Immediate
+revocation remains available throughout both periods.
+
+Item 23 specifies a test workload. Before beta, measure the following
+tradeoffs on representative devices and both hosts.
+
+| Trial input | Reason for the starting value | Evidence to collect |
+| --- | --- | --- |
+| Seven days of offline access | Model a week away from connectivity and expose the cost of delayed revocation. | Time that restricted work remains accessible during disconnection and behavior at expiry. |
+| 30 days of receipts | Let a late retry arrive well after the offline grant ends. | Storage growth, duplicate effects and reconciliation after receipt expiry. |
+| 250 MB research pack | Exercise a media-heavy trip with a bounded transfer. | Download time, quota failures, interrupted saves and recovery on low-storage devices. |
+
+Use the results to choose production limits. A receipt grants no access.
+Expiring access must preserve eligible unsent drafts for authorized recovery.

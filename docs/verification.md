@@ -58,7 +58,7 @@ time-sensitive terms and actual account permissions before relying on them.
 ## Priority and release boundaries
 
 Use the [capability inventory](research/0076-release-review.md#3-bound-the-first-release-by-capability)
-to decide what ships. Keep the existing [representative tests for ADRs 0001–0045](research/0076-release-review.md#7-verify-all-45-decisions-at-the-relevant-milestone).
+to decide what ships. Use the [representative tests for ADRs 0001–0048](research/0076-release-review.md#7-verify-decisions-by-milestone).
 [ADR 0046](adrs/0046-first-release.md) defines who may use the result.
 [ADR 0047](adrs/0047-product-experience.md#verification) adds a user outcome
 at each milestone. The [five demonstrations](research/0075-first-release.md#12-sequence-delivery-by-demonstrated-outcomes)
@@ -237,7 +237,7 @@ Defer rule 7 until genetic workflows are supported.
 | [R52](research/0052-offline-sync.md) | [A37](adrs/0037-offline-sync.md) | Failed | A simulated follower displayed an offline claim with no pending entry and invoked the callback. | Allow one writer. Persist before reporting a save. Block a second writer and test leadership loss. |
 | [R53](research/0053-offline-trials.md) | [A37](adrs/0037-offline-sync.md) | Failed | Only the leader edit reached the mock endpoint after reopening. With shared storage, A’s draft appeared under B and its ID reached B’s endpoint. Separate user databases prevented both in the fixture. | Restart a real browser, switch accounts, restore the host and reconnect. Recover permitted drafts without replaying stale authority. |
 | [R74](research/0074-service-trials.md) | [A45](adrs/0045-application-services.md) | Experiment | Guarded writes produced two jobs on three local engines. Omitting the pending-work guard produced three. | In C race real writers, fail dispatch after commit and replay. Verify one effect, no partial audit and no stale delivery. |
-| [R76](research/0076-release-review.md) | [A46](adrs/0046-first-release.md) | Partial | The 21-node scenario has four reported negative controls. The replay checks reachability. Costs are estimates. The 45-row matrix defines tests. | Repeat the correction on stored revisions and disconnected clients. Measure usage and recovery before stable release. |
+| [R76](research/0076-release-review.md) | [A46](adrs/0046-first-release.md) | Partial | The 21-node scenario has four reported negative controls. The replay checks reachability. Costs are estimates. The 48-row matrix defines tests. | Repeat the correction on stored revisions and disconnected clients. Measure usage and recovery before stable release. |
 
 ### Stable
 
