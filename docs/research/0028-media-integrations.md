@@ -169,6 +169,37 @@ and [Android user-initiated transfers](https://developer.android.com/develop/bac
 Keep the same permissions, evidence model and server APIs. No device
 behavior has been tested for this project.
 
+## Keep working during uploads
+
+Users must be free to leave the upload screen immediately and keep
+researching on any device. Closing the progress panel or navigating
+within the app must leave transfers running. This requirement applies
+regardless of the eventual client technology.
+
+Propose one transfer queue shared across screens. Keep a small, accessible
+progress indicator with optional per-file details, pause, resume, retry and
+cancel. A failed item should leave the rest of the batch running. Limit
+concurrent transfers so the tree and editor stay responsive. Report
+completion without stealing focus.
+
+Keep the intended destination with each upload. Let someone record names
+and notes against a draft while the file transfers. Recheck permissions
+and the destination before attaching the verified file exactly once.
+Preserve permitted draft work if a transfer fails. Apply the existing
+[durable execution rules](../adrs/0013-durable-execution.md) to processing
+after receipt, so closing the app cannot interrupt that work.
+
+Treat closing or reloading the app separately from in-app navigation.
+[Browsers can freeze or discard pages](https://developer.chrome.com/docs/web-platform/page-lifecycle-api).
+Show when a transfer needs the app open. On return, reconcile confirmed
+parts and resume where possible. Request the matching source only when
+needed. Keep interrupted items visible without blocking other work.
+
+Test with an album uploading to one person. Close the panel, switch to
+another person and edit their record. Interrupt one file, then retry it.
+Verify the edit survives, other files progress and each photo appears
+once on the intended person. Repeat after screen lock and reopening.
+
 ## Ten proposed storage safeguards
 
 1. Keep local and hosted storage optional and interchangeable without a required central service.
