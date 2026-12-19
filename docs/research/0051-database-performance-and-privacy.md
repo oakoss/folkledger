@@ -34,3 +34,32 @@ These refinements remain open. Verify version-specific options with the
 selected plugins. The local checks covered the three rows above. They
 did not evaluate cache expiry, key rotation, provider tokens, reverse
 proxies or complete invitation and recovery flows.
+
+## Proposed acceptance checks
+
+These checks remain open alongside the database proposals.
+
+1. **Verify evidence survives upgrades.** Compare stable IDs, tree membership, claim contents and citation links against expected changes. Rehearse upgrades on populated copies. Require explicit review of cascading deletes on durable evidence and stop rollout on unexplained differences.
+2. **Test reuse across trees.** Start with a clean connection. Where PostgreSQL policies use request context, verify membership independently and set context locally inside the same transaction as the protected queries. Test alternating trees, missing context, commit, rollback and cancellation through the deployed pool. Discard connections with uncertain state.
+3. **Reconcile privacy after restore.** Restore an older backup in isolation after a deletion and a collaborator revocation. Verify that available deletion and revocation records are reapplied before enabling access, search or queued deliveries. If current permissions cannot be established, keep sharing disabled pending review.
+
+### Local evidence
+
+A synthetic SQLite transaction and a local Miniflare D1 batch each copied
+one parent to a replacement table, dropped the original and renamed the
+replacement with foreign key checks deferred. With `ON DELETE CASCADE`,
+both went from two linked claims to zero. Both returned zero violations
+from `PRAGMA foreign_key_check`. With `NO ACTION`, the rebuild failed and
+both claims remained after rollback. SQLite reported a foreign key error.
+Miniflare returned only an internal error. [SQLite documents the implicit
+delete](https://www.sqlite.org/lang_droptable.html) and [D1 documents
+that deferral leaves cascades active](https://developers.cloudflare.com/d1/sql-api/sql-statements/).
+The SQL was hand-written. Generated Drizzle upgrades and hosted D1 remain
+untested for this case.
+
+On one reused PostgreSQL connection under a non-owner role, a row policy
+using a session setting still returned tree A after commit. After resetting
+the setting, `SET LOCAL` exposed only B inside the transaction and no rows
+after either commit or rollback. [PostgreSQL restores the prior setting](https://www.postgresql.org/docs/current/sql-set.html),
+so a stale session default can still return. This trial did not exercise
+a connection pool or a backup restore.
