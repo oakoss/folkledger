@@ -25,6 +25,61 @@ computer. The application stays available when that worker is offline.
 A queued local-only job waits. A CLI running at home can still transmit
 context to a cloud model.
 
+## Proposed release scope
+
+Open review of the twelve recommendations below. Accepting an execution
+design would not certify a provider, subscription or deployment. Keep
+manual evidence review available throughout.
+
+| Candidate | First useful path | Condition for unattended work |
+| --- | --- | --- |
+| External assistant | The researcher connects a chosen client to scoped genealogy MCP tools. | The client controls its billing. Avoid promising an application-enforced spending cap for external sessions. |
+| Embedded BYOK | TanStack AI on the server with one explicitly chosen provider. | Verify the effective key, recipient, retries, tool fees and enforceable spending limit for the requested policy. |
+| Personal local model | A dedicated VM runs a small service and a private model. Start with Ollama, compare LM Studio. | Test offline inference, memory, cancellation and evidence accuracy. Separate local processing from permission to contact archives. |
+| Codex or Claude Code on an owner's host | Separate opt-in experiments using official clients and per-owner credentials. | Verify permitted use, effective authentication and actual cutoff for the account. No implied family access. |
+| Sign in with ChatGPT inside the product | Separate eligibility review for the actual distribution and hosting model. | Resolve remote token storage and obtain any required access before offering this path. |
+
+### Funding and eligibility checks
+
+1. **Trace every billable action.** A model that plans the work, an agent
+   that executes it, OCR, embeddings and external tools may have different
+   payers. [TanStack's plan sign-in sample](https://tanstack.com/ai/latest/docs/harness/plan-sign-in)
+   uses the machine owner's Codex login and a separately keyed lead model.
+   For an included-only run, start with a fixed sequence of steps and
+   omit a paid planner. Check each new step, including delegated calls.
+   Disable automatic retries where supported and bound them in the job.
+2. **Verify the actual account.** A successful login cannot demonstrate
+   which balance will be debited. [Codex usage](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan)
+   may consume credits even on unsuccessful tasks. [Claude usage credits](https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans)
+   can extend use beyond plan limits. Treat paid credits, linked API
+   benefits and subscription allowances separately. If the provider cannot
+   enforce a requested cutoff, leave the job waiting before dispatch.
+3. **Separate client installation from distribution.** [Anthropic's terms for products running Claude Code](https://code.claude.com/docs/en/legal-and-compliance)
+   require commercial terms unless separately agreed, an unmodified
+   client, intact authentication choices and direct user billing. Check
+   these conditions even for a free app. Do not bundle a preauthenticated
+   image. Keep [plan-authenticated SDK use](https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan)
+   distinct from a linked Console API key.
+4. **Check the data before picking the model.** [FamilySearch's AI addendum](https://developers.familysearch.org/main/docs/ai-disclosure-addendum)
+   requires written permission for AI use of its content. Apply the block
+   to excerpts, derived context and local models as well. Check separate
+   outbound contribution rules. Show the user what stays on the VM,
+   which sources receive queries and which provider receives evidence.
+   Treat retrieved documents as untrusted data with no authority to
+   expand the research scope.
+
+### Funding simulation
+
+In a disposable SQLite fixture, node funding80.mjs started fresh processes
+with synthetic funding labels. A metered planner, unknown billing, paid
+tool, another user's trigger, restricted source, missing consent and
+revocation each blocked dispatch. Removing the corresponding guard
+permitted each simulated call. A forced exit after recording a simulated
+effect left a pending intent. A new process stopped for reconciliation
+with one effect recorded. Bypassing that check produced two. This tests
+the proposed checks with known inputs. It cannot detect real provider
+fallback or establish account eligibility. GEN-1 remains open.
+
 ## Personal research agent
 
 Open proposal for a user-installed service. [T3 Code remote access](https://t3.codes/docs/remote-access)
@@ -86,6 +141,48 @@ Family members need only the app to follow progress and review proposals.
   agent-initiated polling of the internet-facing app.
 
 This is a deployment proposal. No private network was configured or tested.
+
+### Connection options and cost
+
+For one Proxmox host, start with authenticated outbound HTTPS and a
+dedicated unprivileged service. Run one job at a time. Poll more slowly
+when idle, add jitter across hosts and piggyback last contact on requests.
+Show last contact separately from job progress. Keep job identity stable
+on reconnect. Do not open the agent to arbitrary incoming commands.
+
+| Idle interval | Requests per day per agent | Per 30 days |
+| --- | ---: | ---: |
+| 5 seconds | 17,280 | 518,400 |
+| 30 seconds | 2,880 | 86,400 |
+| 60 seconds | 1,440 | 43,200 |
+
+Assumes one invocation per poll around the clock. Six agents at five
+seconds would use 103,680 requests a day, exceeding the [Workers Free request allowance](https://developers.cloudflare.com/workers/platform/pricing/)
+before normal app traffic. Paid Standard includes ten million monthly
+requests. Neither estimate includes database work, CPU, retries or model
+charges. Try 30–60 seconds when idle. If waiting is disruptive, compare
+hibernating sockets on latency, reconnects and total cost.
+
+| Private access option | When to consider it |
+| --- | --- |
+| Tailscale | Owner administration or a private app reachable by enrolled devices. Keep family members off the owner's home network by default. |
+| [Headscale](https://headscale.net/stable/) | One self-managed Tailscale network where the operator wants to run coordination. |
+| [NetBird](https://docs.netbird.io/selfhosted/selfhosted-quickstart) | An existing private network or an operator willing to maintain the self-hosted service and public endpoints in its quickstart. |
+| [WireGuard](https://www.wireguard.com/quickstart/) | A small fixed group of peers with someone to manage keys, routes and connectivity. |
+| Workers VPC with Tunnel | A specific need for a Worker to initiate access to a designated private service. Avoid granting the Worker general home network access. |
+
+### First host trial
+
+Pair a clean VM to one synthetic owner. Use a permitted scan and a
+conflicting transcription alongside an excluded source. With the browser
+closed, obtain a cited proposal, check the exact excerpt and preserve
+the conflict. Verify zero restricted content in provider and tool
+requests. Interrupt the network, reboot both ends, repeat a delivery,
+revoke access during a wait and confirm no stale proposal is accepted.
+Measure time to start, peak memory, actual requests and provider receipts.
+Keep credentials outside job backups. For a lost host, revoke its identity
+and outstanding grants, rotate exposed credentials and pair a replacement.
+Do not resume a charge with an unknown outcome automatically.
 
 ### Local handoff check
 
