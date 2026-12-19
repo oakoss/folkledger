@@ -58,6 +58,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0065 · Cloudflare tooling](research/0065-cloudflare-tooling.md) | How should cf, Wrangler and Alchemy v2 handle fresh installs, migrations and upgrades? |
 | [0064 · Distribution and recovery](research/0064-distribution-and-recovery.md) | How can families provision, upgrade and recover a verified release independently? |
 | [0063 · Deployment and recovery](research/0063-deployment-and-recovery.md) | How can one family deploy on Workers or Docker and recover on another host without restoring revoked access? |
 | [0062 · Testing trials](research/0062-testing-trials.md) | Which tests catch a broken permission rule, shared state and invalid translation inputs? |

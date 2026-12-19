@@ -1,6 +1,7 @@
 # Distribute one application and recover without the original infrastructure
 
 - Status: Open recommendations
+- Follow-up: [Cloudflare CLI, Wrangler and Alchemy v2 comparison](0065-cloudflare-tooling.md)
 - Reviewed: 2026-12-18
 - Related: [Initial deployment proposal](0063-deployment-and-recovery.md), [workspace](../adrs/0039-developer-workflow.md) and [recovery](../adrs/0009-recovery-and-succession.md)
 
