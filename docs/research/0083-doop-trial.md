@@ -411,7 +411,7 @@ uses the existing fictional excerpt, including the recorded age of 19.
 The age ranges are derived from birth years. Neither profile is selected.
 The copied tree supplies no original citation. No other workspace changed.
 
-The canvas has 15 tokens, five components and 20 design frames. The first
+The canvas has 15 tokens, five components, 20 full screens and 16 overlays. The first
 five desktop and phone pairs show the research workflow. Compare the cousins, inspect
 the census, preview an address citation, read the transcription without
 the image, or inspect the saved citation and undo option. The working
@@ -479,5 +479,32 @@ Scoping the layout corrected the compressed columns. The phone timeline
 also needed its census excerpt restored. After resizing the frames to the
 content, Doop’s `inspect_frame` reported zero problems across the ten new
 frames. The local comparison gallery loaded ten renders at both widths.
-The screens are static. Verify navigation, permission enforcement and
-keyboard and touch behavior in a working prototype.
+
+### Interactive Bell prototype
+
+Open desktop Home
+or phone Home
+while signed in. The player starts on desktop by default. Each layout
+has its own routes. Use the research menu to change sections.
+
+In Chrome at 1360 × 900 with pointer input and 390 × 844 with emulated
+touch, the following paths reached the expected frames.
+
+- From Home, open Tree, the timeline and the cousin comparison. Read the
+  census, cancel a citation preview, reopen it, save and undo.
+- From the research menu, open Sources, inspect the original, discard a
+  crop preview, review Jo’s note, preview access, accept the note, undo
+  acceptance and leave it pending.
+- From the research menu, choose Help and try the missing census image.
+  Return to the comparison and navigate Home.
+
+The player clipped the original photo and Close button until the overlay
+content was constrained to 338 px. The phone header hides Help, so the
+research menu includes it in both layouts. Doop’s `get_prototype` returned
+264 interactions with no missing targets or direct desktop-to-phone
+crossings in either direction. Only the paths above were tested end to end.
+
+Zoom and crop are preset previews. Saves and approvals reset when leaving
+the flow. Adding records and editing account settings stop at an explanation.
+Permission enforcement, persistence, keyboard accessibility and physical
+devices still need separate verification.
