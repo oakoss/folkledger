@@ -19,6 +19,26 @@ connected to the local Docker instance and displayed the trial components.
 Editing from the desktop, seeing those changes in a second client and
 reconnecting after restart remain unverified.
 
+### Proposed long-term hosting
+
+If adopted, trial Doop on the existing Coolify VM on Proxmox. This would
+keep the design workspace available while the Mac sleeps. Home power and
+connectivity remain dependencies. Keep the genealogy app independent.
+
+Use one private HTTPS origin for the [desktop client](https://github.com/doop-design/doop/blob/desktop-v0.17.1/desktop/README.md),
+browser and Codex. Test [Tailscale Serve](https://tailscale.com/docs/features/tailscale-serve)
+with access restricted to trusted devices. Set BETTER_AUTH_URL to that
+origin, verify /ws and /mcp, and keep PostgreSQL private. Verify account
+enrollment and recovery before inviting anyone.
+
+Rehearse restoring the same Doop build with both PostgreSQL and a populated
+asset volume. Verify [database backups](https://coolify.io/docs/databases/backups)
+and [volume backups](https://coolify.io/docs/core/persistent-storage/storage-mounts/backups)
+for the installed Coolify version and resource type. Keep an encrypted
+off-site copy and protect the server secret separately. Pause local edits
+for final transfer, verify the Bell library from a second client and keep
+the Mac copy stopped for rollback. No Coolify deployment has been tested.
+
 ## Twelve comparison areas
 
 1. **Installation.** Built [Doop 0.19.0 at 2f34f91](https://github.com/doop-design/doop/tree/2f34f91c81dbf63f0a1ba8ce8e4c0ceeb34ac89b)
