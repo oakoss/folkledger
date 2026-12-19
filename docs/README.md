@@ -52,6 +52,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0049 · Database architecture](research/0049-database-architecture.md) | Can D1, SQLite and PostgreSQL preserve the same evidence, permissions and recovery behavior across upgrades? |
 | [0048 · Authentication integration](research/0048-authentication-integration.md) | How can relatives change devices, use household sign-in and delegate research without sharing credentials? |
 | [0047 · Account access](research/0047-account-access.md) | Can an invited relative sign in and recover access without accidentally linking identities or bypassing review? |
 | [0046 · Communication delivery](research/0046-communication-delivery.md) | How can account mail, family discussions and device alerts survive delays and permission changes? |
@@ -138,7 +139,7 @@ remain open.
 | Design system | Can a reader recognize the same person, follow a relationship and evaluate uncertainty at every screen size? |
 | Review experience | How can a researcher inspect evidence and approve a specific change through an accessible interface? |
 | Application services | Which operations should MCP and the UI share? How should offline edits and provider changes reconcile? |
-| Storage and deployment | Can a local Worker safely resume interrupted D1 migrations and handle concurrent initialization? |
+| Storage and deployment | Can a local Worker safely resume interrupted D1 migrations and can other hosts restore equivalent evidence and permissions? |
 | Recovery | Can a researcher restore a Cloudflare installation on Docker without losing permitted research or access controls? |
 
 ## Adding documentation
