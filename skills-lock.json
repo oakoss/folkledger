@@ -1,5 +1,21 @@
 {
   "skills": {
+    "design-critique": {
+      "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+      "computedHash": "b9647396db0c7a2208519ae3e8313646705aef4b9a2ddab82088b54fe2404f05",
+      "ref": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+      "skillPath": "design/skills/design-critique/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github"
+    },
+    "impeccable": {
+      "commit": "46fe6de8d5e75961bf8c950f2b6126ca9044c7a6",
+      "computedHash": "b8aa2b17eacffd2d44122e1fe104c456d1998e3a8272a8ad33329980e9b2113a",
+      "ref": "46fe6de8d5e75961bf8c950f2b6126ca9044c7a6",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "source": "pbakaus/impeccable",
+      "sourceType": "github"
+    },
     "modern-web-guidance": {
       "commit": "f86bda736bdb4cf7391e097b74adb0c2c8b700d0",
       "computedHash": "cea4e1fd92b904de76fde0c8509b57ee371872d132aedcf67ba343579371d5f9",

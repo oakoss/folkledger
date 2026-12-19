@@ -206,33 +206,59 @@ editor or palette has been adopted. See the [second visual trial](0084-name-scre
 
 ## Design skills for the next trial
 
-**Proposed, 19 December 2026.** The installed UX, visual polish, branding,
+**Tool review, 19 December 2026.** The installed UX, visual polish, branding,
 accessibility and component guidance covers the basics. The gaps are
 planning a distinct layout around the evidence and reviewing the rendered
 result. Use the [eight trial questions](0079-user-journeys.md#eight-questions-for-the-next-trial)
-as the brief. No skill installation or editor adoption is implied.
+as the brief. Editor adoption remains open.
 
 | Candidate and reviewed source | Recommendation |
 | --- | --- |
-| [Impeccable 4.13.16](https://github.com/pbakaus/impeccable/blob/46fe6de8d5e75961bf8c950f2b6126ca9044c7a6/.agents/skills/impeccable/SKILL.md) | Try project-local for Codex. Use [shape](https://github.com/pbakaus/impeccable/blob/46fe6de8d5e75961bf8c950f2b6126ca9044c7a6/.agents/skills/impeccable/reference/shape.md) for a brief before design. Use Operate for comparison, Read for family stories and Persuade for the public page. The [full critique](https://github.com/pbakaus/impeccable/blob/46fe6de8d5e75961bf8c950f2b6126ca9044c7a6/.agents/skills/impeccable/reference/critique.md) expects more than a static export and can persist findings. Defer it until a runnable prototype. |
-| [Anthropic design-critique](https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/design/skills/design-critique/SKILL.md) | Try on exported desktop and phone screenshots with the task and audience. Record first impression, hierarchy and the most consequential failure. Inspect interactions separately. The Figma connector path is unnecessary for image input. |
+| [Impeccable 4.13.16](https://github.com/pbakaus/impeccable/blob/46fe6de8d5e75961bf8c950f2b6126ca9044c7a6/.agents/skills/impeccable/SKILL.md) | Installed for this project in Codex. Use [shape](https://github.com/pbakaus/impeccable/blob/46fe6de8d5e75961bf8c950f2b6126ca9044c7a6/.agents/skills/impeccable/reference/shape.md) for a brief before design. Use Operate for comparison, Read for family stories and Persuade for the public page. The [full critique](https://github.com/pbakaus/impeccable/blob/46fe6de8d5e75961bf8c950f2b6126ca9044c7a6/.agents/skills/impeccable/reference/critique.md) expects more than a static export and can persist findings. Defer it until a runnable prototype. |
+| [Anthropic design-critique](https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/design/skills/design-critique/SKILL.md) | Applied to exported desktop and phone screenshots with the task and audience. Record first impression, hierarchy and the most consequential failure. Inspect interactions separately. The Figma connector path is unnecessary for image input. |
 | [Doop design](https://github.com/doop-design/doop/blob/2f34f91c81dbf63f0a1ba8ce8e4c0ceeb34ac89b/cursor-plugin/skills/doop-design/SKILL.md) | Optional for repeated canvas work. This Cursor plugin skill describes the MCP workflow. It adds no visual design method. The local bridge already exposed the guide, status, canvas, inspection and screenshot tools. |
 | [Interface Design](https://github.com/Dammyjay93/interface-design/blob/2f9be3206855bcb2d1d0af262c8bae25cba6658d/.claude/skills/interface-design/SKILL.md) | Borrow its focal point and density checks. Defer installation to avoid a second design record in `.interface-design/system.md`. |
 | [Anthropic frontend-design](https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design/SKILL.md) | Read for art direction. Defer installation while Impeccable covers the same design choices. |
 
 The [Impeccable README](https://github.com/pbakaus/impeccable/blob/46fe6de8d5e75961bf8c950f2b6126ca9044c7a6/README.md) documents Codex support,
 telemetry, update checks and optional hooks. The [launcher](https://github.com/pbakaus/impeccable/blob/46fe6de8d5e75961bf8c950f2b6126ca9044c7a6/.agents/skills/impeccable/scripts/impeccable)
-can fetch a native engine. If approved, provision the reviewed engine
-separately, disable telemetry with `DO_NOT_TRACK=1` and test
-`IMPECCABLE_OFFLINE=1` before relying on offline operation. Skip automatic
-hooks and live overlays for this trial. Use fictional inputs and keep
-accepted decisions in the existing records. Review any generated files.
+can fetch a native engine. The first launch needs a local engine or
+download access. Keep automatic design hooks and live overlays off for
+this trial. Use fictional inputs only.
 
 I ran `pnpm dlx skills@1.11.0 add <directory-url> --list` against the
 revision-specific GitHub directories containing the first three linked
 files. Each listed one skill, respectively `impeccable`, `design-critique`
 and `doop-design`. The Doop repository root instead listed `local-app`.
 Use the exact `cursor-plugin/skills/doop-design` directory if needed.
-The local Doop guide returned “Tokens first.” Discovery and guide access
-were verified. Skill execution, offline behavior and integration were
-not tested. No new canvas or design files were created.
+The local Doop guide returned “Tokens first.”
+
+### Local installation and verification
+
+Installed the first two entries using the same revision URLs with
+`-s <skill-name> -a codex -y` in place of `--list`. The repository tracks
+[the pins](../../skills-lock.json) and [telemetry preference](../../.impeccable/config.json).
+Installed copies stay local. The launcher cached engine 0.1.51 outside
+the repository. No change to Codex hooks or the Doop canvas.
+
+- `pnpm dlx skills@1.11.0 list -a codex` listed both project skills.
+  Both SKILL.md files matched the reviewed revisions. This verifies
+  discovery by the installer. Automatic routing in a new chat is untested.
+- `impeccable --version` reported 4.13.16. On macOS arm64, the cached
+  binary’s SHA-256 matched the pinned checksum manifest. With environment
+  overrides removed, `telemetry status` reported telemetry off from the
+  project config. This setting does not enforce offline use.
+- For the offline smoke test, macOS denied network access and a control
+  curl failed to resolve its host. With `IMPECCABLE_OFFLINE=1`,
+  `DO_NOT_TRACK=1` and `IMPECCABLE_NO_UPDATE_CHECK=1`, the launcher ran
+  `context` and `detect --json docs/research/0079-wireframes.html`.
+  The detector flagged dialog spacing and the ruled background.
+  A full temporary copy with explicit padding and a plain background
+  produced neither finding. A minimal gradient sample alone also produced
+  no finding. Chrome showed 16 px of default dialog padding, falling to
+  zero under a temporary override. Do not treat this warning as a defect.
+- Design Critique is an instruction set. Applying it to the original
+  desktop and phone studies exposed the mismatch between the identity
+  question and the relationship panel described in the
+  [Bell critique](0079-user-journeys.md#proposed-design-critique-for-the-bell-case).
+  Screenshot review cannot establish keyboard behavior or usability.
