@@ -33,6 +33,7 @@ This project is in research and architecture. The aim is a free, open-source app
 | [0018](adrs/0018-community-extensions.md) | Support community integrations while preserving private research, independent hosting and safe removal. |
 | [0019](adrs/0019-document-intelligence.md) | Preserve original readings, layout and evidence anchors through transcription, translation, extraction and review. |
 | [0020](adrs/0020-fan-cluster-research.md) | Investigate historical associations, test uncertain identities and explain indirect proof without inventing kinship. |
+| [0021](adrs/0021-family-oral-history.md) | Preserve family testimony under narrator control and verify recovery by the next generation. |
 
 ## Research
 

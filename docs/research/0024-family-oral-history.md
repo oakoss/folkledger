@@ -1,6 +1,6 @@
 # Family testimony, interviews and intergenerational memory
 
-- Status: Research recommendation
+- Outcome: [Accepted with ten safeguards](../adrs/0021-family-oral-history.md)
 - Related: [Collaboration](../adrs/0007-family-collaboration.md), [privacy](../adrs/0008-authorization-and-privacy.md),
   [succession](../adrs/0009-recovery-and-succession.md), [preservation](../adrs/0010-portability-and-preservation.md),
   [transcription](../adrs/0019-document-intelligence.md) and [associations](../adrs/0020-fan-cluster-research.md)
@@ -46,7 +46,7 @@ prompts or evidence the narrator saw. Separate interviews can preserve
 independent recollections before inviting comparison. Avoid turning a
 conversation into a demand to resolve contradictions.
 
-## Proposed principles
+## Accepted principles
 
 1. Make a testimony item usable without a recording, accepted identity
    or genealogical claim. Distinguish a verbatim quotation, interviewer
