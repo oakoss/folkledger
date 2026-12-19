@@ -178,3 +178,52 @@ ERR_PACKAGE_PATH_NOT_EXPORTED in this installation. Custom translations
 remain possible. Map issues to stable application codes and safe field
 paths, then render via Paraglide for the current user. Avoid global locale
 changes on shared servers and exclude raw family data from diagnostics.
+
+#### Request isolation and precompiled validators
+
+The installed Zod 4.6.7 exposed 63 locale exports, including aliases.
+ArkType 3.0.11 exposed en and de locale entry points. Dynamic ArkType
+supports custom locales. Its [precompiled validators](https://arktype.io/docs/precompile/validators)
+require a dynamic runtime for native translated messages. Calling
+summaryIn(de) on the precompiled fixture failed even with arktype/i18n
+imported. The same fixture still produced usable issue codes and paths.
+
+Node i76.mjs interleaved 120 asynchronous operations per case with
+delays of zero to four milliseconds. Locales were English, German,
+French and Arabic except for the two-language dynamic ArkType check.
+The expected text was the isolated output for each locale. This checks
+request isolation, without certifying translation quality or RTL layout.
+
+| Approach | Wrong language |
+| --- | ---: |
+| Changing global Zod configuration before awaiting, deliberate negative control | 90/120 |
+| Zod per-parse locale, default and compiled | 0/120 each |
+| Dynamic ArkType summaryIn with explicit English or German | 0/120 |
+| Explicit Paraglide locale after a JSON round trip, four validator modes and two error cases | 0/960 |
+
+Use [typed Paraglide messages](0062-testing-trials.md#a-typed-paraglide-boundary)
+for user-facing validation. In a separate Paraglide 3.5.1 catalog,
+strict tsc accepted valid76.mts and rejected an unknown error code, an
+unsupported locale and a missing event index in wrong76.mts. These
+fixtures cover two messages in Node. Test actual forms, SSR, Workers,
+right-to-left focus order and assistive announcements before release.
+
+#### Proposed error contract
+
+- Validate the field path against the operation. An invalid year at
+  events[0].year became a stable invalid_year code and a checked index.
+  In editable lists bind errors to the submitted revision so reordering
+  cannot attach one person's error to another. Unknown keys received a
+  generic invalid_record response.
+- Derive meaning from the field and rule. A missing, string or fractional
+  year produced the same Zod invalid_type code. ArkType distinguished
+  required, domain and divisor. A missing required value needs different
+  wording from an invalid number. Preserve uncertain historical dates.
+- Never forward raw issues. An unexpected key containing a synthetic
+  marker appeared in serialized failures from both validators, in an
+  ArkType path and Zod's error text. The allowlisted responses excluded
+  the marker. Apply the same boundary to logs, agent tools and sync.
+- Translate at display time using the viewer's locale. Carry only approved
+  typed parameters across requests. Keep machine codes stable for agents.
+  Resolve regional input conventions separately from translated messages.
+  Keep validation available offline with the English fallback catalog.
