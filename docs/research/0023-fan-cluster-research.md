@@ -1,6 +1,6 @@
 # FAN research, historical networks and indirect evidence
 
-- Status: Research recommendation
+- Outcome: [Accepted with ten safeguards](../adrs/0020-fan-cluster-research.md)
 - Related: [Proof standard](0001-genealogical-proof-standard.md),
   [identity](../adrs/0003-reversible-identity.md), [kinship](../adrs/0006-relationships-and-kinship.md),
   [privacy](../adrs/0008-authorization-and-privacy.md),
@@ -77,7 +77,7 @@ out. The letter, account and register remain available for assessment
 if their attribution was established separately. Show the premises that
 remain, the ones that failed and what would change the conclusion.
 
-## Proposed principles
+## Accepted principles
 
 1. Scope clusters to a research question. Include relatives outside the
    household, associates, groups and unresolved mentions. Allow overlapping
