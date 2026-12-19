@@ -110,6 +110,63 @@ with the deployment. Repeat the denial, authorized rendering and font
 tests after restoring, upgrading or replacing the Coolify service. A
 replacement can change the service name used by the proxy.
 
+### Raw upload authorization trial
+
+**Isolated experiment. Hosting unchanged.** The hosted inventory contained
+ten unscoped font files and no family images. Continue using fictional
+data. A protected frame URL does not confer protection on the original
+upload. The [OWASP authorization guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
+also covers static resources.
+
+The deployed image and proxy configuration ran in an internal Docker
+network with a fresh database, disposable secrets and synthetic users.
+The owner uploaded an 80 × 80 PNG. A second account owned a different
+canvas. The trial compared response bytes with the uploaded file.
+
+| Request | Current behavior in the copy | Trial change |
+| --- | --- | --- |
+| Signed out | 401 | 401 |
+| Uploading owner | 200, original bytes | 200, original bytes |
+| Unrelated account | 200, original bytes | 403 |
+| Same account with a view grant | 200, original bytes | 200, original bytes |
+| Same account after revocation | 200, original bytes | 403, including download |
+
+The experimental handler looked up the stored canvas and extension
+before loading bytes. It required current access through ownership,
+membership or an invitation. A copied URL, a frame reference or an
+unrelated canvas ID could not grant access. The trial excluded link-only
+access. An absent canvas, missing assignment and wrong extension each
+returned 403. Restoring the assignment restored the owner's access.
+The unmodified image failed the nonmember assertion. The modified
+image passed again after the signup rate limit reset.
+
+**Rendering.** The original screenshot showed white where the PNG should
+have appeared. The experimental renderer checked that the upload belonged
+to the frame's canvas before providing bytes internally. The source
+frame then showed the expected RGB (18, 132, 57). A frame on the other
+canvas with the same URL stayed white.
+
+In Chromium, a signed-in parent could fetch the image while a sandboxed
+preview loaded zero pixels directly. The test parent checked the intended
+canvas, fetched the authorized PNG and passed a data URL to a fresh
+preview. It rendered at 80 px. Revocation denied new reads but left the
+old pixels visible. Clearing the preview before rechecking removed them.
+This simulated a refresh. Automatic revocation in an open editor remains
+untested. Copies already made cannot be withdrawn.
+
+**Recommendation.** Prefer a maintained Doop change that enforces the
+check in the application, including direct internal reads. Preserve the
+existing proxy protection. The trial patch and browser harness are kept
+privately outside Git. Do not deploy the trial as written.
+
+Before using protected material, verify the actual editor, desktop app,
+prototype, MCP, thumbnails and PDF exports with allowed and denied reads.
+Test cross-canvas copy and move, share links, deleted canvases, membership
+changes, cached previews and revocation during a pending fetch. Recheck
+the ten reviewed fonts separately. New fonts, SVG, stylesheets and other
+formats need explicit handling. Verify upgrade and rollback on a clean
+copy before changing the host.
+
 ## Editor adoption trial
 
 The isolated hosted canvas holds synthetic examples.
