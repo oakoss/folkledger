@@ -1,6 +1,7 @@
 # Protect genealogy rules within a small workspace
 
 - Status: apps/web selected. The workspace boundaries and refinements remain open.
+- Follow-up: [Finance Tracker reuse review](0058-finance-tracker.md)
 - Reviewed: 2026-12-18
 - Related: [Original direction and twelve recommendations](0056-developer-workflow.md), [evidence](../adrs/0003-reversible-identity.md), [offline edits](../adrs/0037-offline-sync.md) and [API access](../adrs/0038-api-architecture.md)
 

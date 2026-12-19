@@ -56,6 +56,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0058 · Finance Tracker](research/0058-finance-tracker.md) | Which existing layout, import, access and testing patterns fit the genealogy workspace? |
 | [0057 · Workspace boundaries](research/0057-workspace-boundaries.md) | Which package boundaries protect portable genealogy rules, and which tools catch violations? |
 | [0056 · Developer workflow](research/0056-developer-workflow.md) | How can pnpm and mise reproduce the same checks while keeping private server code out of browser bundles? |
 | [0055 · API contracts](research/0055-api-contracts.md) | Which Drizzle and ArkType schemas can Start, OpenAPI and MCP safely share? |
