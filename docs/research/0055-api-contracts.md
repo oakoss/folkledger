@@ -138,3 +138,19 @@ account, client and operation cost. Return bounded retry guidance. Run
 the same allowed, denied, stale and duplicate cases through every exposed
 interface. Repeat with a newly added private column and inspect every
 output channel for a synthetic marker.
+
+## Final proposed acceptance checks
+
+1. **Validate nested results.** Project authorized fields at every level, including lists, related people and linked citations. Reject unknown keys recursively in closed data structures. Give intentionally open metadata its own allowlist.
+2. **Contain exception details.** Convert unexpected failures to a safe code and support reference before they reach the transport. Inspect streamed errors, validation messages, MCP text and diagnostics for synthetic private values.
+3. **Bind continuations to access.** Scope cursors, cached results and job handles to the installation, actor, client, permissions and query. Reauthorize every page and download. Test a grant withdrawn between pages and a switch to another account on the same device.
+4. **Preview discovery as a restricted caller.** Inspect tool names, resource lists, schema examples, counts and autocomplete results before granting access. Test that a confidential collection cannot be inferred from those surfaces.
+
+In the isolated fixture, node final.mts passed a full synthetic row in
+an array through an ArkType wrapper. Top-level onUndeclaredKey('reject')
+accepted the nested private field. onDeepUndeclaredKey('reject') rejected
+it and accepted the two-field control. When the tool handler threw an
+exception containing a synthetic marker, the in-memory MCP client received
+the marker in an error result. Invalid input that never entered the
+handler produced no such marker. These observations cover the fixture
+versions above. Production handling and the remaining checks are untested.
