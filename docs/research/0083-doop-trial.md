@@ -58,9 +58,19 @@ found”. Restarting the Doop service cleared the error. The signed-in web
 editor then displayed the research desk and component library. An anonymous
 request for the desk data returned 401.
 
-Use the hosted copy for edits. The local copy remains available for rollback
-and does not sync. Credentials and the local Storybook connection stayed
-behind. Verify remote MCP and desktop editing before retiring local access.
+Use the hosted copy for edits. The Mac app needed a restart to list the
+imported canvases. Codex connected to the hosted MCP endpoint with OAuth
+and read both a temporary desktop canvas rename and its reversal. This
+checks title persistence only. Test simultaneous frame edits separately.
+
+The original credentials stayed local. After restoring the Storybook
+source mapping, a local capture of the static build pushed through Codex
+updated the existing Badge and Button and reported 13 tokens. Doop scored
+Badge at 73% and Button at 89% and omitted some CSS. Repeat pushes reported
+both unchanged, including after stopping the local Doop app and database.
+The canvas kept two frames and two components. This is an on-demand push
+from the Mac, with no public Storybook or automatic refresh. The stopped
+containers and volumes remain for rollback. The copies do not sync.
 
 ## Twelve comparison areas
 
