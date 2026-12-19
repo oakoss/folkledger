@@ -1,6 +1,6 @@
 # Keep family evidence portable across D1, SQLite and PostgreSQL
 
-- Status: Research recommendation
+- Status: [Drizzle release selected](../adrs/0035-drizzle.md). The 15 architecture principles remain open.
 - Reviewed: 2026-12-18
 - Related: [Identity](../adrs/0003-reversible-identity.md), [preservation](../adrs/0010-portability-and-preservation.md), [jobs](../adrs/0013-durable-execution.md), [Better Auth](../adrs/0033-better-auth.md) and [account access](../adrs/0034-account-access.md)
 
@@ -39,7 +39,7 @@ Do not introduce dual writes or live replication between engines.
 ## Drizzle release and Better Auth compatibility
 
 Use [Drizzle 1.0.0-rc.6](https://github.com/drizzle-team/drizzle-orm/releases/tag/v1.0.0-rc.6)
-as the preferred evaluation baseline. In the isolated trial, npm view
+for ORM and Kit under [ADR 0035](../adrs/0035-drizzle.md). In the isolated trial, npm view
 reported dist-tags.rc = '1.0.0-rc.6' for both packages. The latest tags
 were 0.45.4 for drizzle-orm and 0.31.11 for drizzle-kit. Recheck before
 implementation. RC.6 changes driver decoding, so include raw numeric

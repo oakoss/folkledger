@@ -1,0 +1,25 @@
+# Use Drizzle ORM and Kit 1.0.0-rc.6
+
+- Status: Accepted
+- Date: 2026-12-18
+- Related: [Better Auth](0033-better-auth.md), [database-backed access](0034-account-access.md) and [compatibility trials](../research/0049-database-architecture.md#drizzle-release-and-better-auth-compatibility)
+
+## Context
+
+The project needs a typed data layer and reviewed SQL migrations.
+Local tests exercised the same Drizzle release with Better Auth on
+SQLite, Miniflare D1 and PGlite. The default Better Auth generator
+emitted the older relations API.
+
+## Decision
+
+Use exactly 1.0.0-rc.6 for drizzle-orm and drizzle-kit. Use Better Auth's
+Relations v2 adapter for the tested integration. Keep schema generation
+and runtime on the same relations API.
+
+## Consequences
+
+Review subsequent upgrades together and rerun generation, value decoding,
+account and migration checks. The release choice leaves backend support,
+migration timing and the remaining database architecture proposals open.
+The repository remains in the research phase.

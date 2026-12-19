@@ -47,6 +47,7 @@ This project is in research and architecture. The aim is a free, open-source app
 | [0032](adrs/0032-family-communications.md) | Keep family communication private and account recovery available across delivery failures. |
 | [0033](adrs/0033-better-auth.md) | Use Better Auth for authentication while retaining application control over family access. |
 | [0034](adrs/0034-account-access.md) | Keep account access, revocation and shared limits database-backed with Redis optional. |
+| [0035](adrs/0035-drizzle.md) | Use Drizzle ORM and Kit 1.0.0-rc.6 with Better Auth Relations v2. |
 
 ## Research
 
