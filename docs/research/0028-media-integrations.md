@@ -200,6 +200,33 @@ another person and edit their record. Interrupt one file, then retry it.
 Verify the edit survives, other files progress and each photo appears
 once on the intended person. Repeat after screen lock and reopening.
 
+## Candidate offline workflow with TanStack
+
+Evaluate [TanStack Start with Vite](https://tanstack.com/start/latest/docs/framework/react/build-from-scratch)
+and a [PWA manifest and service worker](https://vite-pwa-org.netlify.app/guide/).
+Cache the application shell separately from private data. A cold offline
+launch must reach downloaded research without first requiring a network
+loader. Limit offline access to authorized material on a trusted device.
+
+1. Save selected records with [TanStack DB SQLite persistence](https://tanstack.com/db/latest/docs/guides/sqlite-persistence).
+   Test browser storage support and recovery before offering offline mode.
+2. Keep pending edits in the [offline transaction queue](https://tanstack.com/db/latest/docs/guides/offline-transactions).
+   Scope it by installation, account and project. Distinguish saved on
+   device from confirmed by server. Never replay a prior user's edits.
+3. Reconnect through an authorized Worker API backed by D1. Recheck grants,
+   deduplicate retries by operation ID and compare the edited revision.
+   Preserve conflicting edits for review. Refresh remote records through
+   a [Query collection](https://tanstack.com/db/latest/docs/collections/query-collection),
+   including removals and changes from relatives. Keep pending work
+   recoverable across refreshes.
+4. Track media transfer IDs separately from file bytes. A pending caption
+   can sync independently. Attach the photo only after verification.
+   Test offline capture, closing the app, a concurrent edit by another
+   relative, a lost server acknowledgement and a single successful retry.
+
+This is a proposed combination. Browser persistence, cross-device sync
+and recovery on the target devices still need a prototype.
+
 ## Ten proposed storage safeguards
 
 1. Keep local and hosted storage optional and interchangeable without a required central service.
