@@ -1,6 +1,7 @@
 # Make the development environment reproducible across hosts
 
 - Status: Open research recommendations
+- Follow-up: [Four-package comparison and seven workflow refinements](0057-workspace-boundaries.md)
 - Reviewed: 2026-12-18
 - Related: [Database](../adrs/0036-database-architecture.md), [offline recovery](../adrs/0037-offline-sync.md), [API contracts](../adrs/0038-api-architecture.md) and [repository checks](../../AGENTS.md#repository-checks)
 
@@ -44,7 +45,7 @@ check for cycles and imports that bypass package exports.
 
 1. **Toolchain.** Use [mise](https://mise.jdx.dev/dev-tools/) to provision exact Node and pnpm versions. Match the packageManager declaration and use [pmOnFail: error](https://pnpm.io/settings/cli) to surface drift. Change both pins together. Keep project tasks in pnpm scripts so contributors with matching tools can run them without a second task interface.
 2. **Repository.** Choose a [pnpm workspace](https://pnpm.io/workspaces) with one root lockfile. A single package would have less setup but would leave browser and server boundaries to directory conventions. Multiple repositories would require coordinated releases for each shared contract change.
-3. **Boundaries.** Start with the three units below. Use workspace:* for internal dependencies and explicit package exports. Check forbidden imports and inspect the actual client bundle. Keep features such as people, sources and citations as modules until extraction serves a concrete consumer.
+3. **Boundaries.** Start with the four units below. Use workspace:* for internal dependencies and explicit package exports. Check forbidden imports and inspect the actual client bundle. Keep features such as people, sources and citations as modules until extraction serves a concrete consumer.
 4. **TypeScript.** Share strict checks, noUncheckedIndexedAccess and exactOptionalPropertyTypes. Give browser, Worker and Node entry points separate environment types. Keep portable contracts free of ambient host globals. Start with direct source imports through public exports for bundled consumers. Add [composite project references](https://www.typescriptlang.org/docs/handbook/project-references.html) when declaration builds or measured incremental checks justify them. Verify unbundled Node consumers separately.
 5. **Versions.** Use a default [catalog](https://pnpm.io/catalogs) for shared dependencies and coupled versions. Keep Drizzle ORM and Kit at the accepted exact release. Keep single-consumer dependencies with their owner. Review catalog and lockfile changes together.
 6. **Supply chain.** Retain a [one-day release delay](https://pnpm.io/settings/dependency-resolution) for new resolutions. Review urgent exceptions individually and remove them after use. Review [dependency builds](https://pnpm.io/settings/build) and agent skills independently. Group compatible updates, test database upgrades on copies and use [frozen installs](https://pnpm.io/cli/install) for verification.
@@ -59,9 +60,10 @@ check for cycles and imports that bypass package exports.
 
 | Unit | Owns | Can import |
 | --- | --- | --- |
-| apps/app | TanStack Start UI, server functions, HTTP and MCP adapters, host entry points | Contracts throughout, server package only in server modules |
+| apps/app | TanStack Start UI, server functions, HTTP and MCP adapters, host entry points | Contracts and portable core exports, server package only in server modules |
 | packages/contracts | Portable ArkType schemas, serializable operations, safe errors and fixtures for compatibility checks | Portable dependencies only |
-| packages/server | Research operations, access rules, jobs, Drizzle tables, migrations and host adapters | Contracts and server dependencies behind runtime-specific exports |
+| packages/core | Portable evidence rules, identity, kinship, dates and conflict comparison | Pure domain code without framework or host dependencies |
+| packages/server | Research operations, access rules, jobs, Drizzle tables, migrations and host adapters | Core, contracts and server dependencies behind runtime-specific exports |
 
 Keep Drizzle schema generation on the server. Verify that its permitted
 projections match portable contracts. Importing a database table into a
