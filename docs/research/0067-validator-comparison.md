@@ -3,11 +3,11 @@
 - Status: Open recommendation, reviewed 2026-12-18
 - Related: [Accepted API architecture](../adrs/0038-api-architecture.md), [database projections](0055-api-contracts.md) and [MCP discovery](0066-ai-execution.md#zod-4-and-arktype-discovery)
 
-Prefer Zod 4 as the single application validator if revising ADR 0038.
-It exposed strict MCP inputs directly, stripped unexpected fields in a
-default projection and required less compiler work in this trial.
-ArkType remains viable with strict boundaries and a small MCP adapter.
-The accepted ArkType choice stands pending an explicit decision.
+Keep ADR 0038 in place during evaluation. Zod 4 exposed strict MCP inputs
+directly, stripped unexpected fields in a default projection and required
+less compiler work. ArkType led on nested import throughput and had the
+smallest precompiled client fixture. Compare an actual form route and its
+build requirements before choosing a single validator.
 
 ## Trial design
 
@@ -53,6 +53,71 @@ esbuild 0.28.2, minified browser ESM targeting ES2022.
 ArkType led on valid rows and raw size. Zod led on invalid rows and transfer
 size. Recheck production route chunks and realistic nested imports before
 using these measurements for a performance budget. No Zod Mini trial.
+
+#### What the projects measure
+
+[Zod 4's release benchmarks](https://zod.dev/v4) compare with Zod 3.
+Their string, array and object parsing gains were 14.71×, 7.43× and
+6.5× respectively. [Zod 4.6](https://zod.dev/blog/zod-4-6) reports up to
+35× for boolean validation against safeParse().success on compiled
+invalid inputs. That path does not produce field errors.
+
+[ArkType's benchmark](https://arktype.io/docs/precompile/benchmarks) compares
+precompiled ArkType across 32 scenarios with median advantages of 15×
+over default Zod 4 and 5.3× over compiled Zod. Neither project's figures
+predict elapsed time for a particular import. [ArkType precompilation](https://arktype.io/docs/precompile)
+uses a build plugin. [Zod compilation](https://zod.dev/compile) can fall
+back when dynamic code generation is unavailable. Verify the chosen mode
+in the target runtime.
+
+#### Nested batch comparison
+
+On an Apple M2 Max, node --expose-gc run75.mjs validated synthetic people
+one at a time. Each had an ID, a name and two events with a kind, safe
+integer year, place and one citation ID each. Strict objects rejected
+extra keys. Mixed batches quoted every tenth person's second year.
+Standard Schema calls consumed valid IDs or checked the first error's
+path and message. Controls checked extra keys, invalid years and counts.
+
+Median milliseconds per batch, lower is faster.
+
+| People | Invalid | ArkType | Zod 4 | ArkType precompiled | Zod compiled |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 100 | 0% | 0.0055 | 0.0295 | 0.0061 | 0.0085 |
+| 100 | 10% | 0.0344 | 0.0451 | 0.0229 | 0.0252 |
+| 10,000 | 0% | 0.514 | 4.725 | 0.446 | 0.522 |
+| 10,000 | 10% | 3.010 | 4.167 | 1.594 | 2.494 |
+| 100,000 | 0% | 4.30 | 28.89 | 4.32 | 5.47 |
+| 100,000 | 10% | 22.45 | 35.52 | 14.20 | 16.08 |
+
+Each cell takes the median of three fresh processes in varied order.
+Each warmed up on 5,000 rows and took seven timed samples with garbage
+collection before each, reporting the median. Small batches repeated
+100 times per sample. Excludes setup, compilation, file parsing, storage
+and relationship resolution. Default validation can differ in copying
+and error construction. Results cover each library's normal behavior.
+
+For a separate boolean-only check, one seven-sample process per mode
+on 100,000 valid rows measured 4.34 ms for ArkType allows, 28.03 ms for
+Zod validate, 4.47 ms for precompiled ArkType and 3.62 ms for compiled
+Zod. On the mixed batch these were 4.21, 27.15, 4.26 and 5.34 ms.
+Use this path only where a yes or no suffices.
+
+| Mode | Peak RSS valid, MiB | Peak RSS mixed, MiB | Browser gzip bytes |
+| --- | ---: | ---: | ---: |
+| ArkType | 116 | 126 | 129,562 |
+| Zod 4 | 131 | 133 | 93,022 |
+| ArkType precompiled | 116 | 153 | 4,429 |
+| Zod compiled | 131 | 135 | 93,051 |
+
+Memory is the median process peak for 100,000 rows including Node, input
+and warmup. It cannot isolate validator allocations. Node build75.mjs
+used @ark/aot 3.0.11 with esbuild and confirmed arktype/runtime imports.
+Zod used z.compile with strict compilation. Node sizecheck75.mjs bundled
+the single nested schema with the same browser settings as above and
+loaded each bundle in Node to check valid, invalid and extra-field cases.
+The size advantage depends on keeping the dynamic ArkType parser out of
+the client. These compiled variants have not been measured on Workers.
 
 ### 3. Drizzle and privacy
 
