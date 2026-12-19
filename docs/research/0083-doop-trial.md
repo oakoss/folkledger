@@ -403,6 +403,51 @@ the repository. No change to Codex hooks or the Doop canvas.
   [Bell critique](0079-user-journeys.md#proposed-design-critique-for-the-bell-case).
   Screenshot review cannot establish keyboard behavior or usability.
 
+### Additional skill review
+
+**19 December 2026 · Open recommendations.** No candidate was installed.
+The links pin the files reviewed. The license column records the repository
+license found at that revision. It does not decide the application license.
+
+| Candidate | License | Fit and recommendation |
+| --- | --- | --- |
+| [UX Writing](https://github.com/content-designer/ux-writing-skill/blob/98cacde4ba2dd10ed28df43a8d53eef1e321c539/SKILL.md) | [MIT](https://github.com/content-designer/ux-writing-skill/blob/98cacde4ba2dd10ed28df43a8d53eef1e321c539/LICENSE) | Trial first. Its error, empty-state and onboarding templates add depth to Impeccable’s copy review. All nine listed resources were present. Apply reading-level suggestions to interface text only. Preserve source wording, quotations and uncertainty. |
+| [User Research](https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/design/skills/user-research/SKILL.md) | [Apache-2.0](https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/LICENSE) | Defer. Useful method selection and synthesis prompts overlap UX Designer. The short guide adds little to the prepared first visit. Revisit for multiple interviews or a navigation study. |
+| [Design System](https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/design/skills/design-system/SKILL.md) | [Apache-2.0](https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/LICENSE) | Revisit when the component library grows. Its variant, state and token audit could compare Doop with Storybook. Impeccable and the existing stories cover much of this. Figma steps are optional and do not provide Doop synchronization. |
+| [Accessibility Review](https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/design/skills/accessibility-review/SKILL.md) | [Apache-2.0](https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/LICENSE) | Skip. Its WCAG 2.1 AA checklist includes 2.5.5, an [AAA criterion](https://www.w3.org/TR/WCAG22/#target-size-enhanced). Keep the installed WCAG 2.2 guidance and distinguish the [AA minimum and exceptions](https://www.w3.org/TR/WCAG22/#target-size-minimum) from larger design targets. |
+| [Typography System](https://github.com/SkillMedev/skills/blob/97a13607d669157a4a16d5ba79b77f208319f7b9/skills/typography-system/SKILL.md) | [MIT](https://github.com/SkillMedev/skills/blob/97a13607d669157a4a16d5ba79b77f208319f7b9/LICENSE) | Borrow the line length and responsive role checks. Its two-typeface ceiling conflicts with the Bell trial’s separate reference face. Impeccable already covers typesetting. |
+| [D3.js Data Visualization](https://github.com/dycnnnb/skills/blob/1936f2a71533c378ca5d4e43a4a7c3d950005933/d3js-data-visualization/SKILL.md) | Unconfirmed | Skip this copy. No license found at the root or in the skill directory. The examples cover charts and mouse interaction but do not solve repeated ancestors, multiple parents or accessible pedigree traversal. The installed Data Visualizer already covers D3. |
+
+With separate temporary checkouts, `pnpm dlx skills@1.11.0 add <directory> --list`
+reported one skill per directory. Codex’s `quick_validate.py` accepted four
+and rejected `argument-hint` in Design System and Accessibility Review.
+The Codex app server’s `skills/list` returned all six enabled with no
+candidate errors in an isolated workspace. With the temporary skill
+directory withheld it returned none of the six from that workspace.
+This checks discovery. Automatic selection, design quality in use and
+connector behavior were not tested.
+
+### Proposed genealogy UX review
+
+Consider a project-local `genealogy-ux` skill for designing or reviewing
+genealogy workflows. Keep [the brief](../../PRODUCT.md) and
+[ADR 0028](../adrs/0028-design-system.md#everyday-workspace) authoritative.
+Use the skill to trace the consequences of a user action across views.
+Leave general styling, code review and historical research to other tools.
+
+| Fictional test | Failure the review should catch |
+| --- | --- |
+| Compare the two Alex Bells and cite the address. | A selected default, visual grouping or accessible label implies an identification. |
+| Correct a mistaken link and undo it. | The timelines disagree, the original evidence disappears or a report silently keeps the wrong attribution. |
+| Accept Jo’s note, revoke access and revisit a preview. | Attribution changes, a private name leaks through an accessible label or a stale suggestion still appears actionable. |
+
+Pilot with the [linked journeys](0079-user-journeys.md#transitions-worth-testing-together).
+Compare a review using existing tools against one using the proposed
+instructions on the same fictional designs. Include a correct example
+and a deliberately flawed one. Keep the skill only if it catches missed
+consequences without flagging safe alternatives. Identify which findings
+are visible and which require a working application or participant.
+
 ## Bell research desk
 
 The owner accepted the visual direction across the six screens on
