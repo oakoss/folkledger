@@ -68,6 +68,23 @@ browser election, disk persistence, encryption, network delivery or restart.
 | A collaborator loses access while editing | Stop replay and suppress private comparisons. Apply the withdrawal policy. |
 | Another installation or FamilySearch changes a record | Import a scoped proposal through the reconciliation workflow. Keep external IDs and approvals distinct. |
 
+## Private feedback about sync failures
+
+[T3 Code's telemetry guide](https://github.com/pingdotgg/t3code/blob/main/docs/user/telemetry.md)
+separates product analytics, relay diagnostics and agent feedback. Its
+[server implementation](https://github.com/pingdotgg/t3code/blob/main/apps/server/src/telemetry/AnalyticsService.ts)
+defaults analytics on outside CI, subject to policy and opt-outs. Hashed
+installation and account identifiers still allow events to be linked.
+The optional feedback flow offers a useful pattern for reviewing the
+exact report before sending. This was a source review, not a traffic audit.
+
+Under [our diagnostics decision](../adrs/0012-operational-diagnostics.md),
+keep external reporting off by default. Proposed first release behavior:
+
+- Count retry outcomes and storage failures locally. Avoid stable identifiers, exact times, feature names that expose sensitive research and small-group breakdowns.
+- Offer a previewable, one-time report with a fixed error category, app version and recovery outcome. Let the user download it without contacting a central service. Exclude raw errors, screenshots, conversation text and queued edits.
+- Keep optional reports out of the research queue. Test reconnect after permission withdrawal and verify no diagnostic upload occurs. Required local audit records retain their own access and retention rules.
+
 ## Validation before choosing packages
 
 [Browser storage can be evicted](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria).
