@@ -58,7 +58,7 @@ This project is in research and architecture. The aim is a free, open-source app
 | Note | Question |
 | --- | --- |
 | [0062 · Testing trials](research/0062-testing-trials.md) | Which tests catch a broken permission rule, shared state and invalid translation inputs? |
-| [0061 · Message libraries](research/0061-message-libraries.md) | How do Paraglide and Lingui handle RTL, type safety, formatting and translated approvals? |
+| [0061 · Message libraries](research/0061-message-libraries.md) | How do Paraglide and Lingui support [regional preferences](research/0061-message-libraries.md#account-menu-and-regional-preferences), RTL, type safety and translated approvals? |
 | [0060 · Testing architecture](research/0060-testing-architecture.md) | Which automated checks and human reviews protect evidence, privacy and recovery? |
 | [0059 · Feature modules](research/0059-feature-modules.md) | How can the web app and core share evidence rules, and which Finance Tracker libraries fit? |
 | [0058 · Finance Tracker](research/0058-finance-tracker.md) | Which existing layout, import, access and testing patterns fit the genealogy workspace? |

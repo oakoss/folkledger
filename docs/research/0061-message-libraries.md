@@ -30,6 +30,37 @@ interface against these requirements. The library choice remains open.
 2. **Type safety.** Require compile-time failures for unknown message IDs, missing arguments and invalid value types. Use typed application functions for counts, instants, historical dates and measurements where generated types are too broad. Validate untrusted input at runtime. Include negative type tests that fail if an invalid call becomes legal.
 3. **Formatting and conversion.** Share explicit locale, time zone and formatting options across TimeDetails, forms, messages and reports. Use Intl for dates, relative time, numbers, percentages, currency, units and lists. Keep numeric inputs available for plural selection. Convert quantities separately before [formatting units](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat). Preserve original values, units and precision. Never turn an approximate birth year into an instant or assume a historical measure has a unique modern equivalent.
 
+### Account menu and regional preferences
+
+Give each person independent access to language, region, time zone,
+calendar and measurement system. The following layout is proposed.
+
+Use the account avatar as a labeled menu button. Show the active account
+first, then Profile and Settings. Group direct links to Language & region,
+Appearance and Accessibility together. Separate Sign out at the end.
+Keep the menu short. Open the same Language & region panel from Settings
+or the avatar in two actions. Let the [command palette](../adrs/0030-onboarding.md)
+focus an individual control, including searches for “units” or “time zone”.
+
+| Control | What it changes |
+| --- | --- |
+| Language | Interface wording and direction. Start with English and offer reviewed translations as they become available. Show language names in their own language. |
+| Region | Defaults for date order, number separators and hour cycle. Keep explicit choices when region changes. Offer a separate 12/24-hour override. |
+| Time zone | Follow this device or select a named zone. Show the effective zone and current local time. Preserve [schedule intent](0044-time-and-localization.md#which-clock-answers-the-question). |
+| Calendar | Choose a regional default or a supported display calendar. Label converted dates and retain the recorded date, calendar and uncertainty. |
+| Measurement system | Choose regional defaults, metric, US customary or imperial. Label conversions and preserve original units when the historical meaning is uncertain. |
+
+Preview a sample date, local time, number and distance together before
+saving. Offer a reset for each field and an undo after saving. Keep
+preferences private to the account. Sync the choice to follow the device
+without copying one device's detected zone to another. A display change
+must leave shared evidence, other readers' views and saved report settings
+intact.
+
+On phones use a full-screen panel with a visible Back action. Preserve work
+and return focus to the opener. Test changing only one preference, switching
+accounts on a shared tablet and recovering from an unfamiliar language.
+
 ### Follow-up observations
 
 In the same Node environment, calling Paraglide getTextDirection from
