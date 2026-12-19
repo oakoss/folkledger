@@ -104,6 +104,40 @@ R75 uses A–D for fictional families and A–E for release demonstrations.
    Have another reader trace the finding to sheet 4. Compare omissions in
    the GEDCOM loss report. Keep the manual provider summary separate.
 
+## Proposed design critique for the Bell case
+
+The [first identity studies](0083-doop-trial.md#three-visual-identities)
+hold layout constant to compare brands. On desktop and phone the heading
+asks which Alex lived at the address. The panel compares “Boarder” with
+“Son” without showing either cousin. Those labels concern a relationship
+to Thomas. They cannot identify the person on their own. “Save for review”
+also leaves the reader guessing what will change.
+
+For the next design trial, keep the brand fixed and vary the layout.
+
+- **Desktop.** Give the record the most space. Keep the selected line,
+  transcription and citation together. Let the reader compare Ruth’s Alex
+  (1891) and Henry’s Alex (1893) in aligned rows without losing the line.
+  Show who supplied each claim and where the copied tree lacks support.
+  [FamilySearch Source Linker](https://www.familysearch.org/en/help/helpcenter/source-linker-learning-center)
+  illustrates in-place inspection. Follow the [Smithsonian transcription guidance](https://transcription.si.edu/instructions/transcribe)
+  by preserving the original wording separately from interpretation.
+- **Phone.** Start with the selected line and a readable transcription.
+  Expand the page for context. Return from either cousin to the same line
+  and zoom. Test whether the reader can do this with one hand.
+- **Action.** Try “Cite address only” with “Neither cousin will be linked.”
+  Preview the saved citation and offer undo. Ask what will change before
+  the reader acts. [GOV.UK button guidance](https://design-system.service.gov.uk/components/button/)
+  recommends describing the action in the label.
+- **Visual hierarchy.** Reserve expressive type and illustration for family
+  stories and introductions. In research, use aligned dates, quiet controls
+  and a clear selection that remains legible without color. Compare
+  [Carbon’s two typography treatments](https://www.carbondesignsystem.com/building-blocks/foundations/typography/overview).
+
+Test journey 6 with both layouts. Can a reader point to the source of
+“Boarder”, explain why identity is open and save the address without
+assigning it to either cousin? These are design hypotheses.
+
 ## Validation plan
 
 Use goal-based prompts without giving participants button names, following
