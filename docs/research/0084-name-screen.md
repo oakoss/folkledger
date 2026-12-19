@@ -273,7 +273,7 @@ and Monogram first at tab size, then on the printed cover and invitation.
 
 ## Identity skill review
 
-19 December 2026. No candidate was installed. The review used temporary
+19 December 2026. The initial review used temporary
 checkouts and the existing Study 04 exports. `npx skills add` with each local
 path and `--list` reported one skill per candidate. Discovery does not prove
 that Codex will load it automatically. None provides a Doop connector.
@@ -283,11 +283,12 @@ genealogy, wording and web behavior.
 
 ### Logo Design
 
-**Recommend the [v1.4.5 lite release](https://github.com/kaankiziltug/logo-design-skill/releases/tag/v1.4.5)
-for a local trial if approved.** The [instructions](https://github.com/kaankiziltug/logo-design-skill/blob/734090317a2155c5bf1ae8bd4cc85c6848a0128f/skills/logo-design/SKILL.md)
+**Installed the [v1.4.5 lite release](https://github.com/kaankiziltug/logo-design-skill/releases/tag/v1.4.5)
+locally for Study 05.** The [instructions](https://github.com/kaankiziltug/logo-design-skill/blob/734090317a2155c5bf1ae8bd4cc85c6848a0128f/skills/logo-design/SKILL.md)
 repeat discovery, variants, optical review and presentation. Python
 geometry checks and pixel previews add value beyond the current workflow.
-Review the concepts before generating more mockups.
+The ignored directory `.agents/skills/logo-design` includes the two notices
+linked below. `npx skills list` reported `logo-design`.
 
 The [MIT license](https://github.com/kaankiziltug/logo-design-skill/blob/734090317a2155c5bf1ae8bd4cc85c6848a0128f/LICENSE)
 excludes the [1,432 reference logos](https://github.com/kaankiziltug/logo-design-skill/blob/9e92d677c1c4b971c13f492d62d81a3de7d27442/TRADEMARKS.md)
@@ -330,6 +331,51 @@ sections overlap the product brief, naming research and voice guidance.
 The three example evaluations cover the intake workflow. They do not
 test recognition. Inferring missing audience details would weaken our
 blind test. Revisit for launch positioning if needed.
+
+## Folkledger Study 05
+
+**Identity open.** A separate Doop canvas keeps Study 04 intact.
+Compare the four color treatments with the one-ink sheet first. Then
+compare covers, compact and wide research views and icons in the three
+application boards. The screens are fictional identity specimens.
+
+- **Heritage.** The open oak joins the trunk to the book gutter. The
+  leaf and folio has fewer cuts but loses the branching family cue.
+- **Monogram.** The folded F pairs a diagonal cut with a bookmark tail.
+  A lower flourish read like a third arm during review. Moving the curve
+  into the stem keeps the alternative legible but less distinctive.
+- **Modern.** Two endpoints share a heavier continuous curve. The
+  lowercase name helps distinguish the mark from an abstract link.
+- **Editorial.** Eight turning shapes surround an open center. The
+  ornament suits reports but could suggest loading in the app.
+
+Recommend testing the open oak and folded F first. At 16 px the oak's
+branches compress and the F's fold is easy to miss. Ask what people see
+before showing the name. Compare recall after showing the cover.
+
+Doop inspection returned zero problems on each of five frames. The five
+PNG downloads matched the hosted captures byte for byte. After adjusting
+angles and adding titles, `svg_audit.py` reported 100/100 for each of six
+single-color SVGs. This heuristic covers geometry and markup. The
+`preview_sheet.py` output and 16, 24, 32 and 48 px comparisons support
+visual review. Recognition and accessibility still need human testing.
+
+### Additional GitHub candidates
+
+Source review only. Keep the current installation.
+
+- [Design the Mark](https://github.com/wastedcode/truecast/tree/985fe561163bb91fc564cc0d66723d6e6cb7e6ca/personas/brand-designer/core/skills/design-the-mark)
+  offers the most useful next step after selection, drawing distinctive
+  letters and checking their spacing. Its workflow assumes a separate
+  distinctiveness test. [Optical Kerning and Pairs](https://github.com/x3allamerican/design-skills/tree/1933a88e96d1901f944c74eedc07ae7ad71e053f/skills/optical-kerning-and-pairs)
+  is a narrower spacing reference.
+- [Brand Identity](https://github.com/rampstackco/claude-skills/tree/9d281db6e7a5c4a0084ba89c91633a07f5f7e42b/skills/brand-identity)
+  and [Design Principles](https://github.com/zstvns/design-skills/tree/f873aab7a63638c17e37c96ce326e77315ab43af/skills/design-principles)
+  overlap existing identity, hierarchy and critique guidance.
+- [Wordmark Logo](https://github.com/pennydevilliers/skills-repository-/tree/1bc06c8358063ad9d7f994cf2cd8c4c95f536b13/skills/wordmark-logo)
+  prioritizes lettering. [Brand Equity](https://github.com/EveryInc/Marketing-OS/tree/8d09c624a9a7123b44a70a028b6b0041b049e14f/marketing-science/brand-equity)
+  depends on a wider marketing workflow. Reuse terms were unconfirmed
+  for both.
 
 ## Blind recognition remains unmeasured
 
