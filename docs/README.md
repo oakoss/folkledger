@@ -50,6 +50,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0047 · Account access](research/0047-account-access.md) | Can an invited relative sign in and recover access without accidentally linking identities or bypassing review? |
 | [0046 · Communication delivery](research/0046-communication-delivery.md) | How can account mail, family discussions and device alerts survive delays and permission changes? |
 | [0045 · Family communications](research/0045-family-communications.md) | Which family updates need attention, who may receive them and how can a missed message be recovered? |
 | [0044 · Time and localization](research/0044-time-and-localization.md) | Which clock governs a schedule, an offline edit or a historical record across languages and devices? |
@@ -116,6 +117,7 @@ remain open.
 | Learning and personalization | Can someone learn one unfamiliar task without disrupting familiar work or exposing private material? |
 | Multilingual access | Can family members change language, script or navigation method without changing the underlying evidence? |
 | Family communications | Can relatives follow changes, discuss evidence and manage delivery without exposing private work? |
+| Account access | Can all sign-in routes, server functions and recovery paths enforce the same protections across hosts? |
 | Archival discovery | Can a researcher follow a catalog lead through restricted or offline access without overstating search coverage? |
 | Extensibility | Can an independent contributor add a source, preserve exact search constraints and remove it without losing permitted research? |
 | Document intelligence | Which local processors reduce review time without assigning a name, date or relationship to the wrong person? |
