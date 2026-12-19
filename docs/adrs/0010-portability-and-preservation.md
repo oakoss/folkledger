@@ -64,7 +64,8 @@ separately from translations and conclusions. A recovery backup may contain
 private history unsuitable for a successor. Review the archive separately.
 
 The [release inventory](../research/0076-release-review.md#3-bound-the-first-release-by-capability)
-specifies GEDCOM 7 import and export and 5.5.1 import. GEDZIP release
-placement, parser choice and application compatibility remain open.
+specifies GEDCOM 7 import and export and 5.5.1 import. [A48](0048-product-defaults.md)
+includes GEDZIP import and export as an option. Parser choice and
+application compatibility remain open.
 Test preservation against [erasure and restore restrictions](0009-recovery-and-succession.md).
 An archive cannot reinstate access or override required removal.

@@ -39,7 +39,7 @@ and a practical route to inspect the remaining material.
 5. Keep permitted original metadata, identifiers, locators, access conditions, versions, mappings and reversible batch history. Preserve independently useful later work under applicable retention rules.
 6. Expose bounded operations through MCP. Keep provider credentials within authorized services. Enforce the same disclosure rules for agents, connectors and people.
 7. Support incremental checks for additions, corrections, withdrawals and access changes. Distinguish temporary unavailability from deletion and recheck affected rights.
-8. Keep installations independent and affordable. Prioritize historical research. Restrict living and unknown-status subjects, inferred connections and sensitive identifiers. Minimize outbound queries and prohibit unsolicited automated contact.
+8. Keep installations independent and affordable. Prioritize historical research. Restrict disclosure about living people and anyone whose status is unknown or disputed. Protect inferred connections and sensitive identifiers. Minimize outbound queries and prohibit unsolicited automated contact.
 
 ## Clarifications and verification
 

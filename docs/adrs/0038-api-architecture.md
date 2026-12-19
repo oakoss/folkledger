@@ -19,7 +19,8 @@ the twelve refinements below and the [four acceptance checks](../research/0055-a
 
 Use TanStack Start server functions for the web app and versioned HTTP
 routes for durable sync and supported integrations. Expose selected
-operations through MCP. Keep remote access off by default and WebMCP
+operations through MCP in every stable build. Test with MCP enabled and
+disabled. Keep remote access off by default and WebMCP
 [optional](../research/0037-browser-assistance.md). Provide normal keyboard and touch paths. Keep authorization,
 approval, retries and job state in shared application operations.
 

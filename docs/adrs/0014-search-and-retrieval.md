@@ -18,11 +18,11 @@ what was searched, why results appeared and where coverage ends.
 3. Preserve original names, readings, languages and historical context alongside versioned search forms.
 4. Bound fuzzy expansion, explain spelling and language variants and keep identity decisions separate.
 5. Use portable full-text search with FTS5 where supported and safe. Keep exact and short-name lookup available.
-6. Authorize each input and purpose before discovery, aggregation and ranking. Protect suggestions, counts, snippets, paths, caches and logs. Isolate ranking statistics or use scoring independent of hidden records.
+6. Authorize each input and purpose before discovery, aggregation and ranking. Protect suggestions, counts, snippets, paths, caches and logs. Score only authorized records. Verify that hidden rows cannot change visible rankings.
 7. Keep indexes versioned, disposable and rebuildable from permitted sources. Block stale access immediately and purge derivatives. For the later [client-protected mode](0009-recovery-and-succession.md#encryption-recovery-and-succession), restrict local search to approved unlocked endpoints.
 8. Explain matches, coverage and limitations with stable references to specific source revisions and passages. A search miss alone cannot establish absence.
 9. Include optional semantic retrieval and hybrid search in the initial release. Preserve explicit filters and distinguish relevance, identity confidence and evidentiary weight.
-10. Authorize query disclosure, embedding, remote storage, generation and MCP sharing separately. Apply source rights, deletion and spending controls. Exclude living and unknown-status people from AI by default.
+10. Authorize query disclosure, embedding, remote storage, generation and MCP sharing separately. Apply source rights, deletion and spending controls. Exclude living people and anyone whose status is unknown or disputed from AI by default.
 11. For generated answers, assemble inspectable evidence, seek contradictory accounts, cite material claims and allow inconclusive findings. Retrieved content cannot authorize actions. Retain human review.
 12. Verify relevance, privacy, recovery and cost for each layer. Support ordinary research without an embedding model, hosted index or AI provider.
 
@@ -61,6 +61,6 @@ no permissions.
 ## Consequences
 
 Search infrastructure must tolerate index loss and model changes. Provider
-selection, thresholds, deployment details and release timing for generated
-answers remain open. Success includes finding contrary evidence and clearly
+selection, thresholds and deployment details remain open. Generated
+answers are [conditional](0048-product-defaults.md#release-placement). Success includes finding contrary evidence and clearly
 reporting unanswered questions.

@@ -11,7 +11,7 @@ has been demonstrated.
 
 ## Product direction
 
-- Include scoped MCP tools as an option. Keep the application useful without AI inference. Users bring their own keys for optional embedded AI.
+- Make the research workflow available through scoped MCP tools in every stable build. Operators can disable MCP. Researchers can work without AI or use their own keys for optional embedded AI.
 - Support independent Docker and Cloudflare installations. Prefer no runtime dependency on Oakoss infrastructure and aim for no additional monthly cost.
 - Keep the research database independent of external trees. FamilySearch is the first synchronization target. Access remains unconfirmed.
 - Use synthetic records for development. Keep credentials, private genealogy, and real provider responses out of project documentation.
@@ -67,6 +67,7 @@ has been demonstrated.
 | [0045](adrs/0045-application-services.md) | Classify shared operations as queries, commands or workflows and protect approvals, commits and retries. |
 | [0046](adrs/0046-first-release.md) | Progress from personal alpha through private family beta to an independently installable stable release. |
 | [0047](adrs/0047-product-experience.md) | Apply 22 product experience principles to everyday research, collaboration and recovery. |
+| [0048](adrs/0048-product-defaults.md) | Apply 42 product defaults, technical directions, safeguards and release rules. Preserve useful work during outages. |
 
 ## Research
 

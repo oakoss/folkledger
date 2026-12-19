@@ -46,7 +46,7 @@ were used to validate the comparison.
 3. Preview exactly which people, facts, notes, citations, and media leave
    the installation. Default to selected items. A branch selection should
    freeze the reviewed set. Require separate consent for future additions.
-   Exclude living and unknown-status people by default. Check indirect
+   Exclude living people and anyone whose status is unknown or disputed by default. Check indirect
    disclosures in text, relationships, filenames, images, and metadata.
 4. Distinguish viewing, retaining a copy, proposing edits, resharing,
    external publication, and AI processing. Check both origin rights and
@@ -191,10 +191,10 @@ An identical retry was ignored and altered content under the same revision
 was quarantined. This exercise checked decision logic only. It did not
 test real permissions, transport, archives, persistence, or recovery.
 
-## Open questions
+## Transfer decisions and remaining tests
 
-What expiration should a helper invitation suggest? What protections
-should be required for portable copies? The [release inventory](0076-release-review.md#3-bound-the-first-release-by-capability)
+[A48](../adrs/0048-product-defaults.md) defines invitation and helper expiry and default
+protection for portable copies. The [release inventory](0076-release-review.md#3-bound-the-first-release-by-capability)
 requires scoped contributions and review. Automatic reconciliation comes later.
 Before selecting a format or transport, test interrupted delivery, a return
 through a third relative, a peer restored from backup, revoked access while

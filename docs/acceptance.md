@@ -1,6 +1,6 @@
 # Acceptance tests by requirement
 
-19 December 2026 · Proposed tests for the 47 accepted decisions.
+19 December 2026 · Proposed tests for the 48 accepted decisions.
 **All cases here are planned.** A research experiment can inform an
 assertion without passing it against the application.
 
@@ -88,6 +88,7 @@ A deferred feature still needs a check that it stays disabled.
 | [A45 application services](adrs/0045-application-services.md#decision) | [R73](research/0073-application-services.md) 15 + [R74](research/0074-service-trials.md) seven + 23–30 + classification | Invoke each service class from two transports. Fail a write and a later dispatch. Check rollback and single retry. |
 | [A46 first release](adrs/0046-first-release.md#decision) | [R75](research/0075-first-release.md) twelve + [R76](research/0076-release-review.md) seven + 20–25 + three milestones | Rehearse the investigation and remove one prerequisite per milestone. Keep the next audience blocked. |
 | [A47 product experience](adrs/0047-product-experience.md#decision) | Eight principles + [eight refinements](adrs/0047-product-experience.md#eight-refinements) + [six safeguards](adrs/0047-product-experience.md#six-safeguards) + milestone checks | Cite the cousins’ address, dispute parentage and revoke a photo share. Verify wording, handoff and independent export. |
+| [A48 product defaults](adrs/0048-product-defaults.md#decision) | 1–20 defaults, 21–28 technical trials, 29–38 safeguards, 39–41 release placement and 42 graceful degradation | Test [each release path](verification.md#product-defaults-and-fallbacks) on both hosts. Disable each dependency in turn and verify the permitted fallback, access and cost. |
 
 ## Record a result
 

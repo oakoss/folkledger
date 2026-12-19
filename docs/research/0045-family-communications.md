@@ -125,7 +125,7 @@ First evaluate in-app Activity, Inbox, linked Review, contextual threads,
 basic controls and optional transactional email. Add scheduled summaries
 after testing permission changes and missed windows. Defer standalone
 chat, inbound email replies, SMS, native app push and live cross-host messaging.
-Browser push is a separate option. Its release placement remains open.
+Browser push is conditional on per-device opt-in and privacy checks.
 
 Use synthetic families to test a revoked recipient during dispatch, a
 blocked mention, a late reply after mute, duplicate offline sends, an

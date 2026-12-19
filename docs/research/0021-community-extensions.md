@@ -66,8 +66,9 @@ needed to test this direction.
    destinations or ownership. An approved signature does not establish
    genealogical accuracy. Provide local emergency disable and revocation.
 7. **Distribution.** Start with explicit local file installation and
-   inspectable previews. The accepted distribution model also supports opt-in static indexes, private
-   registries and mirrors with publisher-scoped IDs and immutable versions.
+   inspectable previews. Evaluate opt-in indexes, private registries and
+   mirrors with publisher-scoped IDs and immutable versions. [A18](../adrs/0018-community-extensions.md)
+   specifies the intended support. This exercise did not test distribution.
    Pin exact artifacts. Reject conflicting files for the same identity
    and version. Evaluate [The Update Framework](https://theupdateframework.io/docs/security/)
    for compromised keys, stale metadata and rollback protection. Show

@@ -19,7 +19,7 @@ what the helper can do.
 2. Combine role presets, scoped grants, and contextual restrictions. Require a complete authorization path for each action.
 3. Deny by default. Enforce applicable prohibitions across the UI, API, MCP, jobs, and exports.
 4. Default to snapshot sharing. Require explicit authority for dynamic expansion and recheck current restrictions.
-5. Keep research private. Exclude living and unknown-status people from sharing and AI by default, including owner-initiated AI.
+5. Keep research private. Exclude living people and anyone whose status is unknown or disputed from sharing and AI by default, including owner-initiated AI.
 6. Evaluate privacy and usage rights for each input and derived output. Rebuild answers from independent permitted evidence when possible.
 7. Authorize before discovery, traversal, aggregation, ranking, and retrieval.
 8. Require installation opt-in for each external inference provider and explicit user authorization for the task and destination.
@@ -48,7 +48,7 @@ what the helper can do.
 An owner may authorize a researcher to read a source while withholding
 it from a model. A revoked grant must stop a queued transfer. Consent
 procedures, encryption boundaries, recovery mechanisms, policy tooling,
-and retention periods remain open. Determine who may resolve disputed
-living status and review jurisdiction-specific obligations before sharing.
-The verification target does not
-establish compliance.
+and retention periods remain open. [A48](0048-product-defaults.md) requires an
+authorized human to relax privacy after a status change. Set the roles
+and review jurisdiction-specific obligations before sharing. The
+verification target does not establish compliance.

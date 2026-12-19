@@ -1,6 +1,7 @@
 # Validator integration trials
 
-- Status: [Accepted in ADR 0043](../adrs/0043-validation-and-hydration.md), 2026-12-18
+- Added to Git: 2026-12-18
+- Status: [Accepted in ADR 0043](../adrs/0043-validation-and-hydration.md)
 - Related: [API architecture](../adrs/0038-api-architecture.md), [baseline comparison](0067-validator-comparison.md) and [regional preferences](../adrs/0040-testing-and-preferences.md)
 
 Keep ArkType as the primary validator. Trial build-time compilation for

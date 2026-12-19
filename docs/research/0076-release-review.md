@@ -82,22 +82,23 @@ test authentication, disconnected devices, actual exports or storage.
 Required items gate the [first stable release](../adrs/0046-first-release.md#three-release-milestones).
 Earlier safeguards still apply. Test included options both enabled and
 disabled. Conditional paths stay unavailable until their own checks pass.
-Later items fall outside this release.
+Later items fall outside this release. Apply [A48](../adrs/0048-product-defaults.md) across all rows. Operators
+can turn off scoped MCP tools, but every stable build must include them.
 
 | Capability | Required | Included option | Conditional or later |
 | --- | --- | --- | --- |
-| Access | Private installation, account menu and regional preferences, invitations, passkeys, MFA, session revocation, independent recovery | Account email where configured | Public signup later |
-| People | Profiles, tree and list, relationships, households, conflicting historical values, reversible identity decisions, manual associations as leads | Private kinship review and manual FamilySearch handoff | Sync conditional on provider approval. Cluster and network views later |
-| Evidence | Question, plan, coverage log, source version, manual transcription, citations, conflict review, cited finding | Short editable narrative, dated places and basic map where available | Printed OCR, field suggestions and translation conditional on processing checks. Handwriting recognition, advanced GIS and books later |
-| Collaboration | Named author and helper, scoped contribution, comments, in-app notices, review inbox, recipient preview and revocation | Reviewed branch transfer | Automatic cross-host reconciliation later |
-| Media and offline | Private mixed album, resumable upload, limited offline drafts, one writer and conflict review | Selected offline research pack after device checks | Full offline replicas and broad connector catalog later |
+| Access | Private installation, account menu and regional preferences, invitations, passkeys, MFA, session revocation, independent recovery | Account email where configured | Password plus TOTP, shared mailboxes and email-free accounts conditional on account and recovery tests. External identity providers and public signup later |
+| People | Living-status controls, profiles, tree and list, relationships, households, conflicting historical values, reversible identity decisions, manual associations as leads | Private kinship review and manual FamilySearch handoff | Sync conditional on provider approval. Cluster and network views later |
+| Evidence | Question, plan, coverage log, source version, manual transcription, citations, verification history, research health indicators, conflict review, cited finding | Short editable narrative, dated places and basic map where available | Printed OCR, field suggestions and translation conditional on processing checks. Handwriting recognition, advanced GIS and books later |
+| Collaboration | Named author and helper, scoped contribution, comments, in-app notices, review inbox, recipient preview and revocation | Reviewed branch transfer | Web Push conditional on device privacy. Automatic cross-host reconciliation later |
+| Media and offline | Private mixed album, resumable upload, limited offline drafts, one writer and conflict review | Minimal, Standard and Preservation processing profiles. Selected offline research pack after device checks | Short voice notes conditional on consent and device checks. Research and Custom profiles, full offline replicas and broad connector catalog later |
 | Discovery | Exact, spelling variants, structured filters, full text and coverage disclosure, manual catalog research | Semantic and hybrid search with approved inputs | Data-only catalogs and playbooks conditional on rights and scope checks. Connectors later |
-| Assistance | Manual continuation, history and approval controls | Scoped MCP. BYOK assistance after the key storage decision and verification. | Personal agent ships disabled until the host trial passes. GEN-1 covers Codex CLI only. Check eligibility per provider. Multi-agent fleets later. |
-| Exchange | Tested GEDCOM 7 import and export, 5.5.1 import, recipient export, loss report, portable archive and restore | Additional print layouts for relationship and research reports | 5.5.1 export after round trips. GEDZIP placement open. Further dialects later. |
+| Assistance | Manual continuation, history, individual approvals and grouped approvals | Scoped MCP. BYOK assistance after the key storage decision and verification. | Generated answers conditional on evidence, privacy and spending checks. Personal agent ships disabled until the host trial passes. GEN-1 covers Codex CLI only. Check eligibility per provider. Multi-agent fleets later. |
+| Exchange | Tested GEDCOM 7 import and export, 5.5.1 import, recipient export, loss report, portable archive and restore | GEDZIP import and export, additional print layouts for relationship and research reports | 5.5.1 export after round trips. Further dialects later. |
 | Getting started | English-first responsive PWA, multilingual records, blank workspace, reviewed import, isolated fictional tree and authorized invitation landing | Tips and guided discovery | — |
 | Sensitive research | Living-person safeguards, restricted testimony and reduced genetic screening from beta | Documentary hypotheses only | All structured genetic intake, genetic disclosure rule 7 and dedicated recording tools later |
 | Privacy and recovery | Transparency rules 1–6 and 8–10 by beta, encryption and key custody, erasure, owner recovery and portable archive | — | Client-side encryption and succession workflows later |
-| Operations | Workers and Compose releases, upgrades, backup, recovery, private diagnostics and resource limits | Configured mail and external storage | Direct Amazon S3 support remains open. PostgreSQL deployment after parity. Marketplace and public operation later. |
+| Operations | Workers and Compose releases, upgrades, backup, recovery, private diagnostics and resource limits | Configured mail and external storage | Direct Amazon S3 conditional on provider tests. PostgreSQL deployment after parity. Marketplace and public operation later. |
 
 The [printed OCR trial](0022-document-intelligence.md#local-experiment)
 used Apple Vision locally. Neither target host was tested. Verify each
@@ -241,7 +242,7 @@ and recovery work before handling real family data or issuing invitations.
 | [0007 · Collaboration](../adrs/0007-family-collaboration.md) | B | Import a selected contribution with original author and helper attribution. Do not merge private trees. |
 | [0008 · Authorization](../adrs/0008-authorization-and-privacy.md) | B | Repeat the Brooks test as owner, contributor, reviewer and agent. No restricted counts or snippets. |
 | [0009 · Recovery](../adrs/0009-recovery-and-succession.md) | C | Restore an ordinary deletion within its original deadline. Honor shorter restrictions and validate access after restore. |
-| [0010 · Portability](../adrs/0010-portability-and-preservation.md) | C | Round-trip supported genealogy fields, report losses, reverse an import and open the archive independently. |
+| [0010 · Portability](../adrs/0010-portability-and-preservation.md) | C | Test GEDZIP media and safe extraction with the option enabled and verify the disabled path. Round-trip supported genealogy fields, report losses, reverse an import and open the archive independently. |
 | [0011 · Exposure](../adrs/0011-phased-security.md) | B | Review applicable personal and private-family security controls, denied requests and isolation before invitations. |
 | [0012 · Diagnostics](../adrs/0012-operational-diagnostics.md) | E | Inject a failed import. Protected details stay with the researcher and operational logs omit family content. |
 | [0013 · Durable jobs](../adrs/0013-durable-execution.md) | C | Interrupt after commit, restart and replay. Only one follow-up effect survives. |
@@ -264,7 +265,7 @@ and recovery work before handling real family data or issuing invitations.
 | [0030 · Discovery](../adrs/0030-onboarding.md) | B | Find a task through command search and repeat it independently. Remove revoked targets from results. |
 | [0031 · Languages](../adrs/0031-multilingual-access.md) | B | Preserve Spanish evidence, reading direction, date-only values and keyboard access across preferences. |
 | [0032 · Communication](../adrs/0032-family-communications.md) | B | Change audience before dispatch. Recheck the recipient and preserve an in-app recovery path. |
-| [0033 · Authentication](../adrs/0033-better-auth.md) | E | Test Better Auth enrollment, revocation and account recovery without transferring family rights. |
+| [0033 · Authentication](../adrs/0033-better-auth.md) | E | Repeat alpha and pre-invitation passkey and MFA checks. Test Better Auth enrollment, revocation and account recovery without transferring family rights. |
 | [0034 · Account access](../adrs/0034-account-access.md) | E | Enforce shared limits and session revocation across instances without mandatory Redis. |
 | [0035 · Drizzle](../adrs/0035-drizzle.md) | E | Verify reviewed migrations, auth relations and value decoding on both supported hosts. |
 | [0036 · Database](../adrs/0036-database-architecture.md) | C | Competing revisions produce one winner. Restore does not reopen revoked grants. |

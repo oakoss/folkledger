@@ -23,7 +23,7 @@ assumption and help a researcher find an independent way to test it.
 7. Explain lead priority using role, local frequency, permitted comparison population and coverage gaps. Preserve routine officials for institutional research.
 8. Distinguish copies, events and independent reports. Preserve conflicting readings and shared informants.
 9. Assess direct, indirect and negative evidence per question. Write out premises, alternatives, counterevidence, dependencies, gaps and the next test. Network rank cannot establish proof. Indirect arguments remain subject to human acceptance.
-10. Authorize before traversal, grouping, ranking, layout, caching and release. Recheck on use and invalidate affected views on revocation. Keep living and unknown-status subjects out of AI by default.
+10. Authorize before traversal, grouping, ranking, layout, caching and release. Recheck on use and invalidate affected views on revocation. Keep living people and anyone whose status is unknown or disputed out of AI by default.
 11. Preserve historical context, power relationships and documentary bias. Avoid inferring consent, friendship, ethnicity, religion or parentage from proximity, institutions or coercion.
 12. Bound agent exploration by question, roles, time, geography, depth, breadth and budget. Avoid repeated work. Stop when no distinguishing test remains and save unrelated opportunities separately.
 13. Provide equivalent source-linked explanations through accessible tables, timelines, optional network views and MCP. Allow role filters, candidate comparison and assumption testing.

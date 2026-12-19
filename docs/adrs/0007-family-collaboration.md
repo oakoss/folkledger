@@ -16,7 +16,7 @@ capacity from a researcher contributing their own work.
 
 1. Preserve each researcher's ownership of their work and independent conclusions.
 2. Organize incoming contributions by author, question, and branch.
-3. Preview the material to share. Exclude living and unknown-status people by default.
+3. Preview the material to share. Exclude living people and anyone whose status is unknown or disputed by default.
 4. Authorize viewing, copying, editing, resharing, publication, and AI processing separately.
 5. Scope external identifiers to their origin and preserve original authorship and provenance.
 6. Compare only authorized material and keep identity links reversible.
@@ -48,6 +48,7 @@ An independent submission carries Sam's own credit. A helper cannot widen
 access by changing the family relationships used to calculate a branch.
 
 The [release inventory](../research/0076-release-review.md#3-bound-the-first-release-by-capability)
-places scoped review before automatic reconciliation. The policy engine,
-invitation expiry, portable copy protections, transfer format and later
-succession procedure remain open.
+places scoped review before automatic reconciliation. [A48](0048-product-defaults.md)
+sets seven-day invitations, 30-day helper access and encrypted portable
+copies by default. The policy engine, transfer format and succession
+procedure remain open.

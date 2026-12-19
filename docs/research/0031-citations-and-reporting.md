@@ -95,5 +95,5 @@ is valid.
 Evaluate additional styles, editable document export and reference-manager
 exchange later using representative fixtures. Compare structured fields,
 verbatim text, unsupported relations and warnings before and after import.
-Open choices include the default note style, template licenses, report formats
-and the minimum information needed to mark a citation independently checked.
+[A48](../adrs/0048-product-defaults.md) sets the citation defaults and independent
+review criteria. Template licenses and report formats remain open.

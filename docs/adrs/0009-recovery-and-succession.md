@@ -27,7 +27,7 @@ excludes the interview. Restoring an older backup must respect that boundary.
 9. Separate account recovery from decryption. Support backup authenticators, recovery notifications, and session revocation.
 10. Verify offline recovery material separately from encrypted archives. Explain what it unlocks and when key loss would be permanent.
 11. Rehearse restoration without the original host, domain, or Oakoss. Isolate restored data pending authorization checks.
-12. Opt into succession per collection. Exclude credentials, private correspondence, restricted sources, and information about living or unknown-status people by default.
+12. Opt into succession per collection. By default, exclude credentials, private correspondence, restricted sources and information about living people or anyone whose status is unknown or disputed.
 13. Use an explicit handover or curated archive. Distinguish incapacity from death. Never release records solely on inactivity, a tree entry, or AI inference.
 14. Explain when successors gain access. Separate custody for deferred release and review custody whenever a successor changes.
 

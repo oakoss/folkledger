@@ -38,9 +38,9 @@ server dependency. Plan independent encrypted recovery to Docker. Optional
 home workers and backups must tolerate outages. Keep account details private.
 
 Separate irreplaceable originals and edits, costly derivatives and disposable
-caches. Offer conservative defaults and optional minimal, standard,
-research, preservation and custom processing profiles. Authorize costly
-restores, AI and video work separately. Limit requests and variants,
+caches. [A48](0048-product-defaults.md) includes Minimal, Standard and Preservation
+profiles, with Standard as the default. Research and Custom come later.
+Authorize costly restores, AI and video work separately. Limit requests and variants,
 check access before serving cached previews and never substitute an original
 for a missing redaction.
 

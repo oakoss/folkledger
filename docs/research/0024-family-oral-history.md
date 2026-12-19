@@ -142,7 +142,8 @@ from ordinary family access.
 
 - Start with text and imported recordings, including short audio. Import
   permission never authorizes on-device capture. Dedicated recording
-  tools come later. First-release voice-note capture remains undecided.
+  tools come later. Short voice notes are conditional on consent,
+  interruption recovery and browser privacy checks.
   If client-side encryption is introduced, keep protected processing on
   an approved unlocked device.
 - [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/dataavailable_event)

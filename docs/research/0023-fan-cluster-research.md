@@ -114,7 +114,7 @@ remain, the ones that failed and what would change the conclusion.
 10. Apply authorization before traversal, grouping, frequency counts, ranking,
     layout, caching and export. A private intermediary must not create a
     visible shortcut. Recheck access and purge affected views on revocation.
-    Keep living and unknown-status people out of AI by default.
+    Keep living people and anyone whose status is unknown or disputed out of AI by default.
 11. Preserve historical power relationships and documentary bias. Avoid
     inferring friendship, consent, ethnicity, religion or parentage from
     proximity, institutional roles or coerced association. Keep sensitive

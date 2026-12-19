@@ -44,4 +44,4 @@ Evaluate unsafe disclosures, unapproved changes, overspending, duplicate
 charges, fabricated verification and concealed material conflicts as
 failures regardless of average quality. No framework, mandatory second
 provider or permanent agent team is required. A standalone research
-quality report remains an open product idea.
+quality report comes later. [A48](0048-product-defaults.md) requires contextual health indicators.

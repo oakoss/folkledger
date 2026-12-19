@@ -40,7 +40,7 @@ It is a synthetic development milestone. Invite family only after the
 | --- | --- |
 | Required private release | Independent setup, owner recovery, invitations, scoped roles and revocation. English-first responsive PWA, multilingual records, accessible tree and list, search, question workspace, citations, reversible identity links, review, in-app notices and cited reports. |
 | Required continuity | Resumable private uploads, a small mixed album, eligible offline drafts, conflict review, portable archive, verified restore and recipient export. Include an explicit compatibility matrix for tested GEDCOM features. |
-| Included optional features | [Semantic and hybrid search](../adrs/0014-search-and-retrieval.md), scoped MCP tools and opt-in BYOK assistance. Conventional search and manual review remain available without them. Include a private relationship review for a manual FamilySearch handoff. |
+| Included optional features | [Semantic and hybrid search](../adrs/0014-search-and-retrieval.md), scoped MCP tools, opt-in BYOK assistance, GEDZIP exchange and the three [initial processing profiles](../adrs/0048-product-defaults.md#product-defaults). Conventional search and manual review remain available without them. Include a private relationship review for a manual FamilySearch handoff. |
 | Conditional on verification | Target one [user-installed agent](../adrs/0042-ai-execution.md) after host trials. Enable subscription execution only with confirmed eligibility and enforceable limits. FamilySearch stays the first sync target. Require approval for each enabled provider use. |
 | Later candidates | Public accounts, automatic cross-installation reconciliation, a community extension marketplace, native mobile clients, advanced photo restoration, genetic analysis, complex maps, and multi-agent fleets. |
 
@@ -135,7 +135,7 @@ change each need a separate decision. No temple eligibility inference.
 | Owner | Review the private interview under its grant and invite relatives | Relicensing the interview or sending it to AI |
 | Contributor | Submit a reading with attribution and edit their own draft | Accepting their own submission under this grant or viewing the interview |
 | Reviewer | Inspect permitted evidence and accept a scoped correction | Publishing externally or expanding another person's grant |
-| Agent | Search approved material and propose private findings | Living or unknown-status people by default, restricted derivatives, approval, publication and unapproved spending |
+| Agent | Search approved material and propose private findings | Living people and anyone whose status is unknown or disputed by default, restricted derivatives, approval, publication and unapproved spending |
 
 Apply rights before lookup, ranking, rendering, transmission, commit and
 receipt replay. Check counts, suggestions, generated text, thumbnails,

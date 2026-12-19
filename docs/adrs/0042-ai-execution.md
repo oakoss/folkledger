@@ -21,11 +21,11 @@ limits and recovery on the intended host before enabling dispatch. Keep
 manual research available without AI, outbound HTTPS as the baseline
 and private networking optional.
 
-**BYOK key storage remains open.** Decide where each owner's key lives,
-who can retrieve it and how rotation, revocation, recovery and deletion
-work before enabling BYOK. Keep BYOK off until that decision and the
-corresponding checks pass. As an included option it still needs enabled
-and disabled tests in demonstration D, or an explicit scope revision.
+**BYOK implementation remains open.** Use [per-owner encrypted credentials](0048-product-defaults.md#technical-directions-to-verify)
+with independently managed keys. Decide the storage location, retrieval
+authority, rotation, revocation, recovery and deletion before enabling
+BYOK. Keep it off until those controls pass. Demonstration D requires
+tests with BYOK enabled and disabled unless we explicitly revise scope.
 
 ## Eight safeguards
 
@@ -65,5 +65,5 @@ Under [A13](0013-durable-execution.md), verify one retry owner. Where the
 job retries, check that provider retries are disabled or accounted for
 within the same attempt and spending limits.
 Test concurrent dispatch and retries against account and installation
-limits. Quota sizes and enforcement mechanisms remain open. Include a
+limits as well as project and job budgets. Default paid spending to zero. Quota sizes and enforcement mechanisms remain open. Include a
 hostile source instruction and held-out conflicting evidence in evaluation.

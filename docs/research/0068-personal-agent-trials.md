@@ -9,7 +9,8 @@ or connected for these experiments.
 
 ## 1. TanStack AI Harness
 
-Use TanStack AI for bounded generation. Use [Harness](https://tanstack.com/ai/latest/docs/harness/overview)
+Use TanStack AI for bounded generation. [A42](../adrs/0042-ai-execution.md)
+selects Harness for coordination. Evaluate [Harness](https://tanstack.com/ai/latest/docs/harness/overview)
 inside the personal service when a task needs conversational turns, tools
 or waits. Keep the app authoritative for [durable execution](../adrs/0013-durable-execution.md),
 source permissions, budgets and review. A simple extraction can skip

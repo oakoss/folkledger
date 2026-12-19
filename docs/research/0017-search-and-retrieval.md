@@ -35,7 +35,9 @@ offers useful precedents for spelling patterns and principal roles.
    Score edit distance on those candidates and explain the differences.
    Treat phonetics as language-specific optional hints. Avoid aggressive
    expansion for short names. A spelling match cannot authorize a merge.
-5. Use SQLite FTS5 where supported and safe for searchable transcriptions, notes and citations.
+5. Evaluate SQLite FTS5 for transcriptions, notes and citations.
+   [A14](../adrs/0014-search-and-retrieval.md) selects it where supported and safe.
+   Verify ranking isolation and recovery on each host.
    Use phrase and prefix matching first. Test trigram substring indexing
    selectively for longer fragments. Keep an exact route for short words.
    Separate OCR, transcription, translation and interpretation.
@@ -59,7 +61,7 @@ offers useful precedents for spelling patterns and principal roles.
    identity confidence and evidentiary weight separate.
 10. Make embedding, remote storage, external generation and MCP disclosure
     separate permission checks. Include query text and derived vectors.
-    Keep living and unknown-status people out of AI by default. Require
+    Keep living people and anyone whose status is unknown or disputed out of AI by default. Require
     explicit provider eligibility, cost limits and deletion support.
 11. Assemble an inspectable evidence set before generation. Retrieve
     competing accounts, group dependent copies, identify missing coverage

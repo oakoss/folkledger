@@ -39,5 +39,6 @@ and [transfer scenarios](../research/0032-citation-tools.md#four-families-transf
 to verify corrections, audience changes and migration losses. Require
 separate decisions for accepting a conclusion, releasing an edition and
 publishing to a provider. Renderer selection, template licensing, export
-formats, default note style, the minimum evidence for independent
-citation review and compatibility claims remain open.
+formats and compatibility claims remain open. [A48](0048-product-defaults.md) sets
+the full and shortened citation defaults and requires a different reviewer
+to inspect the source and confirm the locator and relevant content.

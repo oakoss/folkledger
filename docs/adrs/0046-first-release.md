@@ -16,6 +16,8 @@ A family must be able to investigate a disputed claim, correct a mistaken
 identity and hand off a cited finding without an external provider or AI.
 Use the [feature inventory](../research/0076-release-review.md#3-bound-the-first-release-by-capability)
 to distinguish required, included optional, conditional and later capabilities.
+[A48](0048-product-defaults.md) sets the product defaults, conditional checks and
+fallbacks that apply across these milestones.
 
 ## Three release milestones
 
@@ -34,8 +36,8 @@ capability may stay disabled without blocking release.
 
 | Milestone | Entry and exit evidence |
 | --- | --- |
-| Personal alpha | Run the manual investigation with fictional data first. Verify personal access controls, recovery and encrypted backup restoration before using protected personal research. Demonstrate correction and resumption. |
-| Private family beta | Verify account and tree isolation, delegation, revocation, limits and recovery before inviting trusted relatives. Exercise independent contributions, accessible review, offline conflicts, mistakes and handoff. |
+| Personal alpha | Run the manual investigation with fictional data first. Verify passkeys, MFA, personal access controls, recovery and encrypted backup restoration before using protected personal research. Demonstrate correction and resumption. |
+| Private family beta | Repeat sign-in and recovery checks. Verify account and tree isolation, delegation, revocation, limits and recovery before inviting trusted relatives. Exercise independent contributions, accessible review, offline conflicts, mistakes and handoff. |
 | First stable release | Complete applicable demonstrations A–E and the safeguards below. Verify independent Workers and Compose installation, upgrades, portability, restore and documentation. Record disabled conditional integrations and their prerequisites. |
 
 Public registration and public research sharing require separate decisions

@@ -18,12 +18,18 @@ Adopt the [15 account principles](../research/0047-account-access.md#fifteen-acc
 and [database-first approach with optional Redis](../research/0048-authentication-integration.md#do-we-need-redis).
 
 Use Better Auth with invitation-only enrollment, independent recovery
-and revocable sessions. Support verified passkeys and MFA by stable.
-Password support remains open. If offered, require a verified authenticator
-code alongside the password under the [sign-in rules](../research/0047-account-access.md).
+and revocable sessions. Verify passkey enrollment and sign-in with user
+verification, MFA support and independent recovery before protected
+personal use in alpha. Repeat before beta invitations and on both clean
+stable installs. A verified passkey can satisfy ordinary sign-in.
+
+Under [A48](0048-product-defaults.md), password plus TOTP is conditional on
+equivalent assurance. Verify shared and absent email separately against
+the adapter. Defer external identity providers. Follow the
+[sign-in rules](../research/0047-account-access.md) on every enabled route.
 Require explicit provider linking and fresh proof for consequential
-actions. Keep actor identity,
-family permissions, protected data recovery and delegated work distinct.
+actions. Keep actor identity, family permissions, protected data recovery
+and delegated work distinct.
 
 Use the application database as the initial authority for sessions and
 shared limits. Keep Redis optional. Require equivalent revocation and

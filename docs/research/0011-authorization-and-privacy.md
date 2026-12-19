@@ -48,7 +48,7 @@ justifies it. The policy engine remains open. [Better Auth](../adrs/0033-better-
    A helper's own edit cannot admit new people. Hold scope expansion from
    disputed links, merges, or splits for independent review. A later
    restriction takes effect even on a snapshot.
-5. Keep new research private. Exclude living and unknown-status people
+5. Keep new research private. Exclude living people and anyone whose status is unknown or disputed
    from sharing and AI by default, including AI requested by the owner.
    Require explicit, purpose-specific authority and any necessary consent
    for exceptions. Death alone never makes a record public. Follow the

@@ -34,5 +34,5 @@ If access changes, invalidate affected views and queued work. Distinguish loss o
 
 [Authorization and privacy](../adrs/0008-authorization-and-privacy.md)
 requires installation opt-in for external inference providers, excludes
-living and unknown-status people from AI by default even for owners, and
+living people and anyone whose status is unknown or disputed from AI by default even for owners, and
 sets independent offline Docker research as a goal.

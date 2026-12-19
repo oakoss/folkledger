@@ -20,7 +20,7 @@ Explain the evidence through separate assessments of source independence, inform
 - An investigation can end with an inconclusive report and useful next steps.
 - The review must show contradictory information and explain how the proposed answer accounts for it.
 - A researcher can accept a birth date locally while declining to send it to any provider.
-- Approval granularity for related changes remains open.
+- [A48](0048-product-defaults.md) allows selective individual and grouped approvals. Recheck changed dependencies before applying.
 
 ## Related research
 

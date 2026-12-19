@@ -14,7 +14,7 @@ authorized by this audit.
 ## How to read the findings
 
 Reviewed all 83 research notes, the [wireframes](research/0079-wireframes.html)
-and all 47 accepted architecture decision records (ADRs). Each register row
+and all 48 accepted architecture decision records (ADRs). Each register row
 classifies one material finding from a note and links the decisions it informs.
 The last column is open in every row. The stage is the recommended time to
 address that gap. A prerequisite for handling protected data applies earlier
@@ -62,14 +62,14 @@ to decide what ships. Keep the existing [representative tests for ADRs 0001–00
 [ADR 0046](adrs/0046-first-release.md) defines who may use the result.
 [ADR 0047](adrs/0047-product-experience.md#verification) adds a user outcome
 at each milestone. The [five demonstrations](research/0075-first-release.md#12-sequence-delivery-by-demonstrated-outcomes)
-are tests, not five additional releases.
+are tests, not five additional releases. [A48](adrs/0048-product-defaults.md) defines defaults and failure behavior.
 
 | Priority | When | Evidence needed to proceed |
 | --- | --- | --- |
 | Now | Before choosing an editor | One editable Bell component, a real library update, verified token behavior and an independent reviewer. Keep the wireframes if a tool adds more maintenance than it saves. |
 | Next | Before authorizing scaffolding | Agree on the smallest synthetic case, allowed data, package ownership and negative tests. Resolve design assumptions that would change the boundaries. Run build and CI checks on the first implementation. |
-| Required | Before personal data | Demonstration A with fiction first. Verify applicable personal controls, account recovery and encrypted restore before moving protected data into alpha. |
-| Required | Before family invitations | Verify isolation, delegation, denial, revocation, recovery and resource limits with independent test accounts. During beta finish B and C, including contribution, conflict and handoff. |
+| Required | Before personal data | Demonstration A with fiction first. Verify passkeys, MFA, applicable personal controls, account recovery and encrypted restore before moving protected data into alpha. |
+| Required | Before family invitations | Repeat passkey and MFA checks. Verify isolation, delegation, denial, revocation, recovery and resource limits with independent test accounts. During beta finish B and C, including contribution, conflict and handoff. |
 | Required | Before stable self-hosted distribution | Demonstrate A–E as applicable on both hosts. Exercise included options on and off. Confirm naming, upgrade, exit and owner instructions. Apply the [license deadline](research/0012-licensing-and-costs.md#before-accepting-contributions-or-distributing-builds) independently. |
 | Per feature | Before enabling a conditional path | Record approval and operating limits where applicable. Prove unavailable features stay off, with no silent alternative, charge or transfer. |
 | Separate decision | Before public signup or publication | Apply [the public exposure requirements](adrs/0011-phased-security.md) independently to each. No public access is implied by a stable build. |
@@ -195,7 +195,7 @@ hosting from an in-memory encryption example.
 | [R31](research/0031-citations-and-reporting.md) | [A26](adrs/0026-citations-and-reporting.md) | Deferred | The fictional store report is a worked example. | Navigate both ways between finding and fragment. A second reader must recover the search and unresolved ownership question. |
 | [R43](research/0043-multilingual-access.md) | [A31](adrs/0031-multilingual-access.md) | Experiment | Node 26.15.1 with ICU 78.3 showed locale differences. Rendering midnight UTC in Chicago moved a historical day back one date. | Browser parity remains open. In B test real regional preferences, RTL text and bidirectional names across browser and server. Preserve original strings. |
 | [R44](research/0044-time-and-localization.md) | [A31](adrs/0031-multilingual-access.md) | Experiment | Node 26.15.1 with tz data 2026e exercised gaps, folds and skipped days. Calendar days differed from 24 elapsed hours. | Node only. In B check server-issued instants, IANA schedules, offline clock skew and date-only evidence without timezone shifts. |
-| [R47](research/0047-account-access.md) | [A33](adrs/0033-better-auth.md), [A34](adrs/0034-account-access.md) | Documented | Account assurance requirements are documented. R51 found a unique email constraint. Shared-mailbox support remains open. | Check enrollment in alpha. Before invitations, test shared or absent email without conflating identities. Exercise enrollment, passkeys, MFA, revocation and independent owner recovery. Rehearse the full installation again in E. |
+| [R47](research/0047-account-access.md) | [A33](adrs/0033-better-auth.md), [A34](adrs/0034-account-access.md) | Documented | Account assurance requirements are documented. R51 found a unique email constraint. Shared and absent email remain conditional. | Check enrollment in alpha. Before invitations, test shared or absent email without conflating identities. Exercise enrollment, passkeys, MFA, revocation and independent owner recovery. Rehearse the full installation again in E. |
 | [R51](research/0051-database-performance-and-privacy.md) | [A36](adrs/0036-database-architecture.md) | Failed | A rebuild cascaded two linked claims to zero despite a clean foreign-key check. A reused PostgreSQL session retained tree A after commit. Reset and transaction-local scope limited exposure in the fixture. | Compare child identities and counts through success and rollback on D1 and SQLite. Test pooled connections before PostgreSQL support. |
 | [R63](research/0063-deployment-and-recovery.md) | [A41](adrs/0041-deployment-and-recovery.md) | Partial | Mock D1 and R2 recovery detected corrupt media and held pending jobs. | With FTS present, restore an independent encrypted export and rebuild indexes. Take local storage offline during normal Workers use. Withhold stale grants, missing files and unverified backups from cutover. |
 | [R71](research/0071-state-management.md) | [A44](adrs/0044-state-management.md) | Failed | Undo restored a private note after reset and clear. Write filtering allowed an injected note on restore. A delayed restore replaced 9 with 4. | Reject extra fields and stale restores. In C switch users mid-edit and clear undo history, pending writes and caches. |
@@ -223,7 +223,7 @@ Defer rule 7 until genetic workflows are supported.
 | [R08](research/0008-temple-and-family-history.md) | [A05](adrs/0005-temple-workflows.md) | Documented | Manual temple and relationship review patterns. | Follow a disputed path offline, preserve uncertainty and offer a human handoff without eligibility inference or submission. |
 | [R09](research/0009-relationships-and-kinship.md) | [A06](adrs/0006-relationships-and-kinship.md) | Partial | The traversal fixture excluded a boarder with explicit roles. Treating ambiguous GEDCOM labels as genetic admitted all three, including the boarder. Explicit-only admitted none. | Exercise pedigree collapse, cycles and hidden connections in both tree and list. Check counts too. |
 | [R10](research/0010-family-collaboration.md) | [A07](adrs/0007-family-collaboration.md) | Partial | Simulated reconciliation detected changed baselines and revoked grants. | Test author and helper attribution, invitation expiry, portable copy protection, duplicate replay and revoked acceptance across two accounts. |
-| [R14](research/0014-portability-and-preservation.md) | [A10](adrs/0010-portability-and-preservation.md) | Partial | GEDZIP sample resolved five files including alternatives. A byte change broke the inventory. | In C, rehearse GEDCOM 7 both ways, 5.5.1 import and undo. In E, reopen a redacted archive independently, compare the loss report and verify expired records stay withheld. |
+| [R14](research/0014-portability-and-preservation.md) | [A10](adrs/0010-portability-and-preservation.md) | Partial | GEDZIP sample resolved five files including alternatives. A byte change broke the inventory. | In C, rehearse GEDCOM 7 both ways, 5.5.1 import, GEDZIP exchange and undo. In E, reopen a redacted archive independently, compare the loss report and verify expired records stay withheld. |
 | [R23](research/0023-fan-cluster-research.md) | [A20](adrs/0020-fan-cluster-research.md) | Experiment | The SQLite association path vanished after splitting the assumed identity. | Repeat with a restricted witness and duplicate sources. Keep a shared associate as a lead without asserting kinship. |
 | [R24](research/0024-family-oral-history.md) | [A21](adrs/0021-family-oral-history.md) | Failed | Filtering captions by start time leaked a boundary-spanning cue. Removing overlaps corrected the fixture. | Withdraw testimony and check every derivative and handoff. Defer capture tests until dedicated recording is in scope. |
 | [R25](research/0025-historical-geography.md) | [A22](adrs/0022-historical-geography.md) | Experiment | The same point mapped to St. Martin in 1860 and Iberia in 1870. | Preserve historical and modern labels without inventing a move. Keep a usable list when map data is unavailable. |
@@ -343,17 +343,25 @@ actual processors, retention periods, deletion evidence and exceptions.
 | Request assistance | Approved fragments for the named processor, excluding restricted people and sources | Withdraw permission before dispatch. Verify no call and document any provider retention limits for earlier requests. |
 | Recover a family collection | Encrypted authorized records, media and manifest to the backup destination | Restore privately, apply erasure and access changes, and check expiry of older copies before resuming service. |
 
-### Open choices that affect the trials
+### Product defaults and fallbacks
 
-- Before invitations, settle disputed living status, invitation expiry,
-  shared or absent email recovery and jurisdiction-specific obligations.
-- Before search handles restricted data, select and demonstrate isolated
-  ranking statistics or scoring independent of hidden records.
-- Before claiming support, decide GEDZIP handling, browser capture, media
-  profile availability, Web Push and generated answers separately. A search
-  result or a manual transcription does not verify any of those features.
-- Keep the standalone research quality report in A16 open. Test independent
-  review and shared source detection even without that report.
+Use [A48](adrs/0048-product-defaults.md) as the test inventory. These are planned checks.
+Record actual results per host. Retain failures and describe any disabled
+conditional capability in the release notes.
+
+| Stage | Exercise | Required observation |
+| --- | --- | --- |
+| Scaffold | Trial Varlock on the selected builds. | No secrets in client output. Leave selection open if incompatibilities persist. |
+| A, before protected use | Enroll a verified passkey, exercise MFA, then lose all everyday devices. Try each enabled fallback and switch users on a shared tablet. | Recover with independent material without bypassing assurance. No previous drafts or notifications appear. |
+| Before invitations | Expire a seven-day invitation and a 30-day grant separately. Dispute a death during grouped approval. Review jurisdiction-specific duties and who may resolve disputes. | Block stale approval, AI and delivery. Preserve independent work. No publication from age alone. |
+| B | Inspect a citation, reuse it, then submit a copied index as corroboration. | Show full and shortened references, flag shared origin and reject self-verification. |
+| Before beta and again in C | Insert hidden rows, restore D1 with search rebuilt, exceed the trial offline window, retry after receipt expiry and change storage providers. | Ranking stays independent of hidden rows. Protect drafts, reconcile before retry and retain media references through rollback. |
+| D | Trial the MCP SDK and owner keys. Race two funded jobs. Disable MCP, BYOK and hybrid retrieval individually. | Verify enabled paths too. Prevent overspend, preserve checkpoints and support manual research. Reject unsupported generated claims when generation is enabled. |
+| E | Exercise GEDZIP and each initial profile, then disable optional features. Disconnect home storage and miss a backup. | Check loss reports, integrity, cost previews, independent alerts and continued access to permitted metadata. |
+| Before each conditional feature | Remove its prerequisite from [item 40](adrs/0048-product-defaults.md#release-placement). | Keep the feature off. With prerequisites present, test privacy, recovery and authorization before activation. |
+
+For item 42 repeat each outage in [the fallback table](adrs/0048-product-defaults.md#graceful-degradation).
+Verify the next safe action is accessible without using the failed service.
 
 ## Updating a result
 
