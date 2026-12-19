@@ -1,6 +1,7 @@
 # Genealogical citations and research reporting
 
 - Status: Research recommendation
+- Follow-up: [Five-tool comparison and proposed refinements](0032-citation-tools.md)
 - Related: [Genealogical Proof Standard](0001-genealogical-proof-standard.md), [research review](../adrs/0001-research-and-review.md), [archives](../adrs/0017-archival-discovery.md), [document anchors](../adrs/0019-document-intelligence.md), [stories](../adrs/0023-family-storytelling.md) and [transparency](../adrs/0025-genetic-genealogy.md)
 
 A reader should be able to follow a sentence to the exact item inspected,
