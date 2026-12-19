@@ -113,6 +113,7 @@ No Cloudflare deployment or live database was involved.
 | --- | ---: | ---: |
 | ArkType AOT | 36.09 kB | 111.85 kB |
 | Zod Mini | 38.56 kB | 111.85 kB |
+| Full Zod 4 (workspace follow-up) | 57.50 kB | 111.85 kB |
 
 These Vite figures apply only to the two client chunks in this form.
 The small difference alone does not justify a library switch.
@@ -191,6 +192,15 @@ successful Vite builds. Standard Schema validation can return a promise.
 Await the result before reading issues. After correction the focused
 type check and both browser runs passed. Keep type checking independent
 of bundling. Published package layouts and full project checks remain open.
+
+Full Zod 4.6.7 also passed with Zod declared directly in the contracts
+package, no ArkType plugin or package opt-in, and a workspace:* link.
+The web consumer imported the schema through a package export. Strict
+tsc on full.mts passed with a direct Start validator. Changing toFixed
+to toUpperCase produced TS2339 on number in negative.mts. The local
+production preview passed the same browser.mjs checks. The earlier
+promise issue concerned the shared Standard Schema helper, independent
+of where the schema was defined.
 
 ## Ten recommendations under review
 
