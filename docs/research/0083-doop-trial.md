@@ -195,7 +195,9 @@ Two effects explained the observed scores in isolated Chromium replays.
 | Mac story against corrected kit on Mac | 100% | 100% |
 | Linux control with border disabled again | 85.4% | 75.9% |
 
-Apply this stylesheet only during the Button and Badge import.
+The first replay used this import-only stylesheet. The
+[self-hosted font trial](#self-hosted-font-trial) replaces its font stack
+with Inter and keeps the border fallback.
 
 ```css
 [data-slot="badge"].border,
@@ -248,6 +250,36 @@ unmodified stories found two differences outside that score.
 
 Keep oakoss/ui unchanged. Recheck the browser build after upgrades and
 test localized labels and a controlled Playground before generalizing.
+
+#### Self-hosted font trial
+
+Use the [Doop workspace library](https://doop.design/docs/fonts) and the
+same TTF files in the Bell Storybook preview. Keep the shared oakoss/ui
+defaults unchanged. The preview and refresh helpers live on the design
+machine. A standalone Storybook build does not include this overlay.
+
+| Role | Family | Normal and italic weights |
+| --- | --- | --- |
+| Interface | Inter | 100–900 variable |
+| Narratives and quotations | Source Serif 4 | 200–900 variable |
+| Identifiers and code | IBM Plex Mono | 400, 500, 700 |
+
+The ten files came from the [pinned Google Fonts tree](https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl).
+Keep each family's OFL.txt with the files. Compare SHA-256 digests against
+the hosted assets after replacing any face. Let Doop resolve family names
+from the workspace library to avoid embedding a copy in every capture.
+
+All ten checksums matched. The local specimen and the saved proof rendered
+in the Coolify image each loaded ten faces from their own origin. Chromium
+reported custom glyphs for every sample. The hosted screenshot showed all
+three families. Seven trial stories scored 100% with Inter. A second push
+left them and the two primary imports unchanged. Removed unused Roboto
+stylesheet links left by prior imports. All ten checked frames retained
+Doop font rules without Google Fonts links after the repeat push.
+
+The proof covers the sample text and the tested browser. Check fallback
+coverage for other scripts and review wrapping on the research desk before
+changing its existing frames.
 
 ## Starter library options
 
