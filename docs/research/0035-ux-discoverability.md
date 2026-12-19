@@ -1,8 +1,8 @@
 # Finding the right action without losing your place
 
-- Status: Research recommendation
+- Outcome: [Experience principles, criteria and UI foundation accepted](../adrs/0027-genealogy-ux.md)
 - Reviewed: 2026-12-18
-- Related: [15 UX principles](0034-genealogy-ux.md#fifteen-proposed-principles), [kinship](../adrs/0006-relationships-and-kinship.md), [privacy](../adrs/0008-authorization-and-privacy.md) and [citations](../adrs/0026-citations-and-reporting.md)
+- Related: [15 UX principles](0034-genealogy-ux.md#fifteen-accepted-principles), [kinship](../adrs/0006-relationships-and-kinship.md), [privacy](../adrs/0008-authorization-and-privacy.md) and [citations](../adrs/0026-citations-and-reporting.md)
 
 “I want it to feel almost second nature when using the app. I don't want
 users having to do multiple clicks to explore to find what they are
@@ -11,11 +11,11 @@ looking for.”
 Give people a direct route from what they see to what they want to do.
 Test one activation for frequent exploration from a visible item, with
 an equally direct return. Count taps, keyboard actions and wrong turns.
-Keep deliberate review for consequential changes. These are proposed
+Keep deliberate review for consequential changes. These are design
 targets based on published material. No user sessions, application trials
 or benchmarks have been conducted.
 
-## Ten proposed experience principles
+## Ten accepted experience principles
 
 1. **Progressive disclosure.** Show common actions first. Keep material uncertainty, scope, cost and audience visible at the decision.
 2. **Discoverability.** Give every authorized action a labeled route using ordinary words. Explain prerequisites when safe to disclose.
@@ -105,7 +105,7 @@ user pins in genealogy. Keep visible controls available without shortcuts.
 
 #### TanStack Hotkeys
 
-TanStack Hotkeys is the user's preferred library for power-user shortcuts.
+Use TanStack Hotkeys for application shortcuts.
 Evaluate the [React adapter](https://tanstack.com/hotkeys/latest/docs/framework/react/guides/hotkeys). The [repository](https://github.com/tanstack/hotkeys) identifies an
 MIT license. No package has been installed.
 
@@ -115,12 +115,12 @@ MIT license. No package has been installed.
 - Offer a searchable shortcut reference with platform labels, [recording and conflict checks](https://tanstack.com/hotkeys/latest/docs/framework/react/guides/hotkey-recording), disable, remap and reset. Avoid global single-character shortcuts. Follow [WCAG shortcut guidance](https://www.w3.org/WAI/WCAG22/Understanding/character-key-shortcuts.html) and [keyboard interaction guidance](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/).
 - Try a modifier shortcut for command search and scoped shortcuts for previous or next record, compare readings and return to draft. Check browser and assistive technology conflicts before choosing defaults. Do not bind direct merge, deletion, acceptance or publication. Clear stale commands and protected history on context changes.
 
-#### Oakoss UI as a candidate foundation
+#### Oakoss UI foundation
 
 Reviewed the local `oakoss/ui` checkout at `ea7e3b50` on 2026-12-18.
 Its README, ARCHITECTURE.md and `packages/ui/registry.json` describe a
 shadcn registry of React Aria Components and Tailwind CSS v4 source.
-Evaluate copying only needed items from a pinned release. Keep their
+Copy only needed items from a pinned release. Keep their
 source, styles, assets and license notices with the application. Self-hosted
 installations should work without contacting the registry at runtime.
 Review upstream changes against local edits before updating.
@@ -177,7 +177,7 @@ Try 44 CSS pixel targets for frequent touch actions as a product goal.
 Test [reflow at 320 CSS pixels](https://www.w3.org/WAI/WCAG22/Understanding/reflow) for forms, lists and controls. Provide
 an equivalent relationship list for two-dimensional diagrams.
 
-## Five proposed success criteria
+## Five accepted success criteria
 
 Use fictional families. Invite first-time relatives and frequent researchers,
 including older adults and people using assistive technology. Record results

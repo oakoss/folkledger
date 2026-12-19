@@ -1,6 +1,6 @@
 # Finding family, following evidence and resuming research
 
-- Status: Research recommendation
+- Outcome: [UX principles accepted](../adrs/0027-genealogy-ux.md)
 - Follow-up: [Six UX comparisons, ten principles and five success criteria](0035-ux-discoverability.md)
 - Related: [Kinship](../adrs/0006-relationships-and-kinship.md), [collaboration](../adrs/0007-family-collaboration.md), [research planning](../adrs/0015-research-planning.md), [mobile work](../adrs/0024-family-media.md), [transparency](../adrs/0025-genetic-genealogy.md) and [citations](../adrs/0026-citations-and-reporting.md)
 
@@ -40,7 +40,7 @@ destinations. A report opened from a person and from Research is one
 edition with two routes back. Test “Activity” against “Inbox” and whether
 relatives look for photos under Library or Family.
 
-## Fifteen proposed principles
+## Fifteen accepted principles
 
 1. **Start with intent.** Offer find a person, add a memory, import a tree or ask a question. An invited relative should land at the shared item with its contributor and allowed actions. Require no initial import, provider login or AI setup.
 2. **Keep context visible.** Show the active tree, current person or question and acting role. Distinguish a private draft, a family contribution and an external change before editing. Label assistance and authorship.
@@ -104,7 +104,7 @@ publication.
 
 ## Evaluation before choosing a layout
 
-Use [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/) as a proposed target. Check keyboard access,
+Use [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/) as the target. Check keyboard access,
 reflow, visible and unobscured focus, alternatives to dragging, control
 sizes and status announcements. Use native controls where possible.
 The [ARIA tree view pattern](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/) describes hierarchical widgets.
