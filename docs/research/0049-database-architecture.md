@@ -1,6 +1,6 @@
 # Keep family evidence portable across D1, SQLite and PostgreSQL
 
-- Status: [Drizzle release selected](../adrs/0035-drizzle.md). The 15 architecture principles remain open.
+- Status: [15 principles accepted](../adrs/0036-database-architecture.md) with the [Drizzle release](../adrs/0035-drizzle.md).
 - Follow-up: [Six database trials and performance findings](0050-database-trials.md)
 - Reviewed: 2026-12-18
 - Related: [Identity](../adrs/0003-reversible-identity.md), [preservation](../adrs/0010-portability-and-preservation.md), [jobs](../adrs/0013-durable-execution.md), [Better Auth](../adrs/0033-better-auth.md) and [account access](../adrs/0034-account-access.md)
@@ -19,7 +19,7 @@ Do not introduce dual writes or live replication between engines.
 | Node or Docker and native SQLite | Small operational footprint, local file and similar schema to D1 | [SQLite WAL](https://www.sqlite.org/wal.html) permits one writer at a time and requires the same host. Use a local persistent disk for the active file. Put verified backups on the NAS. Measure contention during concurrent imports and edits. |
 | PostgreSQL | Candidate for multiple application instances, concurrent writers and larger datasets | Additional service, backup and migration responsibilities. Account for [whole-transaction retries](https://www.postgresql.org/docs/18/mvcc-serialization-failure-handling.html) on serialization failures. Validate against an actual server before support claims. |
 
-## Fifteen proposed principles
+## Fifteen principles
 
 1. **One authority.** Allocate one transactional database per installation initially. Scope tree data explicitly. Shared collections need explicit grants. Use composite keys or equivalent constraints to prevent references crossing trees accidentally.
 2. **Stable identifiers.** Generate opaque application IDs suitable for offline creation. Store external identifiers with their origin and visibility. Keep account IDs, research subjects and source mentions separate.

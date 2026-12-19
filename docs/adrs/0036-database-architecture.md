@@ -1,0 +1,39 @@
+# Preserve evidence and access across database changes
+
+- Status: Accepted
+- Date: 2026-12-18
+- Related: [Drizzle](0035-drizzle.md), [account access](0034-account-access.md) and [family media](0024-family-media.md)
+
+## Context
+
+A family may start on Cloudflare, move to a private host or restore an
+older backup. The same claims, access boundaries and pending work must
+survive each transition. A successful migration and valid foreign keys
+alone cannot establish that evidence survived.
+
+## Decision
+
+Adopt all 36 requirements in the following sections.
+
+| Scope | Requirements | Application |
+| --- | ---: | --- |
+| [Architecture](../research/0049-database-architecture.md#fifteen-principles) | 15 | One authoritative database per installation, tree-scoped evidence, conditional writes, atomic pending work and portable recovery. |
+| [Database trials](../research/0050-database-trials.md#eight-refinements) | 8 | Enforce scope in relationships, separate operation and attempt IDs, coordinate upgrades and measure whole workflows. |
+| [Performance and privacy](../research/0051-database-performance-and-privacy.md#apply-the-vendor-guidance-selectively) | 10 | Minimize reads and diagnostic data, keep access checks current and commit critical effects before acknowledging success. |
+| [Acceptance checks](../research/0051-database-performance-and-privacy.md#acceptance-checks) | 3 | Check evidence preservation, isolation on reused connections and privacy after restore. |
+
+Start with D1 on Workers and native SQLite on a single host. Maintain a
+separate PostgreSQL dialect with the same behavioral requirements. Move
+between engines by verified transfer. Run reviewed migrations at D1
+deployment or coordinated self-hosted startup.
+
+## Consequences
+
+A restored installation must reconcile deletions and revoked access
+before resuming sharing or queued delivery. An upgrade must account for
+changed evidence links. A retried edit must preserve its original identity
+without repeating notifications or other effects.
+
+Acceptance sets the requirements. Backend parity, hosted D1 behavior and
+production pooling still need validation. First-request D1 migrations
+remain experimental under GEN-4.

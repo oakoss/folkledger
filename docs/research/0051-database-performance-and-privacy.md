@@ -1,6 +1,6 @@
 # Reduce database work without weakening access checks
 
-- Status: Research recommendation
+- Status: [Ten refinements and three acceptance checks accepted](../adrs/0036-database-architecture.md)
 - Reviewed: 2026-12-18
 - Related: [Account access](../adrs/0034-account-access.md), [Drizzle release](../adrs/0035-drizzle.md), [database trials](0050-database-trials.md) and [diagnostics](../adrs/0012-operational-diagnostics.md)
 
@@ -30,14 +30,12 @@ ran against a deployed Worker or real family data.
 9. **Keep request protections intact.** Preserve origin and CSRF checks, narrow proxy trust and [secure cookies](https://better-auth.com/docs/concepts/cookies). Better Auth's [disableIpTracking option](https://better-auth.com/docs/reference/options) also disables its HTTP rate limiter. Verify replacement controls before using it. Minimize retained IP and user-agent information and never trust arbitrary forwarded headers.
 10. **Keep critical effects synchronous.** Defer only work safe to lose or already durably queued. Commit revocation, attempt limits, one-time challenge consumption and pending account mail before acknowledging success. Test a worker stopping immediately after the response.
 
-These refinements remain open. Verify version-specific options with the
+Verify version-specific options with the
 selected plugins. The local checks covered the three rows above. They
 did not evaluate cache expiry, key rotation, provider tokens, reverse
 proxies or complete invitation and recovery flows.
 
-## Proposed acceptance checks
-
-These checks remain open alongside the database proposals.
+## Acceptance checks
 
 1. **Verify evidence survives upgrades.** Compare stable IDs, tree membership, claim contents and citation links against expected changes. Rehearse upgrades on populated copies. Require explicit review of cascading deletes on durable evidence and stop rollout on unexplained differences.
 2. **Test reuse across trees.** Start with a clean connection. Where PostgreSQL policies use request context, verify membership independently and set context locally inside the same transaction as the protected queries. Test alternating trees, missing context, commit, rollback and cancellation through the deployed pool. Discard connections with uncertain state.

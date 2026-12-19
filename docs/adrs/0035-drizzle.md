@@ -20,6 +20,6 @@ and runtime on the same relations API.
 ## Consequences
 
 Review subsequent upgrades together and rerun generation, value decoding,
-account and migration checks. The release choice leaves backend support,
-migration timing and the remaining database architecture proposals open.
+account and migration checks. [Database architecture](0036-database-architecture.md)
+defines backend support, migration timing and recovery requirements.
 The repository remains in the research phase.

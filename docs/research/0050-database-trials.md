@@ -1,9 +1,9 @@
 # Test database changes against family research workflows
 
-- Status: Research recommendation
+- Status: [Eight refinements accepted](../adrs/0036-database-architecture.md)
 - Follow-up: [Vendor performance guidance and privacy checks](0051-database-performance-and-privacy.md)
 - Reviewed: 2026-12-18
-- Related: [Drizzle release](../adrs/0035-drizzle.md), [15 database principles](0049-database-architecture.md#fifteen-proposed-principles), [identity](../adrs/0003-reversible-identity.md), [jobs](../adrs/0013-durable-execution.md) and [access](../adrs/0034-account-access.md)
+- Related: [Drizzle release](../adrs/0035-drizzle.md), [15 database principles](0049-database-architecture.md#fifteen-principles), [identity](../adrs/0003-reversible-identity.md), [jobs](../adrs/0013-durable-execution.md) and [access](../adrs/0034-account-access.md)
 
 ## 1. Drizzle RC.6 relations and values
 
@@ -151,7 +151,7 @@ work per family task. No exact cloud cost follows from these trials.
 - Replay an import alongside a family edit and background search. Vary batch size and checkpoint interval. Measure write waits, p50 and p95 latency, rows and bytes per operation, and time to resume.
 - Compare query plans after bulk changes. Use [PostgreSQL EXPLAIN](https://www.postgresql.org/docs/current/sql-explain.html) with buffers on synthetic fixtures. Check SQLite WAL growth, checkpoint latency, backup duration and temporary space needed by table rebuilds.
 
-## Eight proposed refinements
+## Eight refinements
 
 1. Include tree scope in relationships, constraints, query filters and indexes.
 2. Give each dialect one complete migration schema and a shared value contract.
