@@ -19,6 +19,33 @@ If reviewed wording is unavailable, identify the fallback language and
 require an understood, reviewed version before execution. A complete
 catalog can still say the wrong thing.
 
+## Required capabilities
+
+The project requires RTL support, type safety and integration with formatting
+libraries for time, numbers and other conversions. Evaluate the complete
+interface against these requirements. The library choice remains open.
+
+1. **RTL and mixed scripts.** Set lang and dir during server rendering and keep them consistent through hydration, locale changes and offline use. Follow [W3C direction guidance](https://www.w3.org/International/questions/qa-html-dir). Use logical CSS properties, isolate embedded names and identifiers with bdi and allow independent source direction. Review dialogs, keyboard navigation, tree connections and printed reports with Arabic and Hebrew examples. Preserve map orientation and the meaning of chronological axes.
+2. **Type safety.** Require compile-time failures for unknown message IDs, missing arguments and invalid value types. Use typed application functions for counts, instants, historical dates and measurements where generated types are too broad. Validate untrusted input at runtime. Include negative type tests that fail if an invalid call becomes legal.
+3. **Formatting and conversion.** Share explicit locale, time zone and formatting options across TimeDetails, forms, messages and reports. Use Intl for dates, relative time, numbers, percentages, currency, units and lists. Keep numeric inputs available for plural selection. Convert quantities separately before [formatting units](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat). Preserve original values, units and precision. Never turn an approximate birth year into an instant or assume a historical measure has a unique modern equivalent.
+
+### Follow-up observations
+
+In the same Node environment, calling Paraglide getTextDirection from
+node --input-type=module returned ltr for en and rtl for ar. Formatting
+1.609344 kilometers with Intl produced “1.609 km” and “1.609 كم”.
+This verifies direction selection and formatting only. Browser layout,
+assistive technology and conversion accuracy require separate checks.
+
+In a separate catalog trial with [Paraglide number and datetime
+declarations](https://paraglidejs.com/en/formatting), both generated value
+types were NonNullable<unknown>. Running tsc --noEmit --strict --module
+nodenext --skipLibCheck formatted.mts exited 0 even with false and “bad”
+passed to each formatter. Generated argument names alone do not satisfy
+the type requirement. [Lingui's core documentation](https://lingui.dev/ref/core)
+also recommends using Intl directly for dates and numbers. Compare typed
+application calls for both candidates before selecting one.
+
 ## Matched trials
 
 Outside the repository, node -v returned v26.15.1. npm ls --depth=0
