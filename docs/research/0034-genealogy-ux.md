@@ -1,6 +1,7 @@
 # Finding family, following evidence and resuming research
 
 - Status: Research recommendation
+- Follow-up: [Six UX comparisons, ten principles and five success criteria](0035-ux-discoverability.md)
 - Related: [Kinship](../adrs/0006-relationships-and-kinship.md), [collaboration](../adrs/0007-family-collaboration.md), [research planning](../adrs/0015-research-planning.md), [mobile work](../adrs/0024-family-media.md), [transparency](../adrs/0025-genetic-genealogy.md) and [citations](../adrs/0026-citations-and-reporting.md)
 
 A relative should be able to share a photograph without understanding
@@ -74,8 +75,8 @@ shared with the application. It grants no access to private provider data.
 
 Use the [fictional directory](0031-citations-and-reporting.md#four-families-worked-report).
 A family reader sees “M. Reed was listed as a clerk. Ownership is unresolved.”
-Opening “Why?” shows the directory image and the index that expands the
-initial. Opening “Compare readings” reveals the page and image numbers,
+“View source” shows the directory image and the index that expands the
+initial. A separate “Compare readings” action reveals page and image numbers,
 transcription, dependency, alternative identities and access history.
 
 | Desktop workspace | Contents |

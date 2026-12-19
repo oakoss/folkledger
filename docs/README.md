@@ -44,6 +44,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0035 · Discoverability and accessibility](research/0035-ux-discoverability.md) | Can relatives find unfamiliar actions and experienced researchers repeat them efficiently? |
 | [0034 · Genealogy UX](research/0034-genealogy-ux.md) | Can relatives explore family and researchers inspect evidence without losing context? |
 | [0033 · Citation template licensing](research/0033-citation-template-licensing.md) | Which forms, styles, translations and rendering tools can we redistribute? |
 | [0032 · Citation tools](research/0032-citation-tools.md) | How do five tools handle templates, shared edits, reports and exchange losses? |
