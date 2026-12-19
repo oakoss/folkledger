@@ -1,6 +1,7 @@
 # Citation reuse, reports and exchange in five tools
 
 - Status: Research recommendation
+- Follow-up: [Citation template licensing](0033-citation-template-licensing.md)
 - Reviewed: 2026-12-18
 - Related: [15 proposed citation and reporting principles](0031-citations-and-reporting.md), [preservation](../adrs/0010-portability-and-preservation.md) and [transparency](../adrs/0025-genetic-genealogy.md)
 

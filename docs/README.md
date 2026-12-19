@@ -43,6 +43,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0033 · Citation template licensing](research/0033-citation-template-licensing.md) | Which forms, styles, translations and rendering tools can we redistribute? |
 | [0032 · Citation tools](research/0032-citation-tools.md) | How do five tools handle templates, shared edits, reports and exchange losses? |
 | [0031 · Citations and reporting](research/0031-citations-and-reporting.md) | Can a reader retrace each claim and resume unfinished research? |
 | [0030 · DNA providers](research/0030-dna-providers.md) | Which DNA services allow investigative matching, and what rights accompany an export? |
