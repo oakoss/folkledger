@@ -138,3 +138,19 @@ Check separately that a revoked selection cannot appear in suggestions,
 an interrupted guide cannot save twice, a shared instruction reveals no
 record, and typing cannot initiate an external call. These are proposed
 trials. No usability or runtime results are claimed.
+
+## Six proposed clarifications
+
+Apply the existing [search](../adrs/0014-search-and-retrieval.md),
+[extension](../adrs/0018-community-extensions.md) and
+[presentation privacy](../adrs/0028-design-system.md) decisions to the
+following situations. Use them as acceptance checks for the palette.
+
+| Situation | Expected behavior |
+| --- | --- |
+| Someone opens the palette while showing family photos | With an empty query, offer safe actions and help. In presentation mode, suppress sensitive recent items, pins and accessible labels. Clear prior results when switching profiles or trees. |
+| A person types a relative’s name into Find an action | Offer “Search this tree” explicitly. Do not widen the search, start an AI conversation or add keystrokes to research history. Record permitted search details only after the user submits a research query. |
+| A delayed result arrives just as someone presses Enter | Keep the selected action and its target stable by ID. If either becomes invalid, ask for a fresh selection. Never activate the row that moved into the same position. |
+| Someone opens help halfway through transcribing a name | On dismissal restore the permitted draft, selection, focus and scroll position. If the original control disappeared, return to a safe location and explain the interruption without disclosing restricted details. |
+| An extension offers an action with the same name as a built-in command | Identify the provider. Keep distinct IDs and prevent replacement of built-in commands or shortcuts. A palette entry grants no agent access. Remove stale entries when the extension is disabled. |
+| A relative follows an instruction written for a different language, device or release | Resolve a stable help topic to the current localized control. When unavailable, offer a readable explanation or route back to Help. Never substitute a different action or execute one from the link. |
