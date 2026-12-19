@@ -140,3 +140,33 @@ Object WebSockets](https://developers.cloudflare.com/durable-objects/best-practi
 with authorized change hints only. Recheck access on pull and catch up
 after missed messages. Keep ordinary HTTP available to every host.
 [Durable Objects have separate request and duration accounting](https://developers.cloudflare.com/durable-objects/platform/pricing/).
+
+## Proposed acceptance checks
+
+### Account switch trial
+
+In the same Chrome fixture, node switch.mjs queued a synthetic draft for
+A offline, closed the tab and initialized the executor as B on the same
+origin. Both used the same collection and mutation names. The handler
+sent the draft ID to the mock endpoint for the active user on reconnect.
+
+| Queue storage | B's offline view | Mock delivery |
+| --- | --- | --- |
+| Default shared store | A's draft appeared | A's draft ID reached B's endpoint |
+| Separate IndexedDB adapter database per user | Empty | No request under B. Reopening A delivered the ID to A's endpoint. |
+
+Reopening as A directly delivered the ID to A in both controls. These
+were simulated accounts without authentication, encryption or a live
+server. Store names prevent accidental mixing in this case. They cannot
+protect data from another script running on the same origin.
+
+### Five checks before enabling offline writes
+
+1. **Unlock before restoration.** Resolve the installation, account, tree and delegation before loading any private view or starting replay. On switch, stop old writers, clear in-memory views and ignore late responses. Repeat the trial with two tabs and a delayed response from A.
+2. **Distinguish restore from reconnect.** Change a host generation marker outside the restored snapshot. When it changes, reconcile pending operations against current receipts and surviving external effects. Verify that restoring a backup predating an already sent invitation cannot send it twice.
+3. **Cancel safely.** Distinguish an unsent draft from a request whose result is unknown. Test undo after a lost acknowledgment. Check the original operation before issuing a compensating revision and preserve independent later edits.
+4. **Recover from interrupted local saves.** Simulate a full device between writing media bytes and recording the reference. Keep the source recoverable, identify incomplete attachments and verify that cleanup cannot erase another draft's file.
+5. **Verify diagnostic silence.** Seed synthetic markers in records, errors and file names. Check requests and host logs through failure, reconnect, account switch and withdrawal. Require no unsolicited analytics traffic and only the reviewed fields in an explicitly shared report.
+
+Only the single-tab handoff between synthetic users has been exercised
+here. These checks remain open alongside the original proposals.
