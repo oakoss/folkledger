@@ -1,6 +1,7 @@
 # Deploy one family installation and recover it on another host
 
 - Status: Open recommendations
+- Follow-up: [Seven provisioning, release and recovery refinements](0064-distribution-and-recovery.md)
 - Reviewed: 2026-12-18
 - Related: [Hosting and media](../adrs/0024-family-media.md), [database](../adrs/0036-database-architecture.md), [testing](../adrs/0040-testing-and-preferences.md), [recovery](../adrs/0009-recovery-and-succession.md) and [jobs](../adrs/0013-durable-execution.md)
 
