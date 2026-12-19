@@ -411,8 +411,8 @@ uses the existing fictional excerpt, including the recorded age of 19.
 The age ranges are derived from birth years. Neither profile is selected.
 The copied tree supplies no original citation. No other workspace changed.
 
-The canvas has 15 tokens, five components and ten design frames. Each
-desktop and phone pair shows one state. Compare the cousins, inspect
+The canvas has 15 tokens, five components and 20 design frames. The first
+five desktop and phone pairs show the research workflow. Compare the cousins, inspect
 the census, preview an address citation, read the transcription without
 the image, or inspect the saved citation and undo option. The working
 name and colors are provisional.
@@ -425,7 +425,7 @@ solid treatments with 44 px minimum heights. OpenQuestion keeps the clock
 and “Identity unresolved” label. These are desk-specific adaptations.
 Refreshing Storybook does not update them automatically.
 
-All ten frames retained their IDs and the same 40 component references.
+The ten research frames retained their IDs and the same 40 component references.
 Doop reported all three families on the comparison frames. No frame in
 this set referenced Google Fonts. The offline prototype below predates
 the hosted typography and component changes.
@@ -454,3 +454,30 @@ and restores focus to the source button when the record closes.
 The offline prototype and its checks are local trial materials outside
 Git. Reloading loses the simulated save. Real persistence, participant
 comprehension, assistive technology and physical devices remain untested.
+
+### Five companion screens
+
+The next two rows on Page 1 pair 1360 px desktop layouts with 390 px
+phone layouts. The [accepted navigation](0076-release-review.md#4-organize-navigation-around-tasks)
+keeps the timeline under Tree and contribution review under Family.
+
+| View | What to check |
+| --- | --- |
+| Home | Resume the disputed address or review Jo’s note. |
+| Family tree | Trace Rose’s two branches and distinguish the cousins by parent and year. |
+| Person timeline | Keep the possible address distinct from Ruth’s son’s birth year. |
+| Sources | Find the original, the crop action, contributor and viewing scope. |
+| Family review | Retain Jo’s wording without linking a person or changing access. |
+
+The storefront is a drawn stand-in for the fictional print. All ten
+frames use the workspace font rules and share the wordmark. The status
+badge, source action and census excerpt appear where relevant. New
+controls use local treatments without publishing a library update.
+
+The first desktop renders inherited the desk grid from a shared component.
+Scoping the layout corrected the compressed columns. The phone timeline
+also needed its census excerpt restored. After resizing the frames to the
+content, Doop’s `inspect_frame` reported zero problems across the ten new
+frames. The local comparison gallery loaded ten renders at both widths.
+The screens are static. Verify navigation, permission enforcement and
+keyboard and touch behavior in a working prototype.
