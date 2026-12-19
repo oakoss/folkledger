@@ -12,6 +12,10 @@ or a source comparison. Change the amount of detail with the task.
 
 ## Evidence from oakoss/ui
 
+The [release audit](../oakoss-ui.md) compares the published v0.10.0
+files with the checkout, maps all 64 UI entries to genealogy tasks
+and records the browser tests. Consumer integration remains open.
+
 Reviewed checkout `ea7e3b50`. The registry lists a Stone family and
 runtime theme selectors in `packages/ui/src/styles/themes.css`. The
 default typography in `packages/tokens/src/typographies/default.ts`

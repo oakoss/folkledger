@@ -173,7 +173,9 @@ as the design reference. Both [six-screen reviews](research/0083-doop-trial.md#s
 informed the [revised prototype](research/0083-doop-trial.md#applying-both-reviews).
 The [first visit session](research/0083-doop-trial.md#first-visit-session-pending)
 is ready for an unfamiliar participant.
-Before choosing a design tool, check the [Bell component workflow](verification.md#design).
+Use the [Oakoss component inventory](oakoss-ui.md#component-inventory)
+to plan the [consumer trial](oakoss-ui.md#8-recommended-order). Before
+choosing a design tool, check the [Bell component workflow](verification.md#design).
 Compare the [first visual studies](research/0083-doop-trial.md#three-visual-identities) with the [nine-name screen and matched comparison](research/0084-name-screen.md#matched-comparison-after-review).
 Review the [Folkledger registry and icon findings](research/0084-name-screen.md#folkledger-follow-up) before choosing a name.
 Before scaffolding, define the [synthetic investigation and build checks](verification.md#scaffold).
