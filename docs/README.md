@@ -4,8 +4,10 @@ This project is in research and architecture. The aim is a free, self-hosted app
 
 The [verification audit](verification.md) distinguishes experiments, documented
 behavior, incomplete checks, failed assumptions and external dependencies
-across all research notes and accepted decisions. No release milestone has
-been demonstrated.
+across all research notes and accepted decisions. See the
+[source and version review](evidence-review.md), [repeatable checks](replays.md)
+and [acceptance tests by requirement](acceptance.md). No release milestone
+has been demonstrated.
 
 ## Product direction
 

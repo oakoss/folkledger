@@ -91,8 +91,8 @@ a new research question. It never starts a broader search automatically.
 | --- | --- | --- |
 | [ChatGPT Projects](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) | Project memory and conversation branches | Explore two identities from a common checkpoint with explicit access on each branch. |
 | [Claude artifacts](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them) | Point to a part, request a change and undo a revision | Rework one report paragraph while preserving the prior wording and citations. |
-| [Codex scheduled tasks](https://developers.openai.com/codex/app/automations) | Runs with findings surface in an inbox | Put noteworthy findings and resumable tasks in Activity. |
-| [Cursor selection workflow](https://cursor.com/docs/inline-edit/overview) | Selected lines appear as a reference in the agent input | Let users see and remove attached source material before asking. |
+| [Codex scheduled tasks](https://learn.chatgpt.com/docs/automations?surface=app) | Runs with findings surface in an inbox | Put noteworthy findings and resumable tasks in Activity. |
+| [Agents Window keyboard shortcuts](https://docs.grok.com/build/agents-window/reference/keyboard-shortcuts) | The editor can add selected code as context | Let users see and remove attached source material before asking. |
 | [Copilot Explain](https://code.visualstudio.com/docs/editing/copilot-smart-actions) and [approvals](https://code.visualstudio.com/docs/agents/run/approvals) | Explain a selection and decide an individual tool invocation separately | Keep interpretation separate from changing a record or extending an assignment. |
 
 ### 2. Communication and interruptions

@@ -10,10 +10,10 @@ subscription continue a private investigation without separate API charges?
 
 ## Documented behavior
 
-OpenAI distinguishes [ChatGPT sign-in from API billing](https://developers.openai.com/codex/auth/).
-The [non-interactive CLI](https://developers.openai.com/codex/noninteractive/)
+OpenAI distinguishes [ChatGPT sign-in from API billing](https://learn.chatgpt.com/docs/auth).
+The [non-interactive CLI](https://learn.chatgpt.com/docs/non-interactive-mode)
 can reuse saved authentication. Codex supports
-[local and remote MCP servers](https://developers.openai.com/codex/mcp/).
+[local and remote MCP servers](https://learn.chatgpt.com/docs/extend/mcp?surface=cli).
 These capabilities make a user-controlled worker worth testing. They do
 not establish that a particular account can run unattended at zero cost.
 

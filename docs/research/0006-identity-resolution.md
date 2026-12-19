@@ -40,7 +40,7 @@ ranking. Keep original spellings alongside searchable forms.
 
 These are alternative retrieval paths, often called blocking. Tighter
 blocks reduce comparisons but can exclude the right person entirely.
-[Probabilistic record linkage](https://pmc.ncbi.nlm.nih.gov/articles/PMC5005943/)
+[Probabilistic record linkage](https://pubmed.ncbi.nlm.nih.gov/26686842/)
 describes Fellegi–Sunter weights based on how common each agreement is
 among matches and nonmatches. Correlated features complicate that model.
 
@@ -48,7 +48,7 @@ Start with explainable comparisons. Evaluate statistical ranking later
 against hand-reviewed examples. [IPUMS MLP](https://usa.ipums.org/usa/mlp/mlp_linking_method.shtml)
 uses household context and compares the best candidate with the runner-up.
 [LIFE-M](https://life-m.org/linking/) describes constructing reviewed
-training pairs. [Bailey and colleagues](https://www.nber.org/system/files/working_papers/w24019/w24019.pdf)
+training pairs. [Bailey and colleagues](https://www.nber.org/papers/w24019)
 found systematic linkage errors in historical US samples. Measure false
 links and missed people separately across names, languages, and periods.
 A ranking can prioritize investigation without deciding genealogical proof.

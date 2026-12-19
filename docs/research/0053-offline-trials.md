@@ -82,7 +82,7 @@ Commit incrementally during capture. Offer a pre-trip check that reopens
 the pack offline, verifies required sources and shows storage headroom.
 Explain that clearing site data can destroy unsubmitted work.
 
-Use [R2 multipart uploads](https://developers.cloudflare.com/r2/objects/multipart-objects/)
+Use [R2 multipart uploads](https://developers.cloudflare.com/r2/objects/upload-objects/)
 for large objects. Record confirmed parts and recheck the remote session
 on return. [R2 defaults to expiring unfinished uploads after seven days](https://developers.cloudflare.com/r2/buckets/object-lifecycles/).
 If expired, verify the source and restart under the same logical media ID.

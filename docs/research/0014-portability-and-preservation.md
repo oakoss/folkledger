@@ -31,7 +31,7 @@ older versions still in use. Treat the following as targets to verify.
 | --- | --- | --- |
 | GEDCOM 7.0 | Preferred exchange in both directions | UTF-8, declared extensions, structured citations, and media references. Preserve unknown meanings. |
 | GEDZIP 7.0 (.gdz) | Preferred exchange with permitted local media | Root gedcom.ged and case-sensitive paths, including alternatives. Archive filenames and sizes can remain visible even with ZIP encryption. |
-| GEDCOM 5.5.1 | Import and compatibility export | Detect declared encodings including ANSEL. Distinguish CONC from CONT. Warn before approximating newer structures. |
+| GEDCOM 5.5.1 | Import in the first release. [Compatibility export requires round trips](0076-release-review.md#3-bound-the-first-release-by-capability). | Detect declared encodings including ANSEL. Distinguish CONC from CONT. Warn before approximating newer structures. |
 | GEDCOM 5.5 and vendor variants | Evaluate import first | Detect deviations, preserve the original where allowed, and preview repairs. Avoid claiming generic coverage. |
 | Gramps XML and other native files | Prioritize by migration demand and tested fidelity | Evaluate independently. A GEDCOM conversion can lose application-specific information before our importer sees it. |
 

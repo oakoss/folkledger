@@ -8,7 +8,8 @@
 
 ## Context
 
-The first deployment serves a family by invitation. Future installations
+The first shared deployment serves a family by invitation after the
+[personal alpha checks](0046-first-release.md#three-release-milestones). Future installations
 may accept public registration or publish selected research. The
 [OWASP ASVS guidance](https://github.com/OWASP/ASVS/blob/master/5.0/en/0x03-What-is-the-ASVS.md)
 supports choosing verification levels according to exposure and risk.

@@ -1,0 +1,115 @@
+# Reproducing the research checks
+
+19 December 2026 · [Register](verification.md#verification-register)
+
+The register has 51 findings marked Experiment, Partial or Failed.
+The notes preserve outcomes. The repository contains the wireframe HTML
+but no original trial harnesses under docs. Even a named temporary script
+does not give another researcher its contents, dependencies or input files.
+
+| Notes | What can be repeated from Git | Evidence still needed |
+| --- | --- | --- |
+| R06, R17, R76 | The four reconstructions below use only fictional inputs and in-memory state. | Original JavaScript run, production search, durable edits, permissions and measured usage remain separate questions. |
+| R09–11, R13–16, R18–25 | Rebuild scenarios from the notes. | Retain exact graphs, grants, clocks, import bytes and expected disclosures. Compare before and after a mistaken link, retry or withdrawal. |
+| R38, R43–44, R79 | Open the [wireframes](research/0079-wireframes.html) and repeat the [width check](verification.md#checks-repeated). | Preserve browser automation, locale and zone data, fonts and keyboard or assistive technology observations. The HTML only covers R79. |
+| R49–57, R59, R61–62 | Use the recorded commands and [version inventory](evidence-review.md#dependency-drift) as reconstruction inputs. | Recover or rebuild lockfiles, migrations, schema fixtures, multi-package imports and failing builds. Keep local simulation separate from deployed results. |
+| R05, R63–65, R68 | Review the recorded environment and permissions. | Rerun with disposable resources and explicit authorization where required. Record tool identity, account class, redacted outputs and cleanup. A login cannot prove execution rights. |
+| R67, R69–75 | Recreate comparisons from their described conditions. | Preserve seeded payloads, compiler settings, client bundles, SSR responses, transaction failures and benchmark repetitions before relying on timings or compatibility. |
+| R80–83 | Follow the same Bell tasks in a fresh document. | Retain editable exports, token definitions, version and role, then reopen independently and compare overrides. Existing local editor state is insufficient. |
+
+For each repeat, record the [case ID](acceptance.md), source revision,
+runtime and locked dependencies, command, synthetic inputs, expected result,
+actual output and a deliberately broken control. Keep only sanitized material.
+A reconstruction earns its own result. It cannot replace a historical failure.
+
+## Four runnable checks
+
+Run the whole block as Python 3 with SQLite FTS5, without network access.
+The reference run used Python 3.15.3 and SQLite 3.55.0. A missing FTS5
+module blocks the ranking check. A changed ranking deserves investigation.
+
+- [R06](research/0006-identity-resolution.md) compares every candidate set
+  in record order. A missing mother withholds contextual suggestions.
+- [R17](research/0017-search-and-retrieval.md) detects a privacy failure.
+  A filtered index changes visible order after hidden inserts. The permitted
+  corpus remains stable.
+- [R76](research/0076-release-review.md) computes affected identifiers,
+  including the starting item. Review is different from deleting descendants.
+  This checks reachability only. It does not exercise independent source
+  counting, actual revocation or offline clients.
+- R76 also calculates incremental dollars on the existing paid plan using
+  millions of CPU milliseconds, D1 GB and R2 GB-month. Other modeled usage
+  stays within allowances. Both rate scenarios exclude the base fee.
+
+```python
+import sqlite3
+from decimal import Decimal as D, ROUND_HALF_UP
+
+def check(actual, expected):
+    if actual != expected:
+        raise AssertionError((actual, expected))
+
+profiles = [("A", "Marie Landry", 1868, "Richard"),
+            ("B", "Marie Landry", 1869, "Bernard"),
+            ("C", "Jean Roy", 1871, "Martin")]
+rows = [("Marie Landry", 1868, "Richard"), ("Marie Landry", 1868, "Bernard"),
+        ("Mary Landry", 1869, "Richard"), ("Marie Landry", 1869, None),
+        ("Jean Roy", 1871, None), ("Marie Richard", 1868, "Richard"),
+        ("Marie Landry", 1868, None)]
+def match(name, year, mother, mode):
+    key = name.replace("Mary ", "Marie ") if mode else name
+    return "".join(i for i, n, y, m in profiles
+                   if n == key and abs(year-y) <= min(mode, 1)
+                   and (mode != 2 or mother == m)) or "-"
+
+results = [" ".join(match(*row, mode) for row in rows) for mode in range(3)]
+check(results, ["A A - B C - A", "AB AB AB AB C - AB", "A B A - - - -"])
+print("R06", results)
+
+db = sqlite3.connect(":memory:")
+def first(table):
+    return db.execute(f"""SELECT words FROM {table}
+        WHERE {table} MATCH 'Veldin OR Landry' AND allowed=1
+        ORDER BY bm25({table}), rowid LIMIT 1""").fetchone()[0]
+for table in ("shared", "permitted"):
+    db.execute(f"CREATE VIRTUAL TABLE {table} USING fts5(words, allowed UNINDEXED)")
+    db.executemany(f"INSERT INTO {table} VALUES (?,1)",
+                   [(w,) for w in ["Veldin Veldin", "Landry"] + ["Other"]*10])
+    check(first(table), "Veldin Veldin")
+db.executemany("INSERT INTO shared VALUES (?,0)", [("Veldin",)]*10)
+check((first("shared"), first("permitted")), ("Landry", "Veldin Veldin"))
+db.execute("DELETE FROM shared WHERE allowed=0")
+check(first("shared"), first("permitted"))
+print("R17", sqlite3.sqlite_version, "shared ranking changed and recovered")
+
+inputs = dict(D="", I="D", O="D", H="", L="IH", J="OL", K="LH", S="J",
+              P="", U="P", T="JU", X="L", Y="", G="", V="G", C="",
+              F="", N="F", A="N", W="A", Q="")
+def affected(start):
+    seen = {start}
+    while True:
+        more = {k for k, v in inputs.items() if seen.intersection(v)} - seen
+        if not more:
+            return "".join(sorted(seen))
+        seen.update(more)
+check(affected("L"), "JKLSTX")
+check(affected("F"), "AFNW")
+print("R76", affected("L"), affected("F"))
+
+def extra(rate, cpu, storage, objects):
+    total = (max(cpu-30, 0)*D(".02") + max(storage-5, 0)*D(".75")
+             + max(objects-10, 0)*D(rate))
+    return str(total.quantize(D(".01"), rounding=ROUND_HALF_UP))
+sizes = [(D(".48"), D(".25"), 8), (6, 1, 100), (72, 6, 1000)]
+for rate, expected in [(".015", ["0.00", "1.35", "16.44"]),
+                       (".0185", ["0.00", "1.67", "19.91"])]:
+    totals = [extra(rate, *size) for size in sizes]
+    check(totals, expected)
+    print("R76", rate, totals)
+```
+
+The run returned all three expected candidate lists, the ranking reversal
+and recovery, `JKLSTX`, `AFNW` and both cost rows. Four independent changes
+each produced an assertion failure. Allow every mother, omit the hidden
+inserts, stop after one hop or remove the ten GB-month allowance. Apply
+only one change per run and restore the reference block between runs.

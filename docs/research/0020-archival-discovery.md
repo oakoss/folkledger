@@ -150,7 +150,7 @@ operation with bounded filters. Never hand an agent a provider credential.
 
 For example, [Louisiana State Archives](https://www.sos.la.gov/archives/vital-records-index)
 offers historical index searches and separate copy orders. The
-[Louisiana Department of Health](https://ldh.la.gov/page/649) describes
+[Louisiana Department of Health](https://ldh.la.gov/page/request-a-birth-or-death-certificate) describes
 confidentiality periods for birth and death records. Recheck the applicable
 route and eligibility at request time. Leave proof of identity and payment
 with the issuing institution. Public access alone does not settle reuse.

@@ -1,6 +1,7 @@
 # Penpot and OpenPencil for the Bell family study
 
-**Recommendation for review.** Start with OpenPencil locally for editable
+**Initial comparison.** See the [later three-editor trial](0083-doop-trial.md)
+for the current proposal. The initial recommendation was to start with OpenPencil locally for editable
 layouts and keep the [interactive study](0079-wireframes.html) for
 behavior. Use Penpot instead if shared design reviews, centrally managed
 libraries and linked flows outweigh local file automation. Avoid maintaining

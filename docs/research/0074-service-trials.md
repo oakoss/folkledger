@@ -21,7 +21,7 @@ transaction after partial writes unless the transaction is rolled back.
 | --- | --- |
 | Plain TypeScript | Default for outcomes with distinct payloads such as a receipt, permitted comparison or safe field errors |
 | [neverthrow](https://github.com/supermacro/neverthrow) | Revisit for repeated chains of fallible transformations if manual propagation dominates |
-| [Effect](https://effect.website/docs/getting-started/the-effect-type/) | Revisit if a subsystem needs coordinated resource lifetimes, cancellation and typed dependencies. Evaluate its runtime separately from durable jobs |
+| [Effect v3](https://effect.website/docs/v3/getting-started/the-effect-type) | Revisit if a subsystem needs coordinated resource lifetimes, cancellation and typed dependencies. Evaluate its runtime separately from durable jobs |
 
 `node result.mts` printed “7 7 7”, “stale stale stale” and “denied denied
 denied” with native types, neverthrow 8.2.0 and Effect 3.22.6. Strict
@@ -69,7 +69,7 @@ gate did not exercise real sessions, quotas or request body parsing.
 Use scoped Drizzle queries directly for simple reads. For multi-table
 writes define an operation-specific contract like commitProposal with
 the expected revision, authority conditions, receipt, revision, audit
-and pending work. Keep SQL details in each adapter. [Drizzle batching](https://orm.drizzle.team/docs/batch-api)
+and pending work. Keep SQL details in each adapter. [Drizzle batching](https://orm.drizzle.team/docs/batch)
 and [D1 batch semantics](https://developers.cloudflare.com/d1/worker-api/d1-database/#batch)
 support a preplanned D1 operation. A zero-row change needs explicit guards.
 

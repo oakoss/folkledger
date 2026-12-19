@@ -30,5 +30,6 @@ failure behavior before changing session storage or introducing a cache.
 
 Test concurrent enrollment and recovery, shared devices, last-owner
 access, restoration and outages across supported hosts. Verify adapter
-behavior and operational limits before release. Database engines,
-optional providers and exact session lifetimes remain open.
+behavior and operational limits before release. [ADR 0036](0036-database-architecture.md)
+selects D1 and native SQLite for the initial hosts. Optional providers and
+exact session lifetimes remain open.

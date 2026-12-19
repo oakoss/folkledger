@@ -142,7 +142,8 @@ and [TimeDetails](0043-multilingual-access.md#time-details).
 
 1. Start with English messages and multilingual evidence support from the outset.
 2. Use native Intl for locale-sensitive formatting.
-3. Evaluate Paraglide JS first against Lingui before choosing a message library.
+3. Compare Paraglide JS and Lingui. The [matched trials](0061-message-libraries.md#matched-trials)
+   informed the [choice of typed Paraglide](../adrs/0040-testing-and-preferences.md).
 4. Use UTC instants and server authority for system events.
 5. Separate user time zone, language and regional preferences.
 6. Define daylight saving and recurrence policy per schedule.

@@ -35,13 +35,13 @@ most relevant to the next decision. A failed alternative does not invalidate
 the accepted mitigation. The two external dependencies do not prevent
 manual research or independent installations.
 
-This is an audit of recorded evidence. Prior experiments are attributed to
-their linked notes. Only the [checks below](#checks-repeated) were repeated
-for this audit. Many earlier scripts and visual assets were disposable or
-kept outside Git. No fresh review of every external link, commercial term,
-license, provider policy, release version or account was performed. Recheck
-time-sensitive claims against primary sources and the actual account before
-relying on them.
+The baseline repeated the [checks below](#checks-repeated). The follow-up
+[documentation review](evidence-review.md) checks external references,
+dependency drift and conflicting guidance. [Replay instructions](replays.md)
+preserve four reconstructions and identify missing trial material. The
+[acceptance map](acceptance.md) assigns planned tests to requirements.
+These checks leave the original evidence classifications intact. Recheck
+time-sensitive terms and actual account permissions before relying on them.
 
 ## Priority and release boundaries
 
