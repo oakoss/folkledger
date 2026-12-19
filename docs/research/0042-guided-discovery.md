@@ -1,8 +1,8 @@
 # Find an action, learn it and repeat it independently
 
-- Status: Research recommendation
+- Outcome: [Refinements and clarifications accepted](../adrs/0030-onboarding.md)
 - Reviewed: 2026-12-18
-- Related: [15 onboarding proposals](0041-onboarding.md#fifteen-proposed-principles), [commands and shortcuts](0035-ux-discoverability.md#4-commands-and-efficient-repeat-work), [AI assistance](../adrs/0029-ai-interaction.md)
+- Related: [15 onboarding principles](0041-onboarding.md#fifteen-accepted-principles), [commands and shortcuts](0035-ux-discoverability.md#4-commands-and-efficient-repeat-work), [AI assistance](../adrs/0029-ai-interaction.md)
 
 ## 1. Walkthroughs and libraries
 
@@ -113,7 +113,7 @@ repeatable examples and no timed dismissal. Allow a family helper to
 point someone to an instruction without gaining record access. A link to
 help should contain no family details or authority to perform an action.
 
-## Eight proposed refinements
+## Eight accepted refinements
 
 1. Include a visible, keyboard-accessible command palette with touch support and ordinary menu equivalents.
 2. Match everyday phrases locally. Show alternatives, the normal menu path and the current shortcut.
@@ -139,7 +139,7 @@ an interrupted guide cannot save twice, a shared instruction reveals no
 record, and typing cannot initiate an external call. These are proposed
 trials. No usability or runtime results are claimed.
 
-## Six proposed clarifications
+## Six accepted clarifications
 
 Apply the existing [search](../adrs/0014-search-and-retrieval.md),
 [extension](../adrs/0018-community-extensions.md) and

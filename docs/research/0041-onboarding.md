@@ -1,7 +1,7 @@
 # Help people learn while doing family history
 
-- Status: Research recommendation
-- Follow-up: [Command palette, guidance and eight proposed refinements](0042-guided-discovery.md)
+- Outcome: [Principles accepted](../adrs/0030-onboarding.md)
+- Follow-up: [Command palette, guidance and eight accepted refinements](0042-guided-discovery.md)
 - Reviewed: 2026-12-18
 - Related: [UX and discovery](0035-ux-discoverability.md#5-onboarding-empty-states-and-recovery), [design](../adrs/0028-design-system.md) and [AI assistance](../adrs/0029-ai-interaction.md)
 
@@ -35,10 +35,10 @@ An expired invitation must not expose the person's name or the item title.
 | [Microsoft Tell Me](https://support.microsoft.com/en-us/office/do-things-quickly-with-tell-me) | Match a description of a task to a command. Show where it lives so the next use is easier. |
 | [VS Code settings](https://code.visualstudio.com/docs/configure/settings) | Distinguish personal preferences from choices that apply only within a workspace. Keep family members' layouts independent. |
 
-These patterns inform the proposals. Their effectiveness for genealogy
+These patterns inform the decision. Their effectiveness for genealogy
 requires trials with people of different experience levels.
 
-## Fifteen proposed principles
+## Fifteen accepted principles
 
 ### Onboarding
 
