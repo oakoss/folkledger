@@ -64,6 +64,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0078 · Genealogy workflow comparison](research/0078-genealogy-workflows.md) | How do features, community requests, mobile workflows and AI affect the eight open proposals? |
 | [0077 · Genealogy product comparison](research/0077-genealogy-comparison.md) | What do 35 genealogy products offer, where do researchers struggle and which family workflows should we test? |
 | [0076 · Private release review](research/0076-release-review.md) | Which records survive corrections, which features ship, what might hosting cost and how will each decision be checked? |
 | [0075 · First release](research/0075-first-release.md) | Can a family investigate a disputed claim, correct an identity and hand off the evidence without exposing private work? |
