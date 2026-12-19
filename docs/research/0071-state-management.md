@@ -125,3 +125,59 @@ Repeat with real Start navigation, overlapping requests, revoked access,
 durable drafts, two devices and interrupted server acknowledgments.
 The small render count is not a throughput benchmark. No live family
 data, deployed Worker or Docker instance was involved.
+
+## XState Store extensions
+
+Four proposed refinements to the fifteen recommendations. Keep the
+extensions specific to each store. Avoid applying all four by default.
+
+1. [Undo and redo](https://stately.ai/docs/xstate-store/undo-redo).
+   Use bounded in-memory snapshots for a small comparison draft. Commit
+   one transition per meaningful action, such as moving a citation.
+   Keep intermediate drag positions outside the history. A history limit
+   can split grouped events. Keep submitted changes out of this history.
+2. [Persist](https://stately.ai/docs/xstate-store/persist).
+   Consider a separate store for low-risk preferences such as panel
+   width. Allowlist writes with `pick`, version the format and validate
+   the permitted subset again on read, including after migration.
+   Restore after hydration only if the scope and edit revision still
+   match. Keep private drafts in the existing offline recovery path.
+3. [Reset](https://stately.ai/docs/xstate-store/reset).
+   Offer full or partial resets for view controls. Distinguish resetting
+   a view from discarding a draft. On an account or tree switch, retire
+   the old store, history, pending work and listeners. Create a new
+   scoped instance. Apply storage retention and revocation separately.
+4. [Validate schemas](https://stately.ai/docs/xstate-store/validate-schemas).
+   Use ArkType for small structured events and state transitions where
+   invalid combinations matter. Check restored preferences against a
+   narrower schema than the full context. Keep server authorization and
+   validation independent. Map errors to approved codes before logging.
+
+### Extension trials
+
+Disposable Node fixtures used XState Store 4.3.0, ArkType 3.0.11 and
+synthetic in-memory storage. `node ext.mjs` exercised eight extension
+orders. The results describe these fixtures, not every adapter or version.
+
+| Check | Observed result |
+| --- | --- |
+| Invalid edit event | All eight orders threw `StoreValidationError` for a string in a numeric field. |
+| Reset and clear | With validation, undo, reset and persistence applied in that order, reset returned an empty note and clearing removed the stored value. Undo then restored the synthetic private note from memory. Only size was written back. |
+| Grouped snapshots | Four edits in two groups with a three-snapshot limit undid to 2 then 1. A limit of four undid to 2 then 0. |
+| Restored fields | Writing only size with `pick` still allowed a manually added note on read. Validation before persistence also let an invalid size through on restore. Reversing the order rejected the bad size but allowed a valid string note. |
+| Strict merge | Checking only the allowed preference shape with ArkType and rejecting extra keys restored a valid size and kept defaults for both invalid cases. |
+| Delayed read | An async restore replaced a newer 9 with an older 4. A merge checking for intervening edits kept 9. |
+| Delayed write | Clearing canceled a throttled write. In a separate test clearing waited for a pending asynchronous write and left storage empty. |
+
+Strict TypeScript 7.1.2 checking with library declarations enabled
+reported TS2307 for `xstate` in `fromStore.d.ts`. Adding XState 5.33.5 as
+a development dependency in the disposable pnpm workspace resolved it.
+`pnpm exec tsc --strict --module nodenext --target es2023 --noEmit good.mts`
+then passed with all four extensions. Changing the numeric edit payload
+to a string produced TS2322. An esbuild browser bundle reported zero
+full XState runtime inputs. Recheck in the final workspace before adding
+the development dependency. No state machine runtime was required by
+these trials.
+
+Before adoption, test browser storage failures, migrations, overlapping
+tabs, access changes during restoration and real editor undo boundaries.

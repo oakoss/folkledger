@@ -146,6 +146,8 @@ Proposed order. [AI execution](adrs/0042-ai-execution.md) and
 accepted with deployment verification outstanding.
 The [15 state management recommendations](research/0071-state-management.md#fifteen-recommendations)
 remain open. Test tree switching and draft recovery in the first investigation.
+Review the [four XState Store extensions](research/0071-state-management.md#xstate-store-extensions)
+against draft recovery and account switching.
 
 1. **Define the first investigation.** Use synthetic namesakes, conflicting
    dates, a restricted source and two relatives. Compare manual review,
