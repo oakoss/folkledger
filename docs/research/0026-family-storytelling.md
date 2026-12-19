@@ -1,6 +1,6 @@
 # Historical context, social history and evidence-backed family stories
 
-- Status: Research recommendation
+- Outcome: [Accepted with ten safeguards](../adrs/0023-family-storytelling.md)
 - Related: [Research and review](../adrs/0001-research-and-review.md), [verification](../adrs/0016-agent-verification.md), [oral history](../adrs/0021-family-oral-history.md) and [historical geography](../adrs/0022-historical-geography.md)
 
 What changed in an ancestor's world? What evidence connects that change
@@ -60,7 +60,7 @@ presentation, including nearby photographs, captions and map sequences.
 - The [Oral History Association](https://oralhistory.org/best-practices/) emphasizes narrator participation and contextual research. Keep permission to quote distinct from permission to retain an interview.
 - [Chronicling America](https://guides.loc.gov/chronicling-america/about-the-collection) contains selected newspaper pages. Check which communities, languages, titles and dates are represented before interpreting silence. Inspect the page around a search hit.
 
-## Proposed principles
+## Accepted principles
 
 1. Model a historical event or longer social change independently of any family. Cite its descriptions, time ranges, geographic reach, affected groups and competing interpretations. Support local events and gradual changes alongside major milestones.
 2. Give each proposed connection to a person, household or community its own evidence and review. Distinguish relevance, presence, participation, impact and causation. One does not automatically establish the next.
