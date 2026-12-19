@@ -1,0 +1,100 @@
+# Local Penpot and OpenPencil comparison
+
+**Open recommendation, 19 December 2026.** Prefer Penpot for the shared
+design file. The strongest evidence is a cross-file component update that
+preserved an override and reliable selection of distant relatives through MCP.
+Choose OpenPencil if solo file editing, fast commands and visual diffs matter
+more than shared review. Maintain one editable master. Keep the
+[interactive journeys](0079-wireframes.html) for behavior and Storybook
+for implemented components. Adoption remains open.
+
+## Twelve trial findings
+
+The [OpenPencil 0.18.0 trial](0081-openpencil-trial.md) supplies the baseline.
+Both trials used synthetic Bell family data. The local comparison bundle
+contains an offline gallery and two native Penpot exports.
+
+1. **Installation.** Ran the [Penpot 2.20.0 stack](https://github.com/penpot/penpot/blob/2.20.0/docker/images/docker-compose.yaml)
+   with Docker on OrbStack. `docker compose ps` showed eight services up.
+   Only the editor and test mailbox published host ports, both on loopback
+   (9001 and 8025). Telemetry was configured off. A Docker stats sample
+   during testing totaled about 4.5 GiB. Measure idle usage separately.
+   OpenPencil's desktop workflow avoids running this stack.
+2. **Live MCP.** `codex mcp get penpot` reported an enabled stdio entry.
+   An independent MCP client used the same mcp-remote 0.19.0 bridge and
+   local HTTP endpoint to create, change and inspect shapes. The bearer
+   credential stays outside the repository. Reopen Codex to load the new
+   entry and use [MCP Connect](https://help.penpot.app/mcp/) in the target
+   editor file. A fresh Codex session remains untested.
+3. **Design fidelity.** Rebuilt the three higher-fidelity scenes from
+   OpenPencil layer geometry, text and colors as editable Penpot boards.
+   Nine fixed layouts at 1260, 820 and 390 px plus dark, high-contrast
+   and Arabic examples yielded twelve pairs. The gallery loaded all 24
+   images. Penpot file validation returned zero errors. These are samples
+   of the journeys, not twelve distinct workflows.
+4. **Shared components.** Accepted a library update in a second Penpot
+   file. After reload both buttons changed radius from 9 to 17 and fill
+   from #116859 to #15594A. “Compare cousins” became “Compare relatives”
+   while the local “Review pair” override survived. OpenPencil passed the
+   SDK update check. Its desktop review flow remains unverified.
+5. **Tokens.** Mapped twelve OpenPencil DTCG colors in each of three modes
+   into Penpot sets and themes. After editing the light accent, the bound
+   fill remained stale until the binding was toggled off and on. Repacked
+   the native token JSON by mode for OpenPencil's import_design_tokens.
+   The DTCG re-export matched all 36 current hex values. Review imports
+   and rendered results. Automatic sync, aliases and typography are unproven.
+6. **Responsive layout.** Resized two Penpot containers from 820 to 390 px.
+   With 12 px padding and a 16 px gap, flex wrapped two 390 px cards into
+   stacked 366 px cards at a 285 px minimum. Grid kept two 175 px columns.
+   Specify when to collapse the grid. OpenPencil's fixed boards did not
+   exercise equivalent resizing.
+7. **Accessibility and RTL.** Penpot used Inter and Source Serif 4 in
+   place of the original font mix. Missing Arabic glyphs and clipping in
+   the first export prompted a switch to Amiri and frame adjustments.
+   The corrected export was readable. OpenPencil's Linux restore needed
+   DejaVu Sans. Check fonts on the export host. Theme previews cannot
+   establish contrast compliance, keyboard access or screen reader behavior.
+8. **Large trees.** Penpot confirmed every requested selection in the
+   table below. OpenPencil responded faster but failed selection readback.
+   Verify the target ID before edits in either tool.
+9. **Git and regression review.** Git merge-file reported binary conflicts
+   for both formats. Expanded Penpot JSON permits object-level inspection.
+   OpenPencil has the advantage of tested structural and pixel diffs.
+   The gallery supports human review only.
+10. **Portability.** Exported the first Penpot revision, imported a new
+    copy on the same server and exported again. Of 789 page-object JSON
+    paths, only one object changed. Its componentFile pointed to the new
+    file ID. All 36 colors survived. OpenPencil has stronger offline
+    evidence from the Linux restore. A separate Penpot host restore with
+    linked libraries and a full [Docker backup](https://help.penpot.app/technical-guide/getting-started/docker/)
+    recovery remain untested.
+11. **Collaboration and history.** Two Penpot browser sessions saw each
+    other's edits to the family and census board names. On the imported
+    copy, a temporary rename persisted through reload. Restoring a snapshot
+    brought back “01 Family” after another reload. Both sessions used the
+    same account. Separate roles, conflicting changes and equivalent live
+    OpenPencil collaboration remain unverified.
+12. **Component handoff.** Opened Button, Badge, Avatar, Card and Table
+    stories in the local oakoss/ui Storybook and verified rendered content.
+    Map designs to these stories by hand and test interactions in code.
+    Neither trial established automatic React Aria bindings.
+
+## Tree navigation measurements
+
+The full ten-generation fixture contained 1,023 people and 5,113 shapes
+including labels and connectors. After two warmups, each run alternated
+between the root and a distant relative, moved at 70%, zoomed to 120% and
+selected a person. Read back the viewport and selection after 60 ms.
+
+| Editor and people | Move median / p95 ms | Zoom median / p95 ms | Select median / p95 ms | Viewport | Selection |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Penpot 100 | 122 / 125 | 119 / 121 | 128 / 132 | 20/20 | 20/20 |
+| Penpot 500 | 128 / 132 | 123 / 129 | 205 / 217 | 20/20 | 20/20 |
+| Penpot 1,023 | 136 / 142 | 133 / 137 | 245 / 278 | 20/20 | 20/20 |
+| OpenPencil 1,023 | 12.4 / 16.3 | 14.3 / 17.0 | 18.8 / 28.9 | 20/20 | 0/20 |
+
+Times measure command acknowledgments and include transport. Penpot ran
+through a local HTTP bridge and headless browser with other checks active.
+OpenPencil used desktop stdio. Only the full tree had comparable structure.
+These measurements do not predict interactive frame rates or application
+performance. OpenPencil's manual selection control succeeded.
