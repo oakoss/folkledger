@@ -1,12 +1,12 @@
 # Sign in to an installation and recover access without changing family identity
 
-- Status: Research recommendation
+- Status: [Better Auth selected](../adrs/0033-better-auth.md). The 15 principles remain open.
 - Reviewed: 2026-12-18
 - Related: [Authorization](../adrs/0008-authorization-and-privacy.md), [recovery](../adrs/0009-recovery-and-succession.md), [phased security](../adrs/0011-phased-security.md), [communication](../adrs/0032-family-communications.md) and [account mail](0046-communication-delivery.md#separate-delivery-from-authority)
 
-## Recommendation
+## Framework decision and proposed scope
 
-Evaluate self-hosted Better Auth first. Its [framework](https://better-auth.com/pricing)
+Use Better Auth for authentication. Its [framework](https://better-auth.com/pricing)
 can run independently of its hosted dashboard. Keep one account per
 human actor per installation. A family tree profile is a research subject.
 Matching an email, a name or an external record never connects those
@@ -83,14 +83,14 @@ independent of the edge. Avoid a new service until measurements justify one.
 14. **Keep recovery boundaries explicit.** Password reset must preserve other factors. Enable and verify [session revocation on reset](https://better-auth.com/docs/reference/options). Reconcile incomplete changes before resuming access. A recovered login cannot unlock client-protected archives, impersonate a relative or confer inheritance.
 15. **Make protection portable.** Apply shared limits to routes and server functions, keep sensitive logs minimal and test equivalent protections across hosts. Provide accessible instructions, password-manager support and alternatives when a device lacks a compatible authenticator.
 
-## Checks before choosing Better Auth
+## Checks before deploying Better Auth
 
 - Invite a parent using an independent account. Verify a revoked invitation, duplicate acceptance and an existing provider with the same email cannot grant unintended access. Check whether the [core user schema](https://better-auth.com/docs/concepts/database) fits households with shared or unavailable email. Do not invent deliverable addresses.
 - Demonstrate first passkey enrollment without public registration, and fresh verification for an existing account without changing the signed-in actor. Test each MFA route separately and preserve a draft across reauthentication.
 - Submit equivalent resend requests through the auth handler and a server function across two instances. Restart one instance. Verify the shared allowance and single delivery survive. Repeat with the shared store unavailable.
 - Revoke a helper during a live session, then reconnect a stale device. Test failed reset, lost phone, identity provider outage, owner recovery and a restored backup with pre-restore sessions.
-- Compare Worker and self-hosted deployment using pinned stable packages. Check migrations, cookies, server rendering, CPU, consistency and accessible keyboard and screen-reader flows. If essential controls require maintaining a framework fork, revisit the provider choice.
+- Compare Worker and self-hosted deployment using pinned stable packages. Check migrations, cookies, server rendering, CPU, consistency and accessible keyboard and screen-reader flows.
 
 This is a documentation review. No packages were installed, accounts
-created or authentication flows exercised. The provider, session timings,
+created or authentication flows exercised. External providers, session timings,
 fallback methods and deployment compatibility remain open.

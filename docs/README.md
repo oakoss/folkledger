@@ -45,6 +45,7 @@ This project is in research and architecture. The aim is a free, open-source app
 | [0030](adrs/0030-onboarding.md) | Help people find, learn and repeat tasks through navigation, command search and optional guidance. |
 | [0031](adrs/0031-multilingual-access.md) | Preserve evidence across languages, time zones and accessible views. |
 | [0032](adrs/0032-family-communications.md) | Keep family communication private and account recovery available across delivery failures. |
+| [0033](adrs/0033-better-auth.md) | Use Better Auth for authentication while retaining application control over family access. |
 
 ## Research
 
