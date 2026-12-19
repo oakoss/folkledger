@@ -195,7 +195,7 @@ Two effects explained the observed scores in isolated Chromium replays.
 | Mac story against corrected kit on Mac | 100% | 100% |
 | Linux control with border disabled again | 85.4% | 75.9% |
 
-Proposed for the import preview only, scoped to these two Default stories:
+Apply this stylesheet only during the Button and Badge import.
 
 ```css
 [data-slot="badge"].border,
@@ -213,9 +213,41 @@ Compare each platform to its own reference. The platforms still differ.
 
 The dry run intercepted CLI captures locally, ran Doop's `buildKit` and
 rendered the generated CSS in copies of the existing frame markup with
-the relevant canvas colors. No hosted write or production CSS change.
-Before adopting, confirm with a separate hosted import, a repeat push,
-long and localized text, icons, dark mode and interactive states.
+the relevant canvas colors. The dry run left hosted data untouched.
+
+#### Hosted verification
+
+The on-demand refresh now mounts the static Storybook build read-only
+in a Linux container without external networking. It captures light
+stories and toggles the dark class for token extraction. Codex sends
+the captures to the hosted importer over MCP after the container exits.
+The local Doop service and database stay stopped.
+
+On a separate private canvas, the importer scored seven light crops at
+100% each. These were default, small, with-icons, icon-only and disabled
+Button plus default and with-icon Badge. Repeating the final import
+reported all seven unchanged. The original import canvas received only
+the two defaults. Both scored 100% and retained their component IDs.
+The next push left both unchanged. The importer still reported CSS
+omissions. Each example is a separate capture, not a selectable variant.
+
+Replaying the hosted frame HTML and tokens in Chromium against the
+unmodified stories found two differences outside that score.
+
+- Dark mode needs a matching surface behind transparent pixels. With the
+  same background, individual component crops matched in light and dark.
+  The two-badge wrapper differed. Both icon badges matched individually
+  with the same 12 px gap. Storybook and Doop used 16 and 24 px outer
+  insets respectively.
+- React Aria state attributes did not update in the static import.
+  Preview-only CSS now uses hover-capable pointers, active press and
+  visible focus for enabled Buttons. The default Button matched on hover,
+  press (including 0.97 scale) and focus (3 px outline and 2 px offset).
+  The disabled example stayed disabled. Verify behavior and accessibility
+  in Storybook. These checks exercised saved markup outside the editor.
+
+Keep oakoss/ui unchanged. Recheck the browser build after upgrades and
+test localized labels and a controlled Playground before generalizing.
 
 ## Starter library options
 
