@@ -1,13 +1,13 @@
 # Compare Paraglide and Lingui on approval messages
 
-- Status: Open recommendation
+- Outcome: [Accepted testing and personalization decisions](../adrs/0040-testing-and-preferences.md)
 - Follow-up: [Browser and Worker trials](0062-testing-trials.md#6-verify-both-translation-candidates-in-real-render-paths) and [typed message boundary](0062-testing-trials.md#a-typed-paraglide-boundary)
 - Reviewed: 2026-12-18
 - Related: [Earlier comparison](0044-time-and-localization.md#translation-library-comparison), [multilingual access](../adrs/0031-multilingual-access.md) and [verification](0060-testing-architecture.md)
 
-## Recommendation
+## Decision
 
-Prefer Paraglide for the next TanStack Start trial. Its generated calls
+Use Paraglide with the typed message API. Its generated calls
 caught a missing input and its separate catalog check caught a translation
 that dropped the recipient. Keep Lingui as the alternative if translators
 prefer source extraction and ICU messages or the production build performs
@@ -24,7 +24,7 @@ catalog can still say the wrong thing.
 
 The project requires RTL support, type safety and integration with formatting
 libraries for time, numbers and other conversions. Evaluate the complete
-interface against these requirements. The library choice remains open.
+interface against these requirements.
 
 1. **RTL and mixed scripts.** Set lang and dir during server rendering and keep them consistent through hydration, locale changes and offline use. Follow [W3C direction guidance](https://www.w3.org/International/questions/qa-html-dir). Use logical CSS properties, isolate embedded names and identifiers with bdi and allow independent source direction. Review dialogs, keyboard navigation, tree connections and printed reports with Arabic and Hebrew examples. Preserve map orientation and the meaning of chronological axes.
 2. **Type safety.** Require compile-time failures for unknown message IDs, missing arguments and invalid value types. Use typed application functions for counts, instants, historical dates and measurements where generated types are too broad. Validate untrusted input at runtime. Include negative type tests that fail if an invalid call becomes legal.
@@ -33,7 +33,7 @@ interface against these requirements. The library choice remains open.
 ### Account menu and regional preferences
 
 Give each person independent access to language, region, time zone,
-calendar and measurement system. The following layout is proposed.
+calendar and measurement system.
 
 Use the account avatar as a labeled menu button. Show the active account
 first, then Profile and Settings. Group direct links to Language & region,
@@ -75,8 +75,8 @@ types were NonNullable<unknown>. Running tsc --noEmit --strict --module
 nodenext --skipLibCheck formatted.mts exited 0 even with false and “bad”
 passed to each formatter. Generated argument names alone do not satisfy
 the type requirement. [Lingui's core documentation](https://lingui.dev/ref/core)
-also recommends using Intl directly for dates and numbers. Compare typed
-application calls for both candidates before selecting one.
+also recommends using Intl directly for dates and numbers. See the
+[typed adapter trial](0062-testing-trials.md#type-trial).
 
 ## Matched trials
 

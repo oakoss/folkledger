@@ -1,10 +1,10 @@
 # Test the checks and tighten translation types
 
-- Status: Open research recommendations
+- Outcome: [Accepted testing and personalization decisions](../adrs/0040-testing-and-preferences.md)
 - Reviewed: 2026-12-18
 - Related: [Fifteen testing recommendations](0060-testing-architecture.md#fifteen-recommendations), [message requirements](0061-message-libraries.md#required-capabilities) and [agent verification](../adrs/0016-agent-verification.md)
 
-## Six proposed refinements
+## Six accepted refinements
 
 ### 1. Verify critical rules by changing them
 
@@ -96,7 +96,7 @@ traces short-lived. No hosted CI costs or timings were measured.
 
 ### 6. Verify both translation candidates in real render paths
 
-Prefer Paraglide with the typed boundary below. Both candidates passed the
+Use Paraglide with the typed boundary below. Both candidates passed the
 same small React and local Worker checks. Keep Lingui viable if catalog
 authoring or integrated build measurements favor it.
 

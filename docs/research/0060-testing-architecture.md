@@ -1,6 +1,6 @@
 # Verify evidence, privacy and recovery across hosts
 
-- Status: Open recommendations
+- Outcome: [Accepted testing and personalization decisions](../adrs/0040-testing-and-preferences.md)
 - Follow-up: [Six refinements and verification trials](0062-testing-trials.md)
 - Reviewed: 2026-12-18
 - Related: [Workspace](../adrs/0039-developer-workflow.md), [interfaces](../adrs/0038-api-architecture.md), [offline recovery](../adrs/0037-offline-sync.md) and [translation trials](0061-message-libraries.md)
@@ -39,7 +39,7 @@ disposable copy. Require the denied-share assertion to fail for that reason.
 14. **Measure performance.** Establish repeatable baselines for large pedigrees, search, imports and media resume. Track latency, memory, client bytes and storage operations on named fixtures and hosts. Set limits after measurement. Investigate regressions on a consistent runner.
 15. **Make failures actionable.** Include all required jobs in CI Summary. Verify expected suites ran and produced results. Block failures and cancellations. Flag [retry-only passes](https://playwright.dev/docs/test-retries), assign an owner and keep critical failures blocking. Limit trace access and retention. Use synthetic data even in screenshots.
 
-## Proposed execution schedule
+## Execution schedule
 
 | When | Checks |
 | --- | --- |
@@ -50,5 +50,5 @@ disposable copy. Require the denied-share assertion to fail for that reason.
 
 Start with the first scenario. Add a suite when it detects a distinct
 failure. Keep browser tests short and put permutations in cheaper service
-tests. No hosted QA service or paid AI key is required for this proposal.
+tests. Require no hosted QA service or paid AI key for baseline checks.
 Only the linked localization experiments ran during this review.

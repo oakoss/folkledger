@@ -33,6 +33,6 @@ wording and explicit offsets when needed.
 
 Test critical translations and accessible journeys with people as well
 as automated checks. Revisit approvals when a corrected translation
-materially changes the understood decision. Evaluate Paraglide against
-Lingui and test Temporal and picker interoperability before selection.
-Additional launch languages and specific dependencies remain open.
+materially changes the understood decision. [ADR 0040](0040-testing-and-preferences.md)
+selects Paraglide after comparison with Lingui. Test Temporal and picker
+interoperability before selection. Additional launch languages remain open.

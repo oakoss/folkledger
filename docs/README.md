@@ -52,6 +52,7 @@ This project is in research and architecture. The aim is a free, open-source app
 | [0037](adrs/0037-offline-sync.md) | Preserve offline edits and conflicting evidence, isolate device access and keep diagnostics private. |
 | [0038](adrs/0038-api-architecture.md) | Share research operations across Start, HTTP, MCP and optional WebMCP with caller-specific access and strict contracts. |
 | [0039](adrs/0039-developer-workflow.md) | Combine the landing page and workspace in apps/web and share portable rules across four workspace units. |
+| [0040](adrs/0040-testing-and-preferences.md) | Verify protected workflows, use typed Paraglide messages and expose independent regional settings. |
 
 ## Research
 
