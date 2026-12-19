@@ -51,6 +51,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0048 · Authentication integration](research/0048-authentication-integration.md) | How can relatives change devices, use household sign-in and delegate research without sharing credentials? |
 | [0047 · Account access](research/0047-account-access.md) | Can an invited relative sign in and recover access without accidentally linking identities or bypassing review? |
 | [0046 · Communication delivery](research/0046-communication-delivery.md) | How can account mail, family discussions and device alerts survive delays and permission changes? |
 | [0045 · Family communications](research/0045-family-communications.md) | Which family updates need attention, who may receive them and how can a missed message be recovered? |

@@ -1,6 +1,7 @@
 # Sign in to an installation and recover access without changing family identity
 
 - Status: [Better Auth selected](../adrs/0033-better-auth.md). The 15 principles remain open.
+- Follow-up: [Integration, recovery and delegation](0048-authentication-integration.md)
 - Reviewed: 2026-12-18
 - Related: [Authorization](../adrs/0008-authorization-and-privacy.md), [recovery](../adrs/0009-recovery-and-succession.md), [phased security](../adrs/0011-phased-security.md), [communication](../adrs/0032-family-communications.md) and [account mail](0046-communication-delivery.md#separate-delivery-from-authority)
 
