@@ -1,7 +1,7 @@
 # Running a personal research agent
 
-Open research, 2026-12-18. The [twelve recommendations](0066-ai-execution.md#twelve-recommendations)
-and the refinements below await a decision. No provider account was charged
+[ADR 0042](../adrs/0042-ai-execution.md) accepted the [twelve recommendations](0066-ai-execution.md#twelve-recommendations)
+and the refinements below on 2026-12-18. No provider account was charged
 or connected for these experiments.
 
 ## 1. TanStack AI Harness
@@ -131,7 +131,7 @@ a funded secondary account and interrupted requests in a controlled
 environment without deliberately spending credits. The [funding simulation](0066-ai-execution.md#funding-simulation)
 only verifies local decisions. GEN-1 stays open.
 
-## Twelve proposed refinements
+## Twelve accepted refinements
 
 1. Offer one optional personal agent in the first release after the host trial.
 2. Support independent installation without Oakoss services.

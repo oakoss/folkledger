@@ -1,6 +1,6 @@
 # Choose how a family research job runs and who pays
 
-- Status: Open recommendations
+- Status: [Architecture accepted in ADR 0042](../adrs/0042-ai-execution.md). Provider eligibility and deployment trials remain open.
 - Reviewed: 2026-12-18
 - Related: [Subscription experiment](0005-subscription-backed-research.md), [provider rights](../adrs/0002-provider-data.md), [durable execution](../adrs/0013-durable-execution.md), [agent verification](../adrs/0016-agent-verification.md), [API access](../adrs/0038-api-architecture.md) and [deployment](../adrs/0041-deployment-and-recovery.md)
 
@@ -30,8 +30,8 @@ context to a cloud model.
 See the [six follow-up investigations](0068-personal-agent-trials.md)
 for the twelve proposed refinements, test results and outstanding release checks.
 
-Open review of the twelve recommendations below. Accepting an execution
-design would not certify a provider, subscription or deployment. Keep
+The twelve recommendations below are accepted. Each provider, subscription
+and deployment still needs its own verification. Keep
 manual evidence review available throughout.
 
 | Candidate | First useful path | Condition for unattended work |
@@ -85,8 +85,8 @@ fallback or establish account eligibility. GEN-1 remains open.
 
 ## Personal research agent
 
-Open proposal for a user-installed service. [T3 Code remote access](https://t3.codes/docs/remote-access)
-separates an always-on host from phones and desktops. Borrow named hosts,
+The optional user-installed service draws on [T3 Code remote access](https://t3.codes/docs/remote-access),
+which separates an always-on host from phones and desktops. Borrow named hosts,
 code confirmation, visible status and revocation. Each installation can
 pair directly with its users' agents without a central Oakoss account,
 relay, inbound home port or remote shell.

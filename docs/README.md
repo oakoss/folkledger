@@ -53,6 +53,7 @@ This project is in research and architecture. The aim is a free, open-source app
 | [0038](adrs/0038-api-architecture.md) | Share research operations across Start, HTTP, MCP and optional WebMCP with caller-specific access and strict contracts. |
 | [0039](adrs/0039-developer-workflow.md) | Combine the landing page and workspace in apps/web and share portable rules across four workspace units. |
 | [0040](adrs/0040-testing-and-preferences.md) | Verify protected workflows, use typed Paraglide messages and expose independent regional settings. |
+| [0042](adrs/0042-ai-execution.md) | Run consented research through scoped providers and optional personal agents with explicit funding and human review. |
 | [0041](adrs/0041-deployment-and-recovery.md) | Use cf for Cloudflare, support independent Docker Compose installs and verify recovery before reopening access. |
 
 ## Research
@@ -136,8 +137,8 @@ remain open.
 
 ### Current research checklist
 
-Proposed order. The [AI execution recommendations](research/0066-ai-execution.md#twelve-recommendations)
-are open. [ADR 0038](adrs/0038-api-architecture.md) still selects ArkType
+Proposed order. [AI execution](adrs/0042-ai-execution.md) is accepted with
+verification outstanding. [ADR 0038](adrs/0038-api-architecture.md) still selects ArkType
 while the comparison is underway.
 
 1. **Define the first investigation.** Use synthetic namesakes, conflicting
