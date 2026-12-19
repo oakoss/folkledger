@@ -63,6 +63,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0076 · Private release review](research/0076-release-review.md) | Which records survive corrections, which features ship, what might hosting cost and how will each decision be checked? |
 | [0075 · First release](research/0075-first-release.md) | Can a family investigate a disputed claim, correct an identity and hand off the evidence without exposing private work? |
 | [0074 · Service trials](research/0074-service-trials.md) | How do typed results, middleware, Drizzle, outbox consumers, caching and import checks behave under failure? |
 | [0073 · Application services](research/0073-application-services.md) | How can multiple callers safely propose one correction and schedule follow-up work only when the change commits? |
@@ -157,7 +158,8 @@ The [30 application service decisions and classification](adrs/0045-application-
 are accepted. Trace one correction through the web app, an agent and offline
 replay. Check what each caller can see and do after access changes.
 
-1. **Review the [first-release proposal](research/0075-first-release.md).**
+1. **Review the [first-release proposal](research/0075-first-release.md)
+   and [seven refinements](research/0076-release-review.md).**
    Use the fictional Nashville store investigation to compare manual review,
    an external MCP assistant and an unattended job. Trace a mistaken identity
    and revoked access through each record, citation and report. Finish the
