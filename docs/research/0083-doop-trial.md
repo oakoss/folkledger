@@ -26,7 +26,7 @@ reconnecting after restart remain unverified.
 
 ### Proposed long-term hosting
 
-If adopted, trial Doop on the existing Coolify VM on Proxmox. This would
+The Coolify trial runs separately from the genealogy app. This should
 keep the design workspace available while the Mac sleeps. Home power and
 connectivity remain dependencies. Keep the genealogy app independent.
 
@@ -40,9 +40,27 @@ Rehearse restoring the same Doop build with both PostgreSQL and a populated
 asset volume. Verify [database backups](https://coolify.io/docs/databases/backups)
 and [volume backups](https://coolify.io/docs/core/persistent-storage/storage-mounts/backups)
 for the installed Coolify version and resource type. Keep an encrypted
-off-site copy and protect the server secret separately. Pause local edits
-for final transfer, verify the Bell library from a second client and keep
-the Mac copy stopped for rollback. No Coolify deployment has been tested.
+off-site copy and protect the server secret separately.
+
+#### Coolify transfer trial
+
+Both builds reported 0.19.0, but the destination had 74 database migrations
+against the source's 89. Back up both sides and compare schemas before
+moving data. A rehearsal on an isolated restore of the destination aborted
+when given a deliberately wrong frame count. The corrected transfer kept
+the existing account and personal canvases. Readback matched the selected
+fields across 11 tables, including eight canvases, 74 frames, 40 frame
+versions, 22 components and 111 tokens. Seven thumbnail checksums matched.
+No original uploads were present to test asset recovery.
+
+The dashboard listed the imports while the editor returned “Canvas not
+found”. Restarting the Doop service cleared the error. The signed-in web
+editor then displayed the research desk and component library. An anonymous
+request for the desk data returned 401.
+
+Use the hosted copy for edits. The local copy remains available for rollback
+and does not sync. Credentials and the local Storybook connection stayed
+behind. Verify remote MCP and desktop editing before retiring local access.
 
 ## Twelve comparison areas
 
