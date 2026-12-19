@@ -129,8 +129,8 @@ verified the pinned library in isolation. The [consumer trial](oakoss-ui.md#cons
 passed installation and production rendering. Unguarded `TextField` lost
 early edits in three engines. Native and standalone Oakoss `Input` passed
 [immediate submission](oakoss-ui.md#immediate-entry-and-submission).
-Verify persisted values after draft recovery and account changes. The
-R36 connector contrast finding remains open.
+The [five remaining Oakoss checks](oakoss-ui.md#implementation-checks)
+are deferred to implementation. The R36 connector contrast finding remains open.
 
 The [workspace direction](adrs/0028-design-system.md#everyday-workspace)
 is accepted. The [six-screen checks](research/0083-doop-trial.md#accessibility-and-responsive-design-follow-up)

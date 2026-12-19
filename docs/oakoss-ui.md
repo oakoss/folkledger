@@ -287,15 +287,37 @@ filter, permission or revision change.
    `command`, `popover`, `text-field`, `form`, `alert` and `empty`.
    Their registry dependency closure contains 18 items including theme.
    This is a manifest calculation. The trial added runtime themes separately.
-2. **Before relying on draft entry**, repeat the early input test with
-   failed chunks, real persistence and account changes during recovery.
-   Verify that the value submitted matches what the user typed.
+2. **During implementation**, run the [five deferred checks](#implementation-checks)
+   against the application as each workflow becomes available.
 3. **Before bulk media work**, test file selection on a phone and desktop.
    Consider an upstream picker only if it solves a reusable interaction.
    Keep a normal browse button even if drop support is added.
 4. **Before family beta**, verify audience and approval previews, revocation,
    offline conflicts and bulk selection. Defer folder trees, charts,
    carousels and rich editing until a task demonstrates the need.
+
+### Implementation checks
+
+The five checks below are deferred to implementation. The isolated
+trial is sufficient to continue design research. The accepted
+[form readiness rules](adrs/0043-validation-and-hydration.md#form-readiness)
+and existing release requirements still apply.
+
+1. **Draft persistence and offline recovery.** Edit offline, reload,
+   reconnect and compare the saved text with the original entry. Switch
+   accounts and trees during recovery and check that drafts stay isolated.
+2. **Failed downloads and interrupted upgrades.** Block a script and
+   serve a stale page across a deployment. Verify that recovery preserves
+   unsaved work and avoids repeated reloads or duplicate submissions.
+3. **Physical devices and screen readers.** Try the comparison, dialog
+   and note form on a phone and tablet. Check touch, keyboard focus,
+   error announcements and system contrast with assistive technology.
+4. **Component upgrades and regressions.** Review the registry and
+   lockfile changes. Repeat the clean build, theme, keyboard and early
+   input tests with the application's local adaptations.
+5. **Cloudflare Workers and Docker.** On both deployed targets, verify
+   server HTML, linked styles and scripts, hydration, access checks
+   and submitted values with authenticated sessions.
 
 ## Component inventory
 

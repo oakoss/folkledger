@@ -1,7 +1,7 @@
 # Nine names for a family research application
 
 - Date: 2026-12-19
-- Status: Open. No name, mark, domain or editor selected.
+- Status: Folkledger is the working name. The final name, mark and domain remain open. [Doop is adopted](../adrs/0028-design-system.md#design-editor).
 - Related: [First identity trial](0083-doop-trial.md#three-visual-identities) and [design system](../adrs/0028-design-system.md)
 
 **Recommendation.** Test Folkledger first, Oakbound second and Kinstrand
@@ -199,7 +199,7 @@ labels below are test strings, with no package or domain reservations.
 | Everbranch Docs | oakoss/everbranch | `everbranch mcp` | Branch nodes suggest a tree but also a software repository. |
 | Kindred Oak Docs | oakoss/kindredoak | `kindredoak mcp` | The figures emphasize family. The display name loses its space in technical names. |
 
-Open *Oak & ancestry · Naming study 02* in the local Bell design lab.
+The Bell design lab includes *Oak & ancestry · Naming study 02*.
 The monochrome board holds type constant across all nine with 32, 24
 and 16 px marks. The four candidates with lower observed competitive
 overlap share a second board with reversed wordmarks and app icons.
