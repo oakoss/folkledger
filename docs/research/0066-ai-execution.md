@@ -49,6 +49,25 @@ context to a cloud model.
 - **Google.** [Google ended consumer Gemini CLI access](https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals) on June 18, 2026. Evaluate [Antigravity CLI MCP](https://antigravity.google/docs/cli/mcp/) separately. Keep Gemini API BYOK distinct. Review [unpaid service data terms](https://ai.google.dev/gemini-api/terms) and applicable regional exceptions before sending any data.
 - **Retention.** [OpenAI API data controls](https://developers.openai.com/api/docs/guides/your-data) distinguish abuse monitoring, application state and residency. Do not infer zero retention from disabling response storage, or apply API terms to a consumer login. Reverify each provider profile before enabling sensitive workflows.
 
+## ChatGPT plan eligibility and background work
+
+Open proposal. No application approval, OAuth trial or live plan usage has been verified.
+
+### Distribution and eligibility
+
+Keep the [licensing preference](0012-licensing-and-costs.md) open. A resale ban conflicts with the [Open Source Definition](https://opensource.org/osd). The [client guide](https://developers.openai.com/cookbook/articles/sign-in-with-chatgpt) includes local personal projects. That supports exploring a personal prototype. It does not establish eligibility for a distributed source-available product. The [overview](https://developers.openai.com/siwc/token-sharing-open-source) directs remotely hosted apps to the [interest form](https://openai.com/form/sign-in-with-chatgpt-interest/). Ask OpenAI about the actual license, free shared web app, individual runners, expense recovery and professional use before offering it to families.
+
+The [devkit license](https://github.com/openai/sign-in-with-chatgpt-devkit/blob/main/LICENSE) limits use of covered materials to noncommercial purposes and imposes redistribution conditions. Independently authored code that merely communicates through an interface stays separate. Review any bundled code and professional use separately from service eligibility. A separately licensed adapter alone cannot establish eligibility for the connected app.
+
+### Personal execution
+
+- Keep Better Auth for app access. Connect each eligible user's own plan separately. Under the [Sign in with ChatGPT terms](https://openai.com/policies/sign-in-with-chatgpt-terms/) §§1–4, keep persistent tokens local and user-controlled. Use a personal runner for requests. Keep credentials out of shared Workers, queues, logs and backups. A shared host may coordinate job status without holding plan credentials.
+- The terms allow expressly authorized background work. Record scope, duration, limits and revocation for each user's schedule. Never let another relative's edit trigger plan use. Recheck consent, rights and permissions before each request. Block children's personal information below 13 or the applicable digital consent age, including in scans and tool results. Withhold ambiguous material pending review.
+- The [preview](https://developers.openai.com/siwc/token-sharing-open-source/preview-limitations) rejects the background parameter and hosted MCP. Have the runner stream each request with storage disabled, save minimal checkpoints locally and invoke approved genealogy tools through local function calls or Codex app-server MCP. Pause on disconnect, revoked access or exhausted allowance. Never switch silently to BYOK.
+- OpenAI documents [self-hosted VMs](https://developers.openai.com/siwc/token-sharing-open-source/self-hosted-vms) and allows exclusively user-controlled remote execution, yet the terms prohibit persistent remote token storage. Seek written clarification before importing credentials onto a Proxmox VM. Keep unattended VM support unverified.
+
+For GEN-1, use synthetic records. Close the web UI while the personal runner stays online. Verify an authorized schedule completes, a relative's edit triggers zero requests, and revoking consent before retry prevents further calls. Check plan or credit consumption separately from API billing. Repeat with the desktop powered off only after confirming an eligible always-on host.
+
 ## Isolated experiments
 
 All model outputs were scripted. No live provider inference, paid
