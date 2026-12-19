@@ -101,6 +101,31 @@ the valid request. Test discovery and execution independently and retain
 ArkType domain validation for constraints lost in conversion. This trial
 did not verify authentication, remote clients or deployed Workers.
 
+### Zod 4 and ArkType discovery
+
+Open recommendation. Keep ArkType and test a small Standard Schema adapter
+before adding a second validator. Use Zod 4 strict objects as the comparison.
+
+In the same disposable Node setup, `node compare71.mjs` reproduced empty
+properties for direct ArkType. Zod 4.6.7 `z.strictObject({ id: z.string() })`
+advertised a required string and disallowed extra keys. A valid call returned
+“scan A”. Numeric, missing and extra-field cases each made zero handler calls.
+Plain `z.object` allowed the extra-field case through to the handler.
+
+`node wire71.mjs` added a rule rejecting the string B. Wrapping the narrowed
+ArkType schema as `{ "~standard": schema["~standard"] }` and passing the
+refined Zod strict object directly both advertised the right structure and
+blocked B before execution. Neither discovery response described that rule.
+The in-memory [Zod conversion](https://zod.dev/json-schema) blocked B too,
+but registering its JSON round trip returned “scan B”. ArkType's Standard
+Schema JSON input export also allowed B when used alone. Direct
+`toJsonSchema()` on the narrowed schema threw a predicate conversion error
+in `node wrap71.mjs`.
+
+Keep executable validation on the server. Verify TypeScript inference and
+deployed Workers behavior before adopting the wrapper. These trials used
+in-process HTTP requests with synthetic IDs.
+
 ## First release experiment
 
 Use the same scan with competing years in a manual review, an external
