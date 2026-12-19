@@ -61,6 +61,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0072 · Router and workspace state](research/0072-router-and-workspace-state.md) | Which filters belong in URLs, and how do live views behave at scale and across workspace changes? |
 | [0071 · State management](research/0071-state-management.md) | Which layer owns each value, and how do two trees stay isolated while drafts remain recoverable? |
 | [0070 · Start imports and hydration](research/0070-start-imports-and-hydration.md) | Can shared packages expose server code or data, and how do we hydrate a personalized page consistently? |
 | [0069 · Validator integrations](research/0069-validator-integrations.md) | How do precompiled ArkType, Zod 4 and Zod Mini behave in a Start form, a standalone Worker and server integrations? |
@@ -148,6 +149,8 @@ The [15 state management recommendations](research/0071-state-management.md#fift
 remain open. Test tree switching and draft recovery in the first investigation.
 Review the [four XState Store extensions](research/0071-state-management.md#xstate-store-extensions)
 against draft recovery and account switching.
+Review [Router filters and five follow-up trials](research/0072-router-and-workspace-state.md)
+before settling the workspace design.
 
 1. **Define the first investigation.** Use synthetic namesakes, conflicting
    dates, a restricted source and two relatives. Compare manual review,
