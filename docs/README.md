@@ -49,6 +49,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0045 · Family communications](research/0045-family-communications.md) | Which family updates need attention, who may receive them and how can a missed message be recovered? |
 | [0044 · Time and localization](research/0044-time-and-localization.md) | Which clock governs a schedule, an offline edit or a historical record across languages and devices? |
 | [0043 · Multilingual access](research/0043-multilingual-access.md) | Can people using different languages and assistive technology inspect the same evidence and uncertainty? |
 | [0042 · Guided discovery](research/0042-guided-discovery.md) | Can a person find an action in everyday language, learn its location and repeat it safely? |
@@ -112,6 +113,7 @@ remain open.
 | AI interaction and agent experience | Can a person or agent resume a question, recognize uncertainty and stop safely when approval changes? |
 | Learning and personalization | Can someone learn one unfamiliar task without disrupting familiar work or exposing private material? |
 | Multilingual access | Can family members change language, script or navigation method without changing the underlying evidence? |
+| Family communications | Can relatives follow changes, discuss evidence and manage delivery without exposing private work? |
 | Archival discovery | Can a researcher follow a catalog lead through restricted or offline access without overstating search coverage? |
 | Extensibility | Can an independent contributor add a source, preserve exact search constraints and remove it without losing permitted research? |
 | Document intelligence | Which local processors reduce review time without assigning a name, date or relationship to the wrong person? |
