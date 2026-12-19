@@ -43,6 +43,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0031 · Citations and reporting](research/0031-citations-and-reporting.md) | Can a reader retrace each claim and resume unfinished research? |
 | [0030 · DNA providers](research/0030-dna-providers.md) | Which DNA services allow investigative matching, and what rights accompany an export? |
 | [0029 · Genetic genealogy](research/0029-genetic-genealogy.md) | What can DNA matches and shared segments establish, and who may see the evidence? |
 | [0028 · Media integrations](research/0028-media-integrations.md) | How can families reuse a gallery or choose local or hosted storage without losing evidence or control of costs? |
@@ -99,6 +100,7 @@ remain open.
 | Family media | Can two relatives disagree about a photograph without losing either account or exposing a private copy? |
 | Genetic genealogy | Can a researcher distinguish shared matches from triangulation without revealing private relationships? |
 | Transparency | Can each person understand and verify data use without discovering other people's private research? |
+| Citations and reporting | Can reviewers verify the exact reading, challenge the argument and share an accurate account of the work? |
 | Background execution | How much work fits in one step on Docker and Cloudflare, and where does a separate worker become necessary? |
 | Search and retrieval | Can we isolate ranking, restore indexes and improve evidence discovery beyond keyword search within a family's budget? |
 | Review experience | How can a researcher inspect evidence and approve a specific change through an accessible interface? |
