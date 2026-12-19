@@ -63,6 +63,33 @@ ArkType 3.0.11 and Zod 4.6.7. Both schemas worked directly with
   navigation inputs with `SearchSchemaInput` restored the positive
   type check. Prefer independent recovery for harmless display options.
 
+## Validate server inputs independently
+
+Apply [Start input validation](https://tanstack.com/start/latest/docs/framework/react/guide/authentication#4-input-validation)
+to every application server function accepting caller data, including
+reads. This implements [ADR 0043](../adrs/0043-validation-and-hydration.md).
+Router validates navigation and Form gives feedback. Neither can
+establish that a request is valid or authorized.
+
+- Use a narrow ArkType contract in `.validator()`. Reject unknown write
+  fields and unsupported versions. Bound pages, filters and batch sizes.
+  A malformed filter must never expand a bulk action to all records.
+- Derive identity from the session and check access to the requested
+  tree and records. Check the current revision before committing a change.
+  Return only permitted fields.
+- Map failures inside the validator before Start serializes them.
+  Use stable codes and approved field references for localized feedback.
+  Avoid raw issues in responses and logs.
+
+In a disposable local Workers preview, `node ../check.mjs` called two
+Start POST functions from Chrome without a form. Both accepted a numeric
+1841 and rejected a string year, an undeclared key and an unsupported
+version. Direct ArkType validation echoed the synthetic key in the error
+path. A wrapper throwing only `invalid_record` excluded it. All eight
+responses had HTTP status 200. Assert the function outcome and absence
+of side effects on failure. The test covered a synthetic record contract,
+not Better Auth endpoints, permission checks or database writes.
+
 ## Five follow-up areas
 
 ### 1. XState Store or a machine
