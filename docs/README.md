@@ -73,6 +73,7 @@ has been demonstrated.
 
 | Note | Question |
 | --- | --- |
+| [0084 · Naming and identity](research/0084-name-screen.md) | Which of the nine names and oak marks best communicates family research? |
 | [0083 · Doop trial](research/0083-doop-trial.md) | Can self-hosted Doop publish components, keep colors aligned and reproduce oakoss/ui alongside Penpot and OpenPencil? |
 | [0082 · Penpot trial](research/0082-penpot-trial.md) | How do local Penpot and OpenPencil compare on shared designs, MCP reliability, responsive layouts and recovery? |
 | [0081 · OpenPencil trial](research/0081-openpencil-trial.md) | Did shared component updates survive reopening, could MCP select the right person at scale, and did the offline Linux restore preserve Arabic text? |
@@ -167,7 +168,7 @@ The following questions guide research and implementation sequencing.
 
 Start with the [verification priorities](verification.md#priority-and-release-boundaries).
 Before choosing a design tool, check the [Bell component workflow](verification.md#design).
-Compare the [three identity studies](research/0083-doop-trial.md#three-visual-identities) before naming the project.
+Compare the [first visual studies](research/0083-doop-trial.md#three-visual-identities) with the [nine-name screen](research/0084-name-screen.md) before committing to a name.
 Before scaffolding, define the [synthetic investigation and build checks](verification.md#scaffold).
 Keep the [public access review](verification.md#public-access) separate from
 the first stable self-hosted release.

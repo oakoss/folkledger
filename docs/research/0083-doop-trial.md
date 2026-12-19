@@ -202,4 +202,4 @@ These are static studies. The separate offline gallery switches views
 and candidates. The screens do not implement research actions. The
 assessment is visual judgment. Test unaided recognition, pronunciation
 and the unresolved relationship before choosing a name. No name, logo,
-editor or palette has been adopted.
+editor or palette has been adopted. See the [second visual trial](0084-name-screen.md#brand-architecture-and-visual-expansion) for oak variants.

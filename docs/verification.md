@@ -13,7 +13,7 @@ authorized by this audit.
 
 ## How to read the findings
 
-Reviewed all 83 research notes, the [wireframes](research/0079-wireframes.html)
+Reviewed all 84 research notes, the [wireframes](research/0079-wireframes.html)
 and all 48 accepted architecture decision records (ADRs). Each register row
 classifies one material finding from a note and links the decisions it informs.
 The last column is open in every row. The stage is the recommended time to
@@ -37,7 +37,7 @@ inputs, access and tasks.
 | Experiment | 8 | An observed result supports the narrow claim under the stated conditions. |
 | Documented | 16 | The cited material supports a description or pattern. Local behavior remains untested. |
 | Partial | 26 | A relevant part ran. The target integration, role, device or outcome remains unverified. |
-| Deferred | 14 | The note gives an example, plan or unresolved choice without the required result. |
+| Deferred | 15 | The note gives an example, plan or unresolved choice without the required result. |
 | Failed | 17 | A recorded result contradicts a specific assumption. Preserve the failure even where a control worked. |
 | Blocked | 2 | An external eligibility or permission answer is missing for the named use. No rejection is implied. |
 
@@ -144,6 +144,7 @@ before treating the navigation as validated.
 | [R81](research/0081-openpencil-trial.md) | [A28](adrs/0028-design-system.md) | Failed | OpenPencil returned requested IDs but confirmed zero of 80 selections. Manual selection worked. | Verify target before edits. Retest desktop library updates and Arabic rendering on a different machine if selected. |
 | [R82](research/0082-penpot-trial.md) | [A28](adrs/0028-design-system.md) | Partial | Penpot confirmed 60 selections and preserved a label through a library update. A bound fill needed refresh. | Verify repaint after shared token changes, separate reviewers and library restore on a clean host. |
 | [R83](research/0083-doop-trial.md) | [A28](adrs/0028-design-system.md) | Partial | The user confirmed the Mac app displayed self-hosted components. Despite hosted-only documentation, both publish and update worked in a local workspace after personal publishing failed. Color-only edits stayed local. Button and Badge exposed text only. | Check desktop edits across clients and restart. Confirm fresh Codex edits and compare a controlled Playground import against Storybook. |
+| [R84](research/0084-name-screen.md) | [A28](adrs/0028-design-system.md) | Deferred | The name screen and Doop frames provide no human recognition evidence. | Compare unprompted category guesses, spelling and recall. Recheck conflicts before choosing a name. |
 
 ### Scaffold
 
