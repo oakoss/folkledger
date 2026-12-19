@@ -1,0 +1,7 @@
+/.agents/skills/modern-web-guidance/
+.rumdl_cache/
+.DS_Store
+
+.env
+.env.*
+!.env.example
