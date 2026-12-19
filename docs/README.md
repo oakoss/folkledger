@@ -41,6 +41,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0027 · Family media](research/0027-family-media.md) | Can a family identify a photograph, preserve its original context and recover a permitted collection offline? |
 | [0026 · Family storytelling](research/0026-family-storytelling.md) | What happened in the community, and what evidence connects it to this family? |
 | [0025 · Historical geography](research/0025-historical-geography.md) | Did the family move, did the jurisdiction change, and where should we look for the next record? |
 | [0024 · Family oral history](research/0024-family-oral-history.md) | How can relatives tell, review and pass on stories while controlling who can hear or reuse them? |
@@ -90,6 +91,7 @@ remain open.
 | Oral history | Can the next generation recover an authorized family edition offline without exposing a restricted passage? |
 | Historical geography | Can a fixed address change parishes without creating an ancestral journey? |
 | Family storytelling | Can a reader distinguish a relative's memory, a documented event and an author's interpretation? |
+| Family media | Can two relatives disagree about a photograph without losing either account or exposing a private copy? |
 | Background execution | How much work fits in one step on Docker and Cloudflare, and where does a separate worker become necessary? |
 | Search and retrieval | Can we isolate ranking, restore indexes and improve evidence discovery beyond keyword search within a family's budget? |
 | Review experience | How can a researcher inspect evidence and approve a specific change through an accessible interface? |
