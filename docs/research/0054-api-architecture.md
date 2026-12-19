@@ -1,6 +1,7 @@
 # Share research operations across the web app and agents
 
 - Status: Open research recommendations
+- Follow-up: [Seven design questions and ArkType trials](0055-api-contracts.md)
 - Reviewed: 2026-12-18
 - Related: [Privacy](../adrs/0008-authorization-and-privacy.md), [approval design](../adrs/0029-ai-interaction.md), [Better Auth](../adrs/0033-better-auth.md), [database](../adrs/0036-database-architecture.md) and [offline replay](../adrs/0037-offline-sync.md)
 

@@ -55,6 +55,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0055 · API contracts](research/0055-api-contracts.md) | Which Drizzle and ArkType schemas can Start, OpenAPI and MCP safely share? |
 | [0054 · API architecture](research/0054-api-architecture.md) | How can Start, offline clients, MCP and WebMCP share operations while respecting different grants? |
 | [0053 · Offline trials](research/0053-offline-trials.md) | What survives closing two offline tabs, and which sync options fit private family hosting? |
 | [0052 · Offline research](research/0052-offline-sync.md) | How can TanStack DB support disconnected research, safe retries and competing evidence? |
