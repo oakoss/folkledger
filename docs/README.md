@@ -133,6 +133,50 @@ The directory name `genealogy` and tracker key `GEN` are provisional.
 The following questions guide research. Implementation scope and order
 remain open.
 
+### Current research checklist
+
+Proposed order. The [AI execution recommendations](research/0066-ai-execution.md#twelve-recommendations)
+are open. [ADR 0038](adrs/0038-api-architecture.md) still selects ArkType
+while the comparison is underway.
+
+1. **Define the first investigation.** Use synthetic namesakes, conflicting
+   dates, a restricted source and two relatives. Compare manual review,
+   an external MCP assistant and an unattended job. Require traceable
+   proposals, contrary evidence, human approval and reversible decisions.
+   Finish the identity (GEN-2) and privacy (GEN-3) reviews against this case.
+2. **Set provider and distribution boundaries.** Resolve the
+   [license](research/0012-licensing-and-costs.md), professional use,
+   [FamilySearch permissions](research/0003-familysearch.md) and
+   [ChatGPT eligibility](research/0066-ai-execution.md#chatgpt-plan-eligibility-and-background-work)
+   independently. Compare TanStack AI adapters for local models, BYOK
+   and official subscription clients. Verify consent, data retention,
+   minor and living-person protections, tool limits and who pays.
+3. **Test one personal agent.** Follow the [handoff proposal](research/0066-ai-execution.md#personal-research-agent)
+   from pairing to a cited draft on a dedicated VM. Compare an existing
+   runtime with a small companion service. Check isolation, updates,
+   hardware use, permitted NAS access, cancellation and recovery with
+   the desktop off. Start locally. GEN-1 separately requires a verified
+   subscription limit with no paid fallback.
+4. **Check connectivity options.** Measure idle cost and wake-up latency
+   for polling and WebSockets. Compare T3 Code pairing and reconnects,
+   private access through Tailscale, Headscale, NetBird or WireGuard,
+   and Cloudflare Zero Trust or Tunnel. Keep independent installations
+   possible. Defer multiple hosts until one agent is reliable.
+5. **Finish the [validator comparison](research/0067-validator-comparison.md).**
+   Test ArkType precompilation with Vite, Start, Drizzle and MCP against
+   Zod 4 and Zod Mini. Check recursive types, codecs, schema metadata,
+   streaming imports and actual route sizes on Workers and Node.
+   Exercise Paraglide errors in React Aria forms, SSR, offline use and RTL.
+6. **Verify release readiness.** Exercise offline revocation, interrupted
+   uploads, archive round trips, install costs, restore across hosts and
+   [D1 migration recovery](research/0050-database-trials.md) (GEN-4).
+   Evaluate Oracles against the permission and retry tests. Revisit
+   Redact after measuring React accessibility and tree responsiveness.
+   Confirm first-release scope, project name and distribution terms
+   before expanding the implementation backlog.
+
+### Questions by research area
+
 | Track | Question |
 | --- | --- |
 | Identity and revisions | If a census entry belongs to a different namesake, which conclusions survive reversing the match? |
