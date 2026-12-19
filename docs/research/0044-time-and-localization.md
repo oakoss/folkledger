@@ -45,7 +45,7 @@ date and time but cannot describe future zone rules. Local calendar
 logic also belongs on the server for quiet hours, reminders and reports.
 
 - For one-time local input, flag nonexistent times and offer valid alternatives. For repeated times, show both offsets and ask which occurrence was intended.
-- For routine recurring jobs, propose shifting a gap forward by its duration and running only the earlier occurrence of an overlap. Preview these defaults before saving. Skip an adjusted run outside its authorized window. Recheck budget and authorization at dispatch.
+- For routine recurring jobs, propose shifting a gap forward by its duration only within the intended local date and authorized window. Skip a missing date. Coalesce collisions within the same schedule and run only the earlier occurrence of an overlap. Preview these defaults before saving. Recheck budget and authorization at dispatch.
 - Deduplicate by schedule revision and intended local occurrence. Reconcile pending work across edits. Distinguish an outage from a skipped clock hour. Apply the schedule's missed-run policy without replaying uncertain effects.
 - On zone rule updates, recompute future local occurrences and surface material changes. Preserve actual past instants and the offset used. Keep a fixed appointment instant fixed when that was the explicit intent.
 
@@ -134,3 +134,40 @@ the permitted facts, uncertainty and actions across both routes. Ask a
 second reader to distinguish the two repeated 01:30 times using speech
 alone. Verify that a date-only event never acquires midnight or a zone.
 These are proposed trials, not completed accessibility tests.
+
+## Ten proposed refinements
+
+Alongside the [15 principles](0043-multilingual-access.md#fifteen-proposed-principles)
+and [TimeDetails](0043-multilingual-access.md#proposed-time-details), review
+the following choices together.
+
+1. Start with English messages and multilingual evidence support from the outset.
+2. Use native Intl for locale-sensitive formatting.
+3. Evaluate Paraglide JS first against Lingui before choosing a message library.
+4. Use UTC instants and server authority for system events.
+5. Separate user time zone, language and regional preferences.
+6. Define daylight saving and recurrence policy per schedule.
+7. Evaluate Temporal for time calculations and @internationalized/date for input.
+8. Preserve original Unicode and explain search transformations.
+9. Begin with reviewed Git-based translation catalogs.
+10. Combine automated accessibility checks with manual task evaluation.
+
+## Six proposed clarifications
+
+1. **Historical clocks.** Preserve a recorded local reading even when software can calculate an offset. Show a derived instant with its location, rule source and uncertainty only when justified. [IANA describes limits on historical coverage](https://data.iana.org/time-zones/theory.html), particularly before 1970.
+2. **Calendar versus elapsed time.** Show “tomorrow at 9” separately from “in 24 hours”. For a February 29 anniversary, make the non-leap-year reminder policy explicit without changing the event date.
+3. **Unusual transitions.** Apply actual transition lengths. Skip an entirely missing local date for routine jobs and report the skip. If a shifted run collides with a regular run on the same schedule, execute once and account for both intended occurrences.
+4. **Travel and offline changes.** Keep a schedule's zone visible when it differs from the device. On reconnect, compare the draft's schedule revision with the server. Preview changed occurrences before replacing an active schedule.
+5. **Translated approvals.** Keep the reviewed language and message revision with the decision under existing retention limits. If a correction changes who receives data, cost or scope as understood by the reviewer, pause pending execution for fresh review. A cosmetic correction alone should not trigger another prompt.
+6. **Accessible TimeDetails.** On repeated clock hours, include the offset in the accessible description. Keep a stable absolute time available. Update relative wording quietly so a screen reader does not announce every passing minute.
+
+### Additional local checks
+
+A read-only `node -e` run on Node v26.15.1 with tz data 2026e produced
+the following Temporal results. The proposed job policies were not run.
+
+| Input | Observed result |
+| --- | --- |
+| New York, March 7, 2026 at 09:00 | Adding one calendar day yielded 09:00 on March 8. Adding 24 hours yielded 10:00. |
+| Australia/Lord_Howe, October 4, 2026 at 02:15 | Reject raised RangeError. Later produced 02:45 on the same day. |
+| Pacific/Apia, December 30, 2011 at 09:00 | Reject raised RangeError. Later produced December 31 at 09:00, which could coincide with the following daily run. |
