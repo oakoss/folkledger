@@ -1,6 +1,7 @@
 # A visual system for family records and research
 
 - Status: Visual recommendations open. [React Aria fallback accepted](../adrs/0027-genealogy-ux.md).
+- Follow-up: [Five-area review and Modern Web Guidance findings](0038-design-review.md)
 - Reviewed: 2026-12-18
 - Related: [Accepted UX and UI foundation](../adrs/0027-genealogy-ux.md), [direct navigation](0035-ux-discoverability.md) and [reporting](../adrs/0026-citations-and-reporting.md)
 
