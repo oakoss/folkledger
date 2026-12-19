@@ -60,7 +60,7 @@ This project is in research and architecture. The aim is a free, open-source app
 | Note | Question |
 | --- | --- |
 | [0067 · ArkType and Zod 4](research/0067-validator-comparison.md) | Which validator best fits Drizzle, authentication, TanStack, Workers and localized errors? |
-| [0066 · AI execution](research/0066-ai-execution.md) | How do TanStack AI, BYOK, signed-in agents and local inference preserve access, evidence and spending limits? [ChatGPT plan eligibility and background work](research/0066-ai-execution.md#chatgpt-plan-eligibility-and-background-work) |
+| [0066 · AI execution](research/0066-ai-execution.md) | How do TanStack AI, BYOK, signed-in agents and local inference preserve access, evidence and spending limits? [Personal research agent](research/0066-ai-execution.md#personal-research-agent) and [ChatGPT plan eligibility](research/0066-ai-execution.md#chatgpt-plan-eligibility-and-background-work) |
 | [0065 · Cloudflare tooling](research/0065-cloudflare-tooling.md) | How should cf, Wrangler and Alchemy v2 handle fresh installs, migrations and upgrades? |
 | [0064 · Distribution and recovery](research/0064-distribution-and-recovery.md) | How can families provision, upgrade and recover a verified release independently? |
 | [0063 · Deployment and recovery](research/0063-deployment-and-recovery.md) | How can one family deploy on Workers or Docker and recover on another host without restoring revoked access? |

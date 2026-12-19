@@ -25,6 +25,60 @@ computer. The application stays available when that worker is offline.
 A queued local-only job waits. A CLI running at home can still transmit
 context to a cloud model.
 
+## Personal research agent
+
+Open proposal for a user-installed service. [T3 Code remote access](https://t3.codes/docs/remote-access)
+separates an always-on host from phones and desktops. Borrow named hosts,
+code confirmation, visible status and revocation. Each installation can
+pair directly with its users' agents without a central Oakoss account,
+relay, inbound home port or remote shell.
+
+1. Run one isolated service per owner, for example a container on a
+   dedicated Proxmox VM. Configure the installation URL locally. Keep
+   provider credentials, allowed models and resource limits on that host.
+   No hypervisor access, shared NAS mounts or Docker socket by default.
+2. In Settings → Research agents, confirm the installation, owner, host
+   and matching short-lived code on a signed-in device. Follow the
+   [device authorization pattern](https://www.rfc-editor.org/rfc/rfc8628.html)
+   with limited attempts, single use and explicit approval. Issue a
+   revocable device identity. Pairing alone grants no family data.
+3. Choose the agent, question, permitted records and external sources,
+   spending and time limits, and review points. Show where data goes.
+   The agent polls over outbound HTTPS with idle backoff. A later
+   [hibernating WebSocket](https://developers.cloudflare.com/durable-objects/best-practices/websockets/)
+   could signal available work on Cloudflare. Keep the job in the
+   database and fetch it under a short lease in either case.
+4. The service can run a supported local engine or connect to an existing
+   agent through a local adapter. Require scoped tools, cancellation
+   and enforceable provider limits before unattended use. Reject arbitrary
+   commands and endpoints from jobs. Use MCP for authorized research tools.
+   Keep scheduling, leases and approvals in the application.
+5. Show last contact, progress, waiting reason and cited drafts. Allow
+   pause, cancel and revoke. On loss of contact, wait for the selected
+   agent. Recheck authority before resuming or accepting results. Reject
+   stale leases and reconcile uncertain charges. Revocation blocks new
+   access but cannot recall evidence already delivered to a host.
+
+Trial one on-demand job first with synthetic evidence and a local model.
+Check the desktop-off case on a real VM before promising continuous
+operation. Keep multi-host scheduling in the expanded phase of
+[durable execution](../adrs/0013-durable-execution.md). Apply the
+[separate subscription restrictions](#chatgpt-plan-eligibility-and-background-work)
+before enabling any plan-backed mode.
+
+### Local handoff check
+
+In a disposable loopback HTTP simulation, node personal77.mjs exited the
+submitting process before starting a scripted worker. That worker read
+one synthetic source, checkpointed and exited with code 17. A replacement
+resumed without rereading, received 409 for an older version, replayed
+one draft without duplication and received 403 on publish. A revoked
+claim returned 403. Removing the version check in stale77.mjs produced
+201 instead of 409. Removing revocation in deny77.mjs produced 200
+instead of 403. The coordinator stayed alive with in-memory state.
+This did not exercise device authentication, lease expiry, durable
+storage, real agents, subscription billing or a deployed network.
+
 ## Twelve recommendations
 
 1. **Provider boundary.** Define operations such as extract observations, compare candidates and draft an argument. Keep typed request and proposal schemas in contracts, evidence rules in core and provider adapters in server. Keep UI streams, provider thread IDs and SDK objects out of the evidence model.
