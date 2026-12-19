@@ -63,6 +63,52 @@ silently change the original or either relative's interface preference.
 14. **Give readers control over difficult material.** Preserve historical evidence with attribution. Offer advance context, neutral summaries and deliberate reveal where permitted. Respect names, privacy and narrative preferences across shared screens, speech and exports.
 15. **Evaluate with families.** Include multilingual readers, disabled users, researchers and occasional contributors across generations. Test complete workflows with assistive technology, slow connections and shared devices. Record failures by task and language without collecting family content.
 
+## English first, internationalization from the start
+
+English is the likely first interface language. Keep launch scope open.
+Accept multilingual evidence from the first release. A family should
+be able to enter Arabic, French and Japanese material even if every
+application message is currently in English.
+
+Start with one English message catalog, stable typed message identifiers
+and named arguments. Use complete phrases for headings, help, action
+aliases, errors, accessible announcements, email and reports. Keep stored
+events and agent results in stable codes with structured values. Render
+their meaning in the reader's locale. Preserve exact historical quotations
+and the wording of reviewed decisions separately.
+
+Use [JavaScript Intl](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Internationalization)
+for locale-sensitive presentation. The [ECMA-402 specification](https://tc39.es/ecma402/2026/)
+defines the services. Keep message lookup and translation review separate.
+Choose a message tool after testing extraction, type checking, plural
+messages, server rendering, offline loading and the React Aria integration.
+
+| API | Proposed responsibility | Limit |
+| --- | --- | --- |
+| Intl.Locale, getCanonicalLocales and DisplayNames | Validate and present locale choices. Match against the separately maintained list of reviewed interface languages. | A supported formatting locale does not imply a translated application. |
+| [DateTimeFormat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/formatToParts) | Format known dates and timestamps with explicit calendar and time zone rules. Use formatToParts when layout needs separate fields. | Never parse an ambiguous source, invent a missing month or resolve a historical calendar dispute with a formatter. |
+| NumberFormat, ListFormat and RelativeTimeFormat | Present counts, lists and recent activity. Retain exact timestamps for inspection. | Keep identifiers, source page labels and quoted numbers intact. |
+| [PluralRules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/PluralRules) | Choose grammatical categories through the message formatter. | Translators supply the actual sentences. Avoid adding an English suffix in code. |
+| [Collator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Collator) | Sort local lists and compare localized action labels. | Keep research matching separate. Do not re-sort individual pages of server results or use collation equality to merge people. |
+| [Segmenter](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Segmenter) | Find word or grapheme boundaries for excerpts and highlights. | Preserve original source anchors. Check support before relying on segmentation. |
+
+For server rendering, pass the resolved formatting locale, message locale
+and direction to the browser. Test actual runtime support and offline
+fallbacks. A French formatting preference can coexist with English
+messages. Never silently fall back to a different source language.
+
+### Local observations
+
+Two read-only `node -e` probes ran locally. The first reported v26.15.1 and ICU 78.3.
+These observations apply to that installation. Browser and deployment
+runtime parity remains unverified.
+
+- Formatting 1904-03-04T00:00:00Z with long en-US dates produced “March 4, 1904” in UTC and “March 3, 1904” in America/Chicago. Keep a date-only event as calendar fields. For a complete Gregorian date, a UTC formatting adapter must use UTC consistently. Actual timestamps may follow the viewer's zone.
+- At UTC the en-GB result was “4 March 1904” and fr-FR was “4 mars 1904”. The source value did not change.
+- PluralRules for 2 returned “other” in en-US and “two” in ar-EG. Test additional plural categories even with one shipped catalog.
+- With base sensitivity, comparing “ä” and “a” returned 0 for German sorting and 1 for German searching and Swedish sorting. Keep search and display policies distinct.
+- English grapheme segmentation counted an e followed by a combining acute accent as one cluster. Include decomposed names in truncation tests.
+
 ## Proposed first evaluation
 
 Use small original fixtures and a deliberately expanded test translation
@@ -81,4 +127,5 @@ reveal layout defects. Fluent review is still needed to assess meaning.
 Start with the language boundaries, complete messages and equivalent
 task paths. Keep launch languages, message library, translation workflow
 and assistive technology support matrix open. These are design proposals.
-No runtime, interoperability, linguistic review or conformance tests ran.
+Only the local Intl probes ran. Application, interoperability, linguistic
+review and conformance testing remain open.
