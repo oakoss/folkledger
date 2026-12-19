@@ -144,7 +144,7 @@ before treating the navigation as validated.
 | [R81](research/0081-openpencil-trial.md) | [A28](adrs/0028-design-system.md) | Failed | OpenPencil returned requested IDs but confirmed zero of 80 selections. Manual selection worked. | Verify target before edits. Retest desktop library updates and Arabic rendering on a different machine if selected. |
 | [R82](research/0082-penpot-trial.md) | [A28](adrs/0028-design-system.md) | Partial | Penpot confirmed 60 selections and preserved a label through a library update. A bound fill needed refresh. | Verify repaint after shared token changes, separate reviewers and library restore on a clean host. |
 | [R83](research/0083-doop-trial.md) | [A28](adrs/0028-design-system.md) | Partial | The user confirmed the Mac app displayed self-hosted components. Despite hosted-only documentation, both publish and update worked in a local workspace after personal publishing failed. Color-only edits stayed local. Button and Badge exposed text only. | Check desktop edits across clients and restart. Confirm fresh Codex edits and compare a controlled Playground import against Storybook. |
-| [R84](research/0084-name-screen.md) | [A28](adrs/0028-design-system.md) | Deferred | The US word search and Doop trials establish neither clearance nor human recognition. | Compare unprompted category guesses, spelling and recall. Check target markets, continued use and the final mark. |
+| [R84](research/0084-name-screen.md) | [A28](adrs/0028-design-system.md) | Deferred | Registry samples and drawing comparisons leave Louisiana and human recognition open. | Compare unprompted category guesses, spelling and recall. Resolve the state lookup and review the final icon and marks in target markets. |
 
 ### Scaffold
 

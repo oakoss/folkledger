@@ -130,14 +130,56 @@ under TMA1147417 for goods including kinship analysis software. The shared
 opening and possible later genetics work warrant review. The closer spelling
 [KINSTRA](https://tsdr.uspto.gov/#caseNumber=99273132&caseSearchType=US_APPLICATION&caseType=DEFAULT&searchType=statusSearch) covers fitness training.
 
-### Remaining checks
+### Folkledger follow-up
 
-Before adopting a name, confirm launch markets and check relevant state
-registries, unregistered uses and national registers with trademark counsel.
-The UK search required a security check and Canadian general search was
-blocked. The Canadian finding is a specific record check. No comprehensive
-foreign search, [logo search](https://www.uspto.gov/trademarks/search/design-search-codes)
-or legal clearance was completed. Screen the final artwork separately.
+19 December 2026. Keep the word first for testing. Treat the standalone
+symbol as a separate decision.
+The other jurisdictions are samples, not selected markets or clearance.
+
+| Registry | Observed result for Folkledger and Folk Ledger |
+| --- | --- |
+| [Louisiana](https://coraweb.sos.la.gov/CommercialSearch/CommercialSearch.aspx) | Both searches and the Ancestry control returned a reCAPTCHA error. No result established. The [state instructions](https://www.sos.la.gov/media/hinhlubq/search-instructions.htm) include trade names, trademarks and service marks. The [office offers a preliminary check by phone](https://www.sos.la.gov/business-services/frequently-asked-questions). |
+| [Utah](https://secure.utah.gov/trademark/search/index.html) | Neither showed a record row. The counter said “1-0 of 1”, so treat this as inconclusive. Ancestry returned two rows. |
+| [WIPO](https://branddb.wipo.int/en/quicksearch) | Match exact expression returned no results for either spelling and 68 for Ancestry. The default spaced query returned 3,014 results including Ledger alone. |
+| [Australia](https://search.ipaustralia.gov.au/trademarks/search/quick) | Quick search returned zero for each and 54 for Ancestry. |
+
+WIPO phonetic search found pending US [FLAGLEDGER](https://tsdr.uspto.gov/#caseNumber=50012625&caseSearchType=US_APPLICATION&caseType=DEFAULT&searchType=statusSearch)
+for financial and business risk services. Fuzzy search returned four hits
+including FlowLedger in the UK and Germany. Repeat attempts failed before
+I could verify the full list. Recheck those records. UK and Canadian
+national searches were blocked. TMview gave no usable results.
+
+Quoted web searches for the joined, spaced, hyphenated and plural forms,
+including Louisiana and genealogy queries, surfaced no clear same-name
+operator. [UK company search](https://find-and-update.company-information.service.gov.uk/search/companies?q=folkledger)
+returned no joined match. A [FlowLedger finance app](https://play.google.com/store/apps/details?id=com.flowledger.app)
+reinforces the possible accounting association. Company listings and
+indexed pages miss local and unregistered uses. Check local directories
+and actual use in launch markets before adoption.
+
+### Book and oak drawing
+
+I reviewed USPTO result thumbnails using [plant](https://tmdesigncodes.uspto.gov/category/05)
+and [book](https://tmdesigncodes.uspto.gov/category/20) codes.
+
+| Search | Drawings |
+| --- | ---: |
+| `DC:200505 AND DC:050302` | 13 |
+| `DC:200505 AND DC:050102 AND LD:true AND IC:(009 OR 042 OR 045)` | 14 |
+| `DC:200505 AND DC:050102 AND GS:(genealogy OR genealogical OR ancestry OR "family history" OR "family tree")` | 2 |
+
+The pending [ROOTLY AI](https://tsdr.uspto.gov/#caseNumber=50016640&caseSearchType=US_APPLICATION&caseType=DEFAULT&searchType=statusSearch) software mark pairs a small
+plant and open book with a different name. Its incident management purpose
+differs, but its silhouette is a useful comparison at icon size.
+[My Living Eulogy](https://tsdr.uspto.gov/#caseNumber=97824267&caseSearchType=US_APPLICATION&caseType=DEFAULT&searchType=statusSearch) has a registered tree and book
+drawing for website services. The [US Green Building Council](https://tsdr.uspto.gov/#caseNumber=77199039&caseSearchType=US_APPLICATION&caseType=DEFAULT&searchType=statusSearch)
+oak and book application and both genealogy results showed abandonment.
+That does not resolve current use.
+
+Test a distinctive book spine or page shape and compare the 16 px icon
+separately. The simplified single leaf loses the three-leaf silhouette.
+This sample excludes other design codes and foreign artwork. Have counsel
+review the final word and drawing in the intended markets before adoption.
 
 ## Brand architecture and visual expansion
 
@@ -224,4 +266,15 @@ spell it before showing any artwork or giving examples. Ask for recall
 after a distraction. Four accounting guesses in ten would justify a closer
 look at Oakbound. Compare its own misreadings and spelling errors before
 switching. This proposed trigger is a discussion aid, not a decision rule.
-Native-speaker reactions and trademark clearance remain open.
+For a Folkledger-only pilot, use a separate group. The offline
+`impressions.html` offers English, Spanish, French and German drafts.
+In the listening path say “FOHK-led-jer” once without spelling it.
+The reading path asks for associations and pronunciation. Both collect
+a purpose guess and delayed recall before showing the symbol. Compare the
+answers before and after the symbol within each path. Ask native speakers
+about local meanings and awkward sounds without suggesting examples.
+
+Chrome exercised all eight paths at 360 px with synthetic answers and
+downloaded responses. No HTTP requests were observed. Inserting the name
+early into the listening path made the disclosure check fail. This tests
+the form only. Translation quality, human reactions and clearance are open.
