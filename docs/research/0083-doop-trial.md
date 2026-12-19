@@ -405,7 +405,8 @@ the repository. No change to Codex hooks or the Doop canvas.
 
 ### Additional skill review
 
-**19 December 2026 · Open recommendations.** No candidate was installed.
+**19 December 2026 · Initial review.** The first pass used temporary
+checkouts. [UX Writing was subsequently installed](#genealogy-ux-review).
 The links pin the files reviewed. The license column records the repository
 license found at that revision. It does not decide the application license.
 
@@ -427,10 +428,12 @@ directory withheld it returned none of the six from that workspace.
 This checks discovery. Automatic selection, design quality in use and
 connector behavior were not tested.
 
-### Proposed genealogy UX review
+### Genealogy UX review
 
-Consider a project-local `genealogy-ux` skill for designing or reviewing
-genealogy workflows. Keep [the brief](../../PRODUCT.md) and
+The [project skill](../../.agents/skills/genealogy-ux/SKILL.md) covers
+evidence, pedigree navigation, historical context, identity correction,
+privacy, AI approval, progressive disclosure and cross-screen recovery.
+Keep [the brief](../../PRODUCT.md) and
 [ADR 0028](../adrs/0028-design-system.md#everyday-workspace) authoritative.
 Use the skill to trace the consequences of a user action across views.
 Leave general styling, code review and historical research to other tools.
@@ -441,12 +444,40 @@ Leave general styling, code review and historical research to other tools.
 | Correct a mistaken link and undo it. | The timelines disagree, the original evidence disappears or a report silently keeps the wrong attribution. |
 | Accept Jo’s note, revoke access and revisit a preview. | Attribution changes, a private name leaks through an accessible label or a stale suggestion still appears actionable. |
 
-Pilot with the [linked journeys](0079-user-journeys.md#transitions-worth-testing-together).
-Compare a review using existing tools against one using the proposed
-instructions on the same fictional designs. Include a correct example
-and a deliberately flawed one. Keep the skill only if it catches missed
-consequences without flagging safe alternatives. Identify which findings
-are visible and which require a working application or participant.
+Installed UX Writing for Codex at the [reviewed revision](../../skills-lock.json).
+The local SKILL.md matched the checkout. Both new skills passed
+`quick_validate.py`. The installer list and Codex’s project `skills/list`
+showed both, with no project discovery errors. The trial requested them
+explicitly. Automatic selection remains untested.
+
+### Six-screen review comparison
+
+Two independent reviews used the same task, product brief, Design Critique,
+12 hosted Doop renders and a text extract of controls and destinations from
+36 frames including overlays. Both reviewers considered desktop and phone.
+Only the second received UX Writing and Genealogy UX. The second reviewer
+did not receive the first review. The canvas timestamps were unchanged.
+
+| Screen | Baseline finding | Additional observation with both skills |
+| --- | --- | --- |
+| Home | The comparison is prominent. On phones, the pending note follows all recent items. | “Before linking either profile” implies a link is expected. Try “You can save the address even if neither cousin is identified.” |
+| Family tree | Similar Alex cards open different views. Label the destinations. | On phones the outline precedes the selection explanation. Put “Selected for viewing” beside the person and “The census entry is still unlinked” by the comparison. |
+| Person timeline | A possible address shares the birth chronology. Census Close goes to comparison regardless of origin. | The phone comparison action follows the family list. Group it with the open question and both candidates. |
+| Research | Keep the address-only preview. Show the missing citation beside the copied claim and include Thomas’s role in the phone excerpt. | Help says leaving the flow resets saves. “This session only” appears after saving. Explain the actual reset boundary before confirmation in the prototype. |
+| Sources | Home and Sources use the pending identification as the title. Prefer “Storefront · Print 04” unless another source establishes the location. | “Review access” opens only Jo’s preview. Use “Preview Jo’s access” consistently. |
+| Family review | Preserve attribution, access scope and undo. The preview lacks a lasting accepted state to inspect. | Name the two Alex Bell profiles for direct arrivals. “Leave pending” always returns Home, even when the visitor came from Print 04. |
+
+Both reviews prioritized the timeline and photo title risks. The added
+instructions yielded more specific copy and return-path suggestions.
+One pair of reviews cannot isolate either skill’s effect or establish
+reader comprehension. These are proposals. The Doop designs are unchanged.
+
+In a separate fictional check, the second reviewer rejected a precise
+January birth date inferred from “winter 1690/91” and flagged a photo
+preview after permission expired. It correctly retained two labeled paths
+to one ancestor and independent birth evidence after a household correction.
+These were written examples. Test the [linked journeys](0079-user-journeys.md#transitions-worth-testing-together)
+in a working application before claiming enforcement or reliable undo.
 
 ## Bell research desk
 

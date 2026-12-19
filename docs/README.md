@@ -169,7 +169,8 @@ The following questions guide research and implementation sequencing.
 Start with the [verification priorities](verification.md#priority-and-release-boundaries).
 Use the [accepted workspace direction](adrs/0028-design-system.md#everyday-workspace)
 and [six-screen Bell prototype](research/0083-doop-trial.md#interactive-bell-prototype)
-as the design reference. The [first visit session](research/0083-doop-trial.md#first-visit-session-pending)
+as the design reference. Review the [six-screen findings](research/0083-doop-trial.md#six-screen-review-comparison)
+before changing the prototype. The [first visit session](research/0083-doop-trial.md#first-visit-session-pending)
 is ready for an unfamiliar participant.
 Before choosing a design tool, check the [Bell component workflow](verification.md#design).
 Compare the [first visual studies](research/0083-doop-trial.md#three-visual-identities) with the [nine-name screen and matched comparison](research/0084-name-screen.md#matched-comparison-after-review).
