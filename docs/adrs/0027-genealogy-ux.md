@@ -26,6 +26,13 @@ locally. Review upstream changes before adopting them. Keep installations
 independent of Oakoss services at runtime. Own genealogy semantics,
 authorization, chart layout and evidence workflows in this application.
 
+Use [shadcn React Aria](../research/0036-design-system.md#starting-before-the-oakoss-components-are-ready)
+as the fallback if oakoss/ui is not ready. Check person preview, source
+comparison and command search before implementation. Fill isolated gaps
+with upstream components. If several foundational controls block these
+workflows, start with the upstream base. Keep one active implementation
+per control and retest behavior and styling when adopting Oakoss equivalents.
+
 ### Seven interaction decisions
 
 1. Target one action from a visible item for frequent exploration and a direct return. Preserve deliberate review for consequential changes.

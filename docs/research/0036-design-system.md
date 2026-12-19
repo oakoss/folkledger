@@ -1,6 +1,6 @@
 # A visual system for family records and research
 
-- Status: Research recommendation
+- Status: Visual recommendations open. [React Aria fallback accepted](../adrs/0027-genealogy-ux.md).
 - Reviewed: 2026-12-18
 - Related: [Accepted UX and UI foundation](../adrs/0027-genealogy-ux.md), [direct navigation](0035-ux-discoverability.md) and [reporting](../adrs/0026-citations-and-reporting.md)
 
@@ -25,16 +25,15 @@ adjacent actions in the browser.
 
 The [official shadcn React Aria base](https://ui.shadcn.com/docs/changelog/2026-07-react-aria)
 offers Vega. Oakoss research note 0002 documents its fork of that base.
-Consider upstream Vega as a fallback if the components required for the
-first workflows are still changing. ADR 0027 remains in effect. Starting
-with a different foundation would need an explicit decision.
+Use shadcn React Aria if oakoss/ui is not ready for the first workflows.
+Vega is the proposed starting style for visual comparison.
 
 At implementation time, check person preview, source comparison and
 command search with the pinned Oakoss release. Verify focus return,
 keyboard handling, narrow layouts, forced colors and touch targets. If
 one component falls short, isolate that gap. If several core controls
-block the workflows, consider starting with upstream React Aria and
-migrating related components together. Keep one theme and one active
+block the workflows, start with upstream React Aria and migrate
+related components together. Keep one theme and one active
 implementation per control. Avoid wrapping every primitive speculatively.
 
 Shared ancestry does not guarantee interchangeable APIs. For example,
