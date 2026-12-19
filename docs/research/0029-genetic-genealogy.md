@@ -105,6 +105,31 @@ unassigned if the evidence cannot distinguish the paths.
 - [FamilyTreeDNA's test guide](https://help.familytreedna.com/hc/en-us/articles/5540798323343-DNA-Test-Options) distinguishes inheritance paths. [DNA Painter's Shared cM Project](https://dnapainter.com/tools/sharedcmv4) describes important limits around endogamy and pedigree collapse. Show warnings where a model's assumptions fail. Review licensing and calibration before incorporating tables or probabilities.
 - [BCG on tester privacy](https://bcgcertification.org/respecting-the-privacy-of-dna-test-takers) and [NHGRI on consent and re-identification](https://www.genome.gov/about-genomics/policy-issues/Informed-Consent/Required-Elements-of-Consent-Form) inform the privacy design. Treat aliases and relationship summaries as sensitive. Review applicable law, hosting, processor access and consent separately before handling real reports.
 
+### What the 23andMe incident changes
+
+The [joint Canadian and UK investigation, paragraphs 28–29](https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2025/pipeda-2025-001/)
+found that access to 18,222 accounts in 2023 exposed information about
+almost seven million people through DNA Relatives. Paragraph 11 reports
+raw DNA compromise for some directly accessed accounts. Exposure through
+relationship links matters even if our application stores only summaries.
+
+Separately, [TTAM announced completion of its acquisition](https://www.sec.gov/Archives/edgar/data/1804591/000119312525158551/d11473dex991.htm)
+of 23andMe's Personal Genome Service and Research Services businesses on
+July 14, 2025 through bankruptcy proceedings. The buyer described continued
+research participation choices. Review changes of operator and terms
+separately from breach response.
+
+- Start with permitted, user-selected observations. Defer a live 23andMe
+  connector. Pause external transfers after a material change of operator,
+  terms or incident until the affected permissions have been reviewed.
+- A grant to inspect one match must never expand through shared matches.
+  Test whether a collaborator can reconstruct other relatives through
+  counts, repeated queries, previews, exports or MCP. Require fresh
+  authentication for bulk disclosure and restrict unusual access.
+- Keep an inventory of authorized copies and recipients. Explain what
+  disconnecting stops, which copies remain and how to request removal
+  separately from each holder. Never ingest leaked match lists.
+
 ## First workflow and release checks
 
 Start with a private match inbox, a comparison table and a written research
