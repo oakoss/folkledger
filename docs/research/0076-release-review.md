@@ -1,8 +1,8 @@
 # Private release scope and acceptance review
 
-- Status: Open recommendations
+- Status: [Accepted in ADR 0046](../adrs/0046-first-release.md)
 - Related: [First release proposal](0075-first-release.md), [service trials](0074-service-trials.md) and [Nashville report](0031-citations-and-reporting.md#four-families-worked-report)
-- Scope: Seven proposed refinements to the twelve areas in the first release proposal. The 45 architecture decisions remain accepted. No delivery dates or backlog changes follow from this review.
+- Scope: Seven refinements to the twelve release requirements and verification of the preceding 45 architecture decisions.
 
 **Success means another authorized relative can open the cited image,
 understand why store ownership remains unresolved, correct a wrong link
@@ -259,10 +259,9 @@ and recovery work before handling real family data or issuing invitations.
 | [0044 · State](../adrs/0044-state-management.md) | C | Reopen A after B with changed access. Late responses, cache and undo cannot restore old private content. |
 | [0045 · Services](../adrs/0045-application-services.md) | C | Fail a dependent write and verify rollback. Fail dispatch after commit and verify a single retry. |
 
-### Decision before planning implementation
+### Verification still required
 
-Approve or revise the required scope and optional gates together. Then
-specify the smallest manual demonstration at record and interaction
+Specify the smallest manual demonstration at record and interaction
 level. Keep GEN-2 and GEN-3 open for actual identity and privacy review.
 The matrix is a planning aid. No application checks have passed by
 virtue of appearing here.

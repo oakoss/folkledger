@@ -57,6 +57,7 @@ This project is in research and architecture. The aim is a free, open-source app
 | [0043](adrs/0043-validation-and-hydration.md) | Use ArkType, restrict browser imports and responses, and preserve consistent initial rendering. |
 | [0044](adrs/0044-state-management.md) | Give each workspace value one owner and protect drafts, navigation and access across tree changes. |
 | [0045](adrs/0045-application-services.md) | Classify shared operations as queries, commands or workflows and protect approvals, commits and retries. |
+| [0046](adrs/0046-first-release.md) | Progress from personal alpha through private family beta to an independently installable stable release. |
 | [0041](adrs/0041-deployment-and-recovery.md) | Use cf for Cloudflare, support independent Docker Compose installs and verify recovery before reopening access. |
 
 ## Research
@@ -158,12 +159,11 @@ The [30 application service decisions and classification](adrs/0045-application-
 are accepted. Trace one correction through the web app, an agent and offline
 replay. Check what each caller can see and do after access changes.
 
-1. **Review the [first-release proposal](research/0075-first-release.md)
-   and [seven refinements](research/0076-release-review.md).**
+1. **Verify the [accepted release scope](adrs/0046-first-release.md).**
    Use the fictional Nashville store investigation to compare manual review,
    an external MCP assistant and an unattended job. Trace a mistaken identity
    and revoked access through each record, citation and report. Finish the
-   identity (GEN-2) and privacy (GEN-3) reviews before settling scope.
+   identity (GEN-2) and privacy (GEN-3) reviews before family invitations.
 2. **Set provider and distribution boundaries.** Resolve the
    [license](research/0012-licensing-and-costs.md), professional use,
    [FamilySearch permissions](research/0003-familysearch.md) and
@@ -192,7 +192,7 @@ replay. Check what each caller can see and do after access changes.
    [D1 migration recovery](research/0050-database-trials.md) (GEN-4).
    Evaluate Oracles against the permission and retry tests. Revisit
    Redact after measuring React accessibility and tree responsiveness.
-   Confirm first-release scope, project name and distribution terms
+   Confirm the project name and distribution terms
    before expanding the implementation backlog.
 
 ### Questions by research area

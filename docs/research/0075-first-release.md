@@ -1,8 +1,8 @@
 # First release and end-to-end research architecture
 
-- Status: Open recommendations
+- Status: [Accepted in ADR 0046](../adrs/0046-first-release.md)
 - Reference: [Four Families in Nashville](../adrs/0014-search-and-retrieval.md#four-families-reference-scenario) and the [worked report](0031-citations-and-reporting.md#four-families-worked-report)
-- Scope: A proposed private family release. Existing decisions remain in force. No implementation or release approval is implied.
+- Scope: Private family research. Implementation and release verification remain outstanding.
 
 **Release goal.** A family can investigate a disputed claim, show how it
 reached a conclusion or why it stopped, correct a mistaken identity and
@@ -225,10 +225,8 @@ derived material visible in two profiles. Each deliberate error failed
 the corresponding check. This exercise checks the scenario logic only.
 No service, deployed host, real family data or provider was involved.
 
-### Decisions still open
+### Follow-up
 
-Confirm the first family release boundary, format coverage and proposed
-performance target. Next, work through milestone B at record level with the same
-fictional family. Document exactly which observations, relationships,
-citations, drafts and report passages survive a correction or revocation.
-Keep the implementation backlog on hold until scope is accepted.
+Use the [record-level exercise](0076-release-review.md#2-rehearse-a-correction-and-a-revocation)
+to verify which observations, relationships, citations, drafts and
+report passages survive a correction or revocation.
