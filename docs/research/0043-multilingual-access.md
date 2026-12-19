@@ -1,6 +1,7 @@
 # Read the same evidence across languages and ways of navigating
 
 - Status: Research recommendation
+- Follow-up: [Time zones, localization tools and accessible review](0044-time-and-localization.md)
 - Reviewed: 2026-12-18
 - Related: [Historical context](../adrs/0004-historical-context.md), [relationships](../adrs/0006-relationships-and-kinship.md), [search](../adrs/0014-search-and-retrieval.md), [translations](../adrs/0019-document-intelligence.md), [UX](../adrs/0027-genealogy-ux.md), [design](../adrs/0028-design-system.md) and [guided discovery](../adrs/0030-onboarding.md)
 

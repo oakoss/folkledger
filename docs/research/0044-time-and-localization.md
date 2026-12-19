@@ -1,0 +1,136 @@
+# Keep recorded dates, local schedules and system time distinct
+
+- Status: Research recommendation
+- Reviewed: 2026-12-18
+- Related: [Multilingual access and time details](0043-multilingual-access.md), [historical dates](../adrs/0004-historical-context.md), [durable jobs](../adrs/0013-durable-execution.md) and [design](../adrs/0028-design-system.md)
+
+## Which clock answers the question?
+
+| Question | Proposed authority and representation |
+| --- | --- |
+| When did an edit reach the server? | The service or database records an instant. Use UTC for operations, database sessions, logs and exchanges. A revision identifies ordering when timestamps tie or clocks disagree. |
+| When did someone work offline? | Keep an optional device-reported capture time, offset and provenance separately from server receipt and acceptance. Never use a device clock to extend a grant or override another edit. |
+| What should I see? | Default to the device's IANA zone with a private, explicit fixed-zone option. Keep language, 12/24-hour display and zone independent. If detection fails, label UTC and offer a selector. |
+| What does “today” mean? | Resolve the beginning of the selected local date and the next local date in the chosen zone. Query instants from the first boundary inclusive to the second exclusive. Record the zone with reproducible reports. |
+| When should a job run? | Bind the intended local date or recurrence, clock time, IANA zone and transition policy to the schedule. Store the next resolved instant for dispatch. Travel and display changes leave that schedule alone. |
+| How long is a grant valid? | Enforce a server-side expiry instant. Use a monotonic clock for elapsed work within a running process. Persist deadlines across restarts. |
+| When was an ancestor born? | Preserve the quoted reading, calendar, precision and uncertainty. A date alone has no time zone. Keep any written clock time and offset as evidence, even when the geographic zone is unknown. |
+
+### Database, API and TimeDetails
+
+For PostgreSQL use [timestamptz](https://www.postgresql.org/docs/current/datatype-datetime.html)
+for instants. PostgreSQL retains the instant and displays it using the
+session zone. Save an original zone, offset or source wording separately
+when material. A plain date can represent a resolved Gregorian day.
+Keep richer historical values in the evidence model.
+
+For instant fields accept validated [RFC 3339](https://www.rfc-editor.org/rfc/rfc3339.html)
+with Z or an explicit numeric offset. Reject an unqualified wall time
+there. Return UTC with Z. Document supported precision and prevent silent
+rounding across drivers. Keep date-only values and schedule inputs in
+their own fields. Do not accept client overrides of server audit fields.
+
+Use the same explicit zone for server and client formatting when known.
+Otherwise render labeled UTC until device preferences resolve. Keep
+relative time supplemental and recompute on opening. Show the effective
+offset at the event. For scheduled work show both the schedule zone and
+viewer time when different. Keep another person's device zone private.
+Do not infer historical time zones from a modern location or a viewer.
+
+### Calendar rules and daylight saving
+
+Use [IANA zones](https://www.iana.org/time-zones/tz-link) such as
+America/Chicago. A numeric offset identifies an instant with its local
+date and time but cannot describe future zone rules. Local calendar
+logic also belongs on the server for quiet hours, reminders and reports.
+
+- For one-time local input, flag nonexistent times and offer valid alternatives. For repeated times, show both offsets and ask which occurrence was intended.
+- For routine recurring jobs, propose shifting a gap forward by its duration and running only the earlier occurrence of an overlap. Preview these defaults before saving. Skip an adjusted run outside its authorized window. Recheck budget and authorization at dispatch.
+- Deduplicate by schedule revision and intended local occurrence. Reconcile pending work across edits. Distinguish an outage from a skipped clock hour. Apply the schedule's missed-run policy without replaying uncertain effects.
+- On zone rule updates, recompute future local occurrences and surface material changes. Preserve actual past instants and the offset used. Keep a fixed appointment instant fixed when that was the explicit intent.
+
+### Temporal and React Aria dates
+
+Evaluate [Temporal.Instant](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/Instant)
+for exact points in time and [ZonedDateTime](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/ZonedDateTime)
+for schedule resolution. Use plain dates for complete calendar days.
+Evaluate [CalendarDate](https://react-aria.adobe.com/internationalized/date/CalendarDate)
+and [CalendarDateTime](https://react-aria.adobe.com/internationalized/date/CalendarDateTime)
+from @internationalized/date at the picker boundary. Preserve fields and
+calendar explicitly when converting. Keep one authoritative scheduler.
+Neither library resolves uncertain genealogical evidence.
+
+Local read-only `node -e` probes reported Node v26.15.1 and tz data
+2026e. Temporal.ZonedDateTime.from used America/New_York with reject,
+earlier and later disambiguation. Results were observed only in Node.
+
+| Input | Observation |
+| --- | --- |
+| March 8, 2026 at 02:30 | Reject raised RangeError. Later resolved to 03:30 at UTC−04:00. |
+| November 1, 2026 at 01:30 | Reject raised RangeError. Earlier and later yielded 05:30Z and 06:30Z. |
+| March 7 and 8 at 09:00 | The UTC times were 14:00Z and 13:00Z. |
+| March 8 and November 1 | The local days lasted 23 and 25 hours. |
+| 2026-12-18T20:24:00-06:00 | Temporal.Instant formatted with three fractional digits returned 2026-12-19T02:24:00.000Z. |
+
+Check browser, worker and database support separately before choosing
+a polyfill. Test mismatched zone data, offline drift, half-hour shifts,
+travel and a missed run. No deployment runtime has been verified.
+
+## Translation library comparison
+
+| Candidate | What to evaluate |
+| --- | --- |
+| Native Intl | Keep for locale formatting and comparison. Message catalogs and translation tooling still need a home. |
+| [Paraglide JS](https://paraglidejs.com/en/tanstack-start) | First candidate for typed messages and request-scoped TanStack Start rendering. Verify offline bundles and locale isolation between simultaneous requests. |
+| [Lingui](https://lingui.dev/introduction) | Compare React macros and extraction on the same messages. Check translator context and build requirements. |
+| [FormatJS](https://formatjs.github.io/docs/tooling/cli/) | Evaluate ICU message extraction and linting for plural and rich text cases. |
+| [react-i18next](https://www.i18next.com/react/guides/multiple-translation-files) | Evaluate separate feature catalogs and recovery when a requested namespace is unavailable offline. |
+
+Try the same English catalog, expanded test language, Arabic plural
+example, command aliases, approval text and offline report in the two
+leading candidates. Compare type errors, missing strings, generated
+output, runtime dependencies and translator effort. No library selected.
+
+## Unicode, CLDR and ICU
+
+Keep the original sequence of characters and source anchors. Derive
+versioned NFC search keys for canonically equivalent text. Treat any
+compatibility folding, accent removal or transliteration as an optional,
+explainable expansion. [Unicode normalization](https://www.unicode.org/reports/tr15/)
+distinguishes canonical and compatibility forms.
+Use CLDR locale conventions for display and [ICU collation](https://unicode-org.github.io/icu/userguide/collation/)
+for locale-aware comparison where available. Keep a stable tie-breaker
+for pagination. Test composed and decomposed names, Turkish dotted I,
+Swedish ordering and mixed scripts before rebuilding indexes.
+
+## Community translation management
+
+Begin with versioned catalogs and reviewed contributions. Include only
+synthetic examples. Check placeholders, plural forms, markup and accessible
+labels automatically. Require fluent review for sensitive meaning and
+invalidate approval when source wording changes. Establish contributor
+rights for distribution and preserve applicable notices.
+
+The inspected [Paraglide](https://github.com/generaltranslation/paraglide-js/blob/main/LICENSE),
+[Lingui](https://github.com/lingui/js-lingui/blob/main/LICENSE) and
+[react-i18next](https://github.com/i18next/react-i18next/blob/master/LICENSE)
+licenses are MIT. Verify exact packages, generated assets, locale data
+and licenses before adoption. If review volume warrants a separate
+service, evaluate [self-hosted Weblate](https://docs.weblate.org/en/latest/admin/install/docker.html)
+and its [language-specific reviews](https://docs.weblate.org/en/latest/workflows.html).
+Keep this optional and outside family installations. No central translation
+service should be required for a functioning installation.
+
+## Accessibility evaluation
+
+Combine [Playwright and axe](https://playwright.dev/docs/accessibility-testing)
+with manual keyboard, touch, zoom, high contrast, VoiceOver and NVDA
+trials. Check dialogs after opening, hidden labels after revocation and
+focus after locale changes. Automation alone cannot assess meaning.
+
+Ask a reader to follow two disputed parent links, inspect the citation
+for each and return to the starting person without the diagram. Compare
+the permitted facts, uncertainty and actions across both routes. Ask a
+second reader to distinguish the two repeated 01:30 times using speech
+alone. Verify that a date-only event never acquires midnight or a zone.
+These are proposed trials, not completed accessibility tests.

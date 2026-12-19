@@ -48,6 +48,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0044 · Time and localization](research/0044-time-and-localization.md) | Which clock governs a schedule, an offline edit or a historical record across languages and devices? |
 | [0043 · Multilingual access](research/0043-multilingual-access.md) | Can people using different languages and assistive technology inspect the same evidence and uncertainty? |
 | [0042 · Guided discovery](research/0042-guided-discovery.md) | Can a person find an action in everyday language, learn its location and repeat it safely? |
 | [0041 · Onboarding and discovery](research/0041-onboarding.md) | Can people complete a useful first task and find it again without guidance? |
