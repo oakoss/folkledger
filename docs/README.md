@@ -47,6 +47,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0041 · Onboarding and discovery](research/0041-onboarding.md) | Can people complete a useful first task and find it again without guidance? |
 | [0040 · Contextual AI](research/0040-contextual-ai.md) | Can someone explain a selected passage, inspect its context and explore alternatives without unintended disclosure? |
 | [0039 · AI interaction and review](research/0039-ai-interaction.md) | Can people direct an assistant, verify findings and authorize only the intended action? |
 | [0038 · Design review](research/0038-design-review.md) | Can readers follow a family path, compare dense evidence and retain context as the interface changes? |
@@ -104,6 +105,7 @@ remain open.
 | Research planning | Can a bounded planner find contrary evidence across branches and hand off an interrupted investigation as reliably as a human checklist? |
 | Agent verification | Does independent review catch more false links than an equally funded deeper search by one assistant? |
 | AI interaction and agent experience | Can a person or agent resume a question, recognize uncertainty and stop safely when approval changes? |
+| Learning and personalization | Can someone learn one unfamiliar task without disrupting familiar work or exposing private material? |
 | Archival discovery | Can a researcher follow a catalog lead through restricted or offline access without overstating search coverage? |
 | Extensibility | Can an independent contributor add a source, preserve exact search constraints and remove it without losing permitted research? |
 | Document intelligence | Which local processors reduce review time without assigning a name, date or relationship to the wrong person? |
