@@ -21,6 +21,29 @@ both axes in `packages/ui/src/lib/recipes.ts`. Visible height alone
 cannot establish the hit area. Check actual clipping, overlap and
 adjacent actions in the browser.
 
+### Starting before the Oakoss components are ready
+
+The [official shadcn React Aria base](https://ui.shadcn.com/docs/changelog/2026-07-react-aria)
+offers Vega. Oakoss research note 0002 documents its fork of that base.
+Consider upstream Vega as a fallback if the components required for the
+first workflows are still changing. ADR 0027 remains in effect. Starting
+with a different foundation would need an explicit decision.
+
+At implementation time, check person preview, source comparison and
+command search with the pinned Oakoss release. Verify focus return,
+keyboard handling, narrow layouts, forced colors and touch targets. If
+one component falls short, isolate that gap. If several core controls
+block the workflows, consider starting with upstream React Aria and
+migrating related components together. Keep one theme and one active
+implementation per control. Avoid wrapping every primitive speculatively.
+
+Shared ancestry does not guarantee interchangeable APIs. For example,
+[shadcn's React Aria button](https://ui.shadcn.com/docs/components/aria/button)
+uses the destructive variant. Oakoss at `ea7e3b50` separates destructive
+intent from the visual variant in `packages/ui/src/components/ui/inputs/button.tsx`.
+Check destructive actions, token mappings, focus, contrast and shortcuts
+again after replacement. No migration or compatibility test has been run.
+
 ### Stone and teal contrast trial
 
 Read the opaque Stone and teal role values from the generated stylesheet
