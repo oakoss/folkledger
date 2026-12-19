@@ -1,6 +1,6 @@
 # Citation templates, formatting and reuse rights
 
-- Status: Research recommendation
+- Outcome: [Safeguards accepted](../adrs/0026-citations-and-reporting.md)
 - Reviewed: 2026-12-18
 - Related: [15 reporting principles](0031-citations-and-reporting.md), [six refinements](0032-citation-tools.md), [project licensing](0012-licensing-and-costs.md) and [extensions](../adrs/0018-community-extensions.md)
 
@@ -66,7 +66,7 @@ the license for original template contributions remain open.
 | [RMCitecraft](https://github.com/miams/RMCitecraft) | Census-specific citation formatting and checks | The README states MIT. The referenced license file and provenance of individual examples were not verified. Do not bundle on that basis. |
 | [GEDCOM X Citation Template Model](https://github.com/FamilySearch/gedcomx-citation/blob/master/specifications/citation-model-specification.md) | Field definitions, styles and citation variants | The draft specifies CC BY-SA 3.0 despite an Apache-2.0 label on the [repository](https://github.com/FamilySearch/gedcomx-citation). Treat it as design research. Support in receiving tools is unverified. |
 
-## Five proposed safeguards
+## Five accepted safeguards
 
 1. **Author a small original set.** Begin with a free-form fallback, a published volume, a register entry, a census household and a digital index. Use fictional fixtures and separate the access route from the record type.
 2. **Keep formatting replaceable.** Render first notes, repeat notes and bibliographies locally. Preserve original citation text and structured evidence independently. Test CSL mappings before promising a style.

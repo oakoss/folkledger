@@ -38,6 +38,7 @@ This project is in research and architecture. The aim is a free, open-source app
 | [0023](adrs/0023-family-storytelling.md) | Connect stories to evidence while preserving perspectives, editorial control and audience permissions. |
 | [0024](adrs/0024-family-media.md) | Preserve family media, work offline and manage transfers across devices and providers. |
 | [0025](adrs/0025-genetic-genealogy.md) | Protect optional genetic research and explain data use across the application. |
+| [0026](adrs/0026-citations-and-reporting.md) | Trace claims to inspected evidence, reuse citations safely and preserve correctable research reports. |
 
 ## Research
 

@@ -1,6 +1,6 @@
 # Genealogical citations and research reporting
 
-- Status: Research recommendation
+- Outcome: [Principles accepted](../adrs/0026-citations-and-reporting.md)
 - Follow-up: [Five-tool comparison and proposed refinements](0032-citation-tools.md)
 - Related: [Genealogical Proof Standard](0001-genealogical-proof-standard.md), [research review](../adrs/0001-research-and-review.md), [archives](../adrs/0017-archival-discovery.md), [document anchors](../adrs/0019-document-intelligence.md), [stories](../adrs/0023-family-storytelling.md) and [transparency](../adrs/0025-genetic-genealogy.md)
 
@@ -24,7 +24,7 @@ without repeating the same search by accident.
 These are documentation comparisons. No software round trip, style fidelity
 or permission to redistribute third-party templates has been verified.
 
-## Proposed principles
+## Accepted principles
 
 1. **Record what was seen.** If an index names a register, cite the index and attribute the register reference to it. Add a separate inspection if someone later reads the register image. Keep both readings.
 2. **Reuse source descriptions.** Link repository, collection, item, version and delivery service as applicable. Support loose papers, websites, interviews, private correspondence and reference-only material without requiring a digital file.
@@ -94,5 +94,5 @@ is valid.
 Evaluate additional styles, editable document export and reference-manager
 exchange later using representative fixtures. Compare structured fields,
 verbatim text, unsupported relations and warnings before and after import.
-Open choices include the default note style, first templates, report formats
+Open choices include the default note style, template licenses, report formats
 and the minimum information needed to mark a citation independently checked.

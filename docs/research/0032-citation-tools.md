@@ -1,11 +1,11 @@
 # Citation reuse, reports and exchange in five tools
 
-- Status: Research recommendation
+- Outcome: [Refinements accepted](../adrs/0026-citations-and-reporting.md)
 - Follow-up: [Citation template licensing](0033-citation-template-licensing.md)
 - Reviewed: 2026-12-18
-- Related: [15 proposed citation and reporting principles](0031-citations-and-reporting.md), [preservation](../adrs/0010-portability-and-preservation.md) and [transparency](../adrs/0025-genetic-genealogy.md)
+- Related: [15 citation and reporting principles](0031-citations-and-reporting.md), [preservation](../adrs/0010-portability-and-preservation.md) and [transparency](../adrs/0025-genetic-genealogy.md)
 
-Keep the 15 principles open. The comparisons below come from documentation
+The comparisons below come from documentation
 and project discussions. They describe workflows worth testing. No desktop
 application, migration or cross-application round trip was exercised.
 
@@ -44,7 +44,7 @@ application, migration or cross-application round trip was exercised.
 - The [Word integration](https://www.zotero.org/support/word_processor_plugin_usage) reuses library items with individual locators, refreshes citations and bibliographies and permits unlinking. Let writers preview a refresh and retain the approved edition separately.
 - [Zotero’s export guidance](https://www.zotero.org/support/kb/exporting) warns that reimport can lose fields and links to existing document citations. Treat bibliographic exchange, live document links and recoverable backups as three distinct capabilities.
 
-## Proposed refinements to the 15 principles
+## Accepted refinements to the 15 principles
 
 1. **Make reuse explicit.** Offer “Link this citation”, “Copy and edit” and “New citation from this source”. Show which fields remain shared. Store each claim's reasoning and evidence role on its own link.
 2. **Show the impact before saving.** List authorized uses and affected drafts. If a user cannot edit a shared item, offer a permitted independent copy without disclosing hidden uses or counts. Flag approved editions for review.
