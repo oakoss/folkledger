@@ -85,6 +85,7 @@ print("R17", sqlite3.sqlite_version, "shared ranking changed and recovered")
 inputs = dict(D="", I="D", O="D", H="", L="IH", J="OL", K="LH", S="J",
               P="", U="P", T="JU", X="L", Y="", G="", V="G", C="",
               F="", N="F", A="N", W="A", Q="")
+check(len(inputs), 21)
 def affected(start):
     seen = {start}
     while True:
@@ -109,7 +110,8 @@ for rate, expected in [(".015", ["0.00", "1.35", "16.44"]),
 ```
 
 The run returned all three expected candidate lists, the ranking reversal
-and recovery, `JKLSTX`, `AFNW` and both cost rows. Four independent changes
+and recovery, `JKLSTX`, `AFNW` and both cost rows. Five independent changes
 each produced an assertion failure. Allow every mother, omit the hidden
-inserts, stop after one hop or remove the ten GB-month allowance. Apply
+inserts, omit Q from the 21 identifiers, stop after one hop or remove
+the ten GB-month allowance. Apply
 only one change per run and restore the reference block between runs.

@@ -37,7 +37,7 @@ Leave permission and eligibility determinations there, including the
 [110-year guidance](https://articles.familysearch.org/hc/en-us/articles/41614394633755-How-do-I-request-ordinances-for-an-ancestor-who-was-born-in-the-last-110-years).
 Avoid generating ordinance status lists or inferring availability.
 
-The [data security practices](https://developers.familysearch.org/main/docs/compatibility-review-process)
+The [data security practices](https://developers.familysearch.org/main/docs/compatibility-review-process#data-security-practices)
 distinguish permitted identifiers and limited boolean caching from the
 underlying ordinance data. They require session permission checks for
 display of those flags. Do not assume permission to retain, export,

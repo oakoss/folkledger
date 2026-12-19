@@ -1,6 +1,6 @@
 # Verification audit
 
-**19 December 2026 · Baseline `673bd69` · Research and architecture**
+**19 December 2026 · Research and architecture**
 
 The project has enough evidence to compare design approaches and specify a
 fictional investigation. No end-to-end release milestone has been demonstrated.
@@ -189,7 +189,7 @@ hosting from an in-memory encryption example.
 | [R71](research/0071-state-management.md) | [A44](adrs/0044-state-management.md) | Partial | Scoped collection keys and optimistic rollback worked in disposable fixtures. | Switch trees during an optimistic edit. Reject a late result without losing the permitted draft or reviving revoked state. |
 | [R72](research/0072-router-and-workspace-state.md) | [A44](adrs/0044-state-management.md) | Experiment | Router Back and Forward restored filters. Removing scope protection let old A data return. | Test A to B to newly authorized A with late responses, undo, history and no sensitive URL values. |
 | [R73](research/0073-application-services.md) | [A45](adrs/0045-application-services.md) | Partial | Five caller labels shared a policy fixture. Transaction probes rejected duplicate and stale operations. | Trace a real correction through each enabled transport with comparable rights and denied receipt access. |
-| [R75](research/0075-first-release.md) | [A46](adrs/0046-first-release.md) | Partial | A 12-node graph detected double counting and exposed derivatives. The manual investigation and performance targets remain untested. | Run the Reed manual case first. Record both locators, unresolved ownership and whether another person can resume. |
+| [R75](research/0075-first-release.md) | [A46](adrs/0046-first-release.md) | Partial | A 12-node graph detected double counting and exposed derivatives. The manual investigation and performance targets remain untested. | Run the Reed manual case first. Record both locators, unresolved ownership and whether the same researcher can reverse a mistake and resume. Test handoff to a relative in beta. |
 
 ### Beta
 
@@ -224,7 +224,7 @@ Defer rule 7 until genetic workflows are supported.
 | [R52](research/0052-offline-sync.md) | [A37](adrs/0037-offline-sync.md) | Failed | A simulated follower displayed an offline claim with no pending entry and invoked the callback. | Allow one writer. Persist before reporting a save. Block a second writer and test leadership loss. |
 | [R53](research/0053-offline-trials.md) | [A37](adrs/0037-offline-sync.md) | Failed | After reopening, only the leader edit reached the mock endpoint. | Restart a real browser, switch accounts, restore the host and reconnect. Recover permitted drafts without replaying stale authority. |
 | [R74](research/0074-service-trials.md) | [A45](adrs/0045-application-services.md) | Experiment | Guarded writes produced two jobs on three local engines. Omitting the pending-work guard produced three. | Race real writers, fail dispatch after commit and replay. Verify one effect, no partial audit and no stale delivery. |
-| [R76](research/0076-release-review.md) | [A46](adrs/0046-first-release.md) | Partial | A 20-node graph caught four faulty variants. Costs are estimates. The 45-row matrix defines tests. | Repeat the correction on stored revisions and disconnected clients. Measure usage and recovery before stable release. |
+| [R76](research/0076-release-review.md) | [A46](adrs/0046-first-release.md) | Partial | The 21-node scenario has four reported negative controls. The replay checks reachability. Costs are estimates. The 45-row matrix defines tests. | Repeat the correction on stored revisions and disconnected clients. Measure usage and recovery before stable release. |
 
 ### Stable
 

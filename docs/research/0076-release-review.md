@@ -41,7 +41,7 @@ Keep the source history readable within current rights.
 
 ## 2. Rehearse a correction and a revocation
 
-These 20 identifiers describe a fictional test case. Each row names the
+These 21 identifiers describe a fictional test case. Each row names the
 inputs behind a conclusion or derivative. A deliberately mistaken
 identity decision tests recovery.
 
@@ -67,7 +67,8 @@ views and exclude derived snippets, counts, paths and export metadata.
 A different authorized viewer keeps access under their own grant.
 Revocation changes visibility. Erasure follows its own retention rules.
 
-**Disposable check.** A 20-node in-memory graph returned one root for D
+**Disposable check.** The [21-node fixture](../replays.md#four-runnable-checks)
+reconstructs the scenario. The original check reported one root for D
 and I, the affected set J, K, L, S, T, X, surviving support U for T,
 and Q alone from the restricted branch. Four deliberately incorrect
 variants failed. Counting copies added I, one-hop traversal missed S

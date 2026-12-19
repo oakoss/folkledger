@@ -25,7 +25,8 @@ adjacent actions in the browser.
 ### Starting before the Oakoss components are ready
 
 The [official shadcn React Aria base](https://ui.shadcn.com/docs/changelog/2026-07-react-aria)
-offers Vega. Oakoss research note 0002 documents its fork of that base.
+offers Vega. The [oakoss/ui fork study](https://github.com/oakoss/ui/blob/ea7e3b50ff5874708c9af2132202ec8f02f978f5/docs/research/0002-shadcn-aria-fork.md)
+describes how that project adapted the base.
 Use shadcn React Aria if oakoss/ui is not ready for the first workflows.
 Vega is the proposed starting style for visual comparison.
 

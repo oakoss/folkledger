@@ -20,7 +20,8 @@ and recovery of protected material.
 ## Consequences
 
 Evaluate integrations against Better Auth. [ADR 0034](0034-account-access.md)
-defines account and session policy. Specific adapters and external
-providers remain open.
-Verify the selected releases and deployment paths before relying on them.
-No dependency has been installed.
+defines account and session policy. [ADR 0035](0035-drizzle.md) selects
+the Drizzle Relations v2 adapter. External identity providers remain open.
+The [isolated account trial](../research/0049-database-architecture.md#local-account-checks)
+used Better Auth 1.7.31 outside this repository. Verify the selected
+releases and deployment paths together before relying on them.

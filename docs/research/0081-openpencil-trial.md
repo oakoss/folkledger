@@ -1,9 +1,9 @@
 # OpenPencil trial with the Bell family
 
 **Evaluation only, 19 December 2026.** Retain the [interactive journeys](0079-wireframes.html)
-for behavior. Use OpenPencil provisionally for visual iteration. The
-[Penpot comparison](0080-design-tools.md) remains relevant for shared
-editing. No design platform, production component or theme has been adopted.
+for behavior. This trial evaluated OpenPencil for visual iteration.
+See the [three-editor comparison](0083-doop-trial.md) for the current
+proposal. No design platform, production component or theme has been adopted.
 
 The local trial bundle contains Bell-family.fig, a static index.html,
 thirteen PNG previews, one sample SVG, a filesystem library and DTCG

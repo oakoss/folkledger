@@ -89,8 +89,10 @@ Start with a list and a bounded close-family view. Compare simple HTML
 and SVG with a genealogy library before considering a general graph
 renderer. No dependency selected.
 
-Use synthetic trees of 1,000, 10,000 and 100,000 people with identical
-visible branches. Separately vary visible occurrences, sibling count,
+Use the [release workloads](0075-first-release.md#11-set-measurable-operating-targets)
+of 1,000, 10,000 and 50,000 people with identical visible branches.
+Keep 100,000 people as a separate stress test outside the release criteria.
+Separately vary visible occurrences, sibling count,
 pedigree collapse, long names and conflicting links. Measure time to
 first usable selection, expansion latency, memory, focus retention and
 wrong-person selections on a modest phone and desktop. Revoke access

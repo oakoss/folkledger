@@ -25,10 +25,10 @@ computer. The application stays available when that worker is offline.
 A queued local-only job waits. A CLI running at home can still transmit
 context to a cloud model.
 
-## Proposed release scope
+## Accepted release scope
 
 See the [six follow-up investigations](0068-personal-agent-trials.md)
-for the twelve proposed refinements, test results and outstanding release checks.
+for the twelve accepted refinements, test results and outstanding release checks.
 
 The twelve recommendations below are accepted. Each provider, subscription
 and deployment still needs its own verification. Keep

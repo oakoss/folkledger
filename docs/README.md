@@ -60,13 +60,13 @@ has been demonstrated.
 | [0038](adrs/0038-api-architecture.md) | Share research operations across Start, HTTP, MCP and optional WebMCP with caller-specific access and strict contracts. |
 | [0039](adrs/0039-developer-workflow.md) | Combine the landing page and workspace in apps/web and share portable rules across four workspace units. |
 | [0040](adrs/0040-testing-and-preferences.md) | Verify protected workflows, use typed Paraglide messages and expose independent regional settings. |
+| [0041](adrs/0041-deployment-and-recovery.md) | Use cf for Cloudflare, support independent Docker Compose installs and verify recovery before reopening access. |
 | [0042](adrs/0042-ai-execution.md) | Run consented research through scoped providers and optional personal agents with explicit funding and human review. |
 | [0043](adrs/0043-validation-and-hydration.md) | Use ArkType, restrict browser imports and responses, and preserve consistent initial rendering. |
 | [0044](adrs/0044-state-management.md) | Give each workspace value one owner and protect drafts, navigation and access across tree changes. |
 | [0045](adrs/0045-application-services.md) | Classify shared operations as queries, commands or workflows and protect approvals, commits and retries. |
 | [0046](adrs/0046-first-release.md) | Progress from personal alpha through private family beta to an independently installable stable release. |
 | [0047](adrs/0047-product-experience.md) | Apply 22 product experience principles to everyday research, collaboration and recovery. |
-| [0041](adrs/0041-deployment-and-recovery.md) | Use cf for Cloudflare, support independent Docker Compose installs and verify recovery before reopening access. |
 
 ## Research
 
@@ -89,7 +89,7 @@ has been demonstrated.
 | [0069 · Validator integrations](research/0069-validator-integrations.md) | How do precompiled ArkType, Zod 4 and Zod Mini behave in a Start form, a standalone Worker and server integrations? |
 | [0068 · Personal agent trials](research/0068-personal-agent-trials.md) | Which parts of TanStack Harness can we reuse, how do we isolate and update agents, and which runtimes can enforce a spending limit? |
 | [0067 · ArkType and Zod 4](research/0067-validator-comparison.md) | Which validator best fits Drizzle, authentication, TanStack, Workers and localized errors? |
-| [0066 · AI execution](research/0066-ai-execution.md) | Which providers and hosts can run a job within the user's permissions and budget? [Proposed release scope](research/0066-ai-execution.md#proposed-release-scope), [personal agents](research/0066-ai-execution.md#personal-research-agent) and [ChatGPT eligibility](research/0066-ai-execution.md#chatgpt-plan-eligibility-and-background-work) |
+| [0066 · AI execution](research/0066-ai-execution.md) | Which providers and hosts can run a job within the user's permissions and budget? [Accepted release scope](research/0066-ai-execution.md#accepted-release-scope), [personal agents](research/0066-ai-execution.md#personal-research-agent) and [ChatGPT eligibility](research/0066-ai-execution.md#chatgpt-plan-eligibility-and-background-work) |
 | [0065 · Cloudflare tooling](research/0065-cloudflare-tooling.md) | How should cf, Wrangler and Alchemy v2 handle fresh installs, migrations and upgrades? |
 | [0064 · Distribution and recovery](research/0064-distribution-and-recovery.md) | How can families provision, upgrade and recover a verified release independently? |
 | [0063 · Deployment and recovery](research/0063-deployment-and-recovery.md) | How can one family deploy on Workers or Docker and recover on another host without restoring revoked access? |
@@ -200,7 +200,7 @@ replay. Check what each caller can see and do after access changes.
 3. **Test one personal agent.** Follow the [handoff proposal](research/0066-ai-execution.md#personal-research-agent)
    from pairing to a cited draft on a dedicated VM. Compare an existing
    runtime with a small companion service. Check isolation, updates,
-   hardware use, permitted NAS access, cancellation and recovery with
+   hardware use, denial of job access to the NAS, cancellation and recovery with
    the desktop off. Start locally. GEN-1 separately requires a verified
    subscription limit with no paid fallback.
 4. **Check connectivity options.** Measure idle cost and wake-up latency

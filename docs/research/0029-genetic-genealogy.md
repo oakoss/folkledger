@@ -137,10 +137,11 @@ separately from breach response.
   disconnecting stops, which copies remain and how to request removal
   separately from each holder. Never ingest leaked match lists.
 
-## First workflow and release checks
+## Later genetic workflow and checks
 
-Start with a private match inbox, a comparison table and a written research
-question. Let the user select a hypothesis, inspect alternative kinship
+After [the genetic safeguards](../adrs/0025-genetic-genealogy.md#decision)
+pass, evaluate a private match inbox, a comparison table and a written
+research question. Let the user select a hypothesis, inspect alternative kinship
 paths, link permitted citations and explain what would change their mind.
 Use an accessible pairwise table before building a chromosome viewer.
 Ordinary relatives should see no hint of a restricted research project.
