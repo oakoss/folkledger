@@ -1,0 +1,75 @@
+# Choose how a family research job runs and who pays
+
+- Status: Open recommendations
+- Reviewed: 2026-12-18
+- Related: [Subscription experiment](0005-subscription-backed-research.md), [provider rights](../adrs/0002-provider-data.md), [durable execution](../adrs/0013-durable-execution.md), [agent verification](../adrs/0016-agent-verification.md), [API access](../adrs/0038-api-architecture.md) and [deployment](../adrs/0041-deployment-and-recovery.md)
+
+## Recommended architecture
+
+Prefer TanStack AI for embedded inference. Keep the application useful
+without a model. A researcher can operate manually, connect an existing
+assistant through MCP, or authorize a worker for a specific investigation.
+Each path should produce the same reviewable evidence proposal.
+
+| Path | Where it runs | What may leave the installation |
+| --- | --- | --- |
+| Manual research | Web application | No inference request |
+| External assistant | Researcher's chosen MCP client | Approved tool descriptions and results, subject to the client's own processing |
+| Embedded BYOK | Worker or Node server with a user-authorized provider key | Minimal permitted context to the approved endpoint |
+| Subscription-backed job | User-controlled machine running an official client under that person's login | Permitted context to that client and its provider |
+| Local inference | Trusted machine running a verified local model | Only the authorized worker input and returned proposal cross the application boundary |
+
+The operator's Cloudflare installation can coordinate jobs while a
+user-owned worker makes outbound connections from a separate VM or
+computer. The application stays available when that worker is offline.
+A queued local-only job waits. A CLI running at home can still transmit
+context to a cloud model.
+
+## Twelve recommendations
+
+1. **Provider boundary.** Define operations such as extract observations, compare candidates and draft an argument. Keep typed request and proposal schemas in contracts, evidence rules in core and provider adapters in server. Keep UI streams, provider thread IDs and SDK objects out of the evidence model.
+2. **Subscription clients.** Start with external MCP clients. Trial an individually registered Codex worker next, with Claude Code as a separate candidate. Require an identified payer, a permitted execution mode and verified limits. Never pool a family subscription or upload a user's CLI login to the shared application.
+3. **Funding choices.** Distinguish included plan usage, authorized credits, metered BYOK and local inference. Default to no paid fallback. Keep application login, permission to use a provider and consent to send particular evidence separate. Store API credentials per owner through the approved secret boundary. Keep keys out of browser bundles, model context, job payloads and logs.
+4. **Local models.** Trial [Ollama local-only mode](https://docs.ollama.com/faq) and [LM Studio offline operation](https://lmstudio.ai/docs/app/offline). Check installed model identity, deployment rights, tool support, context limits, memory and outbound traffic. Keep model servers private. Do not accept arbitrary endpoint URLs from a tool call. Verify local-only behavior with external connections blocked.
+5. **Framework.** Start with [TanStack AI](https://tanstack.com/ai/latest/docs/getting-started/overview), React bindings for streaming UI and one direct provider adapter per enabled service. Use ArkType and preserve the existing application job ledger. Evaluate SDK persistence only for a distinct chat need. Keep [Vercel AI SDK](https://ai-sdk.dev/docs/ai-sdk-core/provider-management) as the comparison and direct provider SDKs for verified gaps. Defer another orchestration engine until a specific requirement warrants one.
+6. **MCP roles.** Expose scoped application operations to external assistants. Separately allow the application to consume explicitly approved [MCP tools](https://tanstack.com/ai/latest/docs/tools/mcp). Do not automatically bridge every configured server. Prevent recursive delegation. Reauthorize each call and filter nested results. For untrusted document extraction begin with no tools. Separate reading, proposing, accepting and publishing.
+7. **Execution hosts.** Keep bounded API work within [Worker limits](https://developers.cloudflare.com/workers/platform/limits/). Run official CLIs and local models on separately approved machines. Require outbound polling, short leases, revocable device identity and a clean job workspace. Restrict files, processes and egress independently of the SDK. Do not inherit unrelated user tools, hooks or credentials.
+8. **Accounting.** Reserve a maximum per operation before dispatch, including tool fees, retries and delegated work. Track actual input, cached, output and reasoning usage when reported, model revision, currency and rate date. Mark missing usage unknown. Separate token estimates from settled charges and subscription limits. If no hard ceiling can be verified, decline a strict zero-spend job. Hold uncertain costs for reconciliation.
+9. **Routing.** Filter first by source rights, living-person restrictions, consent, region, retention, payer and model capabilities. Rank eligible choices by measured quality, cost and latency. Pin the choice for the step. Pause on quota exhaustion, revoked consent or provider failure. Require fresh review for any change in recipient, data handling or spending authority.
+10. **Structured proposals.** Validate completed output, then resolve source IDs, locators and excerpts against the authorized source revision. Reject fabricated references. Preserve conflicting readings and distinguish inference from transcription. Bind approval to the exact action, recipient, inputs, revision, expiry and estimated cost. A streamed fragment, model assertion or SDK approval alone never authorizes a write.
+11. **Data handling.** Record endpoint, account class, processing and storage regions, retention, training terms, file handling and deletion capability separately. Block restricted data when required guarantees are unknown. Exclude credentials, raw prompts, genealogy text and model reasoning from routine diagnostics. Show recipients and data categories before dispatch. Keep provider-restricted records and sensitive genetic data outside general AI processing.
+12. **Interruption.** Persist a minimal checkpoint with step identity, authorized source revisions, worker lease version, tool receipts and reserved spend. Reconstruct only currently permitted context. Recheck access, expiry and budget before resuming. If a provider may have accepted a request, reconcile before repeating it. Reject stale results after cancellation. A browser disconnect must not silently start or cancel paid work.
+
+## Subscription and privacy findings
+
+- **Codex.** [Non-interactive execution](https://developers.openai.com/codex/noninteractive/) supports saved authentication. [MCP tool lists](https://developers.openai.com/codex/mcp/) narrow the application interface. The [TanStack Codex adapter](https://tanstack.com/ai/latest/docs/adapters/codex) defaults to API-key mode. Host mode is explicit. Its tool choice limits bridged tools while built-in tools remain available. Require separate isolation and verify effective credentials. [Usage can consume allowance or credits](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan).
+- **Direct ChatGPT plan use.** [OpenAI's client guide](https://developers.openai.com/cookbook/articles/sign-in-with-chatgpt) describes open-source projects, local personal projects and selected private apps. The [licensing preference](0012-licensing-and-costs.md) leaves public eligibility unresolved. Do not assume an invitation-only web host qualifies. [Preview restrictions](https://developers.openai.com/siwc/token-sharing-open-source/preview-limitations) include streaming with storage disabled, no background parameter, no hosted MCP and no max_output_tokens. Evaluate as a distinct client integration. Do not repurpose an existing CLI token.
+- **API credits.** Eligible users may have [OpenAI API credits](https://developers.openai.com/api/docs/guides/chatgpt-api-credits) or [Claude plan API credits](https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan). Treat a linked API account as BYOK. OpenAI documents that purchased balances can be used after included credits and excludes API-key Codex usage from that benefit.
+- **Claude Code.** Anthropic documents that plan-authenticated headless and Agent SDK usage draws from subscription limits. Check extra usage and [distribution terms](https://code.claude.com/docs/en/legal-and-compliance) before integrating. The [TanStack Claude Code adapter](https://tanstack.com/ai/latest/docs/adapters/claude-code) defaults to API-key mode and bypassPermissions. Disable unnecessary tools and require an independent execution boundary before enabling it.
+- **Google.** [Google ended consumer Gemini CLI access](https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals) on June 18, 2026. Evaluate [Antigravity CLI MCP](https://antigravity.google/docs/cli/mcp/) separately. Keep Gemini API BYOK distinct. Review [unpaid service data terms](https://ai.google.dev/gemini-api/terms) and applicable regional exceptions before sending any data.
+- **Retention.** [OpenAI API data controls](https://developers.openai.com/api/docs/guides/your-data) distinguish abuse monitoring, application state and residency. Do not infer zero retention from disabling response storage, or apply API terms to a consumer login. Reverify each provider profile before enabling sensitive workflows.
+
+## Isolated experiments
+
+All model outputs were scripted. No live provider inference, paid
+fallback or publication was requested. Temporary dependencies and test
+data stayed outside the repository.
+
+| Test | Observed outcome |
+| --- | --- |
+| Framework comparison | With ArkType 3.0.11, node trial.mjs using TanStack AI 1.15.0 and node compare.mjs using AI SDK 7.1.15 both accepted a numeric year and rejected a string year and an extra property. Both accepted a fabricated source ID that passed the schema. An independent fixture lookup marked it unsupported. |
+| Streaming and approval | TanStack's scripted stream returned RUN_ERROR for the invalid values. With needsApproval enabled a scripted tool made zero writes and one model call. Disabling the guard made one write and two calls. This measured a pause, not secure approval resumption. |
+| Local Workers | vitest run --config edge.config.mjs passed the numeric-year check under local workerd with nodejs_compat. Widening the schema to allow strings failed the rejection assertion. Restoring the integer guard passed. No deployed Worker or full Start build was tested. |
+| Retry and logging | node billing.mjs injected a fake fetch into @tanstack/ai-openai 1.5.0 with openai 7.79.0. HTTP 429 and 503 each triggered three attempts by default and one with maxRetries set to zero. HTTP 401 triggered one. The production-mode console printed the synthetic provider message until debug was explicitly false. Disable SDK retries where the job owns retry and verify redaction at every output. These were attempts, not measured charges. |
+| Scoped replay | node worker.mjs in three processes combined fakeText, an in-memory MCP transport using SDK 1.32.3 and SQLite. Stopping the stream after a save left one proposal. Replaying the same operation returned duplicate. A changed payload and publication were blocked. Revocation blocked the next read and proposal. This used a synthetic server and a stable operation ID, without real device authentication or a provider session. |
+
+## First release experiment
+
+Use the same scan with competing years in a manual review, an external
+MCP client and a scripted embedded run. Compare what each can see, whether
+the reviewer can locate the exact line, and whether interrupted work
+duplicates proposals. Exercise real inference only with a verified funding
+boundary and synthetic evidence. Compare local models and a BYOK endpoint
+on the same held-out examples before choosing a default model. Keep
+[GEN-1](0005-subscription-backed-research.md) open until an independent
+worker actually resumes with the desktop closed and billing verified.

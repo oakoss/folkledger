@@ -59,6 +59,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0066 · AI execution](research/0066-ai-execution.md) | How do TanStack AI, BYOK, signed-in agents and local inference preserve access, evidence and spending limits? |
 | [0065 · Cloudflare tooling](research/0065-cloudflare-tooling.md) | How should cf, Wrangler and Alchemy v2 handle fresh installs, migrations and upgrades? |
 | [0064 · Distribution and recovery](research/0064-distribution-and-recovery.md) | How can families provision, upgrade and recover a verified release independently? |
 | [0063 · Deployment and recovery](research/0063-deployment-and-recovery.md) | How can one family deploy on Workers or Docker and recover on another host without restoring revoked access? |
@@ -137,7 +138,7 @@ remain open.
 | Historical records | How do names, dates, jurisdictions, households, and relationships retain their historical context? |
 | Exchange and preservation | Which versions and applications preserve each feature in round-trip tests? Can a successor verify and read an archive offline? |
 | Privacy and collaboration | Which defaults protect living relatives across shared trees, derived views, and AI clients? |
-| Agent execution | Can a subscription-backed worker resume research without additional spending or elevated access? |
+| Agent execution | Can an isolated worker resume with the desktop closed and stop at the plan limit without spending credits or disclosing restricted data? |
 | Research planning | Can a bounded planner find contrary evidence across branches and hand off an interrupted investigation as reliably as a human checklist? |
 | Agent verification | Does independent review catch more false links than an equally funded deeper search by one assistant? |
 | AI interaction and agent experience | Can a person or agent resume a question, recognize uncertainty and stop safely when approval changes? |

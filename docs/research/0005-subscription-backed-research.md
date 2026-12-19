@@ -35,5 +35,12 @@ authorized research tools, with no direct access to the database or media.
    verify that revoked access stops further retrieval.
 4. Confirm the worker cannot accept a conclusion or publish a change.
 
-No worker or billing experiment has been run. Choosing a background
-executor remains open.
+## GEN-1 progress
+
+The [execution comparison](0066-ai-execution.md#isolated-experiments)
+verified scoped replay with synthetic MCP tools and a scripted model.
+Local CLI checks confirmed plan sign-in was available. They did not
+establish the active billing boundary for an unattended worker.
+No live inference was attempted. Still verify a dedicated worker,
+desktop-closed operation, approval isolation and effective plan limits
+before offering this mode.
