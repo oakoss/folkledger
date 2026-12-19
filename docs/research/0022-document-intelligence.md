@@ -1,6 +1,6 @@
 # Document intelligence and structured evidence extraction
 
-- Status: Research recommendation
+- Outcome: [Accepted with ten safeguards](../adrs/0019-document-intelligence.md)
 - Related: [Research and review](../adrs/0001-research-and-review.md),
   [historical context](../adrs/0004-historical-context.md), [verification](../adrs/0016-agent-verification.md),
   [acquisition](../adrs/0017-archival-discovery.md) and [extensions](../adrs/0018-community-extensions.md)
@@ -58,7 +58,7 @@ archive scans, model accuracy across languages, Docker or Cloudflare.
 | Offline translation | [Argos Translate](https://github.com/argosopentech/argos-translate) | Verify language-pair availability, terminology and model licenses. Disclose intermediate languages when translation pivots. Leave unsupported languages for people. |
 | Interchange | [ALTO](https://www.loc.gov/standards/alto/techcenter/structure.html), [Web Annotation](https://www.w3.org/TR/annotation-model/) and [TEI](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/ref-unclear.html) | Test coordinate and text anchors, uncertain readings and [editorial additions](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/ref-supplied.html) through export and reimport. |
 
-## Proposed principles
+## Accepted principles
 
 1. Check rights for each operation and recipient, including local recognition,
    translation, model training, external inference and export. Recheck

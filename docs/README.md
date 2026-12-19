@@ -31,6 +31,7 @@ This project is in research and architecture. The aim is a free, open-source app
 | [0016](adrs/0016-agent-verification.md) | Coordinate bounded assignments and distinguish fresh review from independent evidence. |
 | [0017](adrs/0017-archival-discovery.md) | Discover archival material, acquire permitted sources and report exactly what was inspected. |
 | [0018](adrs/0018-community-extensions.md) | Support community integrations while preserving private research, independent hosting and safe removal. |
+| [0019](adrs/0019-document-intelligence.md) | Preserve original readings, layout and evidence anchors through transcription, translation, extraction and review. |
 
 ## Research
 
