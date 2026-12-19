@@ -1,9 +1,9 @@
 # Service decisions for evidence corrections
 
-- Status: Open recommendations
+- Status: [Accepted in ADR 0045](../adrs/0045-application-services.md)
 - Related: [Application services](0073-application-services.md), [durable jobs](../adrs/0013-durable-execution.md), [API contracts](../adrs/0038-api-architecture.md) and [Start boundaries](0070-start-imports-and-hydration.md)
 
-## Seven proposed refinements
+## Seven accepted refinements
 
 Keep the existing four packages. For a correction from “1847” to “about
 1841”, the service accepts a proposed reading. A separate reviewer can

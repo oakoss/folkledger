@@ -56,6 +56,7 @@ This project is in research and architecture. The aim is a free, open-source app
 | [0042](adrs/0042-ai-execution.md) | Run consented research through scoped providers and optional personal agents with explicit funding and human review. |
 | [0043](adrs/0043-validation-and-hydration.md) | Use ArkType, restrict browser imports and responses, and preserve consistent initial rendering. |
 | [0044](adrs/0044-state-management.md) | Give each workspace value one owner and protect drafts, navigation and access across tree changes. |
+| [0045](adrs/0045-application-services.md) | Classify shared operations as queries, commands or workflows and protect approvals, commits and retries. |
 | [0041](adrs/0041-deployment-and-recovery.md) | Use cf for Cloudflare, support independent Docker Compose installs and verify recovery before reopening access. |
 
 ## Research
@@ -151,9 +152,9 @@ accepted with deployment verification outstanding.
 The [34 state management decisions](adrs/0044-state-management.md) are accepted.
 Test tree switching, late results, accessible filtering and draft recovery
 in the first investigation.
-Review the [15 application service recommendations](research/0073-application-services.md#fifteen-recommendations)
-and [seven proposed refinements](research/0074-service-trials.md#seven-proposed-refinements)
-using an evidence correction submitted from the web, an agent and offline replay.
+The [30 application service decisions and classification](adrs/0045-application-services.md)
+are accepted. Trace one correction through the web app, an agent and offline
+replay. Check what each caller can see and do after access changes.
 
 1. **Define the first investigation.** Use synthetic namesakes, conflicting
    dates, a restricted source and two relatives. Compare manual review,
