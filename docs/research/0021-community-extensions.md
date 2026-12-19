@@ -1,11 +1,11 @@
 # Community extensions and source connectors
 
-- Status: Research recommendation
+- Outcome: [Accepted with ten safeguards and clarifications](../adrs/0018-community-extensions.md)
 - Related: [Licensing](0012-licensing-and-costs.md), [authorization](../adrs/0008-authorization-and-privacy.md),
   [portability](../adrs/0010-portability-and-preservation.md), [planning](../adrs/0015-research-planning.md)
   and [source acquisition](../adrs/0017-archival-discovery.md)
 
-## Recommendation
+## Direction
 
 Let a historian contribute a collection description, a technical volunteer
 map an authorized public index and a developer build a companion application.
@@ -187,4 +187,4 @@ manifest parser, isolation boundary, extension runtime or provider.
   revoked credential, interrupted refresh and migration between deployments.
 - Evaluate an opt-in registry, browser companion and executable transforms
   separately. Require a concrete integration that simpler routes cannot
-  support. No package format, framework or release scope is accepted yet.
+  support. Package format, framework and release scope remain open.
