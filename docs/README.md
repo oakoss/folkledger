@@ -45,6 +45,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0037 · Browser assistance](research/0037-browser-assistance.md) | Can a browser assistant guide a user without inheriting access to private family research? |
 | [0036 · Design system](research/0036-design-system.md) | How should names, photographs, evidence and actions read across devices and themes? |
 | [0035 · Discoverability and accessibility](research/0035-ux-discoverability.md) | Can relatives find unfamiliar actions and experienced researchers repeat them efficiently? |
 | [0034 · Genealogy UX](research/0034-genealogy-ux.md) | Can relatives explore family and researchers inspect evidence without losing context? |
