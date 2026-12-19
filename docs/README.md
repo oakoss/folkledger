@@ -46,6 +46,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0039 · AI interaction and review](research/0039-ai-interaction.md) | Can people direct an assistant, verify findings and authorize only the intended action? |
 | [0038 · Design review](research/0038-design-review.md) | Can readers follow a family path, compare dense evidence and retain context as the interface changes? |
 | [0037 · Browser assistance](research/0037-browser-assistance.md) | Can a browser assistant guide a user without inheriting access to private family research? |
 | [0036 · Design system](research/0036-design-system.md) | How should names, photographs, evidence and actions read across devices and themes? |
@@ -100,6 +101,7 @@ remain open.
 | Agent execution | Can a subscription-backed worker resume research without additional spending or elevated access? |
 | Research planning | Can a bounded planner find contrary evidence across branches and hand off an interrupted investigation as reliably as a human checklist? |
 | Agent verification | Does independent review catch more false links than an equally funded deeper search by one assistant? |
+| AI interaction and agent experience | Can a person or agent resume a question, recognize uncertainty and stop safely when approval changes? |
 | Archival discovery | Can a researcher follow a catalog lead through restricted or offline access without overstating search coverage? |
 | Extensibility | Can an independent contributor add a source, preserve exact search constraints and remove it without losing permitted research? |
 | Document intelligence | Which local processors reduce review time without assigning a name, date or relationship to the wrong person? |
