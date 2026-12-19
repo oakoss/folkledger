@@ -157,6 +157,41 @@ or send on the user's behalf. Keep the [catalog translation workflow](0045-famil
 separate from runtime translation. Send only reviewed account templates
 with validated variables filled locally.
 
+## Twelve proposed refinements
+
+Review these alongside the [15 communication principles](0045-family-communications.md#fifteen-proposed-principles)
+and [AI-assisted translation workflow](0045-family-communications.md#ai-assisted-translation-proposal).
+
+1. Keep transactional mail independent of the delivery provider.
+2. Evaluate Cloudflare Email Service first for the owner's deployment.
+3. Evaluate React Email for reusable localized HTML and plain-text templates.
+4. Apply separate policies to account requests, security alerts and family updates.
+5. Prefer passkeys with independent recovery options.
+6. Prioritize account mail and budget capacity for it.
+7. Keep inbox synchronization durable, with optional real-time updates.
+8. Make Web Push optional and configurable per device.
+9. Attach family discussions to a clear context and audience.
+10. Reuse the existing background job design for notification dispatch.
+11. Offer optional AI drafts for summaries and translations.
+12. Monitor delivery outcomes, respect suppressions and recover safely from outages.
+
+## Six proposed acceptance checks
+
+| Case | Expected behavior |
+| --- | --- |
+| A host tests mail to its own verified address | Show the actual recipient restrictions and recovery options before inviting anyone. Test a representative non-operator account with permission. Keep a recovery route independent of outgoing email. |
+| A backup is restored or copied to staging | Start with outbound email, push and cross-host dispatch paused. Isolate test destinations. Reconcile pending sends, expiry, revoked grants and opt-outs before resuming. Invalidate restored challenges that may have been redeemed since the snapshot. |
+| Someone changes their email or signs out of a shared phone | Cancel queued family deliveries to retired destinations. Recheck newly verified addresses and device ownership. Treat the deliberate security alert to the former address as a separate operation. |
+| Two relatives reply offline after the audience changes | Show the current audience and ask for confirmation before sending to newly included people. Never silently expand access to quoted text, attachments or earlier messages. |
+| A provider nears a quota or spending ceiling | Pause optional deliveries first. Show the host actionable status without message bodies or codes. Local prioritization cannot guarantee capacity on a shared provider account. Offer independent recovery when sending fails. |
+| A translation or summary changes after review | Regenerate from current permitted inputs. Keep reviewed templates separate from AI drafts. Display required actions and deadlines from authoritative records even if a summary omits them. |
+
+Workers Free is a deployment target to evaluate. [Workers limits](https://developers.cloudflare.com/workers/platform/limits/)
+include CPU and request budgets in addition to the email restrictions.
+Measure representative sign-in, synchronization and delivery workloads
+before promising feature parity. Keep provider selection independent
+of the decision to support self-hosting.
+
 ## Proposed evaluation
 
 Use synthetic accounts and a test mail sink before any live trial.
