@@ -506,5 +506,36 @@ crossings in either direction. Only the paths above were tested end to end.
 
 Zoom and crop are preset previews. Saves and approvals reset when leaving
 the flow. Adding records and editing account settings stop at an explanation.
-Permission enforcement, persistence, keyboard accessibility and physical
-devices still need separate verification.
+Permission enforcement and persistence still need separate verification.
+
+### Keyboard and iPhone simulator checks
+
+In the hosted Chrome player on macOS, Tab reached the main actions on
+Home, Tree, the person timeline, Research, Sources and Family review in
+both layouts. Enter followed the links, Space opened the timeline and
+Escape dismissed Jo’s access preview. Overlay buttons now have a 3 px
+focus outline.
+
+Tab initially reached six obscured census controls before the citation
+preview. Making the background inert and naming the dialog changed the
+sequence to Close, Cancel and Save citation on both layouts. Shift+Tab
+reversed the order. Tab then reached Doop’s Previous frame button.
+On desktop, Escape returned to the census without restoring focus to
+Cite address only. Test focus containment and return in the application.
+
+Safari on the simulated iPhone SE (third generation, iOS 18.0) and
+iPhone 17 Pro (iOS 26.4) required a separate Doop sign-in. A temporary
+local page assembled the six phone frames from Doop HTML, component
+templates, styles and tokens. At 375 and 402 CSS pixels in portrait,
+all visible buttons fit horizontally and measured at least 24 × 24 px.
+After scrolling, the last button on each screen was fully visible and
+its center hit the button. Timeline and Family review needed extra
+bottom space. Both now leave at least 24 px below their last button.
+An injected 600 px element escaped a scroll-width check but failed the
+element bounds check used for these results.
+
+These are layout checks. The simulator did not exercise the signed-in
+player or physical touch. Repeat the two journeys above on real phones,
+including rotation, enlarged text and screen reader navigation. Ask a
+first-time participant which cousin was linked and what Jo can see.
+The intended answers are neither cousin and Print 04 only.
