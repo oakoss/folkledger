@@ -1,6 +1,7 @@
 # Keep family evidence portable across D1, SQLite and PostgreSQL
 
 - Status: [Drizzle release selected](../adrs/0035-drizzle.md). The 15 architecture principles remain open.
+- Follow-up: [Six database trials and performance findings](0050-database-trials.md)
 - Reviewed: 2026-12-18
 - Related: [Identity](../adrs/0003-reversible-identity.md), [preservation](../adrs/0010-portability-and-preservation.md), [jobs](../adrs/0013-durable-execution.md), [Better Auth](../adrs/0033-better-auth.md) and [account access](../adrs/0034-account-access.md)
 
