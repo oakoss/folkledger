@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Genealogy UX'
+  short_description: 'Review family history flows for evidence, consent and recovery'
+  default_prompt: 'Use $genealogy-ux to review this family history workflow and identify the most consequential changes to test.'
