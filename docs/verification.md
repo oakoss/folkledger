@@ -4,7 +4,8 @@
 
 The project has enough evidence to compare design approaches and specify a
 fictional investigation. No end-to-end release milestone has been demonstrated.
-No editor is adopted. No implementation, public access or provider use is
+[Doop is the adopted editor](adrs/0028-design-system.md#design-editor).
+No implementation, public access or provider use is
 authorized by this audit.
 
 [Design](#design) · [Scaffold](#scaffold) · [Alpha](#alpha) · [Beta](#beta) ·
@@ -66,7 +67,7 @@ are tests, not five additional releases. [A48](adrs/0048-product-defaults.md) de
 
 | Priority | When | Evidence needed to proceed |
 | --- | --- | --- |
-| Now | Before choosing an editor | One editable Bell component, a real library update, verified token behavior and an independent reviewer. Keep the wireframes if a tool adds more maintenance than it saves. |
+| Now | Before relying on shared Doop library updates | Check a nested Bell component, local overrides and rendered tokens after refresh. Have an independent reviewer inspect the result. |
 | Next | Before authorizing scaffolding | Agree on the smallest synthetic case, allowed data, package ownership and negative tests. Resolve design assumptions that would change the boundaries. Run build and CI checks on the first implementation. |
 | Required | Before personal data | Demonstration A with fiction first. Verify passkeys, MFA, applicable personal controls, account recovery and encrypted restore before moving protected data into alpha. |
 | Required | Before family invitations | Repeat passkey and MFA checks. Verify isolation, delegation, denial, revocation, recovery and resource limits with independent test accounts. During beta finish B and C, including contribution, conflict and handoff. |
@@ -134,7 +135,7 @@ cover selected layouts and interactions. The [citation preview checks](research/
 cleared the overlap reports. Verify focus and direct-entry dismissal in
 the application. Keep screen reader use, physical
 devices, system contrast themes and [first-time comprehension](research/0083-doop-trial.md#first-visit-session-pending)
-open. Before editor adoption, focus on the workflow the editor must support.
+open. Use Doop for composition and Storybook for implemented behavior.
 Treat the other tools as alternatives, with their limitations recorded.
 The [twelve-view study](research/0079-user-journeys.md) and the three
 higher-fidelity workflows cover different amounts of work. Compare the
@@ -154,7 +155,7 @@ before treating the navigation as validated.
 | [R80](research/0080-design-tools.md) | [A28](adrs/0028-design-system.md) | Partial | Initial import and tool discovery checks preceded the editor trials. | Use the same editing task, library change and independent review across candidates. Preserve a readable exit format. |
 | [R81](research/0081-openpencil-trial.md) | [A28](adrs/0028-design-system.md) | Failed | OpenPencil returned requested IDs but confirmed zero of 80 selections. Manual selection worked. | Verify target before edits. Retest desktop library updates and Arabic rendering on a different machine if selected. |
 | [R82](research/0082-penpot-trial.md) | [A28](adrs/0028-design-system.md) | Partial | Penpot confirmed 60 selections and preserved a label through a library update. A bound fill needed refresh. | Verify repaint after shared token changes, separate reviewers and library restore on a clean host. |
-| [R83](research/0083-doop-trial.md) | [A28](adrs/0028-design-system.md) | Partial | The user confirmed the Mac app displayed self-hosted components. Despite hosted-only documentation, both publish and update worked in a local workspace after personal publishing failed. Color-only edits stayed local. Button and Badge exposed text only. The hosted desk and library opened after a service restart fixed “Canvas not found”. Codex read a desktop rename and reversal. A Storybook push through hosted MCP reported both components unchanged on repeat. [Hosted imports](research/0083-doop-trial.md#hosted-verification) scored seven light examples at 100%. Dark and interaction checks used saved markup. The two-badge wrapper differed. [Ten font files](research/0083-doop-trial.md#self-hosted-font-trial) matched and rendered in both specimens. [Editor trial](research/0083-doop-trial.md#editor-adoption-trial) recovered a stale overwrite. Four Playground controls failed on the nested button. All 38 views rendered offline with bundled fonts. Navigation required separate wiring. The [rehearsal](research/0083-doop-trial.md#recovery-rehearsal) passed two-account version checks, a fresh isolated restore with trial keys and an offline census path at both widths. Coolify listed no scheduled database backup for this resource. | Recover retained off-site data, assets and separately held keys. Measure loss and total recovery time. |
+| [R83](research/0083-doop-trial.md) | [A28](adrs/0028-design-system.md) | Partial | The user confirmed the Mac app displayed self-hosted components. Despite hosted-only documentation, both publish and update worked in a local workspace after personal publishing failed. Color-only edits stayed local. Button and Badge exposed text only. The hosted desk and library opened after a service restart fixed “Canvas not found”. Codex read a desktop rename and reversal. A Storybook push through hosted MCP reported both components unchanged on repeat. [Hosted imports](research/0083-doop-trial.md#hosted-verification) scored seven light examples at 100%. Dark and interaction checks used saved markup. The two-badge wrapper differed. [Ten font files](research/0083-doop-trial.md#self-hosted-font-trial) matched and rendered in both specimens. [Editor trial](research/0083-doop-trial.md#editor-adoption-trial) recovered a stale overwrite. Four Playground controls failed on the nested button. All 38 views rendered offline with bundled fonts. Navigation required separate wiring. The [rehearsal](research/0083-doop-trial.md#recovery-rehearsal) passed two-account version checks, a fresh isolated restore with trial keys and an offline census path at both widths. Coolify listed no scheduled database backup for this resource. Proxmox-to-NAS backups are operator-reported. | Optional follow-up. Restore a retained NAS backup in isolation and check assets, access, keys and recovery time. |
 | [R84](research/0084-name-screen.md) | [A28](adrs/0028-design-system.md) | Deferred | Registry samples and drawing comparisons leave Louisiana and human recognition open. | Compare unprompted category guesses, spelling and recall. Resolve the state lookup and review the final icon and marks in target markets. |
 
 ### Scaffold

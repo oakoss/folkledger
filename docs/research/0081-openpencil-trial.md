@@ -1,12 +1,11 @@
 # OpenPencil trial with the Bell family
 
 - Added to Git: 2026-12-19
-- Status: Evaluation only. No editor selected.
+- Status: Historical comparison. [Doop adopted](../adrs/0028-design-system.md#design-editor).
 
 **Evaluation only, 19 December 2026.** Retain the [interactive journeys](0079-wireframes.html)
 for behavior. This trial evaluated OpenPencil for visual iteration.
-See the [three-editor comparison](0083-doop-trial.md) for the current
-proposal. No design platform, production component or theme has been adopted.
+See the [three-editor comparison](0083-doop-trial.md) for the selection evidence.
 
 The local trial bundle contains Bell-family.fig, a static index.html,
 thirteen PNG previews, one sample SVG, a filesystem library and DTCG

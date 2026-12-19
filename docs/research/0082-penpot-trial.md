@@ -1,16 +1,16 @@
 # Local Penpot and OpenPencil comparison
 
 - Added to Git: 2026-12-19
-- Status: Historical comparison. No editor selected.
+- Status: Historical comparison. [Doop adopted](../adrs/0028-design-system.md#design-editor).
 
 **Two-editor comparison, 19 December 2026.** See the [three-editor trial](0083-doop-trial.md)
-for the current proposal. Of the two editors tested here, prefer Penpot for the shared
+for the selection evidence. Of the two editors tested here, prefer Penpot for the shared
 design file. The strongest evidence is a cross-file component update that
 preserved an override and reliable selection of distant relatives through MCP.
 Choose OpenPencil if solo file editing, fast commands and visual diffs matter
 more than shared review. Maintain one editable master. Keep the
 [interactive journeys](0079-wireframes.html) for behavior and Storybook
-for implemented components. Adoption remains open.
+for implemented components.
 
 ## Twelve trial findings
 
@@ -137,7 +137,7 @@ The [community edition](https://doop.design/pricing) is free to
 and PostgreSQL. The [MCP reference](https://doop.design/docs/get-started)
 lists individual component import and sync but marks publish_library and
 update_library_everywhere as hosted only. Verify the actual self-hosted
-tool list and editor controls separately. Before preferring Doop, reproduce
+tool list and editor controls separately. Before relying on cross-canvas updates, reproduce
 the two-file Bell update with a nested button and local label, then change
 one shared token and inspect the rendered result in both canvases.
 

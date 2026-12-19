@@ -59,6 +59,22 @@ and include a shared-screen preview and a printed multi-page pedigree.
 
 The Bell trial uses Inter for controls, Source Serif 4 for records and
 IBM Plex Mono for short references and values. Use those roles for design
-comparisons. Final branding, typefaces, palette, icons, density, motion
-and editor selection remain open. The [trial results](../research/0083-doop-trial.md#accessibility-and-responsive-design-follow-up)
+comparisons. Final branding, typefaces, palette, icons, density and motion
+remain open. The [trial results](../research/0083-doop-trial.md#accessibility-and-responsive-design-follow-up)
 leave usability and accessibility checks outstanding.
+
+## Design editor
+
+Use self-hosted Doop on Coolify as the official design editor. Maintain
+one primary editable canvas for the Bell prototype. The
+[editor trial](../research/0083-doop-trial.md#editor-adoption-trial)
+showed that designers and agents can share the workspace and refresh
+components while preserving label overrides. Imported controls can lose
+behavior. Use Storybook to verify implemented states and interactions,
+review token changes in Git and keep Doop out of the application runtime.
+
+Use the existing Proxmox backups of VMs and containers to the NAS for
+this design workspace. A separate Coolify backup schedule is optional.
+The [recovery rehearsal](../research/0083-doop-trial.md#recovery-rehearsal)
+used a fresh copy. Coverage of the NAS backups remains unverified.
+This decision applies only to the design workspace.

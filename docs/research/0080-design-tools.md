@@ -1,14 +1,14 @@
 # Penpot and OpenPencil for the Bell family study
 
 - Added to Git: 2026-12-19
-- Status: Historical comparison. No editor selected.
+- Status: Historical comparison. [Doop adopted](../adrs/0028-design-system.md#design-editor).
 
 **Initial comparison.** See the [later three-editor trial](0083-doop-trial.md)
-for the current proposal. The initial recommendation was to start with OpenPencil locally for editable
+for the selection evidence. The initial recommendation was to start with OpenPencil locally for editable
 layouts and keep the [interactive study](0079-wireframes.html) for
 behavior. Use Penpot instead if shared design reviews, centrally managed
 libraries and linked flows outweigh local file automation. Avoid maintaining
-two competing masters. No design platform has been adopted.
+two competing masters.
 
 ## Eight comparisons
 

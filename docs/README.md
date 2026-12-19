@@ -47,7 +47,7 @@ has been demonstrated.
 | [0025](adrs/0025-genetic-genealogy.md) | Protect optional genetic research and explain data use across the application. |
 | [0026](adrs/0026-citations-and-reporting.md) | Trace claims to inspected evidence, reuse citations safely and preserve correctable research reports. |
 | [0027](adrs/0027-genealogy-ux.md) | Make family exploration direct and research resumable with oakoss/ui, a shadcn React Aria fallback and TanStack Hotkeys. |
-| [0028](adrs/0028-design-system.md) | Keep family records recognizable across views, protect shared screens and preserve meaning in print. |
+| [0028](adrs/0028-design-system.md) | Design in Doop, verify behavior in Storybook and preserve meaning across views and in print. |
 | [0029](adrs/0029-ai-interaction.md) | Keep AI assistance in context and human decisions specific across people, agents and devices. |
 | [0030](adrs/0030-onboarding.md) | Help people find, learn and repeat tasks through navigation, command search and optional guidance. |
 | [0031](adrs/0031-multilingual-access.md) | Preserve evidence across languages, time zones and accessible views. |
@@ -74,7 +74,7 @@ has been demonstrated.
 | Note | Question |
 | --- | --- |
 | [0084 · Naming and identity](research/0084-name-screen.md) | Which of the nine names and oak marks best communicates family research? |
-| [0083 · Doop trial](research/0083-doop-trial.md) | Can we recover the editable workspace from retained off-site backups after the [isolated restore and offline trial](research/0083-doop-trial.md#recovery-rehearsal)? |
+| [0083 · Doop trial](research/0083-doop-trial.md) | What did the editor comparison establish, and what remains unverified about [Proxmox recovery](research/0083-doop-trial.md#recovery-rehearsal)? |
 | [0082 · Penpot trial](research/0082-penpot-trial.md) | How do local Penpot and OpenPencil compare on shared designs, MCP reliability, responsive layouts and recovery? |
 | [0081 · OpenPencil trial](research/0081-openpencil-trial.md) | Did shared component updates survive reopening, could MCP select the right person at scale, and did the offline Linux restore preserve Arabic text? |
 | [0080 · Penpot and OpenPencil](research/0080-design-tools.md) | Which design workflow fits the twelve wireframes, Codex usage and local review? |
@@ -174,8 +174,9 @@ informed the [revised prototype](research/0083-doop-trial.md#applying-both-revie
 The [first visit session](research/0083-doop-trial.md#first-visit-session-pending)
 is ready for an unfamiliar participant.
 Use the [Oakoss component inventory](oakoss-ui.md#component-inventory)
-to plan the [consumer trial](oakoss-ui.md#8-recommended-order). Before
-choosing a design tool, check the [Bell component workflow](verification.md#design).
+to plan the [consumer trial](oakoss-ui.md#8-recommended-order). Follow
+the [Doop decision](adrs/0028-design-system.md#design-editor) and
+[Bell component workflow](verification.md#design).
 Compare the [first visual studies](research/0083-doop-trial.md#three-visual-identities) with the [nine-name screen and matched comparison](research/0084-name-screen.md#matched-comparison-after-review).
 Review the [Folkledger registry and icon findings](research/0084-name-screen.md#folkledger-follow-up) before choosing a name.
 Before scaffolding, define the [synthetic investigation and build checks](verification.md#scaffold).

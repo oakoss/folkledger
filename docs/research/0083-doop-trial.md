@@ -1,15 +1,12 @@
 # Doop, Penpot and OpenPencil with the Bell family
 
 - Added to Git: 2026-12-19
-- Status: [Workspace direction accepted](../adrs/0028-design-system.md#everyday-workspace). Editor selection remains open.
+- Status: [Doop adopted](../adrs/0028-design-system.md#design-editor) for the [accepted workspace direction](../adrs/0028-design-system.md#everyday-workspace).
 
-**Open recommendation, 19 December 2026.** Keep Doop as the working editor
-for one primary canvas. Review token changes in Git. Before making it the
-only editable master, verify [scheduled off-site recovery](#recovery-rehearsal).
-Prefer Penpot when multiple design files must follow one
-shared token library. OpenPencil remains attractive for offline editing and
-visual diffs. Adopt one editable master after review. Keep Storybook as the
-reference for implemented behavior.
+**Decision, 19 December 2026.** Maintain one primary canvas in self-hosted
+Doop. Review token changes in Git and use Storybook as the reference for
+implemented behavior. Penpot remains an alternative for shared tokens
+across files and OpenPencil for offline editing and visual diffs.
 
 The baselines are the [Penpot trial](0082-penpot-trial.md) and
 [OpenPencil trial](0081-openpencil-trial.md). The local three-editor gallery,
@@ -25,7 +22,7 @@ without establishing a supported version range.
 Editing from the desktop, seeing those changes in a second client and
 reconnecting after restart remain unverified.
 
-### Proposed long-term hosting
+### Design workspace hosting
 
 The Coolify trial runs separately from the genealogy app. This should
 keep the design workspace available while the Mac sleeps. Home power and
@@ -37,11 +34,10 @@ with access restricted to trusted devices. Set BETTER_AUTH_URL to that
 origin, verify /ws and /mcp, and keep PostgreSQL private. Verify account
 enrollment and recovery before inviting anyone.
 
-Rehearse restoring the same Doop build with both PostgreSQL and a populated
-asset volume. Verify [database backups](https://coolify.io/docs/databases/backups)
-and [volume backups](https://coolify.io/docs/core/persistent-storage/storage-mounts/backups)
-for the installed Coolify version and resource type. Keep an encrypted
-off-site copy and protect the server secret separately.
+The operator reports that Proxmox backs up VMs and containers to a NAS.
+Use that infrastructure for Doop. The NAS location and coverage of
+mounted storage have not been verified. The [rehearsal](#recovery-rehearsal)
+documents the scope of the restore test.
 
 #### Coolify transfer trial
 
@@ -169,14 +165,14 @@ revisions, 160 tokens, ten fonts and ten assets. All ten font files matched
 by SHA-256. The Spanish override was present. The 295 frame and action
 pairs matched the hosted prototype. No loss was observed in those checks.
 
-**Scheduled recovery remains open.** Coolify had zero scheduled database
-backup rows for this PostgreSQL resource. External schedules are unknown.
-The fresh copy established neither the age of the latest usable backup
-nor recovery of existing sessions or encrypted integrations. Before
-relying on one editable master, restore a retained off-site database and
-matching assets with independently held keys and a reproducible runtime.
-Verify access and protected settings, then record the recovered timestamp,
-missing changes and total time until use. No production settings changed.
+**Infrastructure backups accepted.** Coolify listed no scheduled database
+backup for this resource. The operator chose Proxmox-to-NAS recovery.
+The fresh copy established neither the age of a usable NAS backup nor
+recovery of existing sessions or encrypted integrations. An occasional
+isolated restore from the NAS is recommended. Include PostgreSQL, asset
+volumes, Coolify configuration and the original keys. Check access and
+protected settings, missing changes and time until use. This follow-up
+does not gate adoption. No production settings changed.
 
 **Portable path passed.** A separate single-file HTML player bundled
 the 38 expanded views, font files from the restored assets and their
@@ -458,7 +454,7 @@ These are static studies. The separate offline gallery switches views
 and candidates. The screens do not implement research actions. The
 assessment is visual judgment. Test unaided recognition, pronunciation
 and the unresolved relationship before choosing a name. No name, logo,
-editor or palette has been adopted. See the [second visual trial](0084-name-screen.md#brand-architecture-and-visual-expansion) for oak variants.
+or palette has been adopted. See the [second visual trial](0084-name-screen.md#brand-architecture-and-visual-expansion) for oak variants.
 
 ## Design skills for the next trial
 
@@ -466,7 +462,7 @@ editor or palette has been adopted. See the [second visual trial](0084-name-scre
 accessibility and component guidance covers the basics. The gaps are
 planning a distinct layout around the evidence and reviewing the rendered
 result. Use the [eight trial questions](0079-user-journeys.md#eight-questions-for-the-next-trial)
-as the brief. Editor adoption remains open.
+as the brief.
 
 | Candidate and reviewed source | Recommendation |
 | --- | --- |
