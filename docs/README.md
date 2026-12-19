@@ -55,6 +55,7 @@ This project is in research and architecture. The aim is a free, open-source app
 | [0040](adrs/0040-testing-and-preferences.md) | Verify protected workflows, use typed Paraglide messages and expose independent regional settings. |
 | [0042](adrs/0042-ai-execution.md) | Run consented research through scoped providers and optional personal agents with explicit funding and human review. |
 | [0043](adrs/0043-validation-and-hydration.md) | Use ArkType, restrict browser imports and responses, and preserve consistent initial rendering. |
+| [0044](adrs/0044-state-management.md) | Give each workspace value one owner and protect drafts, navigation and access across tree changes. |
 | [0041](adrs/0041-deployment-and-recovery.md) | Use cf for Cloudflare, support independent Docker Compose installs and verify recovery before reopening access. |
 
 ## Research
@@ -145,12 +146,9 @@ remain open.
 Proposed order. [AI execution](adrs/0042-ai-execution.md) and
 [validation and hydration](adrs/0043-validation-and-hydration.md) are
 accepted with deployment verification outstanding.
-The [15 state management recommendations](research/0071-state-management.md#fifteen-recommendations)
-remain open. Test tree switching and draft recovery in the first investigation.
-Review the [four XState Store extensions](research/0071-state-management.md#xstate-store-extensions)
-against draft recovery and account switching.
-Review [Router filters and five follow-up trials](research/0072-router-and-workspace-state.md)
-before settling the workspace design.
+The [34 state management decisions](adrs/0044-state-management.md) are accepted.
+Test tree switching, late results, accessible filtering and draft recovery
+in the first investigation.
 
 1. **Define the first investigation.** Use synthetic namesakes, conflicting
    dates, a restricted source and two relatives. Compare manual review,

@@ -1,6 +1,6 @@
 # Router filters and research workspace behavior
 
-- Status: Open recommendations
+- Status: [Accepted in ADR 0044](../adrs/0044-state-management.md)
 - Related: [State ownership and extensions](0071-state-management.md), [offline work](../adrs/0037-offline-sync.md) and [validation](../adrs/0043-validation-and-hydration.md)
 
 ## Router owns navigable state

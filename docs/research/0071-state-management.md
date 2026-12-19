@@ -1,6 +1,6 @@
 # State management for a research workspace
 
-- Status: Open recommendations
+- Status: [Accepted in ADR 0044](../adrs/0044-state-management.md)
 - Related: [Offline sync](../adrs/0037-offline-sync.md), [durable execution](../adrs/0013-durable-execution.md), [validation and hydration](../adrs/0043-validation-and-hydration.md)
 
 A researcher compares two census entries, marks one for review and opens
@@ -128,7 +128,7 @@ data, deployed Worker or Docker instance was involved.
 
 ## XState Store extensions
 
-Four proposed refinements to the fifteen recommendations. Keep the
+Four accepted refinements to the fifteen recommendations. Keep the
 extensions specific to each store. Avoid applying all four by default.
 
 1. [Undo and redo](https://stately.ai/docs/xstate-store/undo-redo).
