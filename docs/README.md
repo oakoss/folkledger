@@ -49,6 +49,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0046 · Communication delivery](research/0046-communication-delivery.md) | How can account mail, family discussions and device alerts survive delays and permission changes? |
 | [0045 · Family communications](research/0045-family-communications.md) | Which family updates need attention, who may receive them and how can a missed message be recovered? |
 | [0044 · Time and localization](research/0044-time-and-localization.md) | Which clock governs a schedule, an offline edit or a historical record across languages and devices? |
 | [0043 · Multilingual access](research/0043-multilingual-access.md) | Can people using different languages and assistive technology inspect the same evidence and uncertainty? |

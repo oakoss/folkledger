@@ -1,6 +1,7 @@
 # Keep family updates useful, private and easy to revisit
 
 - Status: Research recommendation
+- Follow-up: [Cloudflare, account email and six delivery questions](0046-communication-delivery.md)
 - Reviewed: 2026-12-18
 - Related: [Family collaboration](../adrs/0007-family-collaboration.md), [privacy](../adrs/0008-authorization-and-privacy.md), [jobs](../adrs/0013-durable-execution.md), [AI review](../adrs/0029-ai-interaction.md) and [multilingual access](../adrs/0031-multilingual-access.md)
 
