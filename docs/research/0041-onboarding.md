@@ -1,6 +1,7 @@
 # Help people learn while doing family history
 
 - Status: Research recommendation
+- Follow-up: [Command palette, guidance and eight proposed refinements](0042-guided-discovery.md)
 - Reviewed: 2026-12-18
 - Related: [UX and discovery](0035-ux-discoverability.md#5-onboarding-empty-states-and-recovery), [design](../adrs/0028-design-system.md) and [AI assistance](../adrs/0029-ai-interaction.md)
 

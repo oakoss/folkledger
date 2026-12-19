@@ -47,6 +47,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0042 · Guided discovery](research/0042-guided-discovery.md) | Can a person find an action in everyday language, learn its location and repeat it safely? |
 | [0041 · Onboarding and discovery](research/0041-onboarding.md) | Can people complete a useful first task and find it again without guidance? |
 | [0040 · Contextual AI](research/0040-contextual-ai.md) | Can someone explain a selected passage, inspect its context and explore alternatives without unintended disclosure? |
 | [0039 · AI interaction and review](research/0039-ai-interaction.md) | Can people direct an assistant, verify findings and authorize only the intended action? |
