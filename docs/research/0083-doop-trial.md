@@ -510,6 +510,10 @@ remain unverified.
 
 ### Additional skill search
 
+The [design, UI and UX screening](../design-skill-screen.md) covers 251
+listings. Compare Break UI on isolated components and User Interview Guide
+on the first visit debrief before deciding whether to add either.
+
 The repository returned no package skills from `intent list --json`.
 In a separate install of the proposed TanStack packages, the same command
 with [Intent](https://github.com/TanStack/intent) 0.5.7 listed 66 entries
