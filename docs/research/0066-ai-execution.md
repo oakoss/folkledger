@@ -63,6 +63,25 @@ data stayed outside the repository.
 | Retry and logging | node billing.mjs injected a fake fetch into @tanstack/ai-openai 1.5.0 with openai 7.79.0. HTTP 429 and 503 each triggered three attempts by default and one with maxRetries set to zero. HTTP 401 triggered one. The production-mode console printed the synthetic provider message until debug was explicitly false. Disable SDK retries where the job owns retry and verify redaction at every output. These were attempts, not measured charges. |
 | Scoped replay | node worker.mjs in three processes combined fakeText, an in-memory MCP transport using SDK 1.32.3 and SQLite. Stopping the stream after a save left one proposal. Replaying the same operation returned duplicate. A changed payload and publication were blocked. Revocation blocked the next read and proposal. This used a synthetic server and a stable operation ID, without real device authentication or a provider session. |
 
+## TanStack MCP follow-up
+
+Evaluate [@tanstack/ai-mcp/server](https://tanstack.com/ai/latest/docs/mcp/server)
+as a thin HTTP adapter over the shared operations. Keep the official SDK
+as the comparison. Require per-caller tool visibility, authorization and
+revocation checks on the server. Keep [client connections](https://tanstack.com/ai/latest/docs/tools/mcp)
+to outside servers independently authorized.
+
+In a disposable Node trial with @tanstack/ai-mcp 1.5.0 and
+@modelcontextprotocol/server 2.6.0, node mcp68.mjs sent tools/list and
+tools/call requests directly to server.fetch using MCP 2025-11-25.
+Passing a callable ArkType 3.0.11 schema directly advertised empty
+properties, even though a numeric id failed runtime validation. Passing
+the same schema's toJsonSchema() result advertised the required string
+id and rejected the numeric input. Both variants returned “scan A” for
+the valid request. Test discovery and execution independently and retain
+ArkType domain validation for constraints lost in conversion. This trial
+did not verify authentication, remote clients or deployed Workers.
+
 ## First release experiment
 
 Use the same scan with competing years in a manual review, an external
