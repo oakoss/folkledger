@@ -58,13 +58,14 @@ This project is in research and architecture. The aim is a free, open-source app
 | [0044](adrs/0044-state-management.md) | Give each workspace value one owner and protect drafts, navigation and access across tree changes. |
 | [0045](adrs/0045-application-services.md) | Classify shared operations as queries, commands or workflows and protect approvals, commits and retries. |
 | [0046](adrs/0046-first-release.md) | Progress from personal alpha through private family beta to an independently installable stable release. |
+| [0047](adrs/0047-product-experience.md) | Apply 22 product experience principles to everyday research, collaboration and recovery. |
 | [0041](adrs/0041-deployment-and-recovery.md) | Use cf for Cloudflare, support independent Docker Compose installs and verify recovery before reopening access. |
 
 ## Research
 
 | Note | Question |
 | --- | --- |
-| [0078 · Genealogy workflow comparison](research/0078-genealogy-workflows.md) | How do features, community requests, mobile workflows and AI affect the eight open proposals? |
+| [0078 · Genealogy workflow comparison](research/0078-genealogy-workflows.md) | How do features, community requests, mobile workflows and AI inform the accepted experience principles? |
 | [0077 · Genealogy product comparison](research/0077-genealogy-comparison.md) | What do 35 genealogy products offer, where do researchers struggle and which family workflows should we test? |
 | [0076 · Private release review](research/0076-release-review.md) | Which records survive corrections, which features ship, what might hosting cost and how will each decision be checked? |
 | [0075 · First release](research/0075-first-release.md) | Can a family investigate a disputed claim, correct an identity and hand off the evidence without exposing private work? |
@@ -146,8 +147,8 @@ This project is in research and architecture. The aim is a free, open-source app
 ## Research roadmap
 
 The directory name `genealogy` and tracker key `GEN` are provisional.
-The following questions guide research. Implementation scope and order
-remain open.
+The [first release](adrs/0046-first-release.md) defines scope and milestones.
+The following questions guide research and implementation sequencing.
 
 ### Current research checklist
 
@@ -162,6 +163,8 @@ are accepted. Trace one correction through the web app, an agent and offline
 replay. Check what each caller can see and do after access changes.
 
 1. **Verify the [accepted release scope](adrs/0046-first-release.md).**
+   Walk through the [22 experience principles](adrs/0047-product-experience.md)
+   with the fictional cousins before testing assisted research.
    Use the fictional Nashville store investigation to compare manual review,
    an external MCP assistant and an unattended job. Trace a mistaken identity
    and revoked access through each record, citation and report. Finish the

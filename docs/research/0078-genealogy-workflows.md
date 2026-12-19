@@ -1,6 +1,6 @@
 # What makes genealogy research easier to finish?
 
-Follow-up to the [35-product survey](0077-genealogy-comparison.md), 18 December 2026. All eight proposals remain open. The [release inventory](0076-release-review.md#3-bound-the-first-release-by-capability) still controls scope.
+Follow-up to the [35-product survey](0077-genealogy-comparison.md), 18 December 2026. [ADR 0047](../adrs/0047-product-experience.md) accepts the eight principles, eight refinements and six safeguards. The [release inventory](0076-release-review.md#3-bound-the-first-release-by-capability) still controls scope.
 
 ## 1. Feature comparison
 
@@ -104,7 +104,7 @@ Retain the web-first direction. Test limited drafts and resumable uploads on act
 
 [One discussion reports productive spelling suggestions alongside invented names and incorrect dates](https://www.reddit.com/r/Genealogy/comments/1ko6tjx). [Researchers value reaching the actual document despite missed handwriting](https://www.reddit.com/r/Genealogy/comments/1vt4b0b/anyone_using_familysearch_ai_feature_it_is_kinda/). Test the same question with assistance off and on. Record correct citations, unsupported assertions, time to spot the wrong cousin and edits accepted in error. Include a deliberately misleading transcript and a permission change during review. Fail if a hidden record appears, a stale change is applied or an unsupported parent is silently asserted.
 
-## 6. Opportunities and proposed priorities
+## 6. Opportunities and verification priorities
 
 The strongest opportunity is carrying uncertainty through ordinary family work. A relative should be able to say “that's our street” without also endorsing “that's our grandfather.” None of the comparisons establishes market exclusivity.
 
@@ -119,4 +119,4 @@ The strongest opportunity is carrying uncertainty through ordinary family work. 
 | Progressive disclosure | Keep search, add and cite visible. Offer detailed reasoning or AI at the disputed field. | Personal alpha with AI disabled first |
 | Genuine ownership | Restore on a clean installation and verify citations, rights, media and pending questions. Compare the archive with the GEDCOM loss report. | Personal recovery in alpha, portable handoff by stable |
 
-Start with the boarder case, then repeat it with a family member who can identify a photo but has never managed a tree. Measure completed tasks without help, wrong identities created, source omissions and accidental disclosures separately from time. A shorter task that loses evidence is a regression. The results should determine which refinements merit adoption.
+Start with the boarder case, then repeat it with a family member who can identify a photo but has never managed a tree. Measure completed tasks without help, wrong identities created, source omissions and accidental disclosures separately from time. A shorter task that loses evidence is a regression. Use the results to improve the workflow.

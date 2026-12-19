@@ -1,6 +1,6 @@
 # Genealogy products and community experience
 
-Research snapshot of 18 December 2026. Recommendations remain open. The [accepted release plan](../adrs/0046-first-release.md) governs scope.
+Research snapshot of 18 December 2026. [ADR 0047](../adrs/0047-product-experience.md) records the accepted experience principles. The [accepted release plan](../adrs/0046-first-release.md) governs scope.
 
 ## How to read the comparison
 
