@@ -53,6 +53,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0051 · Performance and privacy](research/0051-database-performance-and-privacy.md) | Which Drizzle and Better Auth optimizations preserve immediate revocation and minimize private data? |
 | [0050 · Database trials](research/0050-database-trials.md) | Which queries, migration paths and retry rules preserve family scope and reduce database work? |
 | [0049 · Database architecture](research/0049-database-architecture.md) | Can D1, SQLite and PostgreSQL preserve the same evidence, permissions and recovery behavior across upgrades? |
 | [0048 · Authentication integration](research/0048-authentication-integration.md) | How can relatives change devices, use household sign-in and delegate research without sharing credentials? |

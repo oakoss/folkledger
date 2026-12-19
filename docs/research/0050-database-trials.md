@@ -1,6 +1,7 @@
 # Test database changes against family research workflows
 
 - Status: Research recommendation
+- Follow-up: [Vendor performance guidance and privacy checks](0051-database-performance-and-privacy.md)
 - Reviewed: 2026-12-18
 - Related: [Drizzle release](../adrs/0035-drizzle.md), [15 database principles](0049-database-architecture.md#fifteen-proposed-principles), [identity](../adrs/0003-reversible-identity.md), [jobs](../adrs/0013-durable-execution.md) and [access](../adrs/0034-account-access.md)
 
