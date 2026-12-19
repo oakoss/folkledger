@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"
+  />
+  <title>Bell family · Journey study</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f6f5f1;
+      color: #242521;
+      font:
+        16px/1.5 system-ui,
+        sans-serif;
+      overflow-wrap: anywhere;
+    }
+    header,
+    footer,
+    .row,
+    nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    header,
+    footer {
+      justify-content: space-between;
+      padding: 14px 5%;
+      border-bottom: 1px solid #bbb;
+    }
+    footer {
+      border-top: 1px solid #bbb;
+      border-bottom: none;
+      color: #555;
+    }
+    header {
+      background: white;
+    }
+    main {
+      max-width: 1090px;
+      margin: auto;
+      padding: 4vh 4% 7vh;
+      min-height: 70vh;
+    }
+    h1,
+    h2,
+    .brand {
+      font-family: Georgia, serif;
+      font-weight: normal;
+      line-height: 1.13;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.45rem);
+      margin: 22px 0 10px;
+      letter-spacing: -0.035em;
+    }
+    h2 {
+      font-size: 1.55rem;
+      margin: 0 0 16px;
+    }
+    .brand {
+      font-size: 1.45rem;
+    }
+    small,
+    .tag {
+      font:
+        600 0.78rem/1.6 ui-monospace,
+        monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #575952;
+    }
+    p {
+      margin: 8px 0 18px;
+      max-width: 65ch;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      color: inherit;
+      background: white;
+      border: 1px solid #94968e;
+      padding: 10px 14px;
+      border-radius: 6px;
+      max-width: 100%;
+      min-height: 44px;
+    }
+    button {
+      cursor: pointer;
+      font-size: 0.94rem;
+      font-weight: 550;
+    }
+    button:hover {
+      background: #e3e2db;
+    }
+    button.primary,
+    button[aria-current] {
+      background: #282a26;
+      color: white;
+    }
+    button.primary:hover {
+      background: #484a46;
+    }
+    :focus-visible {
+      outline: 3px solid #245faf;
+      outline-offset: 3px;
+    }
+    h1:focus {
+      outline: none;
+    }
+    section,
+    aside {
+      padding: clamp(16px, 3vw, 30px);
+      border: 1px solid #c6c6be;
+      background: white;
+      border-radius: 10px;
+      min-width: 0;
+    }
+    aside {
+      background: #eeeee8;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 18px;
+      margin: 24px 0;
+    }
+    .line {
+      padding: 15px 0;
+      border-top: 1px solid #ccc;
+    }
+    .line:last-child {
+      padding-bottom: 0;
+    }
+    label {
+      display: block;
+      padding: 8px 0;
+    }
+    input[type="text"],
+    select {
+      display: block;
+      width: 100%;
+      margin-top: 6px;
+    }
+    input[type="checkbox"] {
+      min-height: 0;
+      width: 19px;
+      height: 19px;
+      vertical-align: middle;
+    }
+    .paper {
+      background: repeating-linear-gradient(#efeee9 0 33px, #d4d3cb 33px 34px);
+      font:
+        1.15rem/34px Georgia,
+        serif;
+      padding: 0 12px;
+      margin: 16px 0;
+    }
+    .photo {
+      background:
+        linear-gradient(30deg, transparent 49.8%, #bbb 50%, transparent 50.2%),
+        linear-gradient(-30deg, transparent 49.8%, #bbb 50%, transparent 50.2%), #e8e8e3;
+      display: grid;
+      place-items: center;
+      height: 180px;
+      margin: 15px 0;
+    }
+    .photo span {
+      background: white;
+      padding: 7px;
+    }
+    .tree {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .branches {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      border-top: 1px solid;
+      margin-top: 20px;
+    }
+    .branches div:before,
+    .tree > b:after {
+      content: "";
+      display: block;
+      width: 1px;
+      height: 20px;
+      background: #555;
+      margin: auto;
+    }
+    .tree > b:after {
+      margin-bottom: -20px;
+    }
+    .branches button {
+      display: block;
+      margin: 8px auto;
+    }
+    dialog {
+      background: #f6f5f1;
+      color: inherit;
+      border: 1px solid;
+      border-radius: 12px;
+      width: min(95%, 520px);
+    }
+    dialog::backdrop {
+      background: #0006;
+    }
+    #choices button {
+      width: 100%;
+      text-align: left;
+      margin: 3px 0;
+    }
+    #notice:not(:empty) {
+      border-left: 4px solid #555;
+      background: #e6e6dc;
+      padding: 14px;
+      margin-top: 20px;
+    }
+    @media (max-width: 720px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        order: 3;
+        width: 100%;
+        gap: 5px;
+      }
+      nav button {
+        flex: 1;
+        padding: 9px 5px;
+      }
+      header {
+        padding: 10px 4%;
+      }
+      .brand {
+        font-size: 1.15rem;
+      }
+      .branches button {
+        padding: 8px;
+      }
+      main {
+        padding-top: 20px;
+      }
+    }
+  </style>
+  <header>
+    <strong class="brand">Bell family study</strong>
+    <nav aria-label="Workspace" id="nav"></nav>
+    <button id="open">Actions</button>
+  </header>
+  <main>
+    <div class="row"><button id="back">← Back</button><small id="scope"></small></div>
+    <div id="notice" role="status"></div>
+    <h1 tabindex="-1" id="heading"></h1>
+    <div id="screen"></div>
+  </main>
+  <footer>
+    <small>Fictional data · Simulation only · Resets on reload</small
+    ><button id="reset">Reset study</button>
+  </footer>
+  <dialog id="menu" aria-label="Actions">
+    <div class="row">
+      <h2>Go to a task</h2>
+      <button id="close">Close</button>
+    </div>
+    <label>Find an action<input type="text" id="query" autocomplete="off" /></label>
+    <div id="choices"></div>
+  </dialog>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const names = [
+      "Start a tree",
+      "Review an import",
+      "Add a relative",
+      "View a timeline",
+      "Explore family",
+      "Cite the census",
+      "Compare identities",
+      "Research a question",
+      "Review a contribution",
+      "Identify a photo",
+      "Prepare a FamilySearch handoff",
+      "Continue on another device",
+    ];
+    const page = [
+      "Where would you like to begin?",
+      "Review before importing",
+      "Add a relative",
+      "Alex Bell",
+      "The Bell family",
+      "One address, two claims",
+      "Which Alex Bell?",
+      "Who lived at 14 Pine Street?",
+      "A note from Jo",
+      "The store on Pine Street",
+      "Review the family connection",
+      "Continue your fieldwork",
+    ];
+    let i = 0,
+      trail = [],
+      s = {};
+    const esc = (v) =>
+      String(v)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    const btn = (label, action, primary = false) =>
+      `<button data-do="${action}" class="${primary ? "primary" : ""}">${label}</button>`;
+    const row = (...args) => '<div class="row">' + args.join("") + "</div>";
+    const panel = (a, b, c, d) =>
+      `<div class="grid"><section><h2>${a}</h2>${b}</section><aside><h2>${c}</h2>${d}</aside></div>`;
+    const line = (a, b) => `<div class="line"><strong>${a}</strong><br>${b}</div>`;
+    const check = (key, label) =>
+      `<label><input type="checkbox" data-field="${key}" ${s[key] ? "checked" : ""}> ${label}</label>`;
+    const field = (key, label) =>
+      `<label>${label}<input type="text" data-field="${key}" value="${esc(s[key] || "")}" maxlength="90"></label>`;
+    const photo = '<div class="photo"><span>Storefront · print 04</span></div>';
+    const census =
+      '<div class="paper">1910 · Nashville · Sheet 4<br>14 Pine Street<br>Thomas Bell — Head<br>Alex Bell — Boarder</div>';
+    const who = () =>
+      s.person === "east" ? "1893 · Franklin · Henry’s son" : "1891 · Nashville · Ruth’s son";
+    function render(message = "") {
+      const guest = i === 9 && s.guest;
+      $("scope").textContent = guest
+        ? "Jo · Invited to annotate one photo"
+        : i === 2 && s.blank
+          ? "New practice tree · Private"
+          : i === 0
+            ? "Practice workspace · Fictional data"
+            : "Bell family · Private · Owner";
+      $("nav").innerHTML = guest
+        ? ""
+        : [
+            ["Family", 4],
+            ["Research", 7],
+            ["Memories", 9],
+            ["Review", 8],
+          ]
+            .map(([n, k]) =>
+              btn(n, k).replace("<button", k === i ? '<button aria-current="page"' : "<button"),
+            )
+            .join("");
+      $("back").hidden = guest || !trail.length;
+      $("open").hidden = guest;
+      $("heading").textContent = i === 2 && s.blank ? "Start a practice tree" : page[i];
+      $("notice").textContent = message;
+      const profile = `<p>${who()}</p>`;
+      const screens = [
+        () =>
+          panel(
+            "Start with a question",
+            "<p>Two cousins share a name. Can you tell which one lived above a store in 1910?</p>" +
+              row(
+                btn("Explore the sample", 4, true),
+                btn("Find a person", "find"),
+                btn("Ask a question", 7),
+              ),
+            "Your own research",
+            "<p>Practice with sample records only. No files or accounts are needed.</p>" +
+              (s.created ? line("Separate practice tree · first person", esc(s.created)) : "") +
+              row(
+                btn("Start a blank tree", "blank"),
+                btn("Import a tree", 1),
+                btn("Try a photo invitation", "guest"),
+              ),
+          ),
+        () =>
+          panel(
+            "Bell family · GEDCOM 7",
+            line("6 people · 1 possible match", "Both cousins will stay separate.") +
+              line("1 missing photo", "The file contains a link only. Keep the original file.") +
+              check("loss", "I reviewed the missing media") +
+              btn("Import as a separate tree", "import", true),
+            "Before you continue",
+            "<p>Sample preview only. No existing tree will change. Review possible matches after import.</p>" +
+              btn("Cancel", 0),
+          ),
+        () =>
+          panel(
+            s.blank ? "First person" : "Possible parent of Alex Bell",
+            (s.blank ? "" : profile + check("existing", "Use existing Thomas Bell")) +
+              field(
+                s.blank ? "first" : "relative",
+                s.blank ? "Name · fictional only" : "Or enter a new fictional name",
+              ) +
+              field(s.blank ? "firstDate" : "date", "Date as recorded, e.g. about 1880") +
+              row(btn("Save private draft", "draft", true), btn("Cancel", "cancel")),
+            "Before linking",
+            s.blank
+              ? "<p>No one else can see this draft.</p>"
+              : "<p>Check existing people first. A boarder is not necessarily a child. This draft creates no confirmed relationship.</p>" +
+                  btn("Compare the cousins", 6),
+          ),
+        () =>
+          profile +
+          panel(
+            "Life timeline",
+            line("Birth", who()) +
+              line(
+                "1910 · Nashville",
+                s.link === s.person
+                  ? "Tentative identification · 14 Pine Street"
+                  : "No confirmed address for this person",
+              ) +
+              line(
+                "Family note",
+                s.accepted
+                  ? "Jo recognized the store. Identity unresolved."
+                  : "No reviewed identification.",
+              ) +
+              row(btn("Check census", 5, true), btn("Add relative", 2), btn("View family", 4)),
+            "Open questions",
+            line("Did Thomas have a son named Alex?", "Copied tree · no independent support yet") +
+              row(
+                btn("Compare identities", 6),
+                btn("Investigate", 7),
+                btn("Review relationship path", 10),
+              ),
+          ),
+        () =>
+          panel(
+            s.list ? "People" : "Close family",
+            row(btn(s.list ? "Show chart" : "Show list", "toggle"), btn("Add relative", 2, true)) +
+              (s.list
+                ? line(
+                    "Rose Bell · children Ruth and Henry",
+                    row(btn("Alex · 1891 · Ruth", "west"), btn("Alex · 1893 · Henry", "east")),
+                  )
+                : '<div class="tree"><b>Rose Bell</b><div class="branches"><div>Ruth Bell' +
+                  btn("Alex · 1891", "west") +
+                  "</div><div>Henry Bell" +
+                  btn("Alex · 1893", "east") +
+                  "</div></div></div>") +
+              line("Selected · Alex Bell", who()),
+            "Your workspace",
+            line("Private draft", s.saved ? esc(s.saved) : "No pending additions") +
+              line(
+                "Research",
+                s.cited ? "Household cited · identity open" : "1910 census awaiting review",
+              ) +
+              row(btn("Open timeline", 3), btn("Review record", 5), btn("Add memory", 9)),
+          ),
+        () =>
+          panel(
+            "Census extract",
+            census +
+              line(
+                "Citation",
+                "Fictional Nashville census, 1910, sheet 4, household 14. Original wording retained.",
+              ),
+            "What can we record?",
+            line("Address", "14 Pine Street · household only") +
+              line("Relationship", "Boarder · copied tree says son. Unresolved.") +
+              row(
+                btn(s.cited ? "View cited finding" : "Cite address only", "cite", true),
+                btn("Compare identities", 6),
+              ),
+          ),
+        () =>
+          panel(
+            "Two candidates",
+            census +
+              line("Alex · 1891", btn("Tentatively link Ruth’s son", "linkWest")) +
+              line("Alex · 1893", btn("Tentatively link Henry’s son", "linkEast")),
+            "Current record link",
+            line(
+              "1910 boarder",
+              s.link ? "Tentative · " + (s.link === "west" ? "1891" : "1893") : "No person selected",
+            ) +
+              "<p>Only this record link changes. Both profiles and the household citation stay intact.</p>" +
+              row(
+                s.link ? btn("Undo record link", "undo", true) : btn("Keep unresolved", 7, true),
+                btn("View timeline", 3),
+              ),
+          ),
+        () =>
+          panel(
+            "Research log",
+            line(
+              "1910 census",
+              s.cited ? "14 Pine Street · sheet 4 · identity open" : "Address awaits review",
+            ) +
+              line(
+                "Newspaper search",
+                s.logged
+                  ? "April 1910 issue unavailable · check another archive"
+                  : "No search recorded",
+              ) +
+              row(btn("Open census", 5, true), btn("Log missing issue", "log"), btn("Review photo", 9)),
+            "Optional assistance",
+            s.ai
+              ? line(
+                  "Suggested next search",
+                  "Try A. Bell in the 1910 city directory. Basis: census sheet 4. No external request or saved change.",
+                ) + btn("Dismiss suggestion", "ai")
+              : "<p>Continue manually or preview a simulated suggestion using only this census extract.</p>" +
+                  btn("Preview suggestion", "ai"),
+          ),
+        () =>
+          panel(
+            "Recipient preview",
+            line(
+              "Jo · independent contributor",
+              s.revoked
+                ? "Future access revoked. Previously copied material may remain."
+                : "Can annotate print 04 only. No tree editing or other media.",
+            ) + row(btn("Try invitation", "guest"), s.revoked ? "" : btn("Revoke access", "revoke")),
+            "Review separately",
+            line("Photo annotation", esc(s.note || "That is the Pine Street store.")) +
+              line("Identity", "No person will be linked.") +
+              row(
+                btn(s.accepted ? "Undo annotation" : "Accept note only", "accept", true),
+                btn("Keep for later", 7),
+              ),
+          ),
+        () =>
+          guest
+            ? panel(
+                "Shared by the Bell family",
+                photo + "<p>Can you identify the storefront?</p>",
+                "Send a note to the owner",
+                field("pending", "Fictional annotation") +
+                  row(btn("Submit for review", "submit", true), btn("Exit preview", "exit")),
+              )
+            : panel(
+                "Family album",
+                photo +
+                  line(
+                    "Original preserved",
+                    s.accepted
+                      ? esc(s.note || "That is the Pine Street store.") + " · Jo"
+                      : "Unidentified · private print",
+                  ) +
+                  row(btn("Review sharing", 8, true), btn("Check uploads", 11)),
+                "Identify with care",
+                "<p>Save a cropped copy without replacing the original. An identification remains unconfirmed.</p>" +
+                  row(btn("Simulate a crop", "crop"), btn("View research", 7)) +
+                  (s.crop ? line("Copy 04a", "Private crop · original retained") : " "),
+              ),
+        () =>
+          panel(
+            "Rose to Alex",
+            line("Rose → " + (s.person === "west" ? "Ruth" : "Henry"), "Family register · page 2") +
+              line("Parent → Alex", who() + " · family register, page 3") +
+              line("Possible duplicate", "Two cousins share a name. Census identity unresolved.") +
+              btn("Compare cousins", 6),
+            "Manual handoff",
+            "<p>Review the connection in FamilySearch yourself. No provider data is sent. Ordinance eligibility and reservations remain with FamilySearch.</p>" +
+              btn("Preview research summary", "report", true) +
+              (s.report
+                ? line(
+                    "Private summary",
+                    "Register pp. 2–3 · " +
+                      who() +
+                      ". Check the namesake before proceeding. No eligibility assessment.",
+                  )
+                : " "),
+          ),
+        () =>
+          panel(
+            "Field visit · phone",
+            line(
+              "Print 05 · original",
+              [
+                "Paused offline · 2 of 5 MB sent · draft on phone only",
+                "Uploaded · waiting for review · another edit arrived",
+                "Received · draft retained separately from the other edit",
+              ][s.phase],
+            ) +
+              row(
+                s.phase === 0
+                  ? btn("Reconnect and resume", "resume", true)
+                  : s.phase === 1
+                    ? btn("Keep both for review", "resolve", true)
+                    : btn("Return to album", 9),
+              ),
+            "Desktop preview",
+            line(
+              "Available here",
+              s.phase === 0
+                ? "No original yet. Return to the phone to resume."
+                : s.phase === 1
+                  ? "Image available · caption conflict"
+                  : "Image and both captions available for review",
+            ) + "<p>Simulated device states. No background transfer or storage.</p>",
+          ),
+      ];
+      $("screen").innerHTML = screens[i]();
+      $("heading").focus();
+    }
+    function go(n, msg = "") {
+      if (i !== n) trail.push(i);
+      i = n;
+      render(msg);
+    }
+    function reset() {
+      i = 0;
+      trail = [];
+      s = { person: "west", phase: 0 };
+      render();
+    }
+    function act(a) {
+      if (!isNaN(a)) {
+        s.blank = false;
+        return go(+a);
+      }
+      switch (a) {
+        case "blank":
+          s.blank = true;
+          return go(2);
+        case "import":
+          return s.loss
+            ? go(6, "Sample imported separately. No profiles merged.")
+            : render("Review the missing photo first.");
+        case "cancel":
+          s.blank = false;
+          return go(0);
+        case "draft": {
+          let name = (s.blank ? s.first : s.relative)?.trim();
+          if (!s.blank && s.existing && name)
+            return render("Choose an existing person or enter a new name.");
+          if (!s.blank && s.existing) name = "Thomas Bell";
+          if (!name) return render("Select or enter a fictional person first.");
+          const label = name + " · " + ((s.blank ? s.firstDate : s.date) || "date unknown");
+          if (s.blank) {
+            s.blank = false;
+            s.created = label;
+            trail = [];
+            i = 0;
+            return render("Separate first-person preview saved. The Bell sample is unchanged.");
+          }
+          s.relative = "";
+          s.existing = false;
+          s.date = "";
+          s.saved = label + " · possible parent of Alex " + (s.person === "west" ? "1891" : "1893");
+          return go(4, "Draft saved. No relationship confirmed.");
+        }
+        case "find":
+          s.list = true;
+          return go(4);
+        case "toggle":
+          s.list = !s.list;
+          break;
+        case "west":
+        case "east":
+          s.person = a;
+          return go(3);
+        case "cite":
+          s.cited = true;
+          return go(7, "Household cited. Parentage unchanged.");
+        case "linkWest":
+        case "linkEast":
+          if (s.link) return render("Undo the existing tentative link before changing candidates.");
+          s.link = s.person = a === "linkWest" ? "west" : "east";
+          break;
+        case "undo":
+          s.link = null;
+          return render("Link removed. Both cousins remain.");
+        case "ai":
+          s.ai = !s.ai;
+          break;
+        case "log":
+          s.logged = true;
+          break;
+        case "guest":
+          s.blank = false;
+          if (s.revoked) return render("Invitation unavailable.");
+          s.guest = true;
+          return go(9);
+        case "submit":
+          if (!s.pending?.trim()) return render("Add a fictional note.");
+          s.note = s.pending;
+          s.accepted = false;
+          s.guest = false;
+          return go(8, "Simulation returned to owner review.");
+        case "exit":
+          s.guest = false;
+          return go(8);
+        case "accept":
+          s.accepted = !s.accepted;
+          break;
+        case "revoke":
+          s.revoked = true;
+          break;
+        case "crop":
+          s.crop = true;
+          break;
+        case "report":
+          s.report = true;
+          break;
+        case "resume":
+          s.phase = 1;
+          break;
+        case "resolve":
+          s.phase = 2;
+          break;
+      }
+      render();
+    }
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("[data-do]")?.dataset.do;
+      if (a !== undefined) {
+        $("menu").close();
+        act(a);
+      }
+    });
+    document.addEventListener("input", (e) => {
+      const t = e.target;
+      if (t.dataset.field) s[t.dataset.field] = t.type === "checkbox" ? t.checked : t.value;
+    });
+    $("back").onclick = () => {
+      s.blank = false;
+      i = trail.pop() ?? 0;
+      render();
+    };
+    $("reset").onclick = reset;
+    function choices() {
+      $("choices").innerHTML =
+        names
+          .map((n, k) => (n.toLowerCase().includes($("query").value.toLowerCase()) ? btn(n, k) : ""))
+          .join("") || "No matching action";
+    }
+    $("query").oninput = choices;
+    $("open").onclick = () => {
+      $("query").value = "";
+      choices();
+      $("menu").showModal();
+      $("query").focus();
+    };
+    $("close").onclick = () => $("menu").close();
+    reset();
+  </script>
+</html>
