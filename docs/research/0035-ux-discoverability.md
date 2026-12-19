@@ -115,6 +115,34 @@ MIT license. No package has been installed.
 - Offer a searchable shortcut reference with platform labels, [recording and conflict checks](https://tanstack.com/hotkeys/latest/docs/framework/react/guides/hotkey-recording), disable, remap and reset. Avoid global single-character shortcuts. Follow [WCAG shortcut guidance](https://www.w3.org/WAI/WCAG22/Understanding/character-key-shortcuts.html) and [keyboard interaction guidance](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/).
 - Try a modifier shortcut for command search and scoped shortcuts for previous or next record, compare readings and return to draft. Check browser and assistive technology conflicts before choosing defaults. Do not bind direct merge, deletion, acceptance or publication. Clear stale commands and protected history on context changes.
 
+#### Oakoss UI as a candidate foundation
+
+Reviewed the local `oakoss/ui` checkout at `ea7e3b50` on 2026-12-18.
+Its README, ARCHITECTURE.md and `packages/ui/registry.json` describe a
+shadcn registry of React Aria Components and Tailwind CSS v4 source.
+Evaluate copying only needed items from a pinned release. Keep their
+source, styles, assets and license notices with the application. Self-hosted
+installations should work without contacting the registry at runtime.
+Review upstream changes against local edits before updating.
+
+| Reuse candidate | Responsibility in the genealogy application |
+| --- | --- |
+| Command dialog, search field and keyboard labels | Supply permitted results, action names, current bindings and focus return. |
+| Sidebar, sheet, tabs and resizable panels | Preserve the selected person and draft across layouts. Keep private identifiers and research state out of layout cookies. |
+| Data table, filters and contextual help | Provide people and evidence lists with direct links to records and understandable explanations. |
+| Text and date fields | Preserve original wording, uncertain ranges and historical calendars even when a value cannot be entered as a single date. |
+
+The local `packages/ui/src/components/ui/navigation/sidebar-provider.tsx`
+defines a Command+B or Ctrl+B listener. If TanStack Hotkeys owns this
+action, set `keyboardShortcut={false}` on the provider. Render the active
+binding from the shared action definition. Leave widget navigation to
+React Aria. Test that one press toggles once, remapping removes the old
+binding and typing or opening a dialog never toggles the sidebar.
+
+Keep pedigree layout, relationship semantics and evidence review in the
+genealogy project. Test composed workflows with keyboard, screen readers,
+forced colors and reduced motion. This was a source review only.
+
 ### 5. Onboarding, empty states and recovery
 
 Offer the next useful step where someone encounters a problem. Draw on
