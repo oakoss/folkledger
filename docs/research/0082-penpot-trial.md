@@ -79,6 +79,37 @@ contains an offline gallery and two native Penpot exports.
     Map designs to these stories by hand and test interactions in code.
     Neither trial established automatic React Aria bindings.
 
+## Component libraries and Figma-style variables
+
+In Penpot 2.20.0, the linked Bell component library appeared in the layout
+lab with one component, 36 tokens, three sets and three themes. The lab
+still used its own empty token catalog. Choosing **Set as tokens source**
+made the library themes available. Dark remained active after reload.
+Switching themes and inspecting each corresponding set showed Bell.Accent
+as #80E1C2 in Dark, #003B88 in Contrast and #15594A in Light. Restored the
+original local source and verified it after reload. This checks the token
+panel. Repainting all existing component instances remains unverified.
+
+The [library guide](https://help.penpot.app/user-guide/design-systems/libraries/)
+documents one token source per file. Consumers can select themes but edit
+definitions in the source library. Token changes propagate immediately,
+unlike the reviewed component update in the trial. Preview changes to shared
+tokens in an isolated copy before editing the published source.
+
+Penpot [design tokens](https://help.penpot.app/user-guide/design-systems/design-tokens/)
+support aliases, calculations, spacing, typography and shadows. Theme
+activation is shared across a file. Figma supports
+[frame-level modes](https://developers.figma.com/docs/plugins/api/FrameNode/)
+and [Boolean and string variables](https://developers.figma.com/docs/plugins/api/VariableResolvedDataType/).
+The installed Penpot token panel offered neither general-purpose type.
+[Boolean variant toggles](https://help.penpot.app/user-guide/design-systems/variants/)
+can represent options such as showing an icon. Use text overrides for labels.
+
+Proposed next test for oakoss/ui: switch a Button between sizes and states
+inside a Person Card, preserve a custom label and icon, and verify the
+rendered card against Storybook in all three themes. Keep genealogical
+statuses as named roles with visible text independent of palette choices.
+
 ## Tree navigation measurements
 
 The full ten-generation fixture contained 1,023 people and 5,113 shapes
