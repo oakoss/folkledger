@@ -1,11 +1,11 @@
 # Sign in to an installation and recover access without changing family identity
 
-- Status: [Better Auth selected](../adrs/0033-better-auth.md). The 15 principles remain open.
+- Outcome: [Better Auth selected](../adrs/0033-better-auth.md) and [account principles accepted](../adrs/0034-account-access.md).
 - Follow-up: [Integration, recovery and delegation](0048-authentication-integration.md)
 - Reviewed: 2026-12-18
 - Related: [Authorization](../adrs/0008-authorization-and-privacy.md), [recovery](../adrs/0009-recovery-and-succession.md), [phased security](../adrs/0011-phased-security.md), [communication](../adrs/0032-family-communications.md) and [account mail](0046-communication-delivery.md#separate-delivery-from-authority)
 
-## Framework decision and proposed scope
+## Framework decision and scope
 
 Use Better Auth for authentication. Its [framework](https://better-auth.com/pricing)
 can run independently of its hosted dashboard. Keep one account per
@@ -55,7 +55,7 @@ without disclosing membership. [Workers rate limiting](https://developers.cloudf
 can absorb edge bursts with per-location counters. Keep shared limits
 independent of the edge. Avoid a new service until measurements justify one.
 
-## Fifteen proposed principles
+## Fifteen accepted principles
 
 ### Accounts and invitations
 

@@ -19,8 +19,8 @@ and recovery of protected material.
 
 ## Consequences
 
-Evaluate integrations against Better Auth. The framework choice leaves
-the [15 account principles](../research/0047-account-access.md#fifteen-proposed-principles),
-plugin set, providers, storage adapters and session policies open.
+Evaluate integrations against Better Auth. [ADR 0034](0034-account-access.md)
+defines account and session policy. Specific adapters and external
+providers remain open.
 Verify the selected releases and deployment paths before relying on them.
 No dependency has been installed.

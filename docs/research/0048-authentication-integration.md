@@ -1,8 +1,8 @@
 # Invite a relative, recover a login and delegate research with Better Auth
 
-- Status: Research recommendation
+- Outcome: [Refinements, safeguards and database-first approach accepted](../adrs/0034-account-access.md)
 - Reviewed: 2026-12-18
-- Related: [Framework decision](../adrs/0033-better-auth.md), [15 account principles](0047-account-access.md#fifteen-proposed-principles), [family collaboration](../adrs/0007-family-collaboration.md), [recovery](../adrs/0009-recovery-and-succession.md) and [human review](../adrs/0029-ai-interaction.md)
+- Related: [Framework decision](../adrs/0033-better-auth.md), [15 account principles](0047-account-access.md#fifteen-accepted-principles), [family collaboration](../adrs/0007-family-collaboration.md), [recovery](../adrs/0009-recovery-and-succession.md) and [human review](../adrs/0029-ai-interaction.md)
 
 ## 1. Plugins, adapters and deployment
 
@@ -133,7 +133,7 @@ deny subsequent requests and pause dependent work. Explain copies already
 released. Test with the wrong installation, expired grant, narrower tree
 access and revoked evidence before enabling remote clients.
 
-## Eight proposed refinements
+## Eight accepted refinements
 
 1. Start with a minimal plugin set and test interrupted enrollment on each adapter.
 2. Enforce shared limits for both auth routes and server functions. Keep Pacer optional.
@@ -173,7 +173,7 @@ default. Even with storeSessionInDatabase enabled, lookups check secondary
 storage first. Configure [rate-limit storage](https://better-auth.com/docs/concepts/rate-limit)
 independently. Verify concurrency before relying on a particular adapter.
 
-## Six proposed acceptance checks
+## Six accepted safeguards
 
 1. **Revocation across devices.** Revoke a helper while a second device has an active session. The next protected operation must check current access even when the session remains valid for another tree.
 2. **Concurrent recovery.** Two devices redeem the same recovery credential at once. Only one redemption succeeds. A failed response must not cause another credential change or duplicate notice.
