@@ -110,6 +110,30 @@ inside a Person Card, preserve a custom label and icon, and verify the
 rendered card against Storybook in all three themes. Keep genealogical
 statuses as named roles with visible text independent of palette choices.
 
+## Doop as a web design alternative
+
+Documentation review only. [Doop tokens](https://doop.design/docs/tokens)
+are canvas-owned CSS variables. A default theme plus up to eight alternatives
+can be selected per frame or subtree. This would let reviewers compare the
+same evidence card in light, dark and high contrast on one page. CSS and
+Tailwind v4 exports are documented. Verify aliases, DTCG interchange and
+whether shared component updates preserve bindings across canvases.
+
+[Doop components](https://doop.design/components) support props, slots,
+variants, overrides and source file references. A link to an oakoss/ui
+export does not demonstrate live React Aria behavior. The
+[CLI](https://doop.design/docs/cli) offers local HTML edits and stale-write
+checks, worth comparing with OpenPencil's visual diffs.
+
+The [community edition](https://doop.design/pricing) is free to
+[self-host](https://doop.design/docs/self-hosting) with an app container
+and PostgreSQL. The [MCP reference](https://doop.design/docs/get-started)
+lists individual component import and sync but marks publish_library and
+update_library_everywhere as hosted only. Verify the actual self-hosted
+tool list and editor controls separately. Before preferring Doop, reproduce
+the two-file Bell update with a nested button and local label, then change
+one shared token and inspect the rendered result in both canvases.
+
 ## Tree navigation measurements
 
 The full ten-generation fixture contained 1,023 people and 5,113 shapes
