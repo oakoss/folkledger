@@ -20,10 +20,24 @@ with the safeguards and clarifications below. Apply the transparency
 requirements across the application, including earlier decisions when
 reviewing them. These are design requirements. No integration is approved.
 
-Keep genetic research optional. Start with documentary hypotheses and
-authorized observations in a private workspace. Require no test, kit ID,
-provider login or sample collection. Exclude raw genotypes, independent
-database matching, medical interpretation and forensic identification.
+The [first stable release](0046-first-release.md#three-release-milestones)
+supports documentary hypotheses only. Genetic intake means accepting any
+structured genetic data, including files, match lists and hand-entered
+figures. Even a typed shared-centimorgan value describes another person.
+Disable intake across all entry points. Defer the genetic workspace until
+its consent and isolation safeguards have been verified.
+
+From beta, isolate recognizable raw DNA files and genetic GEDCOM tags
+before OCR, indexing, AI or general reuse. Explain the limits to uploaders.
+Unknown formats, renamed tags and genetic details in free text or images
+can escape detection. Offer private reporting. Screening does not authorize
+import. Apply the broader screening in operating boundary 2 before enabling
+genetic workflows.
+
+Require transparency rules 1–6 and 8–10 by beta. Rule 7 applies with
+genetic workflows later. Require no test, kit ID, provider login or sample
+collection. Exclude raw genotype processing, independent database matching,
+medical interpretation and forensic identification.
 
 ### Additional safeguards
 

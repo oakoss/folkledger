@@ -27,7 +27,7 @@ has been demonstrated.
 | [0005](adrs/0005-temple-workflows.md) | Support optional temple preparation through independent research and a human handoff to FamilySearch. |
 | [0006](adrs/0006-relationships-and-kinship.md) | Preserve relationship evidence and independent paths. Share contributions without requiring a tree merge. |
 | [0007](adrs/0007-family-collaboration.md) | Share selected research across independent trees and distinguish assistance from direct contributions. |
-| [0008](adrs/0008-authorization-and-privacy.md) | Enforce purpose-specific access and privacy throughout research and target ASVS Level 3. |
+| [0008](adrs/0008-authorization-and-privacy.md) | Enforce purpose-specific access and privacy throughout research and phase ASVS verification through Level 3. |
 | [0009](adrs/0009-recovery-and-succession.md) | Separate decryption, recovery, and succession. Make ordinary mistakes reversible and respect erasure. |
 | [0010](adrs/0010-portability-and-preservation.md) | Make imports reversible, disclose exchange losses, and preserve readable research independently of the application. |
 | [0011](adrs/0011-phased-security.md) | Verify security in phases as exposure grows, from personal use to optional public access. |
@@ -189,7 +189,9 @@ replay. Check what each caller can see and do after access changes.
    and revoked access through each record, citation and report. Finish the
    identity (GEN-2) and privacy (GEN-3) reviews before family invitations.
 2. **Set provider and distribution boundaries.** Resolve the
-   [license](research/0012-licensing-and-costs.md), professional use,
+   [license](research/0012-licensing-and-costs.md#before-accepting-contributions-or-distributing-builds)
+   before distributing a build or accepting an outside contribution,
+   whichever comes first. Review professional use,
    [FamilySearch permissions](research/0003-familysearch.md) and
    [ChatGPT eligibility](research/0066-ai-execution.md#chatgpt-plan-eligibility-and-background-work)
    independently. Compare TanStack AI adapters for local models, BYOK
@@ -213,11 +215,12 @@ replay. Check what each caller can see and do after access changes.
    alongside the validator build, especially shared exports and loader data.
 6. **Verify release readiness.** Exercise offline revocation, interrupted
    uploads, archive round trips, install costs, restore across hosts and
-   [D1 migration recovery](research/0050-database-trials.md) (GEN-4).
+   [deploy-time migration recovery](research/0050-database-trials.md).
+   Interrupt an upgrade, retry safely and reject
+   [same-name SQL drift](research/0049-database-architecture.md#gen-4-migration-findings).
    Evaluate Oracles against the permission and retry tests. Revisit
    Redact after measuring React accessibility and tree responsiveness.
-   Confirm the project name and distribution terms
-   before expanding the implementation backlog.
+   Confirm the project name before expanding the implementation backlog.
 
 ### Questions by research area
 

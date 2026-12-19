@@ -133,7 +133,7 @@ only verifies local decisions. GEN-1 stays open.
 
 ## Twelve accepted refinements
 
-1. Offer one optional personal agent in the first release after the host trial.
+1. The optional personal agent ships disabled until the host trial passes. Its availability does not gate the first stable release.
 2. Support independent installation without Oakoss services.
 3. Route by declared, tested and currently authorized capabilities.
 4. Keep provider plan login separate from API keys and app sign-in.

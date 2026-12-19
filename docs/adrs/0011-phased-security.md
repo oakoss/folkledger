@@ -25,6 +25,7 @@ feature must be verified before enabling it, even on a private installation.
 | Development | Establish secure defaults, automated checks, and a baseline of applicable ASVS Level 1 controls using synthetic data. |
 | Personal deployment | Verify applicable controls through Level 2 and selected Level 3 safeguards for sensitive data, authentication, authorization, and recovery. Test encrypted backup restoration. |
 | Private family deployment | Add evidence of isolation across accounts and trees, scoped sharing, delegation, revocation, and resource limits. Test both authorized and denied access. |
+| First stable release | Verify the private-family controls from clean Workers and Compose installations. As independent operators, check private first-run defaults and owner enrollment, verify update integrity and reject a tampered update on each host. |
 | Before public registration or public research sharing | Review all applicable requirements through Level 3 and obtain independent security assessment. Review abuse controls, cost limits, incident response, moderation, and applicable privacy obligations for exposed features. |
 
 Track versioned ASVS requirements, evidence, gaps, and justified exclusions

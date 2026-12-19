@@ -92,10 +92,13 @@ license grants [FamilySearch access](0003-familysearch.md).
 
 ## Before accepting contributions or distributing builds
 
+Decide the project license before distributing a build or accepting an
+outside contribution, whichever comes first.
+
 - Prefer [AGPL-3.0-only](https://spdx.org/licenses/AGPL-3.0-only.html)
   if the project wants to review future license versions before adopting
   them. The “or later” option lets recipients choose a later published
-  version. Decide before outside contributions arrive.
+  version.
 - Credit the actual authors and copyright holders. A GitHub organization
   name alone does not document ownership. Propose contributions under the
   published project terms without requiring copyright assignment. See
@@ -172,4 +175,5 @@ the owner's inference budget by default. [Workers spending limits](https://devel
 do not cap R2 or other products. Test a large import and backup restore
 before relying on either route.
 
-The license, release process, and hosting defaults remain open.
+The license remains open. Use [A41](../adrs/0041-deployment-and-recovery.md)
+for release procedures and hosting defaults.

@@ -30,7 +30,7 @@ A returning researcher sees the last verified step, blockers and next search.
 ## 2. Distinguish the first build from the first release
 
 The first demonstrable build covers branch A manually, with a source
-image, linked citation, private draft, review and printable finding.
+image, linked citation, private draft, single-user correction and printable finding.
 It is a synthetic development milestone. Invite family only after the
 [private deployment checks](../adrs/0011-phased-security.md) pass.
 
@@ -198,17 +198,18 @@ Test an intervening account switch and a delayed response from the old tree.
 
 | Order | Demonstration | Pass condition |
 | --- | --- | --- |
-| A · Synthetic manual investigation | Create the Reed question, attach the scan and index, compare and print | One underlying entry, two locators, no inferred full identity or ownership. A second person can resume the next search. |
+| A · Synthetic manual investigation | As one researcher, create the Reed question, attach the scan and index, link the wrong person, reverse that link and print | Recover both identities and the original wording. Keep one underlying entry and two locators. Leave identity and ownership unresolved. Resume the next search without chat history. |
 | B · Identity and family review | Add three branches, two relatives and conflicting grants | All four branches have coverage and next steps. Reversing the seeded wrong link preserves independent work. No restricted data appears in denied views. |
 | C · Continuity | Switch trees, edit offline, interrupt uploads, revoke access and restore | No silent loss, stale overwrite, unauthorized replay or repeated effect. Verify archive and GEDCOM loss reports. |
 | D · Optional assistance | Compare manual, scoped MCP and bounded job runs with conventional, partial and hybrid search | Same proof and consent rules. No unsupported acceptance, data disclosure or unapproved spend. Pause and resume from a checkpoint. |
 | E · Private release rehearsal | Fresh install, upgrade and restore on both target hosts | Owner recovery, accessibility, isolation, cost and recovery checks pass. Unverified optional paths stay disabled and clearly described. |
 
 Review GEN-2 on identity reversal and GEN-3 on privacy against B.
-GEN-1 concerns subscription eligibility. GEN-4 concerns experimental
-first-request migration. Neither should force a provider dependency or
-a migration on ordinary requests. Distribution licensing needs a separate
-decision before public release.
+GEN-1 concerns subscription eligibility. GEN-4 is an isolated spike.
+Never migrate on an ordinary request. In E, interrupt a deploy-time
+upgrade, verify safe retry and reject changed SQL under an applied name.
+Apply the [license deadline](0012-licensing-and-costs.md#before-accepting-contributions-or-distributing-builds)
+independently of these demonstrations.
 
 ### Small reasoning check
 

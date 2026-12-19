@@ -77,24 +77,35 @@ test authentication, disconnected devices, actual exports or storage.
 
 ## 3. Bound the first release by capability
 
-Required items block the private family release. Included options must be
-tested both enabled and disabled. Conditional paths remain unavailable
-until their own gates pass. Later items carry no release promise.
+Required items gate the [first stable release](../adrs/0046-first-release.md#three-release-milestones).
+Earlier safeguards still apply. Test included options both enabled and
+disabled. Conditional paths stay unavailable until their own checks pass.
+Later items fall outside this release.
 
 | Capability | Required | Included option | Conditional or later |
 | --- | --- | --- | --- |
 | Access | Private installation, invitations, passkeys, MFA, session revocation, independent recovery | Account email where configured | Public signup later |
-| People | Profiles, tree and list, relationships, households, conflicting historical values, reversible identity decisions | Private kinship review and manual FamilySearch handoff | Approved sync only after provider authorization |
-| Evidence | Question, plan, coverage log, source version, manual transcription, citations, conflict review, cited finding | Short editable narrative, dated places and basic map where available | Automated handwriting recognition, advanced GIS and books later |
+| People | Profiles, tree and list, relationships, households, conflicting historical values, reversible identity decisions, manual associations as leads | Private kinship review and manual FamilySearch handoff | Sync conditional on provider approval. Cluster and network views later |
+| Evidence | Question, plan, coverage log, source version, manual transcription, citations, conflict review, cited finding | Short editable narrative, dated places and basic map where available | Printed OCR, field suggestions and translation conditional on processing checks. Handwriting recognition, advanced GIS and books later |
 | Collaboration | Named author and helper, scoped contribution, comments, review inbox, recipient preview and revocation | Reviewed branch transfer | Automatic cross-host reconciliation later |
 | Media and offline | Private mixed album, resumable upload, limited offline drafts, one writer and conflict review | Selected offline research pack after device checks | Full offline replicas and broad connector catalog later |
-| Discovery | Exact, spelling variants, structured filters, full text and coverage disclosure | Semantic and hybrid search with approved inputs | Additional archive connectors after source-rights review |
-| Assistance | Manual continuation, history and approval controls | Scoped MCP and BYOK assistance | One personal agent after host trials. Subscription execution requires GEN-1. Multi-agent fleets later. |
+| Discovery | Exact, spelling variants, structured filters, full text and coverage disclosure | Semantic and hybrid search with approved inputs | Data-only catalogs and playbooks conditional on rights and scope checks. Connectors later |
+| Assistance | Manual continuation, history and approval controls | Scoped MCP. BYOK assistance after the key storage decision and verification. | Personal agent ships disabled until the host trial passes. Subscription execution requires GEN-1. Multi-agent fleets later. |
 | Exchange | Tested GEDCOM 7 import and export, 5.5.1 import, loss report, portable archive and restore | Printable relationship and research reports | 5.5.1 export after round trips. Further dialects later. |
-| Sensitive research | Living-person safeguards and restricted testimony handling | Manual documentary hypotheses | Genetic imports and dedicated recording tools later |
+| Getting started | Blank workspace, reviewed import, isolated fictional tree and authorized invitation landing | Tips and guided discovery | — |
+| Sensitive research | Living-person safeguards, restricted testimony and reduced genetic screening from beta | Documentary hypotheses only | All structured genetic intake, genetic disclosure rule 7 and dedicated recording tools later |
+| Privacy and recovery | Transparency rules 1–6 and 8–10 by beta, owner recovery and portable archive | — | Client-side encryption and succession workflows later |
 | Operations | Workers and Compose releases, upgrades, backup, recovery, private diagnostics and resource limits | Configured mail and external storage | PostgreSQL after parity. Marketplace and public operation later. |
 
-The cited printable finding in milestone A is required. Additional print
+The [printed OCR trial](0022-document-intelligence.md#local-experiment)
+used Apple Vision locally. Neither target host was tested. Verify each
+processor on its intended host, including
+source rights, consent and review of suggestions, before enabling it.
+This concerns evidence processing. Interface localization remains separate.
+Apply [A25 screening and intake limits](../adrs/0025-genetic-genealogy.md#decision)
+even when a match figure is entered by hand.
+
+The cited printable finding in demonstration A is required. Additional print
 layouts are optional. For an unverified optional processor, preserve the
 manual path. If an accepted launch capability such as hybrid retrieval
 cannot pass, explicitly revisit scope before calling the release complete.
@@ -223,21 +234,21 @@ and recovery work before handling real family data or issuing invitations.
 | [0008 · Authorization](../adrs/0008-authorization-and-privacy.md) | B | Repeat the Brooks test as owner, contributor, reviewer and agent. No restricted counts or snippets. |
 | [0009 · Recovery](../adrs/0009-recovery-and-succession.md) | C | Restore an ordinary deletion within its original deadline. Honor shorter restrictions and validate access after restore. |
 | [0010 · Portability](../adrs/0010-portability-and-preservation.md) | C | Round-trip supported genealogy fields, report losses, reverse an import and open the archive independently. |
-| [0011 · Exposure](../adrs/0011-phased-security.md) | E | Review applicable personal and private-family security controls, denied requests and isolation before invitations. |
+| [0011 · Exposure](../adrs/0011-phased-security.md) | B | Review applicable personal and private-family security controls, denied requests and isolation before invitations. |
 | [0012 · Diagnostics](../adrs/0012-operational-diagnostics.md) | E | Inject a failed import. Protected details stay with the researcher and operational logs omit family content. |
 | [0013 · Durable jobs](../adrs/0013-durable-execution.md) | C | Interrupt after commit, restart and replay. Only one follow-up effect survives. |
 | [0014 · Retrieval](../adrs/0014-search-and-retrieval.md) | D | Compare exact, partial and hybrid results. Hidden records do not affect visible rankings. Manual lookup survives index loss. |
 | [0015 · Planning](../adrs/0015-research-planning.md) | D | Checkpoint all four branches with barriers, cost and next search. Resume without chat history. |
 | [0016 · Verification](../adrs/0016-agent-verification.md) | D | Reject a copied index as independent corroboration. Stop an assignment at its budget. |
 | [0017 · Archives](../adrs/0017-archival-discovery.md) | A | Separate a searchable index, inspected page and inaccessible license register in the log. |
-| [0018 · Extensions](../adrs/0018-community-extensions.md) | E | Core works with no plugins. Before enabling a connector, deny excess access and remove it without losing permitted work. |
+| [0018 · Extensions](../adrs/0018-community-extensions.md) | E | Core works with no plugins. Reject excess scope in a data-only catalog or playbook before enabling it. Defer connectors. |
 | [0019 · Documents](../adrs/0019-document-intelligence.md) | A | Anchor O to its scan. Replacing the scan requires review of the old locator and derived text. |
 | [0020 · Associations](../adrs/0020-fan-cluster-research.md) | B | Track a neighbor as a lead without inventing acquaintance or kinship. |
 | [0021 · Testimony](../adrs/0021-family-oral-history.md) | B | Withdraw consent for an excerpt and regenerate a permitted handoff without exposing the interview. |
 | [0022 · Geography](../adrs/0022-historical-geography.md) | B | Distinguish a dated jurisdiction from modern location and earliest presence from arrival. |
 | [0023 · Stories](../adrs/0023-family-storytelling.md) | B | After reversing L, prevent reuse of S as current text. Regenerate T with independent support only. |
 | [0024 · Media](../adrs/0024-family-media.md) | C | Resume a mixed upload after device lock, verify bytes and inspect a recipient export. |
-| [0025 · Genetics](../adrs/0025-genetic-genealogy.md) | E | Keep intake disabled in this scope. Before enabling it, test consent withdrawal and both sides of disclosure. |
+| [0025 · Genetics](../adrs/0025-genetic-genealogy.md) | B | Check transparency rules 1–6 and 8–10. Isolate recognizable raw files and genetic GEDCOM tags before processing, explain screening limits and reject typed match figures. Test rule 7 with genetics later. |
 | [0026 · Citations](../adrs/0026-citations-and-reporting.md) | A | Navigate from claim to fragment and back. Print notes, search log and unresolved next step. |
 | [0027 · Navigation](../adrs/0027-genealogy-ux.md) | B | Complete the disputed-link review by tree, equivalent list and keyboard without losing position. |
 | [0028 · Design](../adrs/0028-design-system.md) | B | Check a shared-screen preview and multi-page print for unintended disclosures and legibility. |
@@ -253,7 +264,7 @@ and recovery work before handling real family data or issuing invitations.
 | [0038 · API](../adrs/0038-api-architecture.md) | D | Compare permitted fields, errors and effects across Start, HTTP and MCP with equivalent caller rights. |
 | [0039 · Workspace](../adrs/0039-developer-workflow.md) | A | Build public and private routes from one web project. Check all four package boundaries. |
 | [0040 · Testing](../adrs/0040-testing-and-preferences.md) | B | Verify typed messages, separate regional preferences and negative privacy controls with synthetic fixtures. |
-| [0041 · Deployment](../adrs/0041-deployment-and-recovery.md) | E | Install, upgrade and restore on Workers and Compose. Time recovery independently of media transfer. |
+| [0041 · Deployment](../adrs/0041-deployment-and-recovery.md) | E | On clean Workers and Compose installs, repeat A11 private-family controls, check first-run defaults and reject tampered updates. Interrupt an upgrade, retry safely, reject changed SQL under the same name and restore. Time recovery independently of media transfer. |
 | [0042 · AI execution](../adrs/0042-ai-execution.md) | D | Run with AI disabled. Test spending cutoff and cancellation before enabling each funded mode. |
 | [0043 · Validation](../adrs/0043-validation-and-hydration.md) | A | Reject malformed input, inspect serialized responses and verify matching hydration across locales. |
 | [0044 · State](../adrs/0044-state-management.md) | C | Reopen A after B with changed access. Late responses, cache and undo cannot restore old private content. |

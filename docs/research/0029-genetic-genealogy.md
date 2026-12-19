@@ -3,8 +3,10 @@
 - Outcome: [Accepted with safeguards](../adrs/0025-genetic-genealogy.md)
 - Related: [Research review](../adrs/0001-research-and-review.md), [provider data](../adrs/0002-provider-data.md), [identity](../adrs/0003-reversible-identity.md), [kinship](../adrs/0006-relationships-and-kinship.md), [privacy](../adrs/0008-authorization-and-privacy.md), [cluster research](../adrs/0020-fan-cluster-research.md) and [family media](../adrs/0024-family-media.md)
 
-Start with an optional private workspace for interpreting existing match
-reports. A family should be able to use every ordinary tree feature without
+The [first release boundary](../adrs/0025-genetic-genealogy.md#decision)
+allows documentary hypotheses only. The optional workspace and principles
+below describe later genetic research. Families must be able to use every
+ordinary tree feature without
 providing genetic data. Keep raw genotype files, independent DNA matching,
 health interpretation and forensic identification outside scope.
 
@@ -83,7 +85,7 @@ unassigned if the evidence cannot distinguish the paths.
 
 ## Accepted principles
 
-1. Require explicit opt-in per project and purpose. Begin with manual entries and permitted match summaries. Reject raw genotype uploads in this workflow. Do not send genetic files through ordinary media indexing or OCR.
+1. Require explicit opt-in per project and purpose. Only after the genetic safeguards pass, allow manual entries and permitted match summaries. Reject raw genotype uploads in this workflow. Do not send genetic files through ordinary media indexing or OCR.
 2. Distinguish the tester, kit, test, account, manager, contributor, provider match profile and tree person. Support aliases, multiple kits, delegated management and reversible identity links. Keep keys scoped to provider and account.
 3. Record source, test type, observation date, settings, thresholds, provider prediction and permitted report version. Preserve changes, missing fields and withdrawal separately. An absent row on refresh never confirms a negative result.
 4. Distinguish autosomal comparisons from direct paternal Y-DNA and direct maternal mitochondrial evidence. Check the applicable inheritance path. Keep X evidence separate pending appropriate path support. Exclude population estimates and haplogroups as proof of a named person, ethnicity or community membership.
@@ -151,5 +153,5 @@ Ordinary relatives should see no hint of a restricted research project.
 - Try opening a raw test file through ordinary upload and a connector. Verify it stays out of general processing and leaves no sensitive diagnostic content.
 
 Start evaluation with synthetic reports only. No real DNA was accessed.
-Provider support, jurisdiction-specific consent review, release scope and
-comparison tools remain open.
+Provider support, jurisdiction-specific consent review and comparison
+tools for later genetic workflows remain open.

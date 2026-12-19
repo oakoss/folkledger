@@ -21,11 +21,13 @@ of configuration, not evidence that every workflow ran successfully.
 ## Original project direction
 
 The shared conversation “Choosing Genealogy Tools” and GENEALOGY-HANDOFF.md
-set a baseline of pnpm workspaces with Turborepo, native ESM and
-TypeScript. Use Varlock for environment schemas and validation, ArkType
-for domain validation and Oakum for releases. The current mise proposal
-adds runtime provisioning. Verify Varlock integration with the Cloudflare
-build and Docker paths before selecting plugin versions.
+set a baseline of pnpm workspaces with Turborepo, native ESM and TypeScript.
+The handoff is external to Git and its relevant findings are recorded here
+and in the database notes.
+It proposed Varlock for environment schemas, ArkType for domain validation
+and Oakum for releases. The current mise proposal adds runtime provisioning.
+[Decide on Varlock at scaffold](../adrs/0039-developer-workflow.md#decision)
+after checking the Cloudflare build and Docker paths.
 
 Follow Oakoss UI conventions where appropriate. Use package-local
 `#/` imports, explicit exports, single quotes, function declarations,

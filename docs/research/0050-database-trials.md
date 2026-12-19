@@ -60,14 +60,17 @@ returned 503 twice in succession. The corrected manifest returned 200.
 Each database ended with two ledger entries. This covers local request
 boundaries, not separate production isolates, a process crash or cooldown.
 
-Prefer a deployment step for D1 and one coordinated startup migration
+Require a deployment step for D1 and one coordinated startup migration
 on conventional hosts. Automate both for the operator. Verify immutable
 release manifests, available space and recovery checkpoints. Block
 incompatible writes. Deploy additive changes, backfill with checkpoints,
 validate counts and references, then retire obsolete structures after
 old writers are gone. An application rollback requires a compatible
 schema. Restoring an older snapshot also requires reconciling newer work.
-Keep GEN-4 open for crash recovery, concurrent releases and retry backoff.
+For release verification, interrupt the upgrade and retry. Check that
+each step took effect once. Change the SQL of an applied migration while
+retaining its name and require rejection before any new write. Keep
+the first-request guard in GEN-4 outside release paths.
 
 ## 4. Concurrent edits and offline retries
 

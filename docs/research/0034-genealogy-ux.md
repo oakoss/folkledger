@@ -25,6 +25,9 @@ have not been tested with families or researchers.
 
 ## Proposed information architecture
 
+**Superseded destination set.** Use the [accepted navigation](0076-release-review.md#4-organize-navigation-around-tasks).
+The earlier labels below document the original proposal.
+
 | Destination | First question | Further routes |
 | --- | --- | --- |
 | Home | Where did I leave off? | Resume, shared with me, recent people, contributions awaiting review |

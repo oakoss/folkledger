@@ -67,6 +67,6 @@ of nested Drizzle files before relying on its migration import behavior.
 Run an actual TanStack Start build from the isolated release, exercise
 the button in a disposable account, interrupt setup, re-run migrations,
 verify secret isolation, then upgrade without changing the installation.
-Check the pinned Varlock integration separately. At review, gh pr view
+Check the proposed Varlock integration separately. At review, gh pr view
 1351 returned OPEN with no merge date for [cf and Vite plugin v2 support](https://github.com/dmno-dev/varlock/pull/1351).
 This is a compatibility check to perform, not evidence of a failed build.

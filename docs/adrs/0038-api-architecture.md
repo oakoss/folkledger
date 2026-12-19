@@ -31,7 +31,7 @@ approval, retries and job state in shared application operations.
 4. Define explicit, strict contracts for each external operation.
 5. Select only the fields authorized for the caller, purpose and destination.
 6. Specify portable representations for instants, historical values and large integers.
-7. Evaluate the official MCP TypeScript SDK v2 with Cloudflare's stateless handler before deployment.
+7. **MCP server library remains open.** Choose it before demonstration D. Evaluate the [official TypeScript SDK v2](https://github.com/modelcontextprotocol/typescript-sdk) first with Cloudflare’s stateless handler. Verify both hosts, authorization, tool schemas and cancellation before selecting it.
 8. Use Better Auth's MCP and client metadata integration subject to compatibility checks with the selected clients, hosts and migration schema.
 9. Build text, structured output, links, metadata and errors from permitted data.
 10. Scope agent capabilities separately from the human's permissions. Keep proposal and approval separate.

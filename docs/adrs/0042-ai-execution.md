@@ -13,10 +13,19 @@ Items 25–32 are the safeguards below.
 
 Use TanStack AI for bounded model calls. Use Harness when sessions or
 tool coordination warrant it. The application owns evidence, permissions,
-review, job recovery and accounting. Target one optional user-installed
-agent for the initial release after the host trial. Keep manual research
-available without AI. Keep outbound HTTPS as the baseline and private
-networking optional.
+review, job recovery and accounting. Under [A46](0046-first-release.md),
+the optional personal agent ships disabled until the host trial passes.
+The [scripted Harness trial](../research/0068-personal-agent-trials.md)
+used no live provider. Verify pairing, isolation, cancellation, spending
+limits and recovery on the intended host before enabling dispatch. Keep
+manual research available without AI, outbound HTTPS as the baseline
+and private networking optional.
+
+**BYOK key storage remains open.** Decide where each owner's key lives,
+who can retrieve it and how rotation, revocation, recovery and deletion
+work before enabling BYOK. Keep BYOK off until that decision and the
+corresponding checks pass. As an included option it still needs enabled
+and disabled tests in demonstration D, or an explicit scope revision.
 
 ## Eight safeguards
 

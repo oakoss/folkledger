@@ -41,8 +41,8 @@ receives a response. Each interruption needs a safe recovery path.
 | Phase | Scope |
 | --- | --- |
 | Initial release | Database-backed jobs, checkpoints, bounded retries, schedules, cancellation, progress, authorization and spending limits. Start with in-app notices. |
-| Expanded research | Distributed workers, dependency tracking across workflows, advanced schedules and research reuse. |
-| Advanced collaboration | Cross-installation coordination, more complex orchestration and resource allocation. |
+| Expanded research after stable | Distributed workers, dependency tracking across workflows, advanced schedules and research reuse. |
+| Advanced collaboration after stable | Cross-installation coordination, more complex orchestration and resource allocation. |
 | Public hosting, if pursued | Verify tenant isolation, abuse controls, distributed capacity and operational readiness before opening access. |
 
 Apply safeguards as soon as the corresponding capability exists. Even

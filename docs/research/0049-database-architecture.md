@@ -33,7 +33,7 @@ Do not introduce dual writes or live replication between engines.
 10. **Keep large data separate.** Store media in R2 or host-selected storage. Retain rights, checksums, location and lifecycle in the database. Treat search indexes as rebuildable and include them in capacity tests.
 11. **Drizzle with explicit boundaries.** Pin ORM and Kit together. Share SQLite table definitions where verified. Keep dialect-specific transactions, search and migrations behind operations such as accepting a contribution. Review generated SQL.
 12. **One migration ledger per database.** Generate Better Auth tables with the configured plugin set. Integrate them into the application's reviewed migration sequence. Never run independent schema writers against the same tables.
-13. **Controlled upgrades.** Prefer a deploy-time D1 migration step and a single coordinated startup runner on a self-host. Block incompatible writes before serving traffic. Keep first-request migration an experiment pending GEN-4.
+13. **Controlled upgrades.** Require a deploy-time D1 migration step and a single coordinated startup runner on a self-host. Block incompatible writes before serving traffic. Never migrate on an ordinary request. GEN-4 is an isolated spike.
 14. **Recoverable changes.** Add compatible structures first, backfill in resumable bounded chunks and verify before removing old columns. Validate migration order and immutable checksums. Reject a changed prefix or schema newer than the build. Back off on repeated failures.
 15. **Portable recovery.** Separate engine recovery, an application archive and GEDCOM exchange. Test restoring database, media and protected material together with dispatch paused. Check references, scope, revisions, media hashes and permissions before admitting users.
 
@@ -124,9 +124,10 @@ during review and compensation after an external effect.
 
 ## Next validation
 
-Keep GEN-4 open for real request boundaries, interrupted deployment,
-retry cooldown, manifest integrity and recovery. Run a synthetic family
-workflow on each proposed backend before claiming portability. Import
+Keep GEN-4 isolated from release checks. For deployment, interrupt an
+upgrade, retry it safely and reject a modified manifest entry even when
+its name is unchanged. Run a synthetic family workflow on each proposed
+backend before claiming portability. Import
 two namesakes, attach contradictory evidence, merge, edit, reverse,
 revoke a helper, export and restore. Compare authorized results and
 history rather than raw row order. No project scaffold, live family

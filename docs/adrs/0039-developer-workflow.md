@@ -32,6 +32,13 @@ remain open.
 | 32–36 | [Feature ownership](#five-clarifications) |
 | 37–40 | [Build and onboarding safeguards](#four-safeguards) |
 
+**Open at scaffold.** Decide whether to use Varlock when scaffolding.
+The [selected cf and Vite path](0041-deployment-and-recovery.md) is
+blocked for Varlock pending [PR 1351](https://github.com/dmno-dev/varlock/pull/1351),
+still open on 19 December 2026. Verify a released integration on Workers
+and Compose, including cold starts and secret isolation. If it remains
+blocked, validate configuration without the plugin.
+
 ### Five clarifications
 
 1. Organize [web and core by feature](../research/0059-feature-modules.md#one-feature-name-different-responsibilities). Use matching names where responsibilities overlap. Create only the modules a feature needs.

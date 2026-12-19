@@ -22,6 +22,16 @@ to distinguish required, included optional, conditional and later capabilities.
 The [five demonstrations](../research/0075-first-release.md#12-sequence-delivery-by-demonstrated-outcomes)
 describe what to test. These milestones determine who may use the result.
 
+Demonstration A gates personal alpha, B and C gate private family beta,
+and D and E gate the first stable release. Each milestone retains earlier
+checks. Verify protections before the first relevant exposure, including
+before sending invitations.
+
+“Private release”, “initial release” and “launch” mean the first stable
+release. Required capabilities gate that release unless an earlier
+deadline applies. Test included options both on and off. A conditional
+capability may stay disabled without blocking release.
+
 | Milestone | Entry and exit evidence |
 | --- | --- |
 | Personal alpha | Run the manual investigation with fictional data first. Verify personal access controls, recovery and encrypted backup restoration before using protected personal research. Demonstrate correction and resumption. |
@@ -30,7 +40,9 @@ describe what to test. These milestones determine who may use the result.
 
 Public registration and public research sharing require separate decisions
 and verification. A stable self-hosted release does not enable either.
-Confirm naming, licensing and distribution terms before publication.
+Resolve the [distribution license](../research/0012-licensing-and-costs.md#before-accepting-contributions-or-distributing-builds)
+before distributing a build or accepting an outside contribution,
+whichever comes first.
 
 ## Final safeguards
 
@@ -42,6 +54,7 @@ Confirm naming, licensing and distribution terms before publication.
     exposing restricted records or integrations.
 22. **First run.** Offer a blank workspace, reviewed import or isolated
     fictional tree. Prevent demo content from entering real research.
+    Take invitees directly to the authorized item after access checks.
 23. **Exit.** Verify that a researcher can leave with permitted evidence,
     provenance and readable research. Disclose exchange losses and test
     reopening the archive independently of the installation.

@@ -35,5 +35,8 @@ changed evidence links. A retried edit must preserve its original identity
 without repeating notifications or other effects.
 
 Acceptance sets the requirements. Backend parity, hosted D1 behavior and
-production pooling still need validation. First-request D1 migrations
-remain experimental under GEN-4.
+production pooling still need validation. Never migrate on an ordinary
+request in a release. GEN-4 is an isolated first-request D1 spike.
+Interrupt a deploy-time upgrade, retry without duplicating effects and
+reject [changed SQL under an applied name](../research/0049-database-architecture.md#gen-4-migration-findings)
+before serving incompatible traffic.

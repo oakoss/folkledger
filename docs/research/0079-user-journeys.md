@@ -31,6 +31,16 @@ the photo note. A justified unresolved finding is a valid endpoint.
 
 ## Proposed screen architecture
 
+This is an open alternative to the [accepted five destinations](0076-release-review.md#4-organize-navigation-around-tasks).
+In the wireframes, Family maps to Tree, Memories to Sources and Review
+to Home for pending work and Family for contributions. Research stays
+Research. Start maps to Home unless an invitation opens a permitted item.
+
+Compare both sets in unaided sessions. Ask participants to locate a
+person, find a photo and review a relative’s correction. Record first
+choice, wrong turns and completion. Use the results to decide whether
+to propose changing the accepted set.
+
 | Destination | Owns | Keep in context |
 | --- | --- | --- |
 | Start or authorized invitation | Empty state, first person, import, practice or shared item | An invitation goes straight to its permitted item. Never require a tour or provider connection. |
