@@ -57,6 +57,8 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0061 · Message libraries](research/0061-message-libraries.md) | Can Paraglide and Lingui preserve recipients, plural forms and request locales? |
+| [0060 · Testing architecture](research/0060-testing-architecture.md) | Which automated checks and human reviews protect evidence, privacy and recovery? |
 | [0059 · Feature modules](research/0059-feature-modules.md) | How can the web app and core share evidence rules, and which Finance Tracker libraries fit? |
 | [0058 · Finance Tracker](research/0058-finance-tracker.md) | Which existing layout, import, access and testing patterns fit the genealogy workspace? |
 | [0057 · Workspace boundaries](research/0057-workspace-boundaries.md) | Which package boundaries protect portable genealogy rules, and which tools catch violations? |
@@ -156,6 +158,7 @@ remain open.
 | Offline research | Can two devices preserve independent evidence through lost connectivity, revoked access and interrupted uploads? |
 | Application services | Can Start, HTTP and MCP preserve scoped results and safe retries across upgrades? How should provider changes reconcile? |
 | Developer workflow | Can a clean checkout run the same synthetic family workflow on Workers and Node without private dependencies or credentials? |
+| Quality assurance | Can the same two-relative scenario detect an omitted permission check, lost evidence and an incorrect translated approval across hosts? |
 | Storage and deployment | Can a local Worker safely resume interrupted D1 migrations and can other hosts restore equivalent evidence and permissions? |
 | Recovery | Can a researcher restore a Cloudflare installation on Docker without losing permitted research or access controls? |
 
