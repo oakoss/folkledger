@@ -7,6 +7,10 @@ This repo tracks its work in tm. Run `tm guide` for how to work with it.
 Run `tm prime` at session start. Hold off on expanding the tm backlog until
 the architecture and scope are laid out.
 
+Reuse `docs/research` for ongoing research and architecture work. When
+implementation begins, create a branch for each independently reviewable
+and releasable change.
+
 Keep the [roadmap](docs/README.md), research notes, and decision records
 current as findings and decisions emerge. Record proposals as open until
 explicitly accepted.
