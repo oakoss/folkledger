@@ -1,12 +1,12 @@
 # Genetic genealogy, DNA matches and privacy
 
-- Status: Research recommendation
+- Outcome: [Accepted with safeguards](../adrs/0025-genetic-genealogy.md)
 - Related: [Research review](../adrs/0001-research-and-review.md), [provider data](../adrs/0002-provider-data.md), [identity](../adrs/0003-reversible-identity.md), [kinship](../adrs/0006-relationships-and-kinship.md), [privacy](../adrs/0008-authorization-and-privacy.md), [cluster research](../adrs/0020-fan-cluster-research.md) and [family media](../adrs/0024-family-media.md)
 
 Start with an optional private workspace for interpreting existing match
 reports. A family should be able to use every ordinary tree feature without
 providing genetic data. Keep raw genotype files, independent DNA matching,
-health interpretation and forensic identification outside the proposed scope.
+health interpretation and forensic identification outside scope.
 
 ## Working without a personal kit
 
@@ -81,7 +81,7 @@ child of the proposed couple. Check whether an alternative path through
 another family also explains the match. Leave the source of the segment
 unassigned if the evidence cannot distinguish the paths.
 
-## Proposed principles
+## Accepted principles
 
 1. Require explicit opt-in per project and purpose. Begin with manual entries and permitted match summaries. Reject raw genotype uploads in this workflow. Do not send genetic files through ordinary media indexing or OCR.
 2. Distinguish the tester, kit, test, account, manager, contributor, provider match profile and tree person. Support aliases, multiple kits, delegated management and reversible identity links. Keep keys scoped to provider and account.
@@ -151,5 +151,5 @@ Ordinary relatives should see no hint of a restricted research project.
 - Try opening a raw test file through ordinary upload and a connector. Verify it stays out of general processing and leaves no sensitive diagnostic content.
 
 Start evaluation with synthetic reports only. No real DNA was accessed.
-Provider support, consent rules, release scope, matching tools and legal
-review remain open.
+Provider support, jurisdiction-specific consent review, release scope and
+comparison tools remain open.

@@ -37,6 +37,7 @@ This project is in research and architecture. The aim is a free, open-source app
 | [0022](adrs/0022-historical-geography.md) | Use dated geography to test movement, trace land interests and locate records. |
 | [0023](adrs/0023-family-storytelling.md) | Connect stories to evidence while preserving perspectives, editorial control and audience permissions. |
 | [0024](adrs/0024-family-media.md) | Preserve family media, work offline and manage transfers across devices and providers. |
+| [0025](adrs/0025-genetic-genealogy.md) | Protect optional genetic research and explain data use across the application. |
 
 ## Research
 
@@ -97,6 +98,7 @@ remain open.
 | Family storytelling | Can a reader distinguish a relative's memory, a documented event and an author's interpretation? |
 | Family media | Can two relatives disagree about a photograph without losing either account or exposing a private copy? |
 | Genetic genealogy | Can a researcher distinguish shared matches from triangulation without revealing private relationships? |
+| Transparency | Can each person understand and verify data use without discovering other people's private research? |
 | Background execution | How much work fits in one step on Docker and Cloudflare, and where does a separate worker become necessary? |
 | Search and retrieval | Can we isolate ranking, restore indexes and improve evidence discovery beyond keyword search within a family's budget? |
 | Review experience | How can a researcher inspect evidence and approve a specific change through an accessible interface? |

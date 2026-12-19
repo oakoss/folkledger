@@ -1,6 +1,6 @@
 # DNA provider policies and permitted imports
 
-- Status: Research recommendation
+- Outcome: [Provider safeguards accepted](../adrs/0025-genetic-genealogy.md)
 - Reviewed: 2026-12-18, US-facing public materials where available
 - Related: [Genetic genealogy](0029-genetic-genealogy.md), [provider data](../adrs/0002-provider-data.md), [privacy](../adrs/0008-authorization-and-privacy.md) and [extensions](../adrs/0018-community-extensions.md)
 
@@ -48,7 +48,7 @@ fully establish FamilyTreeDNA general integration terms or 23andMe US
 automation rights. Older guides, visible buttons and third-party tools
 cannot resolve those uncertainties.
 
-## Consequences for the proposal
+## Accepted provider safeguards
 
 1. Separate permissions for viewing, storing, normalizing, comparing, displaying to collaborators, exporting, AI inference and training. Record source, policy version, jurisdiction, tester authority and allowed purposes. Default unresolved uses to unavailable.
 2. Keep provider content out of general uploads, OCR, search embeddings, MCP and model input unless the operation is independently permitted. Apply restrictions to derived data, local models and BYOK. Manual copying cannot bypass source terms.
@@ -56,6 +56,6 @@ cannot resolve those uncertainties.
 4. Maintain separate records for service disconnection, local erasure, remote deletion, research withdrawal and sample destruction. Explain what remains after each. Suspend affected transfers when terms, ownership or authority change.
 5. Test a revoked manager, a second person's profile in an export, an unknown source, an attempted AI summary and a mixed health and family report. Use fabricated data. Verify that denial leaves no private excerpts in logs, search or job history.
 
-The 15 genetic genealogy principles and additional safeguards remain open.
+No provider integration has been approved.
 Before enabling an importer, verify a current sample format, obtain any
 needed permissions and test withdrawal, restricted sharing and recovery.
