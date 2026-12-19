@@ -12,6 +12,13 @@ The baselines are the [Penpot trial](0082-penpot-trial.md) and
 editable exports and service data stay outside the application repository.
 All examples use fictional people. No app dependency was added.
 
+## Desktop connection
+
+On 19 December 2026 the user confirmed that Doop Desktop 0.17.1 on macOS
+connected to the local Docker instance and displayed the trial components.
+Editing from the desktop, seeing those changes in a second client and
+reconnecting after restart remain unverified.
+
 ## Twelve comparison areas
 
 1. **Installation.** Built [Doop 0.19.0 at 2f34f91](https://github.com/doop-design/doop/tree/2f34f91c81dbf63f0a1ba8ce8e4c0ceeb34ac89b)

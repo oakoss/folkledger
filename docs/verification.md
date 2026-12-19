@@ -130,7 +130,7 @@ before treating the navigation as validated.
 | [R80](research/0080-design-tools.md) | [A28](adrs/0028-design-system.md) | Partial | Initial import and tool discovery checks preceded the editor trials. | Use the same editing task, library change and independent review across candidates. Preserve a readable exit format. |
 | [R81](research/0081-openpencil-trial.md) | [A28](adrs/0028-design-system.md) | Failed | OpenPencil returned requested IDs but confirmed zero of 80 selections. Manual selection worked. | Verify target before edits. Retest desktop library updates and Arabic rendering on a different machine if selected. |
 | [R82](research/0082-penpot-trial.md) | [A28](adrs/0028-design-system.md) | Partial | Penpot confirmed 60 selections and preserved a label through a library update. A bound fill needed refresh. | Verify repaint after shared token changes, separate reviewers and library restore on a clean host. |
-| [R83](research/0083-doop-trial.md) | [A28](adrs/0028-design-system.md) | Partial | Doop confirmed 60 inspections. Local workspace publishing worked. Color-only edits stayed local. Button and Badge exposed text only. | Confirm fresh Codex edits and a controlled Playground import. Compare rendered states and token drift before committing to a workflow. |
+| [R83](research/0083-doop-trial.md) | [A28](adrs/0028-design-system.md) | Partial | The user confirmed the Mac app displayed self-hosted components. Workspace publishing worked. Color-only edits stayed local. Button and Badge exposed text only. | Check desktop edits across clients and restart. Confirm fresh Codex edits and compare a controlled Playground import against Storybook. |
 
 ### Scaffold
 
