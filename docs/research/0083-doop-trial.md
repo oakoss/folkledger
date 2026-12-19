@@ -278,8 +278,7 @@ stylesheet links left by prior imports. All ten checked frames retained
 Doop font rules without Google Fonts links after the repeat push.
 
 The proof covers the sample text and the tested browser. Check fallback
-coverage for other scripts and review wrapping on the research desk before
-changing its existing frames.
+coverage for other scripts before extending the [desk trial](#bell-research-desk).
 
 ## Starter library options
 
@@ -406,17 +405,30 @@ the repository. No change to Codex hooks or the Doop canvas.
 
 ## Bell research desk
 
-19 December 2026. Open *Bell · Research desk* in the local Bell design
+19 December 2026. Open *Bell · Research desk* in the hosted Bell design
 lab. The [comparison brief](0079-user-journeys.md#direction-for-the-next-trial)
 uses the existing fictional excerpt, including the recorded age of 19.
 The age ranges are derived from birth years. Neither profile is selected.
 The copied tree supplies no original citation. No other workspace changed.
 
-The canvas has 14 tokens, five components and ten design frames. Each
+The canvas has 15 tokens, five components and ten design frames. Each
 desktop and phone pair shows one state. Compare the cousins, inspect
 the census, preview an address citation, read the transcription without
 the image, or inspect the saved citation and undo option. The working
 name and colors are provisional.
+
+The hosted desk uses Inter for controls, Source Serif 4 for record text
+and the wordmark, and IBM Plex Mono for sheet references, age ranges and
+zoom levels. The [Storybook imports](#hosted-verification) supplied the
+Button and Badge templates. ViewCensus and CiteAddress use outline and
+solid treatments with 44 px minimum heights. OpenQuestion keeps the clock
+and “Identity unresolved” label. These are desk-specific adaptations.
+Refreshing Storybook does not update them automatically.
+
+All ten frames retained their IDs and the same 40 component references.
+Doop reported all three families on the comparison frames. No frame in
+this set referenced Google Fonts. The offline prototype below predates
+the hosted typography and component changes.
 
 The screenshot critique found that a label column shifted values away
 from the corresponding family branches. Shared labels now sit above
@@ -428,7 +440,7 @@ and restores focus to the source button when the record closes.
   JavaScript. Used table headers, a narrow layout with repeated labels,
   visible focus and a native confirmation dialog in the offline prototype.
 - Doop inspection reported zero problems on eight frames. The desktop
-  and phone citation previews returned 20 and 21 overlap reports. They
+  and phone citation previews returned 20 and 22 overlap reports. They
   involve the modal over the underlying record. Keep the obscured page
   inactive during confirmation. Canvas frames alone cannot test focus.
 - Impeccable initially flagged the pedigree inset. After adding space
