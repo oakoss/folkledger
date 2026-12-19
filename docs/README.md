@@ -60,6 +60,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0070 · Start imports and hydration](research/0070-start-imports-and-hydration.md) | Can shared packages expose server code or data, and how do we hydrate a personalized page consistently? |
 | [0069 · Validator integrations](research/0069-validator-integrations.md) | How do precompiled ArkType, Zod 4 and Zod Mini behave in a Start form, a standalone Worker and server integrations? |
 | [0068 · Personal agent trials](research/0068-personal-agent-trials.md) | Which parts of TanStack Harness can we reuse, how do we isolate and update agents, and which runtimes can enforce a spending limit? |
 | [0067 · ArkType and Zod 4](research/0067-validator-comparison.md) | Which validator best fits Drizzle, authentication, TanStack, Workers and localized errors? |
@@ -168,6 +169,8 @@ while the comparison is underway.
 5. **Review the [ten validator recommendations](research/0069-validator-integrations.md#ten-recommendations-under-review).**
    Local combined builds passed. Before release, check deployed behavior,
    spoken feedback, regional editing and recovery of real draft revisions.
+   Check [Start import boundaries and hydration](research/0070-start-imports-and-hydration.md)
+   alongside the validator build, especially shared exports and loader data.
 6. **Verify release readiness.** Exercise offline revocation, interrupted
    uploads, archive round trips, install costs, restore across hosts and
    [D1 migration recovery](research/0050-database-trials.md) (GEN-4).
