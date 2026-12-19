@@ -334,7 +334,9 @@ blind test. Revisit for launch positioning if needed.
 
 ## Folkledger Study 05
 
-**Identity open.** A separate Doop canvas keeps Study 04 intact.
+**Shortlist accepted.** Heritage and Monogram advance. Modern and
+Editorial remain comparison material. The variant and palette are open.
+A separate Doop canvas keeps Study 04 intact.
 Compare the four color treatments with the one-ink sheet first. Then
 compare covers, compact and wide research views and icons in the three
 application boards. The screens are fictional identity specimens.
@@ -352,6 +354,11 @@ application boards. The screens are fictional identity specimens.
 Recommend testing the open oak and folded F first. At 16 px the oak's
 branches compress and the F's fold is easy to miss. Ask what people see
 before showing the name. Compare recall after showing the cover.
+The nine-name exercise below predates these marks. For the finalists,
+alternate which symbol appears first. Hold lettering, size and color
+constant, then swap palettes. Check whether the adjacent F and Folkledger
+read as a repeated initial. Test each symbol among other app icons after
+a delay and screen similar logos separately from the name.
 
 Doop inspection returned zero problems on each of five frames. The five
 PNG downloads matched the hosted captures byte for byte. After adjusting
