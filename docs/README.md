@@ -61,6 +61,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0071 · State management](research/0071-state-management.md) | Which layer owns each value, and how do two trees stay isolated while drafts remain recoverable? |
 | [0070 · Start imports and hydration](research/0070-start-imports-and-hydration.md) | Can shared packages expose server code or data, and how do we hydrate a personalized page consistently? |
 | [0069 · Validator integrations](research/0069-validator-integrations.md) | How do precompiled ArkType, Zod 4 and Zod Mini behave in a Start form, a standalone Worker and server integrations? |
 | [0068 · Personal agent trials](research/0068-personal-agent-trials.md) | Which parts of TanStack Harness can we reuse, how do we isolate and update agents, and which runtimes can enforce a spending limit? |
@@ -143,6 +144,8 @@ remain open.
 Proposed order. [AI execution](adrs/0042-ai-execution.md) and
 [validation and hydration](adrs/0043-validation-and-hydration.md) are
 accepted with deployment verification outstanding.
+The [15 state management recommendations](research/0071-state-management.md#fifteen-recommendations)
+remain open. Test tree switching and draft recovery in the first investigation.
 
 1. **Define the first investigation.** Use synthetic namesakes, conflicting
    dates, a restricted source and two relatives. Compare manual review,
