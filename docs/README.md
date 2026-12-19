@@ -74,7 +74,7 @@ has been demonstrated.
 | Note | Question |
 | --- | --- |
 | [0084 · Naming and identity](research/0084-name-screen.md) | Which of the nine names and oak marks best communicates family research? |
-| [0083 · Doop trial](research/0083-doop-trial.md) | Can self-hosted Doop reproduce oakoss/ui and pass the [collaboration, recovery and portability checks](research/0083-doop-trial.md#editor-adoption-trial)? |
+| [0083 · Doop trial](research/0083-doop-trial.md) | Can we recover the editable workspace from retained off-site backups after the [isolated restore and offline trial](research/0083-doop-trial.md#recovery-rehearsal)? |
 | [0082 · Penpot trial](research/0082-penpot-trial.md) | How do local Penpot and OpenPencil compare on shared designs, MCP reliability, responsive layouts and recovery? |
 | [0081 · OpenPencil trial](research/0081-openpencil-trial.md) | Did shared component updates survive reopening, could MCP select the right person at scale, and did the offline Linux restore preserve Arabic text? |
 | [0080 · Penpot and OpenPencil](research/0080-design-tools.md) | Which design workflow fits the twelve wireframes, Codex usage and local review? |

@@ -5,7 +5,7 @@
 
 **Open recommendation, 19 December 2026.** Keep Doop as the working editor
 for one primary canvas. Review token changes in Git. Before making it the
-only editable master, pass the [recovery and collaboration checks](#editor-adoption-trial).
+only editable master, verify [scheduled off-site recovery](#recovery-rehearsal).
 Prefer Penpot when multiple design files must follow one
 shared token library. OpenPencil remains attractive for offline editing and
 visual diffs. Adopt one editable master after review. Keep Storybook as the
@@ -135,13 +135,59 @@ interactions matched before and after.
    definitions and the separate prototype graph. This was an in-memory
    rendering check. No durable archive or editable round trip was produced.
 
-Before adoption, repeat a same-frame conflict with two independently
-authorized editors and check recovery and attribution. Restore a current
-off-site database and asset backup on a clean isolated host with the
-matching migrations and separately held secret. Check access, fonts,
-component overrides, history and prototype destinations. Record elapsed
-time and data loss. Rebuild one working comparison-to-census path from
-the portable files with Doop unavailable. Keep editor selection open.
+### Recovery rehearsal
+
+On 19 December 2026 the live installation supplied read-only inputs.
+All writes, including account creation and membership changes, ran on
+the isolated copy. The temporary containers and their memory-backed
+database, dump and assets were removed after testing.
+
+**Two editors passed the versioned API check.** Two synthetic users
+signed in separately. After granting edit access directly in the copy
+and restarting it, both could open the trial canvas and its history
+(200). Both received 403 for the Bell desk. Two simultaneous frame
+updates with the same `expectedUpdatedAt` returned 200 and 409. Delta's
+“Page 6” survived. Gamma reread it, changed the name to “Alex Bell”
+and preserved the page. Current author and version history distinguished
+the two users. Restoring the pre-edit version returned 200 and the other
+session saw “A. Bell” and “Page 5”. This exercised authenticated HTTP,
+not invitation delivery, live cursors or every editor save path. Keep the
+whole-frame MCP overwrite warning.
+
+**Fresh restore passed with limits.** A fresh PostgreSQL 16 container
+and a local Doop runtime shared an isolated network namespace with no
+external interface. The trial used the deployed server, shared code,
+web build and asset directory with local dependencies and new secrets.
+The initial transfer and database restore took about three seconds
+by the shell clock. That excludes application startup and validation.
+The server started after correcting test key generation. The health
+endpoint returned 200. An anonymous request for the desk returned 401.
+
+Before test edits, counts and sorted row digests matched the live source
+for 12 canvases, 123 frames, 287 frame versions, 35 components, 33 component
+revisions, 160 tokens, ten fonts and ten assets. All ten font files matched
+by SHA-256. The Spanish override was present. The 295 frame and action
+pairs matched the hosted prototype. No loss was observed in those checks.
+
+**Scheduled recovery remains open.** Coolify had zero scheduled database
+backup rows for this PostgreSQL resource. External schedules are unknown.
+The fresh copy established neither the age of the latest usable backup
+nor recovery of existing sessions or encrypted integrations. Before
+relying on one editable master, restore a retained off-site database and
+matching assets with independently held keys and a reproducible runtime.
+Verify access and protected settings, then record the recovered timestamp,
+missing changes and total time until use. No production settings changed.
+
+**Portable path passed.** A separate single-file HTML player bundled
+the 38 expanded views, font files from the restored assets and their
+licenses. It reads the exported action attributes. All 295 bindings
+were present and every explicit destination resolved. In offline
+Chromium at 1360 and 390 px, both routes opened the 1910 census from
+the cousins, zoomed in, returned to 100%, previewed a citation, cancelled
+back to the census and returned to comparison. Both loaded four font
+faces with zero HTTP requests and no page errors. The player is a local
+review artifact outside Git. This checks one route at two widths.
+It does not reproduce the editable library or verify every interaction.
 
 ## Twelve comparison areas
 
