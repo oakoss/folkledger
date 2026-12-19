@@ -1,0 +1,6 @@
+{
+  "options": {
+    "maxWarnings": 0,
+    "reportUnusedDisableDirectives": "error"
+  }
+}

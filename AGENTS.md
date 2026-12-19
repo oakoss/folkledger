@@ -14,3 +14,15 @@ explicitly accepted.
 Before committing, review the staged diff, verify changed claims against
 sources or observed results, and check links and relevant tests. Mark
 unverified behavior explicitly.
+
+## Repository checks
+
+Install the pre-commit hook in a new clone with
+`mise x lefthook@2.3.3 -- lefthook install pre-commit`.
+Run `git hook run pre-commit` to check staged paths without rewriting files.
+Use `mise x npm:markdownlint-cli2@0.24.2 -- markdownlint-cli2 AGENTS.md 'docs/**/*.md'`
+for the full Markdown review.
+
+Use Oxlint for primary linting and Oxfmt for formatting. Keep ESLint
+limited to gaps in the pinned Oxlint rules. Recheck the overlap when
+upgrading. Markdown follows the shared Oakoss markdownlint-cli2 rules.
