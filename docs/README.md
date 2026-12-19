@@ -168,6 +168,46 @@ The directory name `genealogy` and tracker key `GEN` are provisional.
 The [first release](adrs/0046-first-release.md) defines scope and milestones.
 The following questions guide research and implementation sequencing.
 
+### Proposed first development milestone
+
+**One researcher can correct and resume a fictional investigation.**
+This is the first implementation of
+[demonstration A](research/0075-first-release.md#12-sequence-delivery-by-demonstrated-outcomes).
+Scaffolding awaits approval of the fixture, responsibilities and checks
+below. No application build has passed them. Keep Doop fictional-only.
+
+1. Ask whether M. Reed owned a Nashville store in 1904. Attach a synthetic
+   directory scan (page 118) and its index (entry 17). Record rights,
+   original wording, date, language and uncertainty. Cite both locators
+   and count one underlying entry. Follow each citation back to the
+   fragment. Replacing the scan must flag the reading for review.
+2. Correct “Mary Reed” to “M. Reed” on the transcription. Keep the prior
+   revision, the reason and the index's expansion. Separately link the
+   clerk to the wrong Reid household, add a later edit, preview the
+   consequences and undo the link. Preserve both people and independent
+   work. Hold ambiguous edits for review. Use the
+   [Reed and Reid rows](research/0076-release-review.md#2-rehearse-a-correction-and-a-revocation)
+   for expected results. Check the Bell census wording separately.
+3. Print the cited clerk reading and search log. Record that the license
+   register was unavailable. Leave identity and ownership unresolved.
+   Close the session,
+   reopen the question without chat history and resume the license
+   register search by business name and address.
+
+**Proposed responsibilities.** The implementer runs the
+[first build checks](verification.md#scaffold) and records revisions,
+host results, failed controls and a sample report. The project owner
+repeats the correction and resumption, checks the printout against the
+scan and signs off on A. Record the reviewer and any outstanding limits.
+Later demonstration owners remain open.
+
+Start with one local operator, generated files and disposable test
+identities. Use a second synthetic tree to test isolation. Keep external
+providers, family invitations and paid services off. Passing this exercise
+does not authorize protected personal use. First verify passkeys, MFA,
+access controls, independent recovery and encrypted restore under the
+[personal deployment criteria](adrs/0011-phased-security.md).
+
 ### Current research checklist
 
 Start with the [verification priorities](verification.md#priority-and-release-boundaries).
@@ -187,7 +227,8 @@ the [Doop decision](adrs/0028-design-system.md#design-editor) and
 Use the [approved Folkledger artwork](adrs/0028-design-system.md#folkledger-identity).
 Check [recognition, print and installed icons](research/0084-name-screen.md#folkledger-study-06)
 and follow up on [market clearance](research/0084-name-screen.md#folkledger-follow-up).
-Before scaffolding, define the [synthetic investigation and build checks](verification.md#scaffold).
+Review the [proposed first milestone](#proposed-first-development-milestone)
+before authorizing scaffolding.
 Keep the [public access review](verification.md#public-access) separate from
 the first stable self-hosted release.
 

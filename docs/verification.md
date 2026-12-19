@@ -171,12 +171,35 @@ before treating the navigation as validated.
 
 ### Scaffold
 
-Before scaffolding, settle the fixture and who owns each check. The first
-build should combine public and private routes in apps/web, keep rules
-in packages/core, expose portable packages/contracts and restrict
-packages/server to trusted callers. Decide what a browser may receive
-before generating any schema. Do not require an implemented product
-to approve a synthetic starting slice.
+Review the [proposed Reed investigation and responsibilities](README.md#proposed-first-development-milestone)
+before scaffolding. The following sequence is proposed. The register
+records prior experiments. The application still needs its own results.
+
+1. **Reproduce the build.** Match the pnpm pin in mise and packageManager, enforce
+   dependency age and install without credentials. Use validated server
+   configuration without Varlock unless the
+   [integration check](adrs/0039-developer-workflow.md) passes. Start
+   with the [development security baseline](adrs/0011-phased-security.md).
+2. **Prove the boundary with one read.** Combine public and private
+   routes in apps/web. Put evidence rules in packages/core, strict
+   operation schemas in packages/contracts and authorization, persistence
+   and file access in packages/server. Return only permitted display
+   fields, revision identifiers and authorized fragment references.
+   Reject tree changes and extra private fields. Seed a private marker
+   and check public HTML, scripts, preloads, errors and serialized data.
+   Deliberately import a server module and require the build check to fail.
+3. **Prove one correction on both targets.** Exercise local Workers/D1
+   and Compose/SQLite. Apply migrations at deployment. Alter a recorded
+   checksum and require a halt. Submit a stale correction and verify no
+   dependent rows change. Retry a valid operation and verify one effect.
+   Switch trees during a pending read and discard the late result.
+4. **Finish the manual workflow.** Check keyboard and touch operation,
+   typed localized messages, hydration, form readiness and the actual
+   result of invalid submissions even on HTTP 200. Test fresh production
+   builds outside the test harness. Prove CI Summary rejects a failed or
+   cancelled required job when hosted CI is available. Record local-only
+   evidence separately. Repeat transport-specific tests as each caller
+   ships, including MCP at demonstration D.
 
 | Note | ADR | Evidence | Finding and limit | Next verification |
 | --- | --- | --- | --- | --- |
