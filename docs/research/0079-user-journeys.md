@@ -1,7 +1,7 @@
 # Follow a disputed identity through twelve family history journeys
 
 - Added to Git: 2026-12-19
-- Status: Proposed usability study. Navigation remains under evaluation.
+- Status: Workspace direction chosen for the next trial. Usability and navigation remain under evaluation.
 
 **Proposed for review.** [Open the interactive wireframes](0079-wireframes.html)
 in a browser. Use fictional entries only. The file runs locally with no
@@ -113,38 +113,64 @@ asks which Alex lived at the address. The panel compares “Boarder” with
 to Thomas. They cannot identify the person on their own. “Save for review”
 also leaves the reader guessing what will change.
 
-For the next design trial, keep the brand fixed and vary the layout.
+### Direction for the next trial
 
-- **Desktop.** Give the record the most space. Keep the selected line,
-  transcription and citation together. Let the reader compare Ruth’s Alex
-  (1891) and Henry’s Alex (1893) in aligned rows without losing the line.
+The owner chose “Quiet, modern research desk with subtle heritage details”
+and “Both cousins side by side with the source one tap away”. These choices
+guide the next comparison. The following details are proposals.
+
+**Which Alex Bell lived at 14 Pine Street?** Keep the address, Nashville,
+1910 and “Identity unresolved” visible above the comparison. Use equal
+columns with shared row labels. Distinguish the cousins by parent and year
+even when the names match.
+
+| Candidate detail | Alex Bell · Ruth’s son | Alex Bell · Henry’s son |
+| --- | --- | --- |
+| Birth year | 1891 | 1893 |
+| Link to 14 Pine Street | Unconfirmed | Unconfirmed |
+
+Give “View 1910 census” a single, visible control shared by both columns.
+The highlighted entry is evidence about the household. Placing it under
+one cousin would suggest a match. Show “Boarder” from the census and “Son”
+from the copied tree with their sources. Neither term resolves identity.
+
+- **Desktop.** Open the record beside the comparison if space allows.
+  Keep both names visible and the census line, literal transcription
+  and citation together. Closing returns focus to the source control.
   Show who supplied each claim and where the copied tree lacks support.
   [FamilySearch Source Linker](https://www.familysearch.org/en/help/helpcenter/source-linker-learning-center)
   illustrates in-place inspection. Follow the [Smithsonian transcription guidance](https://transcription.si.edu/instructions/transcribe)
   by preserving the original wording separately from interpretation.
-- **Phone.** Start with the selected line and a readable transcription.
-  Expand the page for context. Return from either cousin to the same line
-  and zoom. Test whether the reader can do this with one hand.
+- **Phone.** Start with the same two columns. Put the field label above
+  each pair of values. At large text sizes, stack each pair with its
+  parent and year repeated. Never truncate the distinguishing facts.
+  One tap opens a full-width record at the relevant line. Return to the
+  same comparison position. Preserve zoom when reopening the record.
 - **Action.** Try “Cite address only” with “Neither cousin will be linked.”
   Preview the saved citation and offer undo. Ask what will change before
   the reader acts. [GOV.UK button guidance](https://design-system.service.gov.uk/components/button/)
   recommends describing the action in the label.
-- **Visual hierarchy.** Reserve expressive type and illustration for family
-  stories and introductions. In research, use aligned dates, quiet controls
-  and a clear selection that remains legible without color. Compare
+- **Visual hierarchy.** Start with system sans, aligned numerals, fine
+  dividers and quiet navigation. Trial Stone and teal from the design
+  research. Give the type, paper and handwriting of the actual source
+  room to provide historical character. Keep simulated parchment out of
+  the controls. Reserve expressive type for family narratives. Use a
+  text label alongside any color that conveys status. Compare
   [Carbon’s two typography treatments](https://www.carbondesignsystem.com/building-blocks/foundations/typography/overview).
 
-Test journey 6 with both layouts. Can a reader point to the source of
-“Boarder”, explain why identity is open and save the address without
-assigning it to either cousin? These are design hypotheses.
+Keep the original screen as a baseline. Test journey 6 without revealing
+button names. Can a reader distinguish the cousins, find “Boarder” in one
+action, explain why identity is open and cite the address without assigning
+it to either cousin? Include a missing image and a keyboard-only return.
+No trial or participant results are implied.
 
 ### Eight questions for the next trial
 
-Keep the fictional data, brand and available actions fixed. Compare the
-current screen with a record-led view and a comparison-led view. The
-first opens at the selected census line. The second starts with both
-cousins and opens the supporting line in place. Neither preselects a
-person. Use the same missing citation and unresolved outcome in each.
+Keep the fictional data and working brand fixed. Start with the comparison.
+Test the closed, source-open and citation-preview states on desktop and
+phone. Neither cousin starts selected. If the source is hard to find, test
+a record-led alternative against the same missing citation and unresolved
+outcome.
 
 | Area | What to try | What to observe |
 | --- | --- | --- |
