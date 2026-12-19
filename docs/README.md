@@ -44,6 +44,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0034 · Genealogy UX](research/0034-genealogy-ux.md) | Can relatives explore family and researchers inspect evidence without losing context? |
 | [0033 · Citation template licensing](research/0033-citation-template-licensing.md) | Which forms, styles, translations and rendering tools can we redistribute? |
 | [0032 · Citation tools](research/0032-citation-tools.md) | How do five tools handle templates, shared edits, reports and exchange losses? |
 | [0031 · Citations and reporting](research/0031-citations-and-reporting.md) | Can a reader retrace each claim and resume unfinished research? |
@@ -106,6 +107,7 @@ remain open.
 | Citations and reporting | Can reviewers verify the exact reading, challenge the argument and share an accurate account of the work? |
 | Background execution | How much work fits in one step on Docker and Cloudflare, and where does a separate worker become necessary? |
 | Search and retrieval | Can we isolate ranking, restore indexes and improve evidence discovery beyond keyword search within a family's budget? |
+| Navigation and tree views | Can relatives find contributions, follow different family paths and return to unfinished research across devices? |
 | Review experience | How can a researcher inspect evidence and approve a specific change through an accessible interface? |
 | Application services | Which operations should MCP and the UI share? How should offline edits and provider changes reconcile? |
 | Storage and deployment | Can a local Worker safely resume interrupted D1 migrations and handle concurrent initialization? |
