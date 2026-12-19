@@ -27,7 +27,7 @@ tokens. The trial assets stay outside the application repository.
    is configured”. The SDK successfully loaded the published revision
    into an independent document graph. For each component the second
    insertion reused the first ID. Desktop library activation and revision
-   propagation across saved files remain unverified. The nine screens
+   update review remain unverified. The nine screens
    are independent layouts. [Library workflow](https://openpencil.dev/user-guide/component-libraries)
 3. **Two-way tokens.** An MCP export, edit and import updated one test
    color to #336699. The full CLI DTCG export imported into a separate
@@ -66,7 +66,8 @@ tokens. The trial assets stay outside the application repository.
    revision, per-page PNGs, token JSON and readable descriptions. The
    sample SVG is for inspecting one census view. A default PDF export
    produced just the first page. Another editor's round trip, font
-   substitution and a clean-machine restore still need checks.
+   substitution on other machines and a physical second-machine restore
+   remain open. See the isolated Linux test below.
 
 | Synthetic cards | Nodes | Create and save | Reopen and count |
 | --- | --- | --- | --- |
@@ -83,11 +84,78 @@ tokens. The trial assets stay outside the application repository.
 | Contribution | Avatar, Badge, Dialog, Button | Preview recipient rights, attribution, revocation and partial acceptance |
 | Navigation | Tabs for local view switches, Menu for additional actions | Use router links for destinations. Preserve the active tree and restored focus. |
 
+## Follow-up validation
+
+### Updating a shared component
+
+Using temporary copies, `openpencil libraries publish` reported a revision
+conflict without the previous revision. Supplying the actual base revision
+published the change from ce67c4d to 1cc70f2. In a separate SDK document
+two instances used the original button. One had a local label override.
+The test exported native FIG bytes and parsed them again before applying
+the update and after it. Both instance IDs survived both round trips.
+
+| Instance | Before | After | Radius |
+| --- | --- | --- | --- |
+| Default | Compare cousins | Compare relatives | 9 → 17 |
+| Local override | Review pair | Review pair | 9 → 17 |
+
+The SDK reported one updated component and no missing or replaced assets.
+This exercises the native file format in memory. The desktop library list
+showed only shadcn/ui, so the [desktop review flow](https://openpencil.dev/user-guide/component-libraries)
+for this custom catalog remains unverified.
+
+### Live navigation and selection
+
+On macOS, a local stdio client drove OpenPencil 0.18.0. After two warmups
+per file, it alternated between the first and last cards 20 times, moved
+the viewport at 70%, zoomed to 120% and requested selection. The first
+three files used card grids. The fourth was a connected ten-generation
+binary tree with 5,113 layers. Times include MCP round trips. The first
+operation changes both center and zoom. They measure acknowledgments,
+not rendered frame times or sustained drag performance.
+
+| Cards | Move at 70%, median / p95 ms | Zoom to 120%, median / p95 ms | Final viewport checks | Selection readbacks |
+| --- | --- | --- | --- | --- |
+| 100 | 4.5 / 7.4 | 4.5 / 9.8 | 20/20 | 0/20 |
+| 500 | 5.5 / 12.0 | 5.3 / 17.4 | 20/20 | 0/20 |
+| 1,000 | 8.3 / 21.2 | 18.5 / 30.5 | 20/20 | 0/20 |
+| 1,023 | 12.4 / 16.3 | 14.3 / 17.0 | 20/20 | 0/20 |
+
+All 80 set_selection responses returned the requested ID. After a 60 ms
+pause, get_selection never confirmed it. In a separate control, clicking
+Person 999 in the layer list changed the inspector and get_selection to
+Person 999. An MCP request for Person 0 returned its ID, yet readback
+still showed Person 999. Use document, page and node IDs directly. Check
+the target before writing and read back the changed property afterward.
+Stop if the target is ambiguous. Avoid edits that depend on current selection.
+
+### Restoring without the original environment
+
+Installed CLI 0.18.0 in a fresh ARM64 Linux container on the same Mac,
+disconnected its network, verified zero mounts and copied in only the
+original ZIP. This simulated a clean host without using another physical
+computer. The container was removed after the trial.
+
+- `openpencil pages` reported 13 pages. The SDK inspection via
+  `openpencil eval` found three instances on page 13 and 12 variables.
+  The library listed four assets. Re-exporting tokens and comparing the
+  directories with `diff -rq` found no differences.
+- All 13 regenerated PNGs kept their dimensions. Decoded RGBA comparison
+  found different pixels on every page, ranging from 0.242% to 2.911%.
+  Comparing an original to itself returned zero. The CLI attempted online
+  font discovery and reported Georgia substitution. Exact pixel counts
+  alone cannot establish readability or explain every difference.
+- The worst case was the Arabic preview. Letters visibly overlapped.
+  Assigning the installed DejaVu Sans face explicitly to its seven Arabic
+  text layers in a disposable copy removed the visible overlap. Preserve
+  reference images and specify tested fonts per script. Include fonts
+  only where permitted. Verify complex scripts visually after restoration.
+
 ## Recommendation
 
-The strongest case for adoption is a single designer working with Codex
-on local files. Before making it a team dependency, change a component in
-a shared library, accept that revision in a second saved file and restore
-the handoff on another machine. Compare with Penpot if multiple people
-need to edit the same design concurrently. Keep the manual investigation
-usable independently of either editor.
+Consider OpenPencil for local design work with one active editor per
+file, explicit MCP targets and archived previews. Keep the browser study
+for workflow verification. Reliable selection-driven automation, desktop
+library review and equivalent rendering on another physical machine
+remain open. Adoption requires a separate decision.

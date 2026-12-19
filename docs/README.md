@@ -65,7 +65,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
-| [0081 · OpenPencil trial](research/0081-openpencil-trial.md) | What worked in the live MCP, responsive layout, component, token, scale and portability trials? |
+| [0081 · OpenPencil trial](research/0081-openpencil-trial.md) | Did shared component updates survive reopening, could MCP select the right person at scale, and did the offline Linux restore preserve Arabic text? |
 | [0080 · Penpot and OpenPencil](research/0080-design-tools.md) | Which design workflow fits the twelve wireframes, Codex usage and local review? |
 | [0079 · User journeys](research/0079-user-journeys.md) | How do twelve proposed [interactive wireframes](research/0079-wireframes.html) handle conflicting evidence, family contributions and interrupted work? |
 | [0078 · Genealogy workflow comparison](research/0078-genealogy-workflows.md) | How do features, community requests, mobile workflows and AI inform the accepted experience principles? |
