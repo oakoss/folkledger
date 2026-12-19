@@ -74,6 +74,71 @@ Only Everbranch matched. The Play parser extracted no titles for Folkledger
 or Kithfolio, so both Play results are inconclusive. Check spaced variants
 and regional stores again before launch.
 
+## Preliminary trademark screen
+
+19 December 2026. Start with US word marks because the intended markets
+are unspecified. The [USPTO search](https://tmsearch.uspto.gov/) returned
+“No results found” for each of `CM:folkledger`, `CM:oakbound` and
+`CM:kinstrand` and for `CM:("folk ledger" OR "oak bound" OR "kin strand")`.
+These searches included live and dead records without a class restriction.
+As a positive control, `CM:kinstr` returned serial 79258109.
+
+Following the [federal search guidance](https://www.uspto.gov/trademarks/search/federal-trademark-searching),
+I also checked spelling variants, shared terms and related services.
+These sample queries show how to repeat the broader checks. Counts include
+unrelated matches and do not measure risk.
+
+```text
+CM:(/.*(folk|folc|folks|foke|folk[s]?|folke|folkz)(ledg|leg|ledj).*/ OR (/.*folk.*/ AND /.*ledg.*/))
+CM:(/.*(oak|oke|oake|oakley)(boun|bon|boo).*/ OR (/.*oak.*/ AND /.*bound.*/))
+CM:(/.*(kin|kyn|kinn|kins|kind)str.*/ OR (/.*kin.*/ AND /.*strand.*/))
+CM:(folk OR ledger OR strand OR bound OR oak) AND LD:true AND GS:(genealogy OR genealogical OR ancestry OR "family history" OR "family tree")
+```
+
+The queries returned 0, 14, 31 and 6 records respectively. I reviewed
+the names and selected records, not every file history. A follow-up
+lookup of serial 98836590 failed. The [secondary listing](https://trademarks.justia.com/988/36/kinstron-98836590.html)
+describes sporting goods. Assess [similarity and related goods together](https://www.uspto.gov/trademarks/search/likelihood-confusion).
+
+### Folkledger
+
+Keep first for testing. The closest meaning found was
+[PEOPLELEDGER](https://tsdr.uspto.gov/#caseNumber=99842337&caseSearchType=US_APPLICATION&caseType=DEFAULT&searchType=statusSearch), a pending HR software application.
+[FOLK](https://tsdr.uspto.gov/#caseNumber=98792105&caseSearchType=US_APPLICATION&caseType=DEFAULT&searchType=statusSearch) covers fiction and publishing.
+[Family Tree Explorer](https://explorefamilytree.com/views/family-ledger)
+uses Family Ledger for a population report. That is a feature name in the
+same field. None of these uses the whole proposed name. Revisit publishing
+overlap if offering books under the brand.
+
+### Oakbound
+
+Keep second. [Oakbound Studio](https://oakbound.co.uk/product/deepwood-shadows-rulebook/)
+sells game books and [Oakbound Quest](https://www.xbox.com/en-US/games/store/oakbound-quest/9P82QTC4PLRX)
+appears in the US Xbox store. Both use the full word outside genealogy.
+The pending [EVERBOUND](https://tsdr.uspto.gov/#caseNumber=99680464&caseSearchType=US_APPLICATION&caseType=DEFAULT&searchType=statusSearch) and [TELLBOUND](https://tsdr.uspto.gov/#caseNumber=50246174&caseSearchType=US_APPLICATION&caseType=DEFAULT&searchType=statusSearch)
+applications share only the ending but concern memory books and family
+history publishing. Distinguish these leads from an exact federal match.
+
+### Kinstrand
+
+Keep third. [KINSTR](https://tsdr.uspto.gov/#caseNumber=79258109&caseSearchType=US_APPLICATION&caseType=DEFAULT&searchType=statusSearch) covered DNA kinship software
+and manuals. USPTO status and TSDR both show US registration 6050131
+cancelled on 27 November 2026 over a Section 71 declaration. That changes
+the US registration evidence, leaving continued use unresolved.
+[Canada lists KINSTR as registered](https://ised-isde.canada.ca/cipo/trademark-search/pdf/1929559?lang=eng)
+under TMA1147417 for goods including kinship analysis software. The shared
+opening and possible later genetics work warrant review. The closer spelling
+[KINSTRA](https://tsdr.uspto.gov/#caseNumber=99273132&caseSearchType=US_APPLICATION&caseType=DEFAULT&searchType=statusSearch) covers fitness training.
+
+### Remaining checks
+
+Before adopting a name, confirm launch markets and check relevant state
+registries, unregistered uses and national registers with trademark counsel.
+The UK search required a security check and Canadian general search was
+blocked. The Canadian finding is a specific record check. No comprehensive
+foreign search, [logo search](https://www.uspto.gov/trademarks/search/design-search-codes)
+or legal clearance was completed. Screen the final artwork separately.
+
 ## Brand architecture and visual expansion
 
 Use one display name in the invitation, installed app and report credit.
