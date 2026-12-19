@@ -1,9 +1,11 @@
 # Design, UI and UX skill screening
 
 Open recommendations for the [Bell prototype](research/0083-doop-trial.md#applying-both-reviews).
-The owner chose to keep the five existing project skills. Neither
+At the time of this screen the owner chose to keep the five existing project skills. Neither
 candidate was added. The [paired trial](#paired-trial) informed the
 [hosted layout checks](research/0083-doop-trial.md#hosted-layout-checks).
+The later [Logo Design Lite installation](research/0084-name-screen.md#logo-design)
+was a separate decision.
 
 ## Where another skill could help
 
@@ -116,7 +118,7 @@ Participant comprehension and the quality of answers remain untested.
 | --- | --- |
 | Emil Design Engineering, Review Animations and Interrupt UI (MIT) | At implementation, try closing the source drawer mid-transition, opening it again with the keyboard and repeating with reduced motion. Check focus and repeated activation. The frame player cannot establish component behavior. |
 | Building Components (Apache-2.0) | All 15 reference paths were present. Consult composition and state guidance when implementing the source dialog. Keep React Aria responsible for keyboard and focus behavior. Skip publishing guidance for now. |
-| UI UX Pro Max (MIT) | Its broad design selection workflow and Python search add little to an agreed palette, type system and component foundation. Skip the alternative copies too. |
+| UI UX Pro Max (MIT) | Its broad design selection workflow and Python search overlap the Bell trial and the accepted component foundation. The interface palette and typefaces remain open. Skip the alternative copies too. |
 | Minimalist UI | The listing prescribes a palette, layout and icon exclusions. The inspected upstream main tree did not contain a separate minimalist-ui skill. Avoid making those constraints project rules. |
 | UX Heuristics (MIT) and OM UX Review PR | Borrow severity and the evidence, trade-off and acceptance test for a finding. A wrong identity link outweighs a spacing defect regardless of an aggregate score. |
 | Navigation Patterns and Form Design (MIT) | Check the return destination from each census entry point and keep field labels visible. Preserve “about 1891” and the original source text even when a standard date control would require a precise day. |

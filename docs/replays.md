@@ -22,6 +22,29 @@ runtime and locked dependencies, command, synthetic inputs, expected result,
 actual output and a deliberately broken control. Keep only sanitized material.
 A reconstruction earns its own result. It cannot replace a historical failure.
 
+## Oakoss consumer replay
+
+The [form readiness trial](oakoss-ui.md#consumer-trial) uses the external
+`Bell-immediate.zip` fixture. A Git checkout alone cannot run it. Check
+the archive with `shasum -a 256 Bell-immediate.zip` before extraction.
+The copy tested on 19 December 2026 had SHA-256
+`7e644d363cafee3ce6198605b649feb54305cc09cdf6381bd4de1e2aec9c12eb`.
+It includes both the Router guard and immediate submission routes.
+
+1. Extract into an empty directory. Follow the included README for Node,
+   pnpm, Chrome and Playwright browser prerequisites. Install from the
+   lockfile, build, type-check and start the loopback preview on 45812.
+2. In a second terminal in that directory run `node verify.mjs` and
+   `node immediate.mjs`. Read the unguarded values even on a zero exit.
+   The script warns on early input loss without requiring it to occur.
+3. The clean extraction used the local pnpm cache with
+   `pnpm install --offline --ignore-scripts --frozen-lockfile`.
+   Chrome 159, Firefox 157 and WebKit 27.2 retained “Typed” in the
+   native input. Four values cleared and one reverted to “Initial”.
+   All nodes survived. The guarded checks passed. Immediate submission
+   returned 200 and “Matched” with scripts disabled or delayed. A wrong
+   second value returned 422 and “Different” in all three engines.
+
 ## Four runnable checks
 
 All names, including Veldin and Landry, are synthetic placeholders.

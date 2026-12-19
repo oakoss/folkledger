@@ -80,8 +80,9 @@ pnpm 12.30.1, Start 1.170.1, Router 1.171.0, Vite 8.4.4, Tailwind 4.3.5,
 React and React DOM 19.3.1 and React Aria Components 1.23.0.
 The trial used Start's `validator` after TypeScript rejected
 `inputValidator`. Serve the production build with `pnpm exec vite preview`
-on loopback port 45812. The archive and its `node verify.mjs` replay
-stay outside the genealogy repository.
+on loopback port 45812. See the [archive digest and replay](replays.md#oakoss-consumer-replay)
+for both browser checks. The trial uses 1871 and 1874 as input values,
+independent of the Bell desk's 1891 and 1893 birth years.
 
 **Early input loss.** Hold JavaScript requests, enter “Typed” in the
 server-rendered fields, release scripts and read both value and node
@@ -230,9 +231,10 @@ the actual consent and correction workflows with unfamiliar readers.
 The release's `theme-stone` item supplies a family palette. The separate
 [`themes` item](https://ui.oakoss.dev/v0.10.0/r/themes.json) contains the
 runtime family and primary selectors. Stone alone does not enable teal.
-Start with the accepted Bell roles and compare the generated tokens with
-a rendered sample before changing the palette. Keep Inter for controls,
-Source Serif 4 for documents and IBM Plex Mono for identifiers.
+Use the Bell trial roles for comparison. The trial used Inter for controls,
+Source Serif 4 for documents and IBM Plex Mono for identifiers. Compare the generated
+tokens with a rendered sample. The [Folkledger identity](adrs/0028-design-system.md#folkledger-identity)
+settles the wordmark and brand green. The UI typefaces and theme remain open.
 
 | Role | Measured evidence | Decision to test |
 | --- | --- | --- |
@@ -298,7 +300,7 @@ filter, permission or revision change.
 
 ### Implementation checks
 
-The five checks below are deferred to implementation. The isolated
+The owner deferred the five checks below to implementation. The isolated
 trial is sufficient to continue design research. The accepted
 [form readiness rules](adrs/0043-validation-and-hydration.md#form-readiness)
 and existing release requirements still apply.

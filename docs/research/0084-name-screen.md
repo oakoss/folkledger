@@ -131,9 +131,9 @@ opening and possible later genetics work warrant review. The closer spelling
 
 ### Folkledger follow-up
 
-19 December 2026. Keep the word first for testing. Treat the standalone
-symbol as a separate decision.
-The other jurisdictions are samples, not selected markets or clearance.
+19 December 2026. The follow-up tested the word and symbol separately.
+Louisiana and the other jurisdictions are samples. They do not establish
+launch markets or clearance.
 
 | Registry | Observed result for Folkledger and Folk Ledger |
 | --- | --- |
@@ -282,8 +282,9 @@ genealogy, wording and web behavior.
 
 ### Logo Design
 
-**Installed the [v1.4.5 lite release](https://github.com/kaankiziltug/logo-design-skill/releases/tag/v1.4.5)
-locally for Study 05.** The [instructions](https://github.com/kaankiziltug/logo-design-skill/blob/734090317a2155c5bf1ae8bd4cc85c6848a0128f/skills/logo-design/SKILL.md)
+**Installed with owner approval.** Study 05 used the local
+[v1.4.5 lite release](https://github.com/kaankiziltug/logo-design-skill/releases/tag/v1.4.5).
+The [instructions](https://github.com/kaankiziltug/logo-design-skill/blob/734090317a2155c5bf1ae8bd4cc85c6848a0128f/skills/logo-design/SKILL.md)
 repeat discovery, variants, optical review and presentation. Python
 geometry checks and pixel previews add value beyond the current workflow.
 The ignored directory `.agents/skills/logo-design` includes the two notices
@@ -333,7 +334,7 @@ blind test. Revisit for launch positioning if needed.
 
 ## Folkledger Study 05
 
-**Shortlist.** Heritage and Monogram advanced. Modern and
+**Shortlist.** The owner advanced Heritage and Monogram. Modern and
 Editorial remain comparison material.
 A separate Doop canvas keeps Study 04 intact.
 Compare the four color treatments with the one-ink sheet first. Then
@@ -447,6 +448,22 @@ uses, other markets or related services outside the filters.
 The [Escondido Public Library genealogy packet](https://library.escondido.org/DocumentCenter/View/4422/Genealogy-Forms-English-PDF#page=1)
 also pairs a tree with an open book. This example is separate from the
 federal sample.
+
+## Bell fixture differences
+
+The historical identity studies are visual comparisons. Do not reuse
+their copy as evidence or permission fixtures. A review of all 21 hosted
+frames found the following differences from the [Bell desk](0083-doop-trial.md#five-companion-screens).
+
+| Study | What the example shows |
+| --- | --- |
+| 04 | The four research layouts use 1871 and 1874. Four invitations make Jo the sole approver. |
+| 05 | Three comparison boards use 1884 and 1887. |
+| 06 | Applications repeats 1884 and 1887 and makes Jo the inviter. |
+
+For new screens use 1891 for Ruth’s son, 1893 for Henry’s son and age 19
+for the census entry. Keep the address unresolved. Jo may annotate Print
+04 only. Use a separate authorized inviter or approver in examples.
 
 ## Blind recognition remains unmeasured
 

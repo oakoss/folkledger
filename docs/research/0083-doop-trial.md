@@ -3,8 +3,9 @@
 - Added to Git: 2026-12-19
 - Status: [Doop adopted](../adrs/0028-design-system.md#design-editor) for the [accepted workspace direction](../adrs/0028-design-system.md#everyday-workspace).
 
-**Decision, 19 December 2026.** Maintain one primary canvas in self-hosted
-Doop. Review token changes in Git and use Storybook as the reference for
+**Decision, 19 December 2026.** The owner adopted self-hosted Doop with
+infrastructure backups. Maintain one primary canvas for the fictional
+Bell desk. Review token changes in Git and use Storybook as the reference for
 implemented behavior. Penpot remains an alternative for shared tokens
 across files and OpenPencil for offline editing and visual diffs.
 
@@ -28,7 +29,7 @@ The Coolify trial runs separately from the genealogy app. This should
 keep the design workspace available while the Mac sleeps. Home power and
 connectivity remain dependencies. Keep the genealogy app independent.
 
-Use one private HTTPS origin for the [desktop client](https://github.com/doop-design/doop/blob/desktop-v0.17.1/desktop/README.md),
+The deployment goal is one private HTTPS origin for the [desktop client](https://github.com/doop-design/doop/blob/desktop-v0.17.1/desktop/README.md),
 browser and Codex. Test [Tailscale Serve](https://tailscale.com/docs/features/tailscale-serve)
 with access restricted to trusted devices. Set BETTER_AUTH_URL to that
 origin, verify /ws and /mcp, and keep PostgreSQL private. Verify account
@@ -70,10 +71,27 @@ The canvas kept two frames and two components. This is an on-demand push
 from the Mac, with no public Storybook or automatic refresh. The stopped
 containers and volumes remain for rollback. The copies do not sync.
 
+### Frame image access
+
+**Fictional data only.** On 19 December 2026 a fresh GET with no cookies
+or credentials to the desktop comparison's editor-provided image URL
+returned HTTP 200, `image/png`, 266,188 bytes, a PNG signature and
+`Cache-Control: public, max-age=14400`. The earlier 401 concerned desk
+data. The image response permits four hours of public caching. This
+check shows access with a known URL, not how someone could discover it.
+
+Before considering real material, restrict access to rendered images
+and assets, address existing cached copies and repeat the check. Use
+a fictional frame and compare signed-out, unrelated-account and
+authorized requests to the same URL, including after a cache hit and
+access revocation. Verify the first two receive no image bytes and the
+authorized user can still render the frame. Check the editor, prototype,
+desktop and MCP connections after any hosting change.
+
 ## Editor adoption trial
 
-The isolated hosted canvas
-holds synthetic examples. The Bell desk was read-only during this trial.
+The isolated hosted canvas holds synthetic examples.
+The Bell desk was read-only during this trial.
 Its 43 frame entries (including five library definitions) and 295
 interactions matched before and after.
 
@@ -589,9 +607,8 @@ and approved applying both reviews.
 
 ### Applying both reviews
 
-The revised desktop
-and phone
-versions keep the two identities separate throughout the task.
+The revised desktop and phone versions keep the two identities separate
+throughout the task.
 
 | Screen | Change |
 | --- | --- |
@@ -654,9 +671,8 @@ journeys were not repeated on hardware or with substituted data.
 
 ### Citation preview verification
 
-The desktop comparison
-and phone comparison
-are the preferred entry points. Both citation previews now show a
+Start at Compare cousins on desktop or phone.
+Both citation previews now show a
 centered panel on a plain backdrop. Each old preview contained a copy
 of the census behind the panel. The inspector counted intersections
 with that copy, even when the reader came from another screen.
@@ -822,10 +838,22 @@ frames. The local comparison gallery loaded ten renders at both widths.
 
 ### Interactive Bell prototype
 
-Open desktop Home
-or phone Home
-while signed in. The player starts on desktop by default. Each layout
+While signed in, open Home on desktop or phone in the Bell prototype.
+The player starts on desktop by default. Each layout
 has its own routes. Use the research menu to change sections.
+
+**Navigation gap.** Compare cousins puts Home, Tree, Research, Sources
+and Family behind Menu. The companion screens show these destinations
+directly. Test whether people can switch sections and return to the same
+question without losing their place. Compare a persistent navigation
+bar at desktop width with the compact menu on phones.
+
+**Evidence wording.** Eight desktop and phone frames share the sentence
+“That fits Ruth’s son”. The age ranges explain the inference, but this
+phrasing could lead participants. Proposed copy for Compare cousins,
+Read census, Missing image and Saved · Undo is “The census lists Alex
+as 19. Age alone can’t identify which cousin lived here.” Keep both
+ranges visible. Check the wording before a neutral first-use test.
 
 In Chrome at 1360 × 900 with pointer input and 390 × 844 with emulated
 touch, the following paths reached the expected frames.

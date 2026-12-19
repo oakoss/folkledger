@@ -84,13 +84,22 @@ leave usability and accessibility checks outstanding.
 
 ## Design editor
 
-Use self-hosted Doop on Coolify as the official design editor. Maintain
+The owner chose self-hosted Doop on Coolify as the official design editor.
+Use fictional content only. A [signed-out frame request](../research/0083-doop-trial.md#frame-image-access)
+returned the complete comparison image. Maintain
 one primary editable canvas for the Bell prototype. The
 [editor trial](../research/0083-doop-trial.md#editor-adoption-trial)
 showed that designers and agents can share the workspace and refresh
 components while preserving label overrides. Imported controls can lose
 behavior. Use Storybook to verify implemented states and interactions,
 review token changes in Git and keep Doop out of the application runtime.
+
+The original comparison called for independent review before selection.
+The owner chose the editor while that check was outstanding. The register
+changed its timing in `21f9d46`. Keep the check open. Before relying on
+shared library updates, have a second reviewer verify a nested component,
+local overrides and rendered tokens after refresh. Two accounts used by
+one tester establish separate permissions, not independent review.
 
 Use the existing Proxmox backups of VMs and containers to the NAS for
 this design workspace. A separate Coolify backup schedule is optional.
