@@ -1,8 +1,8 @@
 # Test shared API contracts with Drizzle and ArkType
 
-- Status: Open research recommendations
+- Status: [12 refinements and four acceptance checks accepted](../adrs/0038-api-architecture.md)
 - Reviewed: 2026-12-18
-- Related: [15 API proposals](0054-api-architecture.md), [Drizzle pin](../adrs/0035-drizzle.md), [database requirements](../adrs/0036-database-architecture.md) and [offline replay](../adrs/0037-offline-sync.md)
+- Related: [15 API recommendations](0054-api-architecture.md), [Drizzle pin](../adrs/0035-drizzle.md), [database requirements](../adrs/0036-database-architecture.md) and [offline replay](../adrs/0037-offline-sync.md)
 
 ## Schema generation trial
 
@@ -139,7 +139,7 @@ the same allowed, denied, stale and duplicate cases through every exposed
 interface. Repeat with a newly added private column and inspect every
 output channel for a synthetic marker.
 
-## Final proposed acceptance checks
+## Final acceptance checks
 
 1. **Validate nested results.** Project authorized fields at every level, including lists, related people and linked citations. Reject unknown keys recursively in closed data structures. Give intentionally open metadata its own allowlist.
 2. **Contain exception details.** Convert unexpected failures to a safe code and support reference before they reach the transport. Inspect streamed errors, validation messages, MCP text and diagnostics for synthetic private values.
