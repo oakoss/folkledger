@@ -45,6 +45,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0036 · Design system](research/0036-design-system.md) | How should names, photographs, evidence and actions read across devices and themes? |
 | [0035 · Discoverability and accessibility](research/0035-ux-discoverability.md) | Can relatives find unfamiliar actions and experienced researchers repeat them efficiently? |
 | [0034 · Genealogy UX](research/0034-genealogy-ux.md) | Can relatives explore family and researchers inspect evidence without losing context? |
 | [0033 · Citation template licensing](research/0033-citation-template-licensing.md) | Which forms, styles, translations and rendering tools can we redistribute? |
@@ -110,6 +111,7 @@ remain open.
 | Background execution | How much work fits in one step on Docker and Cloudflare, and where does a separate worker become necessary? |
 | Search and retrieval | Can we isolate ranking, restore indexes and improve evidence discovery beyond keyword search within a family's budget? |
 | Navigation and tree views | Can relatives find contributions, follow different family paths and return to unfinished research across devices? |
+| Design system | Can a reader recognize the same person, follow a relationship and evaluate uncertainty at every screen size? |
 | Review experience | How can a researcher inspect evidence and approve a specific change through an accessible interface? |
 | Application services | Which operations should MCP and the UI share? How should offline edits and provider changes reconcile? |
 | Storage and deployment | Can a local Worker safely resume interrupted D1 migrations and handle concurrent initialization? |
