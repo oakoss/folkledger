@@ -146,3 +146,38 @@ access and revoked evidence before enabling remote clients.
 
 This review used documentation only. No runtime, provider, passkey,
 recovery or MCP interoperability tests were performed.
+
+## Do we need Redis?
+
+Start with the application database and no Redis dependency. Choose a
+store by the consequences of an outdated value. A stale public glossary
+and a stale permission to read a living person's record have very
+different consequences.
+
+| Need | Cloudflare option | Proposed use |
+| --- | --- | --- |
+| Sessions and grants | [D1](https://developers.cloudflare.com/d1/best-practices/read-replication/) | Keep the database authoritative. If using replicas, verify a current primary read for revocation checks. A D1 database session controls read consistency, independently of Better Auth sessions. |
+| Read-heavy, replaceable data | [Workers KV](https://developers.cloudflare.com/kv/api/write-key-value-pairs/) | Consider versioned public catalogs. Writes can be delayed across locations and concurrent updates can overwrite each other. Exclude session validity, one-time challenges and strict counters. |
+| Strict shared limits | [Durable Objects](https://developers.cloudflare.com/durable-objects/) | If needed, route a specific limit key to one object and check and update it atomically. Separate objects and D1 do not share that transaction. Keep a mail reservation with its pending send in the database. |
+| Early burst protection | [Workers Rate Limiting](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/) | Approximate per-location limits supplement shared enforcement. |
+| Background delivery | [Queues](https://developers.cloudflare.com/queues/reference/delivery-guarantees/) | Optional dispatch for durable jobs. Expect possible duplicate delivery and keep a single effect per operation. |
+| Redis API compatibility | [Upstash integration](https://developers.cloudflare.com/workers/databases/third-party-integrations/upstash/) | A third-party service for Workers if a future dependency needs Redis commands. Verify the required operations and data handling first. |
+
+[SQLite-backed Durable Objects](https://developers.cloudflare.com/durable-objects/platform/pricing/)
+are available on Workers Free and Paid. Check limits against actual
+workloads. Keep database-backed enforcement available on conventional hosts.
+
+[Better Auth session storage](https://better-auth.com/docs/concepts/session-management)
+changes when secondaryStorage is configured. Sessions move there by
+default. Even with storeSessionInDatabase enabled, lookups check secondary
+storage first. Configure [rate-limit storage](https://better-auth.com/docs/concepts/rate-limit)
+independently. Verify concurrency before relying on a particular adapter.
+
+## Six proposed acceptance checks
+
+1. **Revocation across devices.** Revoke a helper while a second device has an active session. The next protected operation must check current access even when the session remains valid for another tree.
+2. **Concurrent recovery.** Two devices redeem the same recovery credential at once. Only one redemption succeeds. A failed response must not cause another credential change or duplicate notice.
+3. **Shared-device switching.** When a relative switches accounts, clear the previous user's visible drafts, search results, push association and active requests. Ignore late responses belonging to the former session.
+4. **Restoration and cloning.** Before opening a restored installation, invalidate potentially replayable sessions, challenges and delegated grants. Reconcile access changes since the snapshot. A test clone must never contact real users.
+5. **Last-owner recovery.** Practice recovery with email and the household identity provider both unavailable. Confirm that restoring installation control grants no automatic access to another person's client-protected material.
+6. **Storage changes and outages.** Verify that introducing a cache or changing rate-limit storage leaves session authority intact. With the authoritative store unavailable, preserve permitted drafts, explain the interruption and pause protected operations.
