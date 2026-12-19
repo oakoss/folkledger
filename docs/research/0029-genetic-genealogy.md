@@ -8,6 +8,30 @@ reports. A family should be able to use every ordinary tree feature without
 providing genetic data. Keep raw genotype files, independent DNA matching,
 health interpretation and forensic identification outside the proposed scope.
 
+## Working without a personal kit
+
+The application should require neither a personal test nor a provider kit
+number. It would supply no testing kits or sample collection service.
+Give each permitted report a private local reference and identify the
+tester by an alias where possible. An external kit ID is optional.
+
+- With no test evidence, use records and kinship paths to identify possible
+  relatives. Label any expected sharing as a prediction. Leave measured
+  DNA, match status and triangulation unknown.
+- A relative can share a written conclusion or selected observations with
+  permission. Record the source, date, what was inspected and any limits.
+  A match reported for a parent belongs to that parent. Never transfer the
+  measured amount to an untested child.
+- [Ancestry's viewer role](https://help.ancestry.com/hc/en-us/articles/53954784141075-Sharing-AncestryDNA-Results)
+  allows a person to inspect shared results. A provider invitation alone
+  does not authorize the app to copy them. Prefer a narrow summary when
+  the whole report would expose unrelated matches.
+- [MyHeritage's segment CSV](https://www.myheritage.com/help/en/articles/12851466-how-can-i-download-the-shared-dna-segments-data-from-the-chromosome-browser)
+  and [FamilyTreeDNA segment downloads](https://help.familytreedna.com/hc/en-us/articles/360004591836-Chromosome-Browser-Introduction)
+  are candidates for permitted file imports. Preview selected rows, remove
+  unnecessary identifiers and retain only authorized information. Provider
+  access, export rights and file compatibility require separate review.
+
 ## What can this match establish?
 
 The [Board for Certification of Genealogists discussion of genetic proof](https://bcgcertification.org/can-a-genetic-relationship-be-proved-by-dna-alone)
