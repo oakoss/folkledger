@@ -3,9 +3,10 @@
 - Added to Git: 2026-12-19
 - Status: [Workspace direction accepted](../adrs/0028-design-system.md#everyday-workspace). Editor selection remains open.
 
-**Open recommendation, 19 December 2026.** Prefer Doop for this project's
-Codex-assisted web design if we keep one primary canvas and review token
-changes in Git. Prefer Penpot when multiple design files must follow one
+**Open recommendation, 19 December 2026.** Keep Doop as the working editor
+for one primary canvas. Review token changes in Git. Before making it the
+only editable master, pass the [recovery and collaboration checks](#editor-adoption-trial).
+Prefer Penpot when multiple design files must follow one
 shared token library. OpenPencil remains attractive for offline editing and
 visual diffs. Adopt one editable master after review. Keep Storybook as the
 reference for implemented behavior.
@@ -61,7 +62,8 @@ request for the desk data returned 401.
 Use the hosted copy for edits. The Mac app needed a restart to list the
 imported canvases. Codex connected to the hosted MCP endpoint with OAuth
 and read both a temporary desktop canvas rename and its reversal. This
-checks title persistence only. Test simultaneous frame edits separately.
+checks title persistence only. The [editor trial](#editor-adoption-trial)
+tested concurrent writes through MCP.
 
 The original credentials stayed local. After restoring the Storybook
 source mapping, a local capture of the static build pushed through Codex
@@ -71,6 +73,75 @@ both unchanged, including after stopping the local Doop app and database.
 The canvas kept two frames and two components. This is an on-demand push
 from the Mac, with no public Storybook or automatic refresh. The stopped
 containers and volumes remain for rollback. The copies do not sync.
+
+## Editor adoption trial
+
+The isolated hosted canvas
+holds synthetic examples. The Bell desk was read-only during this trial.
+Its 43 frame entries (including five library definitions) and 295
+interactions matched before and after.
+
+1. **Concurrent edits.** Two MCP sessions under one account used
+   `edit_frame_html` on the same frame. Both independent edits survived.
+   When both replaced “Page 4”, one succeeded and one reported
+   “old_str not found”. A stale `set_frame_html` accepted the original
+   HTML and erased both changes. Prefer narrow replacements, reserve
+   whole-frame saves for one writer and re-read after conflicts.
+   A component update with `expected_rev` 1 correctly failed at revision 5.
+2. **Storybook refresh.** In separate captures change the foreground to
+   `#335588`, revert, change “Compare cousins” to “Compare both cousins”
+   and revert. Each on-demand import updated the same component ID.
+   The source template changed while the instance kept “Comparar primos”.
+   The final template and CSS matched revision 1. This tested one-way
+   refresh into a trial component. Bell's hand-built controls stay separate.
+3. **Default versus Playground.** Playground is a Storybook story with
+   explicit controls. In an isolated Storybook 10.6.10 build, both stories
+   used the same 380 px composition with a dialog trigger, command search
+   and two Alex Bell rows (1871 and 1874). Capture each story by ID with
+   the [hosted import procedure](#hosted-verification). Both scored 94.8%.
+   Default exposed no capture controls. Playground produced four enums
+   and one text property. Neither score measures interaction quality.
+4. **Tokens and themes.** The imported foreground changed in expanded
+   HTML and returned to its original value. Separately, a native accent
+   changed from `#086459` to `#924500` and back in Chromium. Selecting
+   the dark theme still yielded `#97f1db` after each edit. Review both
+   themes explicitly. Cross-canvas propagation remains a separate risk.
+5. **Variants and states.** The importer warned it kept only root classes
+   for all four markup changes. Requesting small, outline, disabled and
+   icon off left the nested button medium, solid, enabled and showing
+   its icon. The Spanish label worked. Entering “Census” left “Letter”
+   visible. The import exposed no slots. A native actions slot retained
+   “Fuente” and a disabled “Guardar” button after its footer changed.
+   Use explicit states for reviews and test behavior in Storybook.
+6. **History and recovery.** Restoring the pre-overwrite frame version
+   recovered exactly “A. Bell” and “Page 5” with matching HTML. Four
+   earlier component revisions were listed. Neither this nor the earlier
+   database rehearsal establishes recovery after losing the Coolify host.
+7. **Developer handoff.** The imported code reference identified the
+   temporary story file and story ID. Its generated name was
+   `Comparisonplayground`. Supply real package exports, story IDs, state
+   expectations and keyboard checks alongside designs. The existing
+   Dialog, Command and Table defaults scored 11.5%, 90.6% and 96.1%.
+   Even after Chromium found a visible dialog, capture returned only
+   “Open editor”. Targeting `[role=dialog]` within the story failed.
+   Review the open dialog separately.
+8. **Portability.** The desktop comparison PDF returned 273,798 bytes
+   with a PDF header. Expanded HTML alone requested four hosted fonts.
+   With font bytes embedded in memory and network requests blocked, all
+   38 screens and overlays rendered text with loaded fonts, no remaining
+   component tags, no external requests and no horizontal overflow at
+   their recorded widths. Clicking “View 1910 census” left the standalone
+   DOM unchanged. Preserve raw and expanded frames, assets, fonts, tokens,
+   definitions and the separate prototype graph. This was an in-memory
+   rendering check. No durable archive or editable round trip was produced.
+
+Before adoption, repeat a same-frame conflict with two independently
+authorized editors and check recovery and attribution. Restore a current
+off-site database and asset backup on a clean isolated host with the
+matching migrations and separately held secret. Check access, fonts,
+component overrides, history and prototype destinations. Record elapsed
+time and data loss. Rebuild one working comparison-to-census path from
+the portable files with Doop unavailable. Keep editor selection open.
 
 ## Twelve comparison areas
 
@@ -293,9 +364,8 @@ The [Storybook importer](https://doop.design/docs/import) selects one
 representative story per group and derives variants from controls.
 The local Button examples include separate Small, Large and icon stories.
 Separate examples alone do not establish that the importer sees selectable
-variants. Test a Playground with explicit size, appearance and disabled
-controls before rebuilding components. Compare its rendered states and
-exposed props with the original import. Use native Doop slots and props
+variants. The [controlled comparison](#editor-adoption-trial) exposed
+properties that failed to update nested controls. Use native Doop slots and props
 where the results fall short. Keep interaction tests in Storybook.
 
 ## Rendered inspection timings

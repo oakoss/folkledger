@@ -146,11 +146,11 @@ insets, each variant was separate and static imports did not update
 React Aria state. Those results cover the earlier trial only.
 
 The isolated release resolved Storybook 10.6.10 and React Aria Components
-1.23.0. Do not assume the Storybook 11 skills fit. When editor evaluation
-resumes, compare a controlled Playground import with Storybook using
-the same dialog, command search and namesake table. Include icons,
-translated strings, slots and disabled states. Change one token and one
-label independently, refresh, inspect preserved overrides, then roll back.
+1.23.0. Do not assume the Storybook 11 skills fit. The
+[controlled Playground comparison](research/0083-doop-trial.md#editor-adoption-trial)
+preserved translated text across refresh and rollback. Four exposed
+controls failed to update the nested button. Check the open dialog,
+command filtering and disabled semantics in the running stories.
 Keep the five [deferred design checks](verification.md#design) open.
 
 ## 7. Ownership
