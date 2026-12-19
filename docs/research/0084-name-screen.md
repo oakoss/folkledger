@@ -384,6 +384,70 @@ Source review only. Keep the current installation.
   depends on a wider marketing workflow. Reuse terms were unconfirmed
   for both.
 
+## Folkledger Study 06
+
+**Recommendation open.** Prefer the open oak with a simplified small
+version. The folded F remains the alternative if people recall it more
+readily or repeatedly mistake the oak for a school or library.
+
+- **Lettering and color.** Both use the same Source Serif 4 outlines,
+  a redrawn F with a curved foot and adjusted spacing. Compare close and
+  wide spacing in black, then identical white marks on forest and plum.
+  The oak sits naturally beside the name. A second F can look repetitive.
+- **Small sizes.** At 16, 20 and 24 px compare the reduced branches and
+  continuous F against their originals. The F has a clearer silhouette
+  but loses its fold. Keep the full drawings at 32, 48 and 72 px.
+- **Applications and longevity.** Compare invitation, report and research
+  layouts, then oral histories, maps and an archive. The book can suggest
+  records across formats. The F depends more on knowing the name. These
+  are mockups. Physical printing, installed icons and long-term familiarity
+  remain untested.
+- **Recognition and recall.** Show the standalone offline test before
+  the Doop boards. Alternate oak first and F first. Ask for descriptions
+  after five unrelated minutes before showing either again. Both orders
+  completed in Chrome with no network requests observed. No participant
+  results exist. The earlier nine-name test uses different artwork.
+
+All six frames passed Doop layout inspection. The PNGs matched the hosted
+captures. The four symbol SVGs scored 100/100 in the geometry heuristic.
+This does not establish recognition or accessibility.
+
+### US visual screen
+
+19 December 2026. The [USPTO search](https://tmsearch.uspto.gov/) returned
+the following live records. The description control
+`SN:88505545 AND DE:bookmark` found Foreword. Search terms alone miss
+designs, so I also checked [design codes](https://www.uspto.gov/trademarks/search/design-search-codes)
+for a rounded tree with an open book and an F in the category that
+includes bookmarks.
+
+| Query | Results |
+| --- | ---: |
+| `DE:("open book" AND tree) AND LD:true AND IC:(009 OR 042)` | 7 |
+| `DC:050102 AND DC:200505 AND LD:true AND IC:(009 OR 042)` | 8 |
+| `DE:("letter F" AND bookmark) AND LD:true` | 1 |
+| `DE:("letter F" AND ribbon) AND LD:true AND IC:(009 OR 042)` | 7 |
+| `DC:200125 AND CM:F AND LD:true` | 3 |
+
+I compared 23 distinct drawings after removing duplicate serials.
+[Tyndale](https://tsdr.uspto.gov/#caseNumber=99171674&caseSearchType=US_APPLICATION&caseType=DEFAULT&searchType=statusSearch)
+uses a geometric tree over a V for publications.
+[Rootly](https://tsdr.uspto.gov/#caseNumber=50016640&caseSearchType=US_APPLICATION&caseType=DEFAULT&searchType=statusSearch)
+uses loose leaves above a book-like baseline for incident management.
+Heritage relies on its solid canopy, branching cutout and separated pages.
+[Foreword](https://tsdr.uspto.gov/#caseNumber=88505545&caseSearchType=US_APPLICATION&caseType=DEFAULT&searchType=statusSearch)
+places a white F inside a horizontal bookmark for consulting and training.
+Monogram builds the bookmark into the vertical serif letter itself.
+
+Neither drawing was an exact match in the sample. The searches are
+asymmetric and counts cannot rank risk. This was a manual comparison
+without uploading artwork. It does not clear either mark, unregistered
+uses, other markets or related services outside the filters.
+
+The [Escondido Public Library genealogy packet](https://library.escondido.org/DocumentCenter/View/4422/Genealogy-Forms-English-PDF#page=1)
+also pairs a tree with an open book. Test for library associations before
+selection. This example is separate from the federal sample.
+
 ## Blind recognition remains unmeasured
 
 Use the separate offline first-impressions file before showing the

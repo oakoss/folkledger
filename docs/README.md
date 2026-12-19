@@ -184,8 +184,8 @@ Compare the [first visual studies](research/0083-doop-trial.md#three-visual-iden
 Review the [Folkledger registry and icon findings](research/0084-name-screen.md#folkledger-follow-up) before choosing a name.
 Compare the [four Folkledger directions](research/0084-name-screen.md#four-folkledger-directions)
 at small sizes and in context before choosing a mark.
-Compare the [Study 05 marks](research/0084-name-screen.md#folkledger-study-05)
-at small sizes and test unaided recognition before choosing an identity.
+Test [Study 06](research/0084-name-screen.md#folkledger-study-06)
+for unaided recognition and delayed recall before choosing an identity.
 Before scaffolding, define the [synthetic investigation and build checks](verification.md#scaffold).
 Keep the [public access review](verification.md#public-access) separate from
 the first stable self-hosted release.
