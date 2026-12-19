@@ -46,6 +46,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0040 · Contextual AI](research/0040-contextual-ai.md) | Can someone explain a selected passage, inspect its context and explore alternatives without unintended disclosure? |
 | [0039 · AI interaction and review](research/0039-ai-interaction.md) | Can people direct an assistant, verify findings and authorize only the intended action? |
 | [0038 · Design review](research/0038-design-review.md) | Can readers follow a family path, compare dense evidence and retain context as the interface changes? |
 | [0037 · Browser assistance](research/0037-browser-assistance.md) | Can a browser assistant guide a user without inheriting access to private family research? |

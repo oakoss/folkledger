@@ -1,6 +1,7 @@
 # AI assistance, human review and agent experience
 
 - Status: Research recommendation
+- Follow-up: [Explain a selection, manage interruptions and compare hypotheses](0040-contextual-ai.md)
 - Reviewed: 2026-12-18
 - Related: [Research review](../adrs/0001-research-and-review.md), [provider rights](../adrs/0002-provider-data.md), [authorization](../adrs/0008-authorization-and-privacy.md), [durable execution](../adrs/0013-durable-execution.md), [planning](../adrs/0015-research-planning.md), [verification](../adrs/0016-agent-verification.md), [transparency](../adrs/0025-genetic-genealogy.md), [citations](../adrs/0026-citations-and-reporting.md), [UX](../adrs/0027-genealogy-ux.md) and [design](../adrs/0028-design-system.md)
 
