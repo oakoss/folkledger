@@ -133,6 +133,42 @@ Compare against plain responsive HTML using the same previews. Measure
 album bytes, resize calls and retained storage on repeat visits. Test
 revocation and verify that a grid request cannot fetch the master.
 
+## Phones and tablets — open recommendation
+
+Start with one responsive web application. An invited relative can open a
+link and contribute without installing anything. Offer home screen installation
+on [iPhone](https://support.apple.com/guide/iphone/iphea86e5236/ios)
+and [Android](https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid&hl=en).
+Keep [iOS and iPadOS notifications](https://webkit.org/blog/13878/)
+optional, with no sensitive detail on the lock screen.
+
+- On a phone, photograph both sides of a print, add a note and save it
+  as unidentified. Offer a [camera shortcut](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/capture)
+  with a file picker fallback. Check format, resolution, metadata and
+  companion files before calling an upload an archival original.
+- On a tablet, compare the scan and transcript side by side, zoom into
+  an inscription and mark a region by touch. Keep the same tasks usable
+  with a keyboard or one pane at a time.
+- Show local draft, transferring, interrupted, received and verified
+  states. Use [multipart uploads](https://developers.cloudflare.com/r2/objects/upload-objects/)
+  for large files. Persist confirmed parts on the server. If access to
+  the source is lost, ask for reselection and verify the file before resuming.
+  Continue authorized processing server-side once the upload is complete.
+- [Background sync](https://developer.mozilla.org/en-US/docs/Web/API/Background_Synchronization_API)
+  has limited browser support. Avoid promising unattended transfers or
+  uninterrupted recording after screen lock. Keep a separate recording of
+  irreplaceable interviews when permitted. [Browser storage can be evicted](https://webkit.org/blog/14403/updates-to-storage-policy/).
+  Offer explicit, bounded offline field notes and selected research packs
+  on trusted devices. Explain expiry and the limits of offline revocation.
+
+Test a locked phone mid-upload, an interrupted interview, a cemetery visit
+without service and a shared tablet after logout on real devices. If
+unattended transfers or deeper photo-library access prove essential,
+evaluate a focused companion using [Apple background sessions](https://developer.apple.com/documentation/foundation/downloading-files-in-the-background)
+and [Android user-initiated transfers](https://developer.android.com/develop/background-work/background-tasks/uidt).
+Keep the same permissions, evidence model and server APIs. No device
+behavior has been tested for this project.
+
 ## Ten proposed storage safeguards
 
 1. Keep local and hosted storage optional and interchangeable without a required central service.
