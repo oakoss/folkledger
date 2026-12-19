@@ -1,9 +1,9 @@
 # ArkType and Zod 4 for genealogy contracts
 
-- Status: Open recommendation, reviewed 2026-12-18
+- Status: [Accepted in ADR 0043](../adrs/0043-validation-and-hydration.md), 2026-12-18
 - Related: [Accepted API architecture](../adrs/0038-api-architecture.md), [database projections](0055-api-contracts.md) and [MCP discovery](0066-ai-execution.md#zod-4-and-arktype-discovery)
 
-Keep ADR 0038 in place during evaluation. Zod 4 exposed strict MCP inputs
+The comparison supports retaining ArkType under ADR 0038. Zod 4 exposed strict MCP inputs
 directly, stripped unexpected fields in a default projection and required
 less compiler work. ArkType led on nested import throughput and had the
 smallest precompiled client fixture. The [integration follow-up](0069-validator-integrations.md)

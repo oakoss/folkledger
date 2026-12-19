@@ -1,0 +1,65 @@
+# Validate research data and protect the browser boundary
+
+- Status: Accepted
+- Date: 2026-12-18
+- Related: [API contracts](0038-api-architecture.md), [offline sync](0037-offline-sync.md) and [testing](0040-testing-and-preferences.md)
+
+## Decision
+
+Adopt all 24 recommendations. Items 1–10 are the
+[validator decisions](../research/0069-validator-integrations.md#ten-accepted-recommendations).
+Use ArkType as the primary validator. Precompile eligible static contracts
+selectively. Reconsider full Zod 4 if maintaining compilation across
+packages becomes too costly. Keep one primary application validator.
+
+Separate input, domain and output validation. For example, preserve
+“about 1841” as recorded, represent the uncertainty in the domain and
+return only the evidence the recipient may see. Apply the same rules
+to forms, sync and agent tools.
+
+## TanStack Start imports and hydration
+
+The [workspace and browser trials](../research/0070-start-imports-and-hydration.md)
+found separate risks in imports, serialized responses and initial rendering.
+
+11. Enforce server-only and client-only module boundaries across all
+    first-party packages, including linked workspace sources.
+12. Fail builds on prohibited imports. Test direct imports and re-exports.
+13. Keep shared validators and domain rules independent of the runtime.
+14. Authorize requests and explicitly select response fields before
+    serialization. Include loader data, errors and dehydrated caches.
+15. Resolve regional preferences per request. Reuse the initial language,
+    direction and formatted labels during hydration.
+16. Read device preferences and reconcile offline drafts after hydration.
+    Check account, tree and revision before offering recovery.
+17. Default to server rendering. Use accessible fallbacks for client-only
+    controls and defer hydration only for secondary content. Keep navigation,
+    approvals and recovery immediately interactive.
+18. Run import leakage and hydration regression tests in CI. Include
+    negative controls that expose deliberate violations.
+
+## Additional safeguards
+
+19. [TanStack Form](https://tanstack.com/form/latest/docs/framework/react/guides/submission-handling)
+    supplies input values on submission. Explicitly parse when transformed
+    output is needed. Independently validate the server request.
+20. Exercise older clients against newer contracts, including offline
+    replay. Preserve incompatible drafts and block unsafe submissions.
+21. Use `.server.ts` for privileged helpers, `.client.ts` for device code,
+    [`.functions.ts` for callable wrappers](https://tanstack.com/start/latest/docs/framework/react/guide/server-functions)
+    and neutral modules for portable code. Prohibit mixed barrel exports.
+22. Isolate authentication, permissions, locale and private caches per
+    request. Test concurrent users with different access to the same tree.
+23. Handle [missing chunks after deployments](https://vite.dev/guide/build#load-error-handling).
+    Protect unsaved edits before offering a reload. Avoid reload loops.
+24. Count hydration mismatches by route template, release and browser
+    family under existing telemetry preferences. Exclude identifiers,
+    raw URLs, family text, DOM snapshots and error diffs.
+
+## Consequences
+
+A clean bundle cannot establish that a response is safe. Check browser
+assets, serialized fields and the hydrated page separately. Repeat the
+local trials on deployed Workers and Docker, including published package
+layouts, assistive feedback, stale clients and interrupted draft recovery.
+These checks remain outstanding.

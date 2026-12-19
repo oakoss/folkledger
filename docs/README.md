@@ -54,6 +54,7 @@ This project is in research and architecture. The aim is a free, open-source app
 | [0039](adrs/0039-developer-workflow.md) | Combine the landing page and workspace in apps/web and share portable rules across four workspace units. |
 | [0040](adrs/0040-testing-and-preferences.md) | Verify protected workflows, use typed Paraglide messages and expose independent regional settings. |
 | [0042](adrs/0042-ai-execution.md) | Run consented research through scoped providers and optional personal agents with explicit funding and human review. |
+| [0043](adrs/0043-validation-and-hydration.md) | Use ArkType, restrict browser imports and responses, and preserve consistent initial rendering. |
 | [0041](adrs/0041-deployment-and-recovery.md) | Use cf for Cloudflare, support independent Docker Compose installs and verify recovery before reopening access. |
 
 ## Research
@@ -139,9 +140,9 @@ remain open.
 
 ### Current research checklist
 
-Proposed order. [AI execution](adrs/0042-ai-execution.md) is accepted with
-verification outstanding. [ADR 0038](adrs/0038-api-architecture.md) still selects ArkType
-while the comparison is underway.
+Proposed order. [AI execution](adrs/0042-ai-execution.md) and
+[validation and hydration](adrs/0043-validation-and-hydration.md) are
+accepted with deployment verification outstanding.
 
 1. **Define the first investigation.** Use synthetic namesakes, conflicting
    dates, a restricted source and two relatives. Compare manual review,
@@ -166,7 +167,7 @@ while the comparison is underway.
    private access through Tailscale, Headscale, NetBird or WireGuard,
    and Cloudflare Zero Trust or Tunnel. Keep independent installations
    possible. Defer multiple hosts until one agent is reliable.
-5. **Review the [ten validator recommendations](research/0069-validator-integrations.md#ten-recommendations-under-review).**
+5. **Verify [validation and hydration](adrs/0043-validation-and-hydration.md) on Workers and Docker.**
    Local combined builds passed. Before release, check deployed behavior,
    spoken feedback, regional editing and recovery of real draft revisions.
    Check [Start import boundaries and hydration](research/0070-start-imports-and-hydration.md)

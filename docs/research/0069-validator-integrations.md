@@ -1,6 +1,6 @@
 # Validator integration trials
 
-- Status: Open recommendation, 2026-12-18
+- Status: [Accepted in ADR 0043](../adrs/0043-validation-and-hydration.md), 2026-12-18
 - Related: [API architecture](../adrs/0038-api-architecture.md), [baseline comparison](0067-validator-comparison.md) and [regional preferences](../adrs/0040-testing-and-preferences.md)
 
 Keep ArkType as the primary validator. Trial build-time compilation for
@@ -202,7 +202,7 @@ production preview passed the same browser.mjs checks. The earlier
 promise issue concerned the shared Standard Schema helper, independent
 of where the schema was defined.
 
-## Ten recommendations under review
+## Ten accepted recommendations
 
 1. Retain ArkType as the primary validator under ADR 0038.
 2. Precompile eligible static contracts selectively.
