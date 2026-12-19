@@ -63,6 +63,56 @@ storage locations, each contribution and the evidence attached to it.
 - Start connectors with selected read-only folders or albums. Use a [revocable Nextcloud app password](https://docs.nextcloud.com/server/stable/user_manual/en/files/access_webdav.html) with an account limited to the intended files. Test effective access separately. A credential that can see the whole library exceeds a single album grant. If access cannot be adequately constrained, offer a selected export instead.
 - When the source controls access, recheck grants before showing cached content. Hide restricted previews when authorization cannot be established. An independently retained copy requires its own documented permission. Removing a local link must never delete a provider original.
 
+## Consumer cloud libraries
+
+Keep a manual file and folder import available without OAuth, a native
+companion or a central service. Preview omissions before accepting a batch.
+
+| Source | Proposed connection | What to verify |
+| --- | --- | --- |
+| [Google Drive](https://developers.google.com/workspace/drive/api/guides/api-specific-auth) | Use the file picker and drive.file scope for selected files and app-created storage. | Check which files the grant covers. Avoid assuming it covers an entire existing folder tree. |
+| [Google Photos](https://developers.google.com/photos/support/updates) | Use the Picker for selected imports. The Library API focuses on app-created content. Offer [Takeout](https://support.google.com/photos/answer/3024190?hl=en) for bulk transfers, pairing additional JSON metadata with the right files. | [Picker URLs](https://developers.google.com/photos/picker/guides/media-items) expire within an hour and image downloads omit location metadata. Record losses and avoid permanent links to these URLs. |
+| [iCloud Drive](https://developer.apple.com/documentation/uikit/providing-access-to-directories) | Choose files on a device or reference a [downloaded Mac folder](https://support.apple.com/en-gb/guide/mac-help/-mchl1a02d711/mac) through a local connection. | Verify bytes are available. [CloudKit JS](https://developer.apple.com/documentation/cloudkitjs) accesses app databases. We found no equivalent general iCloud Drive bucket interface for a standalone web server. |
+| [Apple Photos and iCloud Photos](https://developer.apple.com/documentation/photokit) | Start with [Mac exports](https://support.apple.com/en-ie/guide/photos/pht6e157c5f/12.0/mac/27) of unmodified originals and optional XMP. Consider a native PhotoKit picker later. | Keep the still and video components of Live Photos together. Preserve edits separately. For legacy iPhoto, work from exported or migrated copies and test album and keyword retention before claiming compatibility. |
+
+[Google Photos policy](https://developers.google.com/photos/support/api-policy) excludes face clustering and
+general gallery replacements. Limit the proposed connection to explicit
+family research imports. Review retention, sharing, AI use and consent
+before enabling a connector. Picking a file grants no blanket permission
+for external analysis or publication.
+
+## Cloudflare cost example
+
+US dollar list prices checked 18 December 2026. Recheck before deployment.
+Assume decimal GB, steady usage, a single copy and otherwise unused free
+allowances. Exclude application hosting, backups, tax and excess operations.
+
+| [R2 Standard](https://developers.cloudflare.com/r2/pricing/) | Current monthly storage | At announced 2027 rate |
+| --- | ---: | ---: |
+| 10 GB of previews | $0 | $0 |
+| 55 GB of previews | $0.68 | $0.83 |
+| 200 GB of originals | $2.85 | $3.52 |
+| 1 TB of originals | $14.85 | $18.32 |
+| 2 TB of originals | $29.85 | $36.82 |
+
+The first 10 GB of Standard storage are free. The rate increases from
+$0.015 to $0.0185 per GB-month on January 1 for new pay-as-you-go
+subscriptions and March 15 for existing ones. Direct R2 egress is free.
+Infrequent Access costs $0.01 per GB-month plus $0.01 per GB retrieved,
+with separate operation fees, a 30-day minimum and no free tier. Reading
+an entire 1 TB copy once adds $10 in retrieval to $10 of monthly storage.
+
+Cloudflare advertises a [Starter bundle](https://www.cloudflare.com/developer-platform/solutions/video-on-demand/)
+from $5/month including storage for 100,000 images and 1,000 video
+minutes, with 500,000 image deliveries and 5,000 video minutes delivered
+monthly. Check plan availability separately from standalone
+[Images](https://developers.cloudflare.com/images/pricing/) and [Stream](https://developers.cloudflare.com/stream/pricing/) pricing.
+[Images storage](https://developers.cloudflare.com/images/get-started/limits/) caps uploads at 10 MB.
+[Stream](https://developers.cloudflare.com/stream/faq/) cannot return the exact input file.
+Use these for allowed viewing copies only. Require [private video access](https://developers.cloudflare.com/stream/viewing-videos/securing-your-stream/).
+Keep masters separately and generate previews locally when the original
+must stay private. Check authorization before serving any derivative.
+
 ## Ten proposed storage safeguards
 
 1. Keep local and hosted storage optional and interchangeable without a required central service.
