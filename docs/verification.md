@@ -123,7 +123,11 @@ indicates relevance and does not imply adoption of a proposed tool.
 
 ### Design
 
-Before adoption, focus on the workflow the chosen editor must support.
+The [workspace direction](adrs/0028-design-system.md#everyday-workspace)
+is accepted. The [six-screen checks](research/0083-doop-trial.md#accessibility-and-responsive-design-follow-up)
+cover selected layouts and interactions. Keep screen reader use, physical
+devices, system contrast themes and [first-time comprehension](research/0083-doop-trial.md#first-visit-session-pending)
+open. Before editor adoption, focus on the workflow the editor must support.
 Treat the other tools as alternatives, with their limitations recorded.
 The [twelve-view study](research/0079-user-journeys.md) and the three
 higher-fidelity workflows cover different amounts of work. Compare the

@@ -167,6 +167,10 @@ The following questions guide research and implementation sequencing.
 ### Current research checklist
 
 Start with the [verification priorities](verification.md#priority-and-release-boundaries).
+Use the [accepted workspace direction](adrs/0028-design-system.md#everyday-workspace)
+and [six-screen Bell prototype](research/0083-doop-trial.md#interactive-bell-prototype)
+as the design reference. The [first visit session](research/0083-doop-trial.md#first-visit-session-pending)
+is ready for an unfamiliar participant.
 Before choosing a design tool, check the [Bell component workflow](verification.md#design).
 Compare the [first visual studies](research/0083-doop-trial.md#three-visual-identities) with the [nine-name screen and matched comparison](research/0084-name-screen.md#matched-comparison-after-review).
 Review the [Folkledger registry and icon findings](research/0084-name-screen.md#folkledger-follow-up) before choosing a name.
@@ -189,8 +193,7 @@ replay. Check what each caller can see and do after access changes.
    with the [proposed journeys and wireframes](research/0079-user-journeys.md)
    before testing assisted research.
    Start with the Bell wireframes and the manual Reed store investigation.
-   Use the [product brief](../PRODUCT.md) and [comparison direction](research/0079-user-journeys.md#direction-for-the-next-trial).
-   See the [desktop and phone trial](research/0083-doop-trial.md#bell-research-desk) and [design tool checks](research/0083-doop-trial.md#local-installation-and-verification).
+   Use the [product brief](../PRODUCT.md) and [comparison brief](research/0079-user-journeys.md#direction-for-the-next-trial).
    Trace a mistaken identity and revoked access through records, citations
    and reports. Compare MCP at demonstration D. Exercise an unattended
    job only after its host and provider checks. Finish the

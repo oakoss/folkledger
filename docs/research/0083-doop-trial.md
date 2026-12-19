@@ -1,7 +1,7 @@
 # Doop, Penpot and OpenPencil with the Bell family
 
 - Added to Git: 2026-12-19
-- Status: Open recommendation. No editor selected.
+- Status: [Workspace direction accepted](../adrs/0028-design-system.md#everyday-workspace). Editor selection remains open.
 
 **Open recommendation, 19 December 2026.** Prefer Doop for this project's
 Codex-assisted web design if we keep one primary canvas and review token
@@ -404,6 +404,10 @@ the repository. No change to Codex hooks or the Doop canvas.
   Screenshot review cannot establish keyboard behavior or usability.
 
 ## Bell research desk
+
+The owner accepted the visual direction across the six screens on
+19 December 2026. Keep the [first visit session](#first-visit-session-pending)
+open to check whether people can interpret the evidence and access rules.
 
 19 December 2026. Open *Bell · Research desk* in the hosted Bell design
 lab. The [comparison brief](0079-user-journeys.md#direction-for-the-next-trial)

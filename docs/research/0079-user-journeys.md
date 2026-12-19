@@ -1,7 +1,7 @@
 # Follow a disputed identity through twelve family history journeys
 
 - Added to Git: 2026-12-19
-- Status: Workspace direction chosen for the next trial. Usability and navigation remain under evaluation.
+- Status: [Workspace direction accepted](../adrs/0028-design-system.md#everyday-workspace). The alternative navigation and journey details remain proposals.
 
 **Proposed for review.** [Open the interactive wireframes](0079-wireframes.html)
 in a browser. Use fictional entries only. The file runs locally with no
@@ -116,8 +116,10 @@ also leaves the reader guessing what will change.
 ### Direction for the next trial
 
 The owner chose “Quiet, modern research desk with subtle heritage details”
-and “Both cousins side by side with the source one tap away”. These choices
-guide the next comparison. The following details are proposals.
+and “Both cousins side by side with the source one tap away”. The
+[six-screen trial](0083-doop-trial.md#interactive-bell-prototype) now
+serves as the reference. The original brief below records the proposed
+details and the behaviors to test.
 
 **Which Alex Bell lived at 14 Pine Street?** Keep the address, Nashville,
 1910 and “Identity unresolved” visible above the comparison. Use equal

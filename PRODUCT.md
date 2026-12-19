@@ -44,9 +44,12 @@ People decide what to accept. Follow the [release scope](docs/adrs/0046-first-re
 
 ## Brand Commitments
 
-The everyday workspace should feel like a quiet, modern research desk
-with subtle heritage details. Folkledger is a working name. The name,
-mark, typefaces and palette remain open.
+The [accepted workspace direction](docs/adrs/0028-design-system.md#everyday-workspace)
+is “Quiet, modern research desk with subtle heritage details”.
+Keep the question, the people being compared and the evidence in view.
+Let original records carry the historical character. Reserve more
+expressive treatments for family stories. Folkledger is a working name.
+The final name, mark, typefaces and palette remain open.
 
 ## Evidence on Hand
 

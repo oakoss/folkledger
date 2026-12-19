@@ -20,6 +20,24 @@ with the eight clarifications below. Keep oakoss/ui as the foundation,
 shadcn React Aria as the fallback and TanStack Hotkeys for application
 shortcuts under [ADR 0027](0027-genealogy-ux.md).
 
+### Everyday workspace
+
+On 19 December 2026 the owner accepted “Quiet, modern research desk with
+subtle heritage details” across Home, Family tree, Person timeline,
+Research, Sources and Family review. Use the [Bell workspace](../research/0083-doop-trial.md#bell-research-desk)
+as the visual reference for desktop and phone layouts.
+
+Keep navigation and controls understated. Use aligned values, clear
+headings and restrained dividers so readers can follow a person or claim
+across views. Give original records and photographs room to convey their
+history. Reserve expressive typography for family stories.
+
+For disputed identity, follow “Both cousins side by side with the source
+one tap away”. Distinguish the candidates by parent and year. Keep the
+source shared so its placement cannot imply a match. At larger text sizes
+let comparisons reflow with repeated labels. Keep uncertainty explicit
+and show what a save will change before anyone commits to it.
+
 ### Eight clarifications
 
 1. **Real records.** Design and test with missing names, dates and photographs, historical spellings, multiple names, long text, incomplete families, conflicting relationships and different languages and writing directions. Distinguish unknown information from an unresolved interpretation without revealing restricted data.
@@ -39,7 +57,8 @@ Review pinned component updates against synthetic examples and full tasks.
 Use the [reference scenes](../research/0036-design-system.md#reference-scenes-for-review)
 and include a shared-screen preview and a printed multi-page pedigree.
 
-Stone and teal, the system type scale and Lucide are starting points for
-comparison. Final branding, logo, typefaces, palette, density values and
-animation specifications remain open until naming and realistic visual
-review. Conformance still needs testing.
+The Bell trial uses Inter for controls, Source Serif 4 for records and
+IBM Plex Mono for short references and values. Use those roles for design
+comparisons. Final branding, typefaces, palette, icons, density, motion
+and editor selection remain open. The [trial results](../research/0083-doop-trial.md#accessibility-and-responsive-design-follow-up)
+leave usability and accessibility checks outstanding.
