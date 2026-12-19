@@ -508,6 +508,36 @@ and doubled text produced 84 cases without detected horizontal overflow or
 visible text collisions. Physical devices, persistence and access enforcement
 remain unverified.
 
+### Hosted layout checks
+
+Checked Home, Tree, Timeline, Research, Sources and Family review on
+desktop and phone against the [standalone findings](../design-skill-screen.md#paired-trial).
+Read the 38 hosted frames with components expanded, then used the hosted
+fonts and fictional stress data in isolated Chrome copies. Only styles
+changed in Doop, across 24 frames including related states and overlays.
+
+| Standalone issue | Hosted design and correction |
+| --- | --- |
+| Archive identifier | The unbroken sheet identifier overflowed in Home, Research, Timeline, Sources and census views. Allow wrapping without dropping the distinguishing suffix. Give enlarged previews a scrollable panel so Save and Cancel remain reachable. |
+| Long names | At 941 px with doubled text the Research pedigree exceeded its grid by 32 px. Let both columns shrink and wrap names. The separate Tree cards already fit. Mirror the Timeline marker and padding in right-to-left layouts. |
+| Initials | The standalone 2 px horizontal overrun did not recur. The initials stayed at 13 px when root text doubled. Forcing 26 px exposed a 3 px vertical line overrun. Use relative sizing and allow the badge to grow. Also allow the Home status label to wrap at 320 px. |
+
+Doop returned the expected HTML for every edit. The 293 interactions
+matched the earlier graph exactly. Reviewed hosted renders of all six
+screen pairs. Doop inspection cleared 36 frames and retained the known
+20 desktop and 22 phone reports over the inert citation background.
+
+After reading the edited frames back, 372 local cases passed the checks
+for horizontal overflow, visible text collisions, initials and reachable
+control centers. The 24 edited frames contributed 144 cases with demo,
+names-only or locator-only data at two text sizes. Combined stress data
+added 228 cases across both directions and sizes at 941 and 1360 px
+for desktop, 320, 390 and 768 px for phone, and 338 px for the two
+census overlays. Vertical scrolling is expected with enlarged content.
+Pointer clicks reached Save, Cancel and Close at all five screen widths
+in the local previews. This checks click targets. The hosted player
+journeys were not repeated on hardware or with substituted data.
+
 ### Additional skill search
 
 The [design, UI and UX screening](../design-skill-screen.md) covers 251

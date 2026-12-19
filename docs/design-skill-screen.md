@@ -1,9 +1,9 @@
 # Design, UI and UX skill screening
 
 Open recommendations for the [Bell prototype](research/0083-doop-trial.md#applying-both-reviews).
-Keep the current project skills. The [trial results](#paired-trial)
-support using Break UI on demand and borrowing two interview techniques.
-Installation remains open.
+The owner chose to keep the five existing project skills. Neither
+candidate was added. The [paired trial](#paired-trial) informed the
+[hosted layout checks](research/0083-doop-trial.md#hosted-layout-checks).
 
 ## Where another skill could help
 
@@ -141,9 +141,9 @@ listing or publisher. License notes describe inspected repositories.
 A listing screen cannot establish safety, compatibility or effectiveness.
 No downloaded skill scripts were run.
 
-### Trial in isolation (2)
+### Trial completed (2)
 
-Exercise a real gap with fictional material. See the trial plans above.
+See the results above for the two isolated trials.
 
 - [break-ui](https://github.com/emilkowalski/skills/blob/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/break-ui/SKILL.md) · emilkowalski/skills · DI
 - [user-interview-guide](https://github.com/uxpilot-ai/user-interview-skill/blob/7f550e1019bf35375cfa7ff704e35481d4e0268e/skills/user-interview-guide/SKILL.md) · uxpilot-ai/user-interview-skill · X
