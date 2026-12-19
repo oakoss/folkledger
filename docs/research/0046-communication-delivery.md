@@ -83,11 +83,21 @@ Use approved localized templates with a visible expiry and recovery path.
 | Eligibility | The [FAQ](https://developers.cloudflare.com/email-service/reference/faq/) limits sending to transactional messages. Prioritize requested account operations. Keep newsletters out and confirm eligibility before enabling optional family digests. |
 | Feedback | [Activity logs](https://developers.cloudflare.com/email-service/observability/logs/) distinguish queued, accepted by receiving server, failed and rejected mail. [Event subscriptions](https://developers.cloudflare.com/email-service/reference/event-subscriptions/) use Queues and can contain address and subject. Verify coverage for unverified recipients before relying on events. Respect [suppressions](https://developers.cloudflare.com/email-service/concepts/suppressions/). |
 
-For a small installation already on Workers Paid, trial Cloudflare first.
-On Workers Free, use verified destinations for testing. Consider existing
-SMTP or [Resend](https://www.resend.com/pricing?product=transactional)
-for invitations to arbitrary permitted recipients before adding a paid
-plan. [Resend idempotency](https://resend.com/docs/dashboard/emails/idempotency-keys)
+### Deployment assumptions
+
+Plan the owner's personal deployment around Workers Paid, pending account
+verification. Trial Cloudflare first after confirming the sending domain,
+remaining account allowance and daily quota. Reserve room for account
+mail before optional summaries. A paid subscription alone does not
+establish delivery readiness.
+
+Keep Workers Free in the design and test matrix. Test with a verified
+destination and an ordinary invited address separately. A successful
+operator test must not imply that every relative can receive recovery
+mail. Keep in-app updates and manual invitations usable without outbound
+mail. Offer existing SMTP or [Resend](https://www.resend.com/pricing?product=transactional)
+when the host needs broader delivery without a Workers upgrade.
+[Resend idempotency](https://resend.com/docs/dashboard/emails/idempotency-keys)
 covers 24 hours via API or SMTP. Keep independent local send records.
 Evaluate [React Email](https://react.email/) for HTML and plain text
 rendered from the same reviewed content. Test with images off and long
