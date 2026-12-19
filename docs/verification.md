@@ -125,7 +125,9 @@ indicates relevance and does not imply adoption of a proposed tool.
 
 The [workspace direction](adrs/0028-design-system.md#everyday-workspace)
 is accepted. The [six-screen checks](research/0083-doop-trial.md#accessibility-and-responsive-design-follow-up)
-cover selected layouts and interactions. Keep screen reader use, physical
+cover selected layouts and interactions. The [citation preview checks](research/0083-doop-trial.md#citation-preview-verification)
+cleared the overlap reports. Verify focus and direct-entry dismissal in
+the application. Keep screen reader use, physical
 devices, system contrast themes and [first-time comprehension](research/0083-doop-trial.md#first-visit-session-pending)
 open. Before editor adoption, focus on the workflow the editor must support.
 Treat the other tools as alternatives, with their limitations recorded.

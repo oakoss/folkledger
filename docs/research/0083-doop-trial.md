@@ -538,6 +538,42 @@ Pointer clicks reached Save, Cancel and Close at all five screen widths
 in the local previews. This checks click targets. The hosted player
 journeys were not repeated on hardware or with substituted data.
 
+### Citation preview verification
+
+The desktop comparison
+and phone comparison
+are the preferred entry points. Both citation previews now show a
+centered panel on a plain backdrop. Each old preview contained a copy
+of the census behind the panel. The inspector counted intersections
+with that copy, even when the reader came from another screen.
+
+Doop’s built-in overlays cleared the warnings but Shift+Tab from Close
+reached Cite address only and then Why this matters behind the overlay.
+The final previews keep separate frames and omit the copied record.
+Doop’s `inspect_frame` reported zero problems on all 38 frames.
+`get_prototype` retained all 293 earlier interactions and added two
+destination links for a total of 295 with no flagged targets.
+
+In the signed-in Chrome player on both layouts, Cancel returned to the
+comparison, Escape to the census and Close to the missing-image view
+when opened from those respective screens. Save reached the saved state
+and Undo returned to the comparison. The in-frame tab sequence was
+Close, Bell family research question, Cancel, Save citation. Shift+Tab
+from Save returned to Cancel. Player controls can precede the dialog.
+
+Direct preview links have no previous screen for history-based dismissal.
+The destination link reached the correct comparison without saving on
+both layouts. For the application, verify initial focus, keyboard
+containment, return to the trigger and a fallback for direct entry.
+
+Local copies of the final hosted markup passed 192 layout cases across
+six viewport sizes, two text sizes, two reading directions, ordinary
+and long identifiers, and four color or contrast settings. Checks covered
+horizontal overflow, text collisions, reachable control centers and
+the complete end of the citation. They do not establish contrast quality,
+screen reader behavior or comprehension. The [first visit](#first-visit-session-pending)
+and [device checks](#accessibility-and-responsive-design-follow-up) remain open.
+
 ### Additional skill search
 
 The [design, UI and UX screening](../design-skill-screen.md) covers 251
@@ -630,10 +666,9 @@ and restores focus to the source button when the record closes.
   again for responsive tables, dialogs, accessibility, HTML, CSS and
   JavaScript. Used table headers, a narrow layout with repeated labels,
   visible focus and a native confirmation dialog in the offline prototype.
-- Doop inspection reported zero problems on eight frames. The desktop
-  and phone citation previews returned 20 and 22 overlap reports. They
-  involve the modal over the underlying record. Keep the obscured page
-  inactive during confirmation. Canvas frames alone cannot test focus.
+- The initial inspection cleared eight frames. The two remaining previews
+  had 20 and 22 overlap reports, resolved in the later
+  [citation preview verification](#citation-preview-verification).
 - Impeccable initially flagged the pedigree inset. After adding space
   and aligning the values, the final offline HTML scan returned no findings.
 - In the separate local prototype, Chrome passed checks at 320, 390, 768,
