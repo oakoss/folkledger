@@ -182,6 +182,8 @@ the [Doop decision](adrs/0028-design-system.md#design-editor) and
 [Bell component workflow](verification.md#design).
 Compare the [first visual studies](research/0083-doop-trial.md#three-visual-identities) with the [nine-name screen and matched comparison](research/0084-name-screen.md#matched-comparison-after-review).
 Review the [Folkledger registry and icon findings](research/0084-name-screen.md#folkledger-follow-up) before choosing a name.
+Compare the [four Folkledger directions](research/0084-name-screen.md#four-folkledger-directions)
+at small sizes and in context before choosing a mark.
 Before scaffolding, define the [synthetic investigation and build checks](verification.md#scaffold).
 Keep the [public access review](verification.md#public-access) separate from
 the first stable self-hosted release.

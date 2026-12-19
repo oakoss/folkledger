@@ -243,6 +243,34 @@ Keep the light variants on dark surfaces. This checks individual pairs only.
 | Kinstrand | 2.64 | #80e2cb on #273266 | 7.88 |
 | Kithfolio | 2.24 | #f6ae88 on #54283e | 6.47 |
 
+## Four Folkledger directions
+
+Study 04 holds the working name constant. The separate Doop canvas
+*Folkledger · Four identity directions* contains an overview, a one-color
+comparison and four pairs of application and phone examples. Each pair
+shows the same fictional Bell family history cover, unresolved census
+question and invitation. The invitation is a static design example.
+The primary Bell prototype remains separate.
+
+| Direction | Idea | Design review | Paper on ink | Accent on ink |
+| --- | --- | --- | ---: | ---: |
+| Heritage | Open book and branching oak, Source Serif 4 | Strongest connection to family records. The small version loses the canopy. | 10.42 | 6.28 |
+| Modern | Two people connected by a continuous line, lowercase Inter | Quiet in the workspace. The symbol may suggest a link or route. | 11.42 | 9.44 |
+| Editorial | Reference star and italic second half, Source Serif 4 | Suits a printed history. The symbol alone gives little clue to the subject. | 14.68 | 7.05 |
+| Monogram | Folded bookmark forming an F, Inter | Clearest initial at small sizes. The letter alone carries little family meaning. | 10.81 | 9.42 |
+
+Ratios use the flat palette values in each signature study. They cover
+two color pairs per direction. The monochrome board holds the wordmark
+constant beside each symbol and shows 48, 32, 24 and 16 px samples.
+The two smallest sizes use simplified artwork. Judge them at 100% zoom.
+
+After adjusting the cover angle and title spacing, Doop reported zero
+layout problems across ten frames. The local gallery loaded all ten
+exports without page overflow at 320, 390 and 1440 px. All 16 standalone
+SVGs parsed. These checks do not measure recognition or legal clearance.
+The artwork, palette, typography and name remain open. Compare Heritage
+and Monogram first at tab size, then on the printed cover and invitation.
+
 ## Blind recognition remains unmeasured
 
 Use the separate offline first-impressions file before showing the
