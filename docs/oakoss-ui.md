@@ -91,6 +91,20 @@ form fields cleared it. An Oakoss field with a default reverted to
 “Initial”. All six original nodes survived without a page error.
 Checking node identity alone misses this failure.
 
+A standalone Chrome replay without Start or Oakoss kept early text in
+a native input. A React controlled input lost it on the next render.
+React Aria reset it during startup. Text entered after hydration survived
+the next render in all three controls.
+
+**Proposed integration.** Keep primary forms on Start's
+[normal hydration path](https://tanstack.com/start/latest/docs/framework/react/guide/deferred-hydration).
+Use [`useHydrated()`](https://github.com/TanStack/router/blob/main/packages/react-router/src/ClientOnly.tsx#L40-L71)
+from `@tanstack/react-router` for the JavaScript readiness check. Replacing
+the local effect flag with this hook passed the production build, type
+check and guarded replay in all three engines. If local drafts load
+separately, also wait for reconciliation before allowing edits. The
+hook alone cannot tell whether draft recovery has finished.
+
 In the guarded comparison, show a loading message, render the note
 read-only and disable Save until the field is ready. All three engines
 blocked early typing and retained the later value through simulated
