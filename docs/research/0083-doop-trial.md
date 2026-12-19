@@ -539,3 +539,54 @@ player or physical touch. Repeat the two journeys above on real phones,
 including rotation, enlarged text and screen reader navigation. Ask a
 first-time participant which cousin was linked and what Jo can see.
 The intended answers are neither cousin and Print 04 only.
+
+### Accessibility and responsive design follow-up
+
+The trial covers Home, Family tree, Person timeline, Compare cousins,
+Sources and Family review. Both hosted layouts exposed one main region
+and one level-one heading per screen. The account button now includes
+the visible JB initials in its accessible name. Family review introduces
+Jo at heading level two. This was an accessibility tree review only.
+VoiceOver speech, reading order by gesture and rotor use remain untested.
+
+The hosted frames responded to dark mode. On the timeline, the highlighted
+census row keeps dark type on pale gold. Increased contrast and forced
+colors changed the local copies. The hosted phone review frame did not
+show those changes in the browser emulation. Doop scaled the 390 px
+phone frames down to 360 px and retained their design width on tablets.
+Use the player for fixed layouts and check responsive behavior separately.
+
+The following checks used temporary local copies assembled from the
+updated Doop frames, components and tokens.
+
+- Chrome mobile emulation covered 360 × 800 and 768 × 1024 in both
+  orientations, plus 320 × 640 and 390 × 844. At twice the computed
+  font sizes, navigation text overlapped on five narrow layouts even
+  though the buttons fit. Allowing the navigation to wrap cleared the
+  visible text collisions and horizontal bounds checks across the 72
+  cases. The check excluded visually hidden comparison table headings.
+  Pixel browser emulation and viewport resizing do not verify Android,
+  tablet hardware, system text scaling or device rotation.
+- On six desktop and six phone frames, axe reported no violations in
+  light, dark or increased contrast modes after the fixes. With forced
+  colors, it left contrast unresolved on ten frames. Inspect selected
+  states, evidence highlights and focus manually in a system contrast
+  theme before claiming support.
+
+### First visit session, pending
+
+Use the fictional Bell project with an unfamiliar participant. Open
+Home in an authorized session. Give one goal at a time without pointing
+out controls. Record first choices, hesitation, completion without help
+and the participant’s explanation. Separate player problems from design
+problems. No participant has completed this trial yet.
+
+| Goal | What the facilitator should listen for |
+| --- | --- |
+| Find Ruth’s son and explain his relationship to the other Alex. | Born in 1891, cousin of Henry’s son, shared grandmother Rose. |
+| Investigate 14 Pine Street, keep a reference and reverse the change. | The age fits but cannot establish identity. The citation belongs to the question. Undo removes it. |
+| Find the store photograph, keep Jo’s words and return to the initial state. | Jo can annotate Print 04 only. Keeping the note identifies nobody and grants no additional access. |
+
+Prioritize any misunderstanding of identity, consent or access over
+navigation speed. Repeat on the other layout with a fresh participant
+when possible.
