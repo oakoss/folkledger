@@ -112,7 +112,8 @@ statuses as named roles with visible text independent of palette choices.
 
 ## Doop as a web design alternative
 
-Documentation review only. [Doop tokens](https://doop.design/docs/tokens)
+The [local Doop trial](0083-doop-trial.md) supersedes this documentation
+review for the tested build. [Doop tokens](https://doop.design/docs/tokens)
 are canvas-owned CSS variables. A default theme plus up to eight alternatives
 can be selected per frame or subtree. This would let reviewers compare the
 same evidence card in light, dark and high contrast on one page. CSS and

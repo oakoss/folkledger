@@ -65,6 +65,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0083 · Doop trial](research/0083-doop-trial.md) | Can self-hosted Doop publish components, keep colors aligned and reproduce oakoss/ui alongside Penpot and OpenPencil? |
 | [0082 · Penpot trial](research/0082-penpot-trial.md) | How do local Penpot and OpenPencil compare on shared designs, MCP reliability, responsive layouts and recovery? |
 | [0081 · OpenPencil trial](research/0081-openpencil-trial.md) | Did shared component updates survive reopening, could MCP select the right person at scale, and did the offline Linux restore preserve Arabic text? |
 | [0080 · Penpot and OpenPencil](research/0080-design-tools.md) | Which design workflow fits the twelve wireframes, Codex usage and local review? |

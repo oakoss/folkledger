@@ -1,0 +1,127 @@
+# Doop, Penpot and OpenPencil with the Bell family
+
+**Open recommendation, 19 December 2026.** Prefer Doop for this project's
+Codex-assisted web design if we keep one primary canvas and review token
+changes in Git. Prefer Penpot when multiple design files must follow one
+shared token library. OpenPencil remains attractive for offline editing and
+visual diffs. Adopt one editable master after review. Keep Storybook as the
+reference for implemented behavior.
+
+The baselines are the [Penpot trial](0082-penpot-trial.md) and
+[OpenPencil trial](0081-openpencil-trial.md). The local three-editor gallery,
+editable exports and service data stay outside the application repository.
+All examples use fictional people. No app dependency was added.
+
+## Twelve comparison areas
+
+1. **Installation.** Built [Doop 0.19.0 at 2f34f91](https://github.com/doop-design/doop/tree/2f34f91c81dbf63f0a1ba8ce8e4c0ceeb34ac89b)
+   with Docker Compose and PostgreSQL 16. The app and database reported
+   healthy. Only the app published a host port, on loopback at 4400.
+   Both database and asset storage have volumes. A Docker stats sample
+   showed 403 MiB for Doop and 35 MiB for PostgreSQL. Penpot used eight
+   services. The samples reflect different loads. OpenPencil needed no
+   server stack. See [Doop self-hosting](https://doop.design/docs/self-hosting).
+2. **Live MCP.** Codex reported an enabled doop entry. An independent SDK
+   client using that exact stdio bridge listed 87 tools and created and
+   edited frames without an open editor. The bridge uses a local account
+   key stored outside the project. Reloading Codex itself remains untested.
+   Penpot needed a connected browser file. OpenPencil used desktop stdio.
+3. **Visual fidelity.** Converted the twelve Penpot boards into editable
+   HTML with named colors, adjusting multiline text and Arabic alignment.
+   Chrome rendered all twelve standalone exports without page overflow.
+   All 36 gallery images decoded at matching widths. The three main
+   workflows cover family tree, census evidence and contribution review.
+   These fixed scenes do not prove responsive behavior or pixel parity.
+4. **Components.** Doop and Penpot both preserved a local label through a
+   library update. Doop also passed the nested and slotted checks below.
+   OpenPencil's update was verified through its SDK.
+5. **Tokens.** Doop supports per-frame and subtree themes. Penpot offers
+   a shared token source with file-wide theme activation. OpenPencil
+   exchanged the 36 colors through DTCG. Doop accepted a CSS variable as
+   a color alias. Its rendered value followed a local accent change from
+   #15594A to #6B2452 and back. Direct DTCG compatibility remains untested.
+6. **Responsive layout.** On a separate live HTML frame, CSS Grid and
+   wrapping Flexbox both changed from two 390 px columns at 820 px to
+   stacked 366 px cards at 390 px. Grid used an explicit 610 px breakpoint.
+   Penpot's flex test wrapped, while its fixed grid retained two narrow
+   columns. OpenPencil used separate boards.
+7. **Themes and accessibility.** A single Doop frame rendered default,
+   dark and high-contrast buttons simultaneously. The Arabic export
+   retained right-to-left direction and readable text in local Chrome.
+   Penpot and OpenPencil needed export font adjustments. None of the
+   trials establishes keyboard, screen reader or WCAG conformance.
+8. **Large trees.** Doop located the requested person in 60 of 60 rendered
+   inspections. Penpot confirmed 60 of 60 editor selections. OpenPencil
+   had fast acknowledgments but no successful automated selection readback.
+   Inspection and selection measure different actions.
+9. **Git and visual review.** The Doop CLI pulled HTML plus separate
+   component HTML, CSS and JSON. Git showed text changes, though the trial
+   markup was largely single-line. Both other native files resisted Git
+   merging. OpenPencil has the strongest tested built-in pixel diff.
+10. **Portability and recovery.** Expanded HTML rendered offline with
+    embedded token values. A PostgreSQL dump restored to a separate
+    database on the same server. At that checkpoint, source and restore
+    matched on hashes of 23 frames' HTML and six component rows, with
+    two library entries and 14 frame versions each. The upload volume was
+    empty. A separate host, uploaded assets and a full application restart
+    against restored data remain untested. Penpot reimported a native
+    archive. OpenPencil reopened offline on Linux.
+11. **Collaboration.** After an MCP version restore, two independent
+    browser sessions showed the heading change from Bell · remote to
+    Bell · v1 without reload. Penpot also passed live updates and snapshot
+    recovery. Both used a single owner account. Separate-user permissions
+    and equivalent OpenPencil collaboration remain unverified.
+12. **Handoff.** Doop retained the Button package path and export name.
+    It also imported local Storybook stories. The other trials checked
+    manual mapping to stories. Use the real components to verify behavior.
+
+## Five additional checks
+
+1. **Self-hosted libraries.** The [tool reference](https://doop.design/docs/get-started)
+   marks publish_library and update_library_everywhere as hosted only.
+   Publishing from a personal canvas failed. Moving the canvases to a
+   free local workspace made both calls succeed. The update reported one
+   changed consumer frame. Recheck on upgrade. A clean PersonCard import
+   copied Button and four referenced colors. Changing only the library
+   accent produced no publication delta. The consumer retained its old
+   color after both global update and explicit Button sync.
+2. **Nested components, slots and overrides.** Four buttons changed from
+   9 to 17 px radius. The default became “Compare relatives”. “Review pair”,
+   small size, arrow icon and the Mary Bell name survived. A second update
+   changed EvidencePanel padding from 16 to 24 px. Its slotted “Cite address
+   only” action and custom heading survived. Check rendered output even
+   when the update reports zero changed frames.
+3. **Tailwind exchange.** Compiled the exported theme with Tailwind CSS
+   4.3.5. Chrome resolved bg-accent to #15594A, #80E1C2 and #003B88.
+   The CLI rejected CSS input with exit 2. A trial conversion of the
+   twelve hex colors and two alternative themes to Doop JSON updated one
+   color and left eleven unchanged. Restoring the original JSON matched
+   all 36 values. This limited conversion is not general bidirectional sync.
+   See [Doop tokens](https://doop.design/docs/tokens).
+4. **oakoss/ui and Storybook.** The local Storybook importer created
+   Button and Badge plus 14 tokens. It reported 88% and 75% visual matches
+   respectively and dropped some CSS selectors. Both components exposed
+   only a children text prop. Source references survived. Recreate missing
+   states deliberately and test React Aria behavior in Storybook.
+5. **CLI and MCP reliability.** After pulling a frame and editing it
+   locally, an MCP edit changed the server copy. The [Doop CLI](https://doop.design/docs/cli)
+   rejected the stale push with exit 3. Reading the frame confirmed that
+   the remote edit survived. No silent overwrite occurred in this case.
+
+## Rendered inspection timings
+
+Two warmups preceded twenty alternating requests per size. Each request
+used inspect_frame with the root or last person's CSS ID and checked the
+returned person label. Each Doop fixture had one scrollable HTML frame,
+one card per person and an SVG path for the family links.
+
+| People | Correct labels | Median ms | p95 ms |
+| ---: | ---: | ---: | ---: |
+| 100 | 20/20 | 198 | 205 |
+| 500 | 20/20 | 249 | 258 |
+| 1,023 | 20/20 | 383.5 | 409 |
+
+Times include local MCP transport and browser rendering. The earlier
+editor tests moved and zoomed the viewport and selected native objects.
+These results cannot rank pan speed, frame rate or selection reliability
+across all three tools.
