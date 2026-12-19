@@ -42,6 +42,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0029 · Genetic genealogy](research/0029-genetic-genealogy.md) | What can DNA matches and shared segments establish, and who may see the evidence? |
 | [0028 · Media integrations](research/0028-media-integrations.md) | How can families reuse a gallery or choose local or hosted storage without losing evidence or control of costs? |
 | [0027 · Family media](research/0027-family-media.md) | Can a family identify a photograph, preserve its original context and recover a permitted collection offline? |
 | [0026 · Family storytelling](research/0026-family-storytelling.md) | What happened in the community, and what evidence connects it to this family? |
@@ -94,6 +95,7 @@ remain open.
 | Historical geography | Can a fixed address change parishes without creating an ancestral journey? |
 | Family storytelling | Can a reader distinguish a relative's memory, a documented event and an author's interpretation? |
 | Family media | Can two relatives disagree about a photograph without losing either account or exposing a private copy? |
+| Genetic genealogy | Can a researcher distinguish shared matches from triangulation without revealing private relationships? |
 | Background execution | How much work fits in one step on Docker and Cloudflare, and where does a separate worker become necessary? |
 | Search and retrieval | Can we isolate ranking, restore indexes and improve evidence discovery beyond keyword search within a family's budget? |
 | Review experience | How can a researcher inspect evidence and approve a specific change through an accessible interface? |
