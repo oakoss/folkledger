@@ -1,12 +1,12 @@
 # Choose a Cloudflare deployment path and keep storage ownership explicit
 
-- Status: Open recommendation
+- Outcome: [Accepted deployment and recovery decisions](../adrs/0041-deployment-and-recovery.md)
 - Reviewed: 2026-12-18
-- Related: [Deployment proposal](0063-deployment-and-recovery.md), [seven refinements](0064-distribution-and-recovery.md), [database migrations](../adrs/0036-database-architecture.md) and [account access](../adrs/0034-account-access.md)
+- Related: [Deployment architecture](0063-deployment-and-recovery.md), [seven refinements](0064-distribution-and-recovery.md), [database migrations](../adrs/0036-database-architecture.md) and [account access](../adrs/0034-account-access.md)
 
-## Recommendation
+## Decision
 
-Return to the original handoff's preference for the Cloudflare CLI (cf)
+Use the Cloudflare CLI (cf)
 and a Deploy to Cloudflare button. Use a pinned project-local CLI, the
 Cloudflare Vite plugin and a typed cloudflare.config.ts. Prove the guided
 operator path first. Offer the button once first-owner enrollment, secret

@@ -1,21 +1,21 @@
 # Distribute one application and recover without the original infrastructure
 
-- Status: Open recommendations
+- Outcome: [Accepted deployment and recovery decisions](../adrs/0041-deployment-and-recovery.md)
 - Follow-up: [Cloudflare CLI, Wrangler and Alchemy v2 comparison](0065-cloudflare-tooling.md)
 - Reviewed: 2026-12-18
-- Related: [Initial deployment proposal](0063-deployment-and-recovery.md), [workspace](../adrs/0039-developer-workflow.md) and [recovery](../adrs/0009-recovery-and-succession.md)
+- Related: [Deployment architecture](0063-deployment-and-recovery.md), [workspace](../adrs/0039-developer-workflow.md) and [recovery](../adrs/0009-recovery-and-succession.md)
 
-Keep the 15 proposed deployment decisions. The following seven refinements
+The following seven refinements extend the 15 deployment decisions and
 describe how a family operator could install, update and recover the same
 release without a project-operated service. All experiments used temporary
 fixtures outside the application repository.
 
 ## 1. Give each Cloudflare resource one owner
 
-| Tool | Proposed role | Main constraint |
+| Tool | Role | Main constraint |
 | --- | --- | --- |
-| [Wrangler](https://developers.cloudflare.com/workers/wrangler/configuration/) | Reference Worker build and deployment trial with explicit D1 and R2 bindings | Automatic provisioning can create resources when identifiers are omitted. Check the intended installation before any write. |
-| [Cloudflare CLI](https://developers.cloudflare.com/cf/) | Compare typed cloudflare.config.ts and build reuse before scaffolding | Resource commands can coexist with Wrangler. Choose one source of Worker project configuration. |
+| [Wrangler](https://developers.cloudflare.com/workers/wrangler/configuration/) | Fallback for verified Worker and D1 procedures | Keep fallback configuration outside the cf release template. |
+| [Cloudflare CLI](https://developers.cloudflare.com/cf/) | Primary Worker deployment with typed cloudflare.config.ts | Allow automatic resource creation only during explicit initial provisioning. |
 | [Terraform](https://developers.cloudflare.com/terraform/) | Optional provisioning for operators already managing DNS, databases, buckets and policies as code | [Import existing resources](https://developers.cloudflare.com/terraform/advanced-topics/import-cloudflare-resources/) before applying changes. Protect and back up state. |
 | [OpenTofu](https://opentofu.org/docs/language/state/encryption/) | Preferred independent infrastructure trial if repeatable multi-installation provisioning becomes worthwhile | Test the pinned Cloudflare provider and imports first. Keep state encryption keys recoverable outside the managed account. |
 
@@ -121,7 +121,7 @@ the web application the Docker socket or account-wide deployment keys.
 | [Litestream](https://litestream.io/how-it-works/) | Optional shorter recovery intervals for self-hosted SQLite with local WAL access | Exercise [point-in-time restore](https://litestream.io/reference/restore/) and reconcile media. It cannot read hosted D1 WAL or protect an R2 media collection. |
 
 Use one snapshot manager per repository. Feed it the consistent recovery
-set from [the backup proposal](0063-deployment-and-recovery.md#backups-and-disaster-recovery).
+set from [the backup decision](0063-deployment-and-recovery.md#backups-and-disaster-recovery).
 For large collections, keep stable paths per original and transfer only
 missing immutable versions. Verify the complete manifest before declaring
 success. Avoid packaging all originals into a newly encrypted monolithic
@@ -149,7 +149,7 @@ independently. Document when protected copies expire.
 Follow [ransomware-resistant backup principles](https://www.ncsc.gov.uk/collection/ransomware-resistant-backups).
 Keep a disconnected copy and separate recovery material. A VM and NAS
 sharing an administrator or building can fail together. Alert independently
-when offsite protection is stale. Add another destination if the proposed
+when offsite protection is stale. Add another destination if the
 24-hour recovery point cannot be met.
 
 Rehearse a clean-host restore with Cloudflare, DNS, original email, GitHub,

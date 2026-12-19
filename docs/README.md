@@ -53,6 +53,7 @@ This project is in research and architecture. The aim is a free, open-source app
 | [0038](adrs/0038-api-architecture.md) | Share research operations across Start, HTTP, MCP and optional WebMCP with caller-specific access and strict contracts. |
 | [0039](adrs/0039-developer-workflow.md) | Combine the landing page and workspace in apps/web and share portable rules across four workspace units. |
 | [0040](adrs/0040-testing-and-preferences.md) | Verify protected workflows, use typed Paraglide messages and expose independent regional settings. |
+| [0041](adrs/0041-deployment-and-recovery.md) | Use cf for Cloudflare, support independent Docker Compose installs and verify recovery before reopening access. |
 
 ## Research
 
@@ -164,7 +165,7 @@ remain open.
 | Application services | Can Start, HTTP and MCP preserve scoped results and safe retries across upgrades? How should provider changes reconcile? |
 | Developer workflow | Can a clean checkout run the same synthetic family workflow on Workers and Node without private dependencies or credentials? |
 | Quality assurance | Can the same two-relative scenario detect an omitted permission check, lost evidence and an incorrect translated approval across hosts? |
-| Storage and deployment | Can an interrupted migration or media copy resume safely, and can a previous release still read the upgraded database? |
+| Storage and deployment | Can a new owner complete private setup and later resume an interrupted upgrade without replacing existing storage? |
 | Recovery | Can a researcher restore a Cloudflare installation on Docker without losing permitted research or access controls? |
 
 ## Adding documentation

@@ -1,11 +1,11 @@
 # Deploy one family installation and recover it on another host
 
-- Status: Open recommendations
+- Outcome: [Accepted deployment and recovery decisions](../adrs/0041-deployment-and-recovery.md)
 - Follow-up: [Seven provisioning, release and recovery refinements](0064-distribution-and-recovery.md)
 - Reviewed: 2026-12-18
 - Related: [Hosting and media](../adrs/0024-family-media.md), [database](../adrs/0036-database-architecture.md), [testing](../adrs/0040-testing-and-preferences.md), [recovery](../adrs/0009-recovery-and-succession.md) and [jobs](../adrs/0013-durable-execution.md)
 
-## Recommended starting point
+## Starting point
 
 Run the invitation-only installation on Cloudflare. Give the family a
 single writable installation. Home equipment can pull independent copies
@@ -68,7 +68,7 @@ starts January 1, 2027 for new pay-as-you-go subscriptions and March 15
 for existing ones. Excludes backups, excess operations, domains, taxes,
 email, AI and processing. See [media estimates](0028-media-integrations.md#cloudflare-cost-example).
 
-## Proposed personal recovery targets
+## Personal recovery targets
 
 Aim for at most 24 hours of lost server-confirmed work after account loss
 and private read access to verified core records within one day of starting
