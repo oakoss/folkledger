@@ -6,8 +6,8 @@
 Keep ADR 0038 in place during evaluation. Zod 4 exposed strict MCP inputs
 directly, stripped unexpected fields in a default projection and required
 less compiler work. ArkType led on nested import throughput and had the
-smallest precompiled client fixture. Compare an actual form route and its
-build requirements before choosing a single validator.
+smallest precompiled client fixture. The [integration follow-up](0069-validator-integrations.md)
+favors ArkType with precompiled browser contracts and dynamic server schemas.
 
 ## Trial design
 

@@ -60,6 +60,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0069 · Validator integrations](research/0069-validator-integrations.md) | How do precompiled ArkType, Zod 4 and Zod Mini behave in a Start form, a standalone Worker and server integrations? |
 | [0068 · Personal agent trials](research/0068-personal-agent-trials.md) | Which parts of TanStack Harness can we reuse, how do we isolate and update agents, and which runtimes can enforce a spending limit? |
 | [0067 · ArkType and Zod 4](research/0067-validator-comparison.md) | Which validator best fits Drizzle, authentication, TanStack, Workers and localized errors? |
 | [0066 · AI execution](research/0066-ai-execution.md) | Which providers and hosts can run a job within the user's permissions and budget? [Proposed release scope](research/0066-ai-execution.md#proposed-release-scope), [personal agents](research/0066-ai-execution.md#personal-research-agent) and [ChatGPT eligibility](research/0066-ai-execution.md#chatgpt-plan-eligibility-and-background-work) |
@@ -164,11 +165,9 @@ while the comparison is underway.
    private access through Tailscale, Headscale, NetBird or WireGuard,
    and Cloudflare Zero Trust or Tunnel. Keep independent installations
    possible. Defer multiple hosts until one agent is reliable.
-5. **Finish the [validator comparison](research/0067-validator-comparison.md).**
-   Test ArkType precompilation with Vite, Start, Drizzle and MCP against
-   Zod 4 and Zod Mini. Check recursive types, codecs, schema metadata,
-   streaming imports and actual route sizes on Workers and Node.
-   Exercise Paraglide errors in React Aria forms, SSR, offline use and RTL.
+5. **Review the [validator integration results](research/0069-validator-integrations.md).**
+   Decide where to precompile. Verify the combined Start and Workers build,
+   regional input parsing, assistive feedback and offline reload before release.
 6. **Verify release readiness.** Exercise offline revocation, interrupted
    uploads, archive round trips, install costs, restore across hosts and
    [D1 migration recovery](research/0050-database-trials.md) (GEN-4).
