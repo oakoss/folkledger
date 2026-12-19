@@ -125,9 +125,10 @@ indicates relevance and does not imply adoption of a proposed tool.
 ### Design
 
 The [Oakoss UI audit](oakoss-ui.md#1-implementation-and-release-evidence)
-verified the pinned library in isolation. Test installation, hydration
-and the [three composed workflows](oakoss-ui.md#8-recommended-order)
-before relying on it in the app. The R36 connector contrast finding remains open.
+verified the pinned library in isolation. The [consumer trial](oakoss-ui.md#consumer-trial)
+passed installation and production rendering. Unguarded input lost early
+edits in three engines. Verify submitted values through slow startup and
+draft recovery. The R36 connector contrast finding remains open.
 
 The [workspace direction](adrs/0028-design-system.md#everyday-workspace)
 is accepted. The [six-screen checks](research/0083-doop-trial.md#accessibility-and-responsive-design-follow-up)

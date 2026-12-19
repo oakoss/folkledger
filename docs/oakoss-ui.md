@@ -48,10 +48,81 @@ and test the generated imports in the consumer.
   restoration. This exercises a real browser behavior missing in the Doop
   player. It does not prove focus recovery after a route change.
 
-No application was scaffolded. The runs exercised library sources and
-stories. A clean consumer install, production SSR, hydration, mobile
-Safari, native assistive technology and the genealogy workflows remain
-unverified.
+These runs exercised library sources and stories. The separate
+[consumer trial](#consumer-trial) found an early editing failure.
+No genealogy application was scaffolded.
+
+### Consumer trial
+
+**Recommendation.** Continue with the pinned source for the fictional
+workflow. Protect draft entry during startup. No upstream fix is needed
+to run the guarded trial. The unguarded failure remains reproducible.
+
+**Installation.** In a disposable TanStack Start project, set the
+`@oakoss` registry to `https://ui.oakoss.dev/v0.10.0/r/{name}.json`,
+use Lucide and map `@/*` to `./src/*`. With shadcn 4.24.1 run
+`pnpm exec shadcn add` with the eleven [items below](#8-recommended-order),
+each prefixed with `@oakoss/`. The original stylesheet and 35 new files
+were present before adding `@oakoss/themes`. That added
+`src/styles/themes.css` and imported it after Tailwind and before the
+React Aria plugin. Use source-relative imports for the Bell fonts.
+Tailwind failed to resolve the initial public-path CSS import.
+
+The first clean replay requested a missing stylesheet. The server
+referenced `style-DNlHZkKX.css` while the client emitted
+`style-DbD7DK0a.css`. Restricting Tailwind discovery with `source(none)`
+and explicit sources for routes, components, hooks and lib fixed the
+replay. Check the HTTP responses for the linked CSS on a clean build.
+
+The extracted trial archive passed `pnpm install --frozen-lockfile --ignore-scripts`,
+`pnpm exec vite build` and `pnpm exec tsc --noEmit` using Node 26.15.1,
+pnpm 12.30.1, Start 1.170.1, Router 1.171.0, Vite 8.4.4, Tailwind 4.3.5,
+React and React DOM 19.3.1 and React Aria Components 1.23.0.
+The trial used Start's `validator` after TypeScript rejected
+`inputValidator`. Serve the production build with `pnpm exec vite preview`
+on loopback port 45812. The archive and its `node verify.mjs` replay
+stay outside the genealogy repository.
+
+**Early input loss.** Hold JavaScript requests, enter “Typed” in the
+server-rendered fields, release scripts and read both value and node
+identity. Chrome 159, Firefox 157 and WebKit 27.2 kept the native input
+value. A plain React Aria field and the Oakoss optional, required and
+form fields cleared it. An Oakoss field with a default reverted to
+“Initial”. All six original nodes survived without a page error.
+Checking node identity alone misses this failure.
+
+In the guarded comparison, show a loading message, render the note
+read-only and disable Save until the field is ready. All three engines
+blocked early typing and retained the later value through simulated
+submission. This delays entry and requires working JavaScript. Where
+immediate editing matters, test the native field through submission
+and draft recovery before relying on it.
+
+**Rendering and navigation.** All three engines retained nine tracked
+nodes on the dark 390 px comparison. In Chrome, changing the heading
+before hydration triggered React error 418 and replaced all nine.
+The denied fixture omitted the two sample markers from its HTML and
+the production browser chunks. It selects a synthetic response by path
+and exercises no real authorization. Following a link from the census
+dialog closed it. Focus landed on the body until the consumer focused
+the destination heading on route changes, including Back.
+
+**Theme and accessibility.** Stone and teal on the document root gave
+5.14:1 for the sampled solid button and badge text in both modes.
+Outlined cousin labels measured 7.54:1 in light and 10.59:1 in dark
+using Chrome's computed colors converted to sRGB. Inter, Source Serif 4
+and IBM Plex Mono loaded. At 320 px RTL, reducing horizontal padding
+from 16 to 12 px let the 294 px table fit and removed an extra region
+tab stop. Retest with longer translated names.
+
+Keyboard checks covered the person preview, dialog tab containment and
+focus return, command filtering, Escape to clear then dismiss, invalid
+field focus and disabled confirmation. Axe 4.14.1 left some contrast
+checks incomplete. A palette warning during transition did not repeat
+after settling. Three forced-color warnings reported 1.04:1 while
+Chrome's computed styles and sampled screenshots showed black on white.
+Keep native contrast themes, assistive technology, mobile Safari,
+authenticated navigation and both deployment targets open.
 
 ## 2. Coverage by workflow
 
@@ -171,17 +242,14 @@ filter, permission or revision change.
 
 ## 8. Recommended order
 
-1. **No upstream prerequisite for the fictional alpha.** In an isolated
-   consumer trial, request `base`, `button`, `badge`, `dialog`, `table`,
+1. **Consumer baseline.** The isolated trial requested
+   `base`, `button`, `badge`, `dialog`, `table`,
    `command`, `popover`, `text-field`, `form`, `alert` and `empty`.
    Their registry dependency closure contains 18 items including theme.
-   This is a manifest calculation. Verify the CLI output, CSS import order,
-   aliases, React versions, server rendering, hydration and production build.
-2. **Before relying on components**, exercise the person preview, two-cousin
-   comparison and command palette with the same Bell data. Check denied
-   access, route dismissal, keyboard recovery and narrow screens. If one
-   control fails, isolate that control and check the accepted fallback
-   against the same task.
+   This is a manifest calculation. The trial added runtime themes separately.
+2. **Before relying on draft entry**, repeat the early input test with
+   delayed scripts, failed chunks, real persistence and account changes.
+   Verify that the value submitted matches what the user typed.
 3. **Before bulk media work**, test file selection on a phone and desktop.
    Consider an upstream picker only if it solves a reusable interaction.
    Keep a normal browse button even if drop support is added.

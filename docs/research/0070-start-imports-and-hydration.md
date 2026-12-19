@@ -119,6 +119,10 @@ and node replacement in all three controls.
 effect still pending. Scrolling to the section loaded a third JS chunk
 and activated the effect. No performance gain was measured.
 
+The [Oakoss consumer trial](../oakoss-ui.md#consumer-trial) reproduced
+lost edits without replacing the input node. Enter text while scripts
+are delayed, then compare the visible value and submission after startup.
+
 Before release, repeat on a deployed Worker and Docker with real navigation,
 different authenticated users, delayed translations, time zone transitions,
 theme changes, offline upgrades and keyboard or screen reader interaction.
