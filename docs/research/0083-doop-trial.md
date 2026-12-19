@@ -108,6 +108,24 @@ All examples use fictional people. No app dependency was added.
    rejected the stale push with exit 3. Reading the frame confirmed that
    the remote edit survived. No silent overwrite occurred in this case.
 
+## Starter library options
+
+Proposed approach: start with oakoss/ui stories for components and use
+[sidebar-07](https://ui.shadcn.com/blocks/sidebar) for collapsible navigation
+and [dashboard-01](https://ui.shadcn.com/blocks/dashboard) for table layout
+ideas. The [React Aria base](https://ui.shadcn.com/docs/changelog/2026-07-react-aria)
+is a fallback for gaps. Direct [shadcn registry import](https://github.com/doop-design/doop/issues/554)
+was an open Doop request at review time.
+
+The [Storybook importer](https://doop.design/docs/import) selects one
+representative story per group and derives variants from controls.
+The local Button examples include separate Small, Large and icon stories.
+Separate examples alone do not establish that the importer sees selectable
+variants. Test a Playground with explicit size, appearance and disabled
+controls before rebuilding components. Compare its rendered states and
+exposed props with the original import. Use native Doop slots and props
+where the results fall short. Keep interaction tests in Storybook.
+
 ## Rendered inspection timings
 
 Two warmups preceded twenty alternating requests per size. Each request
