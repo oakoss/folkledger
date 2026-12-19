@@ -48,8 +48,12 @@ The [accepted workspace direction](docs/adrs/0028-design-system.md#everyday-work
 is “Quiet, modern research desk with subtle heritage details”.
 Keep the question, the people being compared and the evidence in view.
 Let original records carry the historical character. Reserve more
-expressive treatments for family stories. Folkledger is a working name.
-The final name, mark, typefaces and palette remain open.
+expressive treatments for family stories.
+
+Use **Folkledger** with the [Heritage visual identity](docs/adrs/0028-design-system.md#folkledger-identity),
+forest green (`#153E34`), custom serif lettering and the simplified oak
+favicon. The full oak grows from an open book. Keep it secondary to the
+people and evidence in the workspace.
 
 ## Evidence on Hand
 

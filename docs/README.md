@@ -1,4 +1,4 @@
-# Genealogy research and architecture
+# Folkledger research and architecture
 
 This project is in research and architecture. The aim is a free, self-hosted application where a researcher can ask an assistant to investigate a family history question, inspect the evidence, and decide what belongs in their tree. The [distribution license](research/0012-licensing-and-costs.md) remains open, including how to reconcile the open-source goal with the proposed restriction on monetization.
 
@@ -10,6 +10,10 @@ and [acceptance tests by requirement](acceptance.md). No release milestone
 has been demonstrated.
 
 ## Product direction
+
+**Folkledger** uses the [Heritage visual identity](adrs/0028-design-system.md#folkledger-identity).
+The oak grows from an open book, pairing family history with the records
+behind it.
 
 - Make the research workflow available through scoped MCP tools in every stable build. Operators can disable MCP. Researchers can work without AI or use their own keys for optional embedded AI.
 - Support independent Docker and Cloudflare installations. Prefer no runtime dependency on Oakoss infrastructure and aim for no additional monthly cost.
@@ -73,7 +77,7 @@ has been demonstrated.
 
 | Note | Question |
 | --- | --- |
-| [0084 · Naming and identity](research/0084-name-screen.md) | Which of the nine names and oak marks best communicates family research? |
+| [0084 · Naming and identity](research/0084-name-screen.md) | How did the identity studies lead to Folkledger and the Heritage mark? |
 | [0083 · Doop trial](research/0083-doop-trial.md) | What did the editor comparison establish, and what remains unverified about [Proxmox recovery](research/0083-doop-trial.md#recovery-rehearsal)? |
 | [0082 · Penpot trial](research/0082-penpot-trial.md) | How do local Penpot and OpenPencil compare on shared designs, MCP reliability, responsive layouts and recovery? |
 | [0081 · OpenPencil trial](research/0081-openpencil-trial.md) | Did shared component updates survive reopening, could MCP select the right person at scale, and did the offline Linux restore preserve Arabic text? |
@@ -180,12 +184,9 @@ and plan the [five checks deferred to implementation](oakoss-ui.md#implementatio
 Follow
 the [Doop decision](adrs/0028-design-system.md#design-editor) and
 [Bell component workflow](verification.md#design).
-Compare the [first visual studies](research/0083-doop-trial.md#three-visual-identities) with the [nine-name screen and matched comparison](research/0084-name-screen.md#matched-comparison-after-review).
-Review the [Folkledger registry and icon findings](research/0084-name-screen.md#folkledger-follow-up) before choosing a name.
-Compare the [four Folkledger directions](research/0084-name-screen.md#four-folkledger-directions)
-at small sizes and in context before choosing a mark.
-Test [Study 06](research/0084-name-screen.md#folkledger-study-06)
-for unaided recognition and delayed recall before choosing an identity.
+Use the [approved Folkledger artwork](adrs/0028-design-system.md#folkledger-identity).
+Check [recognition, print and installed icons](research/0084-name-screen.md#folkledger-study-06)
+and follow up on [market clearance](research/0084-name-screen.md#folkledger-follow-up).
 Before scaffolding, define the [synthetic investigation and build checks](verification.md#scaffold).
 Keep the [public access review](verification.md#public-access) separate from
 the first stable self-hosted release.
@@ -243,7 +244,6 @@ replay. Check what each caller can see and do after access changes.
    [same-name SQL drift](research/0049-database-architecture.md#gen-4-migration-findings).
    Evaluate Oracles against the permission and retry tests. Revisit
    Redact after measuring React accessibility and tree responsiveness.
-   Confirm the project name before expanding the implementation backlog.
 
 ### Questions by research area
 

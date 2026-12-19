@@ -100,6 +100,6 @@ or application conformance.
 | Printed family edition | Names, citations and permitted photographs | Hidden material, cropped text or meaning lost in grayscale |
 
 Review the same scenes with and without photographs. Check whether people
-can locate a parent, read the evidence and return unaided. Validate visual
-identity, typography, palette, density and layout before adopting them.
-No theme, new dependency, brand name or implementation has been selected.
+can locate a parent, read the evidence and return unaided. Validate the
+[Folkledger identity](../adrs/0028-design-system.md#folkledger-identity)
+across typography, palette, density and layout variations.

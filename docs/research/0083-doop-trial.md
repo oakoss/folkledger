@@ -452,9 +452,11 @@ on all nine screens at 1,200 × 744, 1,200 × 740 and 390 × 844 respectively.
 
 These are static studies. The separate offline gallery switches views
 and candidates. The screens do not implement research actions. The
-assessment is visual judgment. Test unaided recognition, pronunciation
-and the unresolved relationship before choosing a name. No name, logo,
-or palette has been adopted. See the [second visual trial](0084-name-screen.md#brand-architecture-and-visual-expansion) for oak variants.
+assessment is visual judgment. This trial preceded the
+[oak variants](0084-name-screen.md#brand-architecture-and-visual-expansion)
+and the [Folkledger identity decision](../adrs/0028-design-system.md#folkledger-identity).
+Unaided recognition, pronunciation and understanding of the unresolved
+relationship still need participant testing.
 
 ## Design skills for the next trial
 

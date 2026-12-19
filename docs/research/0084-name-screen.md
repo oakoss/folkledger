@@ -1,14 +1,13 @@
 # Nine names for a family research application
 
 - Date: 2026-12-19
-- Status: Folkledger is the working name. The final name, mark and domain remain open. [Doop is adopted](../adrs/0028-design-system.md#design-editor).
+- Status: [Folkledger and the Heritage identity adopted](../adrs/0028-design-system.md#folkledger-identity). Domain selection and legal clearance remain open.
 - Related: [First identity trial](0083-doop-trial.md#three-visual-identities) and [design system](../adrs/0028-design-system.md)
 
-**Recommendation.** Test Folkledger first, Oakbound second and Kinstrand
-third. Folkledger pairs people and records with an oak growing from a book.
-Oakbound has a clear small icon but less family meaning and an existing
-studio name. Kinstrand signals family but risks suggesting DNA services.
-These are hypotheses for participants, not a selection.
+**Decision.** Use Folkledger with the Heritage visual identity, forest
+green (`#153E34`), custom serif lettering and the simplified oak favicon.
+The [final comparison](#folkledger-study-06) paired the name with the
+open oak. Earlier names, palettes and icons document the exploration.
 
 ## International meaning and spoken names
 
@@ -155,7 +154,7 @@ operator. [UK company search](https://find-and-update.company-information.servic
 returned no joined match. A [FlowLedger finance app](https://play.google.com/store/apps/details?id=com.flowledger.app)
 reinforces the possible accounting association. Company listings and
 indexed pages miss local and unregistered uses. Check local directories
-and actual use in launch markets before adoption.
+and actual use in launch markets as part of clearance.
 
 ### Book and oak drawing
 
@@ -176,10 +175,10 @@ drawing for website services. The [US Green Building Council](https://tsdr.uspto
 oak and book application and both genealogy results showed abandonment.
 That does not resolve current use.
 
-Test a distinctive book spine or page shape and compare the 16 px icon
-separately. The simplified single leaf loses the three-leaf silhouette.
-This sample excludes other design codes and foreign artwork. Have counsel
-review the final word and drawing in the intended markets before adoption.
+The early single leaf lost the three-leaf silhouette. [Study 06](#folkledger-study-06)
+tested a simplified oak instead. This sample excludes other design codes
+and foreign artwork. Review the adopted word and drawing with counsel
+in the intended markets.
 
 ## Brand architecture and visual expansion
 
@@ -189,7 +188,7 @@ labels below are test strings, with no package or domain reservations.
 
 | Display and documentation | Repository | Command example | Visual judgment |
 | --- | --- | --- | --- |
-| Folkledger Docs | oakoss/folkledger | `folkledger mcp` | The open book and branching oak suggest records and family. Use one leaf at 16 px. |
+| Folkledger Docs | oakoss/folkledger | `folkledger mcp` | The early single-leaf trial preceded the adopted simplified oak. |
 | Gleanfield Docs | oakoss/gleanfield | `gleanfield mcp` | A gathered stalk gives warmth but also suggests farming. |
 | Kinstrand Docs | oakoss/kinstrand | `kinstrand mcp` | Interwoven lines stand out in a dark header. Check the DNA association. |
 | Kithfolio Docs | oakoss/kithfolio | `kithfolio mcp` | An oak bookmark works well on a book cover. The invitation may sound like a portfolio service. |
@@ -268,8 +267,8 @@ After adjusting the cover angle and title spacing, Doop reported zero
 layout problems across ten frames. The local gallery loaded all ten
 exports without page overflow at 320, 390 and 1440 px. All 16 standalone
 SVGs parsed. These checks do not measure recognition or legal clearance.
-The artwork, palette, typography and name remain open. Compare Heritage
-and Monogram first at tab size, then on the printed cover and invitation.
+Heritage and Monogram advanced to comparisons at tab size, on a cover
+and in an invitation.
 
 ## Identity skill review
 
@@ -334,8 +333,8 @@ blind test. Revisit for launch positioning if needed.
 
 ## Folkledger Study 05
 
-**Shortlist accepted.** Heritage and Monogram advance. Modern and
-Editorial remain comparison material. The variant and palette are open.
+**Shortlist.** Heritage and Monogram advanced. Modern and
+Editorial remain comparison material.
 A separate Doop canvas keeps Study 04 intact.
 Compare the four color treatments with the one-ink sheet first. Then
 compare covers, compact and wide research views and icons in the three
@@ -386,9 +385,10 @@ Source review only. Keep the current installation.
 
 ## Folkledger Study 06
 
-**Recommendation open.** Prefer the open oak with a simplified small
-version. The folded F remains the alternative if people recall it more
-readily or repeatedly mistake the oak for a school or library.
+**Adopted.** The open oak connects family relationships with records.
+The folded F was clearer at small sizes but repeated the initial beside
+the name and lost its fold when simplified. Check whether people mistake
+the oak for a school or library during recognition testing.
 
 - **Lettering and color.** Both use the same Source Serif 4 outlines,
   a redrawn F with a curved foot and adjusted spacing. Compare close and
@@ -445,8 +445,8 @@ without uploading artwork. It does not clear either mark, unregistered
 uses, other markets or related services outside the filters.
 
 The [Escondido Public Library genealogy packet](https://library.escondido.org/DocumentCenter/View/4422/Genealogy-Forms-English-PDF#page=1)
-also pairs a tree with an open book. Test for library associations before
-selection. This example is separate from the federal sample.
+also pairs a tree with an open book. This example is separate from the
+federal sample.
 
 ## Blind recognition remains unmeasured
 
@@ -465,13 +465,8 @@ nine entries and a recall answer, with no network requests observed.
 The participant chooses whether to save a local file. Nobody was
 contacted and no human recognition results are available.
 
-For a first spoken pilot, read the three names once each to about ten
-unfamiliar listeners. Rotate the order. Ask what each does and how to
-spell it before showing any artwork or giving examples. Ask for recall
-after a distraction. Four accounting guesses in ten would justify a closer
-look at Oakbound. Compare its own misreadings and spelling errors before
-switching. This proposed trigger is a discussion aid, not a decision rule.
-For a Folkledger-only pilot, use a separate group. The offline
+For a Folkledger-only pilot, use a separate group. Track accounting
+associations without prompting participants. The offline
 `impressions.html` offers English, Spanish, French and German drafts.
 In the listening path say “FOHK-led-jer” once without spelling it.
 The reading path asks for associations and pronunciation. Both collect

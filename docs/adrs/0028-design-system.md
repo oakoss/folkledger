@@ -20,6 +20,25 @@ with the eight clarifications below. Keep oakoss/ui as the foundation,
 shadcn React Aria as the fallback and TanStack Hotkeys for application
 shortcuts under [ADR 0027](0027-genealogy-ux.md).
 
+### Folkledger identity
+
+Adopted 19 December 2026. Use **Folkledger** with the **Heritage** visual
+identity, forest green (`#153E34`), custom serif lettering and the
+simplified oak favicon. Use the same name on invitations, in the
+installed app and on reports.
+
+- The [open oak](../identity/open-oak.svg) joins the branching tree to the
+  gutter of an open book. It suggests both family ties and the records
+  behind them without repeating the initial beside the name.
+- Use the [wordmark](../identity/folkledger.svg) with its redrawn F and
+  adjusted spacing. Keep the custom lettering for the name. Use ordinary
+  text for headings, records and controls.
+- Use the [simplified oak](../identity/oak-small.svg) for the favicon.
+  [Study 06](../research/0084-name-screen.md#folkledger-study-06) shows
+  the reduced branches at 16, 20 and 24 px and the full drawing at 32 px
+  and above. Verify these sizes on installed devices and check the full
+  mark on printed reports.
+
 ### Everyday workspace
 
 On 19 December 2026 the owner accepted “Quiet, modern research desk with
@@ -59,8 +78,8 @@ and include a shared-screen preview and a printed multi-page pedigree.
 
 The Bell trial uses Inter for controls, Source Serif 4 for records and
 IBM Plex Mono for short references and values. Use those roles for design
-comparisons. Final branding, typefaces, palette, icons, density and motion
-remain open. The [trial results](../research/0083-doop-trial.md#accessibility-and-responsive-design-follow-up)
+comparisons. The interface typefaces, broader theme palette, control
+icons, density and motion remain open. The [trial results](../research/0083-doop-trial.md#accessibility-and-responsive-design-follow-up)
 leave usability and accessibility checks outstanding.
 
 ## Design editor
