@@ -1,6 +1,7 @@
 # Compare Paraglide and Lingui on approval messages
 
 - Status: Open recommendation
+- Follow-up: [Browser and Worker trials](0062-testing-trials.md#6-verify-both-translation-candidates-in-real-render-paths) and [typed message boundary](0062-testing-trials.md#a-typed-paraglide-boundary)
 - Reviewed: 2026-12-18
 - Related: [Earlier comparison](0044-time-and-localization.md#translation-library-comparison), [multilingual access](../adrs/0031-multilingual-access.md) and [verification](0060-testing-architecture.md)
 

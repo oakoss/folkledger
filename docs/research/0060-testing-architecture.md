@@ -1,6 +1,7 @@
 # Verify evidence, privacy and recovery across hosts
 
 - Status: Open recommendations
+- Follow-up: [Six refinements and verification trials](0062-testing-trials.md)
 - Reviewed: 2026-12-18
 - Related: [Workspace](../adrs/0039-developer-workflow.md), [interfaces](../adrs/0038-api-architecture.md), [offline recovery](../adrs/0037-offline-sync.md) and [translation trials](0061-message-libraries.md)
 
