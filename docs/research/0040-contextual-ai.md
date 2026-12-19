@@ -193,3 +193,18 @@ Attempt a branch with a revoked source and an artifact containing an
 unauthorized reference. Neither may disclose the material through labels,
 counts or exports. These are proposed trials. No live family data,
 provider calls, UI implementation or usability tests were involved.
+
+### Cases to settle before implementation
+
+These proposed checks apply the [research planning](../adrs/0015-research-planning.md),
+[verification](../adrs/0016-agent-verification.md) and [interaction](../adrs/0027-genealogy-ux.md)
+decisions to a conversation that changes over time.
+
+| Situation | Expected behavior |
+| --- | --- |
+| A reader asks “Was that my ancestor?” after a definition | Explain what the excerpt can establish. Offer a separate identity investigation with visible scope and cost. A follow-up alone cannot authorize a search. |
+| The reader stays in the same tree but opens another M. Reed | Keep the original subject visible. Offer “Switch to this record” or “Compare both”. Never silently retarget the conversation. |
+| An unexpected parentage suggestion arrives during screen sharing | Withhold revealing previews, titles and announcements. Offer private review when permitted, including the option to leave it unopened. |
+| A researcher dismisses or disputes a match | Distinguish “Hide for now” from “Different person”. Record a scoped objection only on request. If materially new evidence warrants reconsideration, show what changed alongside the objection. |
+| An explanation stops halfway or the phone reconnects | Label the partial response. Preserve a permitted draft. Do not send a queued private question automatically or switch providers silently. Recheck authority and any uncertain spend before resuming. |
+| A helper hands research back to the owner | Preview the recipient’s view. Share only selected, permitted findings and citations. Keep private questions, rejected drafts and unrelated chat out of the handoff by default. |
