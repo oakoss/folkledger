@@ -271,6 +271,66 @@ SVGs parsed. These checks do not measure recognition or legal clearance.
 The artwork, palette, typography and name remain open. Compare Heritage
 and Monogram first at tab size, then on the printed cover and invitation.
 
+## Identity skill review
+
+19 December 2026. No candidate was installed. The review used temporary
+checkouts and the existing Study 04 exports. `npx skills add` with each local
+path and `--list` reported one skill per candidate. Discovery does not prove
+that Codex will load it automatically. None provides a Doop connector.
+Keep the existing Oakoss Brand Designer for identity systems, Icon Design
+for interface symbols and the project skills for presentation, critique,
+genealogy, wording and web behavior.
+
+### Logo Design
+
+**Recommend the [v1.4.5 lite release](https://github.com/kaankiziltug/logo-design-skill/releases/tag/v1.4.5)
+for a local trial if approved.** The [instructions](https://github.com/kaankiziltug/logo-design-skill/blob/734090317a2155c5bf1ae8bd4cc85c6848a0128f/skills/logo-design/SKILL.md)
+repeat discovery, variants, optical review and presentation. Python
+geometry checks and pixel previews add value beyond the current workflow.
+Review the concepts before generating more mockups.
+
+The [MIT license](https://github.com/kaankiziltug/logo-design-skill/blob/734090317a2155c5bf1ae8bd4cc85c6848a0128f/LICENSE)
+excludes the [1,432 reference logos](https://github.com/kaankiziltug/logo-design-skill/blob/9e92d677c1c4b971c13f492d62d81a3de7d27442/TRADEMARKS.md)
+in the full checkout. The lite ZIP contained catalog metadata and no
+SVGs. Its SHA-256 matched the publisher's release digest
+`d852505386c460de4b9891a96b85dfc433f74f7a0ad25fb5a40910df355fb95b`.
+Keep the license and trademark notice alongside it because both were
+absent from the ZIP. Do not import the reference library into the project.
+
+- `preview_sheet.py` produced a four-mark sheet with zero reference logos.
+  Chromium painted all 24 canvases offline with no HTTP requests.
+- `svg_audit.py` flagged the folded F's unequal horizontal margins and
+  the modern mark's strokes. Check optical balance and reproduction by eye.
+  The audit reported black on all 16 SVGs. An explicit green circle
+  returned `#123f34` while the same fill via `currentColor` returned
+  `#000000`. Chrome resolved the four actual primary colors correctly.
+  Use browser colors and accessible names for review. Missing SVG titles
+  alone do not establish that these labeled marks lack accessible names.
+- In the full checkout, `export_variants.py` produced five Heritage SVGs.
+  The white and black variants rendered as requested. The square wrapper
+  dropped the root accessible label. Check the embedding context on export.
+
+### SVG Logo Designer
+
+**Skip.** The [skill](https://github.com/rknall/claude-skills/tree/ca7fbd0e07f824b119030f323da3409bc779f9bc/svg-logo-designer)
+covers SVG examples, alternate layouts, color, clear space and handoff
+already covered by Brand Designer. The target has two Markdown files
+and no automated checks. The example Inkscape command produced a 1000 px
+PNG on 1.4.4 with a deprecated export option warning. The spaced name
+differs from the [standard directory naming rules](https://agentskills.io/specification).
+The README describes Claude Code use. No explicit permission for Codex
+reuse or redistribution was found.
+
+### Brand Strategy
+
+**Defer.** The [MIT-licensed](https://github.com/arnabbagxd/brand-building-skills/blob/4a0a8b5b7a0f64bf0fc551978a18a591670a5223/LICENSE)
+[agency workflow](https://github.com/arnabbagxd/brand-building-skills/tree/4a0a8b5b7a0f64bf0fc551978a18a591670a5223/skills/brand-strategy)
+adds competitor mapping and positioning. Its 18 questions and 12 report
+sections overlap the product brief, naming research and voice guidance.
+The three example evaluations cover the intake workflow. They do not
+test recognition. Inferring missing audience details would weaken our
+blind test. Revisit for launch positioning if needed.
+
 ## Blind recognition remains unmeasured
 
 Use the separate offline first-impressions file before showing the

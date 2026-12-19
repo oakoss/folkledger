@@ -184,6 +184,8 @@ Compare the [first visual studies](research/0083-doop-trial.md#three-visual-iden
 Review the [Folkledger registry and icon findings](research/0084-name-screen.md#folkledger-follow-up) before choosing a name.
 Compare the [four Folkledger directions](research/0084-name-screen.md#four-folkledger-directions)
 at small sizes and in context before choosing a mark.
+Use the [identity skill review](research/0084-name-screen.md#identity-skill-review)
+to weigh optional logo tools before another design round.
 Before scaffolding, define the [synthetic investigation and build checks](verification.md#scaffold).
 Keep the [public access review](verification.md#public-access) separate from
 the first stable self-hosted release.
