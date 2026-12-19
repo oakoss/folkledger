@@ -470,7 +470,83 @@ did not receive the first review. The canvas timestamps were unchanged.
 Both reviews prioritized the timeline and photo title risks. The added
 instructions yielded more specific copy and return-path suggestions.
 One pair of reviews cannot isolate either skill’s effect or establish
-reader comprehension. These are proposals. The Doop designs are unchanged.
+reader comprehension. The owner retained UX Writing and genealogy-ux
+and approved applying both reviews.
+
+### Applying both reviews
+
+The revised desktop
+and phone
+versions keep the two identities separate throughout the task.
+
+| Screen | Change |
+| --- | --- |
+| Home | Explain that saving the address leaves both cousins unidentified. Use a neutral print title and give phone users a direct link to Jo’s pending note. |
+| Tree | Identify each cousin by parent, distinguish the current view from the unlinked census and match spoken button names to visible actions. Give the phone chart room to expand. |
+| Timeline | Move the disputed address out of the birth chronology. Show the open question, both candidates, the census and comparison before the family list. |
+| Research | Include Thomas and Alex together on the phone. Flag the missing original citation and explain before saving that neither profile changes and the preview resets on exit. |
+| Sources | Keep “Storefront · Print 04” neutral, attribute the suggested location to Jo, label the access preview and place other sources after the review actions. |
+| Family review | Name both profiles. Leave pending returns to the caller. After acceptance, open Print 04 to see the note, its audience and an undo action. |
+
+In the hosted Chrome player at 1360 × 900 with a pointer and 390 × 844
+with emulated touch, closing the census returned to Home, Timeline,
+Research or Sources according to the entry point. Checked comparison
+from Henry’s card, citation cancel, save and undo, access preview,
+leaving a note pending from Home and Sources, and undo from both the
+confirmation and Print 04. Direct entry without player history is untested.
+
+Doop’s `get_prototype` returned 293 interactions with no missing targets
+or direct crossings between layouts. This checks wiring, not every journey.
+`inspect_frame` cleared 36 of 38 frames. The two citation dialogs retained
+20 desktop and 22 phone overlap reports over the inert background.
+
+Reviewed 14 renders including both accepted print states. On local copies,
+axe found a mismatch in the tree buttons’ spoken labels. After correction,
+light, dark and increased contrast checks passed. Forced colors left contrast
+unresolved on ten renders. The seven phone states at six widths with normal
+and doubled text produced 84 cases without detected horizontal overflow or
+visible text collisions. Physical devices, persistence and access enforcement
+remain unverified.
+
+### Additional skill search
+
+The repository returned no package skills from `intent list --json`.
+In a separate install of the proposed TanStack packages, the same command
+with [Intent](https://github.com/TanStack/intent) 0.5.7 listed 66 entries
+from 16 packages and zero conflicts. Repeat discovery when dependencies
+are pinned. Keep package guidance with its version.
+
+| Successfully opened with `intent load` | Use during implementation |
+| --- | --- |
+| `@tanstack/router-core#router-core/navigation` | Return paths, scroll position and leaving an unfinished edit |
+| `@tanstack/hotkeys#app-hotkeys` | Shortcut preferences, conflicts and the command palette |
+| `@tanstack/start-client-core#start-core/execution-model` | Client and server boundaries, hydration |
+| `@tanstack/db#db-core/mutations-optimistic` | Corrections displayed before synchronization |
+| `@tanstack/ai#ai-core/tool-calling` | Approval before an agent acts |
+
+Search parameters and table state also appeared in the list. React Query
+5.108.9, React Form 1.33.6, React Virtual 3.15.4 and React Pacer 0.24.1
+had no entries of their own in this sample.
+
+Searches with `pnpm dlx skills@1.11.0 find` and GitHub covered genealogy,
+React Aria, Storybook, TanStack and accessibility testing. These are
+candidates only. No additional skills were installed in the project.
+
+- [FamilySearch GEDCOM X](https://github.com/FamilySearch/gedcomx/blob/ab9004050704c5eed5a79dabf298f5edc09f98d8/tools/claude-plugin/skills/gedcomx/SKILL.md)
+  (Apache-2.0) is useful for the evidence mapping trial. Keep the full
+  checkout available because it references specifications outside the skill.
+- [Storybook UI Review](https://github.com/storybookjs/skills/blob/2984d7950bfdb09e25b3a1389092d76b696d2511/skills/ui-review/SKILL.md)
+  and [Test Stories](https://github.com/storybookjs/skills/blob/2984d7950bfdb09e25b3a1389092d76b696d2511/skills/test-stories/SKILL.md)
+  target Storybook 11 or newer, including prereleases. Verify compatibility
+  and licensing before adoption. No root license was found in this checkout.
+- [Workers Best Practices](https://github.com/cloudflare/skills/blob/632f781b4a1f889050af7dbf70e83375135ba1ad/skills/workers-best-practices/SKILL.md)
+  (Apache-2.0) overlaps existing Cloudflare guidance. Revisit at deployment.
+- [Better Auth Security](https://github.com/better-auth/skills/blob/20c9e88a5c007461a703f1c213572b073196113e/security/SKILL.md)
+  covers trusted origins, sessions and logging. Check against project privacy
+  rules and confirm licensing first. No root license was found here either.
+- [Genealogy Research](https://github.com/sliday/genealogy-research/blob/60420438bbdbd849c5e28e7c1241b2e96640cbd4/SKILL.md)
+  (MIT) offers fictional casework ideas. Keep the existing genealogy UX
+  and React Aria guidance for screen reviews.
 
 In a separate fictional check, the second reviewer rejected a precise
 January birth date inferred from “winter 1690/91” and flagged a photo
@@ -491,7 +567,7 @@ uses the existing fictional excerpt, including the recorded age of 19.
 The age ranges are derived from birth years. Neither profile is selected.
 The copied tree supplies no original citation. No other workspace changed.
 
-The canvas has 15 tokens, five components, 20 full screens and 16 overlays. The first
+The canvas has 15 tokens, five components, 22 full screens and 16 overlays. The first
 five desktop and phone pairs show the research workflow. Compare the cousins, inspect
 the census, preview an address citation, read the transcription without
 the image, or inspect the saved citation and undo option. The working
@@ -580,9 +656,9 @@ touch, the following paths reached the expected frames.
 
 The player clipped the original photo and Close button until the overlay
 content was constrained to 338 px. The phone header hides Help, so the
-research menu includes it in both layouts. Doop’s `get_prototype` returned
+research menu includes it in both layouts. Doop’s initial `get_prototype` returned
 264 interactions with no missing targets or direct desktop-to-phone
-crossings in either direction. Only the paths above were tested end to end.
+crossings in either direction. That run covered the paths above end to end.
 
 Zoom and crop are preset previews. Saves and approvals reset when leaving
 the flow. Adding records and editing account settings stop at an explanation.
