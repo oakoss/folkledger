@@ -1,6 +1,6 @@
 # Protect genealogy rules within a small workspace
 
-- Status: Open research recommendations
+- Status: apps/web selected. The workspace boundaries and refinements remain open.
 - Reviewed: 2026-12-18
 - Related: [Original direction and twelve recommendations](0056-developer-workflow.md), [evidence](../adrs/0003-reversible-identity.md), [offline edits](../adrs/0037-offline-sync.md) and [API access](../adrs/0038-api-architecture.md)
 
@@ -25,7 +25,7 @@ never grants access to private facts.
 
 | Unit | Contains | Permitted direction |
 | --- | --- | --- |
-| apps/app | TanStack Start, UI, server functions, HTTP and MCP entry points | Browser code can use contracts and selected portable core exports. Server entries call services. |
+| apps/web | TanStack Start, UI, server functions, HTTP and MCP entry points | Browser code can use contracts and selected portable core exports. Server entries call services. |
 | packages/contracts | ArkType request and response definitions, stable errors and transport values | Portable schema dependencies. No Drizzle tables or server imports. |
 | packages/core | Evidence, identity, kinship, dates, geography, provenance and conflict rules | Pure domain modules with explicit inputs. No UI, storage, network, authentication or transport dependencies. |
 | packages/server | Use cases, current authorization, jobs, provider adapters, database and migrations | Maps contracts to core and coordinates side effects. Isolate Node and Worker entry points. |
@@ -39,7 +39,8 @@ resolve all workspace dependencies without a private registry.
 
 ## One web project
 
-Start with one TanStack Start project in apps/app. Keep the shared root
+Use apps/web for the web project. The proposal puts the landing page
+and workspace in the same TanStack Start project. Keep the shared root
 limited to document structure, theme and other public-safe defaults.
 Use [pathless layouts](https://tanstack.com/router/latest/docs/framework/react/routing/routing-concepts)
 to separate navigation, loading and error handling. The directory names
@@ -49,20 +50,20 @@ do not appear in URLs.
 | --- | --- | --- |
 | _public/index.tsx | / | Generic landing page with a link to the workspace |
 | _public/about.tsx | /about | Public project information |
-| _public/sign-in.tsx | /sign-in | Dynamic authentication UI, excluded from static output |
+| _auth/sign-in.tsx | /sign-in | Dynamic authentication UI, excluded from static output |
 | _app/dashboard.tsx | /dashboard | Signed-in home |
 | _app/trees/$treeId.tsx | /trees/$treeId | Tree with its own access check |
 
 In an isolated fixture with router-generator 1.169.1, node check.mjs
 generated the landing, about, dashboard and tree paths under their
 respective route.tsx parents. Adding _app/index.tsx produced conflicting
-paths for / and /. Removing it restored generation. The sign-in route
-and runtime behavior were not tested.
+paths for / and /. Removing it restored generation. A follow-up run
+generated /sign-in under its own _auth/route.tsx parent.
 
 Use [beforeLoad](https://tanstack.com/router/latest/docs/framework/react/guide/authenticated-routes)
 in _app/route.tsx for navigation. Check the offline unlock and grant
 before restoring private data without connectivity. Reauthorize each
-server operation. Both layouts share an origin. Keep third-party
+server operation. All three layouts share an origin. Keep third-party
 marketing scripts off that origin and personal data out of the shared
 root, public HTML and public caches.
 
@@ -73,9 +74,22 @@ For an invite-only installation, / can lead directly to sign-in or the
 workspace without serving a marketing page. Keep that response uncached.
 Never expose family names, counts or open registration through the homepage.
 
-Test public output, anonymous direct requests, signed-in and signed-out
-transitions, offline unlock and cache isolation. Split the public site
-only when it needs a separate security origin or release cycle.
+Split the public site only when it needs a separate security origin or
+release cycle.
+
+### Four proposed release checks
+
+1. **Verify the deployed homepage.** [Cloudflare checks matching static assets first](https://developers.cloudflare.com/workers/static-assets/routing/worker-script/). For an invite-only root redirect, omit the public index from that build or run the Worker first on the relevant paths. Test direct requests on both hosts and verify that private HTML never enters the static output.
+2. **Bound speculative loading.** [Intent preloading](https://tanstack.com/router/latest/docs/framework/react/guide/preloading) can start on hover or touch. Disable preloading for public links into private data and for invitation or recovery actions. Keep loaders free of mutations. Test network requests before navigation.
+3. **Exercise logout and device changes.** After logout or a tree switch, use Back, restore a suspended tab and reopen offline. Check that protected views, page titles, search suggestions and agent tools cannot expose the previous context. Preserve eligible drafts under the original identity.
+4. **Keep private links out of public surfaces.** Generate sitemaps, previews, canonical URLs and public search from approved pages only. Inspect the built files, redirects and error responses for synthetic names and invitation tokens. Require authorization on direct links regardless of indexing policy.
+
+In an isolated @tanstack/react-router 1.171.0 fixture, node preload.mjs
+called preloadRoute for /dashboard from /. With a simulated signed-out
+session only the guard ran. Signed in, both the guard and the dashboard
+loader ran with preload set to true. The URL stayed at / in both cases.
+This tested an explicit preload in memory. Browser gestures, production
+bundles, cache transitions and hosted routing remain unverified.
 
 ## Seven refinements to the developer workflow
 

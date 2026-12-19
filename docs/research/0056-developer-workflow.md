@@ -1,6 +1,6 @@
 # Make the development environment reproducible across hosts
 
-- Status: Open research recommendations
+- Status: apps/web selected. The wider workflow recommendations remain open.
 - Follow-up: [Four-package comparison and seven workflow refinements](0057-workspace-boundaries.md)
 - Reviewed: 2026-12-18
 - Related: [Database](../adrs/0036-database-architecture.md), [offline recovery](../adrs/0037-offline-sync.md), [API contracts](../adrs/0038-api-architecture.md) and [repository checks](../../AGENTS.md#repository-checks)
@@ -36,7 +36,7 @@ generated theme tokens, Fumadocs and registry-based component consumption.
 The original assistant proposed separate public web, authenticated app,
 docs, MCP and CLI entries. The deployment count and package list varied
 across sketches. The current [shared web project proposal](0057-workspace-boundaries.md#one-web-project)
-keeps the landing page and authenticated workspace in apps/app.
+keeps the landing page and authenticated workspace in apps/web.
 Preserve the modular monolith. Keep domain logic independent of React,
 TanStack and Drizzle. Route MCP through services, isolate providers and
 check for cycles and imports that bypass package exports.
@@ -60,7 +60,7 @@ check for cycles and imports that bypass package exports.
 
 | Unit | Owns | Can import |
 | --- | --- | --- |
-| apps/app | Public and signed-in layouts, TanStack Start UI, server functions, HTTP and MCP adapters, host entry points | Contracts and portable core exports, server package only in server modules |
+| apps/web | Public, authentication and signed-in layouts, TanStack Start UI, server functions, HTTP and MCP adapters, host entry points | Contracts and portable core exports, server package only in server modules |
 | packages/contracts | Portable ArkType schemas, serializable operations, safe errors and fixtures for compatibility checks | Portable dependencies only |
 | packages/core | Portable evidence rules, identity, kinship, dates and conflict comparison | Pure domain code without framework or host dependencies |
 | packages/server | Research operations, access rules, jobs, Drizzle tables, migrations and host adapters | Core, contracts and server dependencies behind runtime-specific exports |
