@@ -40,6 +40,7 @@ This project is in research and architecture. The aim is a free, open-source app
 | [0025](adrs/0025-genetic-genealogy.md) | Protect optional genetic research and explain data use across the application. |
 | [0026](adrs/0026-citations-and-reporting.md) | Trace claims to inspected evidence, reuse citations safely and preserve correctable research reports. |
 | [0027](adrs/0027-genealogy-ux.md) | Make family exploration direct and research resumable with oakoss/ui, a shadcn React Aria fallback and TanStack Hotkeys. |
+| [0028](adrs/0028-design-system.md) | Keep family records recognizable across views, protect shared screens and preserve meaning in print. |
 
 ## Research
 

@@ -1,11 +1,11 @@
 # Design review for family exploration and evidence work
 
-- Status: Research recommendation
+- Outcome: [Refinements accepted](../adrs/0028-design-system.md)
 - Reviewed: 2026-12-18
-- Related: [15 proposed design principles](0036-design-system.md#fifteen-proposed-design-principles), [accepted UX](../adrs/0027-genealogy-ux.md) and [kinship](../adrs/0006-relationships-and-kinship.md)
+- Related: [15 design principles](0036-design-system.md#fifteen-accepted-design-principles), [accepted UX](../adrs/0027-genealogy-ux.md) and [kinship](../adrs/0006-relationships-and-kinship.md)
 
-Retain all 15 proposals for review. Keep Stone and teal, system type and
-Lucide as the first comparison. The strongest visual cue should be the
+Compare Stone and teal with system type and Lucide first.
+The strongest visual cue should be the
 person or record currently being examined. A relative should be able to
 follow a name from a photograph to the tree, compare evidence and return
 without losing the original photograph or changing anyone's profile.
@@ -138,7 +138,7 @@ keep a usable ordinary path and verify it without enhancement.
 - **Measure** layout work before adding rendering technology. Give input a chance to paint before heavy processing. Move substantial calculations to a worker or break them into smaller tasks, with a timer fallback for unsupported scheduling APIs. Do not let deferred rendering hide a focused row, break find or change reading order.
 - **Defer** the experimental panning feature gated by the skill. Keep standard scroll and explicit controls. No volatile feature, origin trial, renderer or new dependency is needed for this recommendation.
 
-## Eight proposed refinements
+## Eight accepted refinements
 
 1. Keep personal pins and familiar controls stable. Make shared defaults explicit.
 2. Distinguish focus, selection, repeated appearances and uncertainty in words and visually.
@@ -149,6 +149,5 @@ keep a usable ordinary path and verify it without enhancement.
 7. Measure responsiveness and task completion separately. Require usable fallbacks.
 8. Review pinned component updates with visual, behavioral, accessibility and privacy checks.
 
-The original 15 principles and these refinements remain open. Validate
-the same four [reference scenes](0036-design-system.md#reference-scenes-for-review)
+Validate the four [reference scenes](0036-design-system.md#reference-scenes-for-review)
 with relatives and researchers before fixing the palette, density or layout.
