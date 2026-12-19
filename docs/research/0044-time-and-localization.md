@@ -1,6 +1,6 @@
 # Keep recorded dates, local schedules and system time distinct
 
-- Status: Research recommendation
+- Outcome: [Refinements and clarifications accepted](../adrs/0031-multilingual-access.md)
 - Reviewed: 2026-12-18
 - Related: [Multilingual access and time details](0043-multilingual-access.md), [historical dates](../adrs/0004-historical-context.md), [durable jobs](../adrs/0013-durable-execution.md) and [design](../adrs/0028-design-system.md)
 
@@ -135,11 +135,10 @@ second reader to distinguish the two repeated 01:30 times using speech
 alone. Verify that a date-only event never acquires midnight or a zone.
 These are proposed trials, not completed accessibility tests.
 
-## Ten proposed refinements
+## Ten accepted refinements
 
-Alongside the [15 principles](0043-multilingual-access.md#fifteen-proposed-principles)
-and [TimeDetails](0043-multilingual-access.md#proposed-time-details), review
-the following choices together.
+Apply these choices alongside the [15 principles](0043-multilingual-access.md#fifteen-accepted-principles)
+and [TimeDetails](0043-multilingual-access.md#time-details).
 
 1. Start with English messages and multilingual evidence support from the outset.
 2. Use native Intl for locale-sensitive formatting.
@@ -152,7 +151,7 @@ the following choices together.
 9. Begin with reviewed Git-based translation catalogs.
 10. Combine automated accessibility checks with manual task evaluation.
 
-## Six proposed clarifications
+## Six accepted clarifications
 
 1. **Historical clocks.** Preserve a recorded local reading even when software can calculate an offset. Show a derived instant with its location, rule source and uncertainty only when justified. [IANA describes limits on historical coverage](https://data.iana.org/time-zones/theory.html), particularly before 1970.
 2. **Calendar versus elapsed time.** Show “tomorrow at 9” separately from “in 24 hours”. For a February 29 anniversary, make the non-leap-year reminder policy explicit without changing the event date.

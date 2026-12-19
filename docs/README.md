@@ -43,6 +43,7 @@ This project is in research and architecture. The aim is a free, open-source app
 | [0028](adrs/0028-design-system.md) | Keep family records recognizable across views, protect shared screens and preserve meaning in print. |
 | [0029](adrs/0029-ai-interaction.md) | Keep AI assistance in context and human decisions specific across people, agents and devices. |
 | [0030](adrs/0030-onboarding.md) | Help people find, learn and repeat tasks through navigation, command search and optional guidance. |
+| [0031](adrs/0031-multilingual-access.md) | Preserve evidence across languages, time zones and accessible views. |
 
 ## Research
 

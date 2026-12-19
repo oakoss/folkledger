@@ -1,6 +1,6 @@
 # Read the same evidence across languages and ways of navigating
 
-- Status: Research recommendation
+- Outcome: [Principles and TimeDetails accepted](../adrs/0031-multilingual-access.md)
 - Follow-up: [Time zones, localization tools and accessible review](0044-time-and-localization.md)
 - Reviewed: 2026-12-18
 - Related: [Historical context](../adrs/0004-historical-context.md), [relationships](../adrs/0006-relationships-and-kinship.md), [search](../adrs/0014-search-and-retrieval.md), [translations](../adrs/0019-document-intelligence.md), [UX](../adrs/0027-genealogy-ux.md), [design](../adrs/0028-design-system.md) and [guided discovery](../adrs/0030-onboarding.md)
@@ -32,7 +32,7 @@ silently change the original or either relative's interface preference.
 | What can the UI layer supply? | [React Aria I18nProvider](https://react-aria.adobe.com/I18nProvider) supplies a locale to child components. [ICU message guidance](https://unicode-org.github.io/icu/userguide/format_parse/messages/) explains translating complete messages. The application still needs its own reviewed terminology. |
 | What should we test? | [WCAG 2.2](https://www.w3.org/TR/WCAG22/) is the accepted AA target. [WAI complex images](https://www.w3.org/WAI/tutorials/images/complex/) informs chart descriptions. [WAI user evaluation](https://www.w3.org/WAI/test-evaluate/involving-users/) complements conformance checks with actual tasks. |
 
-## Fifteen proposed principles
+## Fifteen accepted principles
 
 ### Internationalization
 
@@ -66,7 +66,7 @@ silently change the original or either relative's interface preference.
 
 ## English first, internationalization from the start
 
-English is the likely first interface language. Keep launch scope open.
+Start with English interface messages. Keep additional languages open.
 Accept multilingual evidence from the first release. A family should
 be able to enter Arabic, French and Japanese material even if every
 application message is currently in English.
@@ -110,7 +110,7 @@ runtime parity remains unverified.
 - With base sensitivity, comparing “ä” and “a” returned 0 for German sorting and 1 for German searching and Swedish sorting. Keep search and display policies distinct.
 - English grapheme segmentation counted an e followed by a combining acute accent as one cluster. Include decomposed names in truncation tests.
 
-## Proposed time details
+## Time details
 
 For a completed import, research run or family edit, show a compact
 localized time with a subtle dotted underline. Offer a read-only preview
@@ -160,7 +160,7 @@ reveal layout defects. Fluent review is still needed to assess meaning.
 | GEDCOM and printed report | Round-trip name and place translations, inspect language tags and record losses. Check embedded glyph coverage, reading order, audience restrictions and source locators. |
 
 Start with the language boundaries, complete messages and equivalent
-task paths. Keep launch languages, message library, translation workflow
-and assistive technology support matrix open. These are design proposals.
+task paths. Additional languages, message library and the assistive
+technology support matrix remain open.
 Only the local Intl probes ran. Application, interoperability, linguistic
 review and conformance testing remain open.
