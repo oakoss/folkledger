@@ -1,8 +1,9 @@
 # Design, UI and UX skill screening
 
 Open recommendations for the [Bell prototype](research/0083-doop-trial.md#applying-both-reviews).
-Keep the current project skills. Two candidates warrant a comparison with
-the existing workflow before any installation.
+Keep the current project skills. The [trial results](#paired-trial)
+support using Break UI on demand and borrowing two interview techniques.
+Installation remains open.
 
 ## Where another skill could help
 
@@ -24,8 +25,90 @@ the existing workflow before any installation.
    probes. All five referenced guides exist. Skip the optional vendor
    suggestion and keep family material out of external tools.
 
-These are proposed comparisons. No participant, prototype change or
-candidate execution was part of this screen.
+## Paired trial
+
+One reviewer applied both sets of instructions to the same materials.
+This was a comparison of methods with prior knowledge of the candidates.
+It cannot show which defects an independent reviewer would have missed.
+Neither candidate was installed. No participant or real family data was used.
+
+### Bell comparison
+
+Used an isolated copy of the earlier standalone research desk in Chrome.
+The hosted Doop screens and Storybook components were outside this run.
+The copy selects fictional values before rendering the same HTML and CSS
+in a frame. Its URL remembers the selected data, text size and direction.
+The original is static, so this tests presentation only. It has no
+schema limits, live data binding, variable-length lists or separate dark
+theme. The two cousins and two excerpt rows stay fixed.
+
+| Data switch | Inputs and results |
+| --- | --- |
+| Demo data | Original Bell comparison. No page overflow. At 390 px with doubled text the initials exceeded their box by 2 px. |
+| Names | Both cousins named Alexandre Boudreaux-Wiśniewski, French and Arabic parent names, unknown second birth year and age, longer status and one initial. No page overflow. At 941 px with doubled text the branches exceeded their grid by 39 px. |
+| Locator | Appended one unbroken fictional census identifier ending in Image00087 to Sheet 4. Page and citation preview overflowed in all 32 cases. |
+| Worst case | Combined names and locator. Reproduced both failures. The saved citation retained the identifier suffix in every case. |
+
+The existing Impeccable hardening checklist already covers long and short
+names, missing data, mixed scripts and text scaling. Genealogy UX adds the
+need to distinguish namesakes and preserve uncertainty. Break UI adds a
+repeatable switch and a field inventory that explicitly calls out identifiers.
+The useful extra test was isolating the locator from the names. The same
+measurements were used in both reviews. Avoid attributing every finding
+to the new skill.
+
+Each dataset ran at 320, 390, 941 and 1360 px, with normal and doubled
+root font size, both text directions and both system color preferences.
+Those 128 combinations include repeated visual states. Setting direction
+does not verify a translation. Programmatic save and undo restored the
+citation action in all 128 runs. Pointer clicks also worked with combined
+data at each width, using doubled text at 320 and 941 px.
+
+| Severity | Reproduction and proposed change in the standalone desk |
+| --- | --- |
+| Broken | At 390 px the locator added 173 px of page width and overflowed the preview quote by 409 px. Allow wrapping inside the full identifier in `.source span`, `.folio` and `blockquote` (index.html line 4). Keep the distinguishing suffix available. |
+| Fragile | At 941 px and doubled text the name crossed the pedigree background. Extend the narrow layout’s zero-minimum columns and emergency wrapping to `.branches` (lines 2 and 10). Keep both parent labels visible. |
+| Minor | Check the initials at 390 px with doubled text. Let `.avatar` grow with the text (lines 1 and 6). The small measurement alone does not establish illegibility. |
+
+Temporarily applying the locator and grid changes in memory cleared the
+measured overflows at 390 px normal and 941 px doubled with combined data.
+Removing them restored the failures. No fixes were applied to the original.
+Recommend Break UI for occasional component checks. Repeat on a real
+data-bound story before making it a project dependency.
+
+### First visit debrief
+
+The existing [first visit](research/0083-doop-trial.md#first-visit-session-pending)
+already separates facilitator answers and prioritizes mistaken identity
+and access. UX Writing and Genealogy UX favor short prompts about the
+consequences. User Interview Guide adds a stronger link to a specific
+moment and separates observation from interpretation. It also cautions
+against replacing a task observation with an interview.
+
+| Existing closing prompt | Candidate revision | Reason |
+| --- | --- | --- |
+| Where did you hesitate? | Walk me through what happened after you saved the reference. | Avoid assuming hesitation. |
+| Was there anything you expected to find elsewhere? | Where did you look first? | Compare recall with the observed first choice. |
+| What would you want to be sure of before trying this with your own family? | When you kept Jo’s words, what did you think she could see? | Use a fictional event and avoid soliciting family details. |
+
+**Optional five-minute moderator card.** Before the session explain who
+will see notes and how long they will be kept. Ask permission to take
+notes, allow skipping or stopping, and use no recording. Observe the
+tasks first. Skip a question if the participant already answered it.
+
+1. Allow two minutes for the saved reference. Ask what happened, then
+   “What on the screen gave you that impression?” If the participant
+   never saved, ask about the last action they took instead.
+2. Allow two minutes for Jo’s access. Ask the revised question only if
+   they kept the note. Otherwise ask what they expected at the decision
+   point. Leave the answer key hidden.
+3. Allow a minute for “What else stood out?” Afterward separate the
+   observed action, participant’s words, facilitator interpretation and
+   one alternative explanation, such as a prototype reset.
+
+Borrow the event-based probes and the separate evidence fields. Defer
+installation until repeated interviews justify a dedicated guide.
+Participant comprehension and the quality of answers remain untested.
 
 ## What to take from the other candidates
 

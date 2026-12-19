@@ -511,8 +511,9 @@ remain unverified.
 ### Additional skill search
 
 The [design, UI and UX screening](../design-skill-screen.md) covers 251
-listings. Compare Break UI on isolated components and User Interview Guide
-on the first visit debrief before deciding whether to add either.
+listings. The [paired trial](../design-skill-screen.md#paired-trial)
+found overflow in the earlier standalone desk and produced an optional
+first visit debrief. Neither candidate is installed.
 
 The repository returned no package skills from `intent list --json`.
 In a separate install of the proposed TanStack packages, the same command
