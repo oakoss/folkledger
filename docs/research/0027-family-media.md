@@ -72,7 +72,10 @@ necessary. The first file received by the application may already be altered.
 
 ## Operation on a family budget
 
-- Keep metadata and evidence links in the existing database. Evaluate encrypted local files for self-hosting and private object storage for hosted deployments. Use stable identifiers across storage moves. Keep third-party processing optional and separately authorized.
+See [storage choices and self-hosted integrations](0028-media-integrations.md)
+for the proposed safeguards and provider comparison.
+
+- Keep metadata and evidence links in the existing database. Allow self-hosters to choose encrypted local files, private hosted storage such as AWS S3, or both. Use stable identifiers across storage moves. Keep third-party processing optional and separately authorized.
 - Start with managed copies. For a collection too large to ingest, allow inventory-only entries and report what is missing. A link to a relative's drive provides no verified backup.
 - Show original, derivative and backup sizes separately. Generate expensive previews and playback conversions on demand. Limit concurrent work, reserve capacity for verification and evict only reproducible caches. Preserve irreplaceable edits and review decisions.
 - As a hypothetical example using decimal units, 10,000 scans averaging 20 MB occupy 200 GB. Three full copies require 600 GB before videos, previews, version history and overhead.

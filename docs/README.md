@@ -41,6 +41,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0028 · Media integrations](research/0028-media-integrations.md) | How can families reuse a gallery or choose local or hosted storage without losing evidence or control of costs? |
 | [0027 · Family media](research/0027-family-media.md) | Can a family identify a photograph, preserve its original context and recover a permitted collection offline? |
 | [0026 · Family storytelling](research/0026-family-storytelling.md) | What happened in the community, and what evidence connects it to this family? |
 | [0025 · Historical geography](research/0025-historical-geography.md) | Did the family move, did the jurisdiction change, and where should we look for the next record? |
