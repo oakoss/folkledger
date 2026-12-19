@@ -1,6 +1,6 @@
 # Keep family updates useful, private and easy to revisit
 
-- Status: Research recommendation
+- Outcome: [Communication principles and translation workflow accepted](../adrs/0032-family-communications.md)
 - Follow-up: [Cloudflare, account email and six delivery questions](0046-communication-delivery.md)
 - Reviewed: 2026-12-18
 - Related: [Family collaboration](../adrs/0007-family-collaboration.md), [privacy](../adrs/0008-authorization-and-privacy.md), [jobs](../adrs/0013-durable-execution.md), [AI review](../adrs/0029-ai-interaction.md) and [multilingual access](../adrs/0031-multilingual-access.md)
@@ -30,7 +30,7 @@ email cannot be recalled. Its link must check current access.
 | [Nextcloud Activity](https://docs.nextcloud.com/server/stable/user_manual/tr/activity.html) | Separate chronological activity from email frequency and summaries. Prevent duplicate immediate and digest delivery for the same update by default. |
 | [W3C status messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) | Announce useful progress without moving focus or reading every event aloud. |
 
-## Fifteen proposed principles
+## Fifteen accepted principles
 
 ### Notifications and preferences
 
@@ -98,7 +98,7 @@ provider accepted, delivery reported, bounced and unknown. Treat
 as an additional safeguard. No delivery signal proves a person read a
 message. Keep recipient addresses and message content out of general logs.
 
-## AI-assisted translation proposal
+## AI-assisted translation workflow
 
 Use AI to draft missing catalog entries during translation work. Supply
 approved source strings, glossary, locale, tone, placeholder descriptions

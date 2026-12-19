@@ -1,8 +1,8 @@
 # Deliver account mail and family updates without losing an invitation or decision
 
-- Status: Research recommendation
+- Outcome: [Refinements and safeguards accepted](../adrs/0032-family-communications.md)
 - Reviewed: 2026-12-18
-- Related: [15 communication proposals and AI translation](0045-family-communications.md), [recovery](../adrs/0009-recovery-and-succession.md), [authorization](../adrs/0008-authorization-and-privacy.md), [scheduled work](../adrs/0013-durable-execution.md) and [time](../adrs/0031-multilingual-access.md)
+- Related: [15 communication principles and AI translation](0045-family-communications.md), [recovery](../adrs/0009-recovery-and-succession.md), [authorization](../adrs/0008-authorization-and-privacy.md), [scheduled work](../adrs/0013-durable-execution.md) and [time](../adrs/0031-multilingual-access.md)
 
 ## 1. Real-time updates and synchronization
 
@@ -153,14 +153,14 @@ reviews and deadlines even if a summary misses them.
 Offer optional AI drafts from authorized material only. Recheck rights
 at generation and delivery, discard stale summaries and retain links to
 supporting changes. Never infer an approval, invent a family relationship
-or send on the user's behalf. Keep the [catalog translation workflow](0045-family-communications.md#ai-assisted-translation-proposal)
+or send on the user's behalf. Keep the [catalog translation workflow](0045-family-communications.md#ai-assisted-translation-workflow)
 separate from runtime translation. Send only reviewed account templates
 with validated variables filled locally.
 
-## Twelve proposed refinements
+## Twelve accepted refinements
 
-Review these alongside the [15 communication principles](0045-family-communications.md#fifteen-proposed-principles)
-and [AI-assisted translation workflow](0045-family-communications.md#ai-assisted-translation-proposal).
+Apply these alongside the [15 communication principles](0045-family-communications.md#fifteen-accepted-principles)
+and [AI-assisted translation workflow](0045-family-communications.md#ai-assisted-translation-workflow).
 
 1. Keep transactional mail independent of the delivery provider.
 2. Evaluate Cloudflare Email Service first for the owner's deployment.
@@ -175,7 +175,7 @@ and [AI-assisted translation workflow](0045-family-communications.md#ai-assisted
 11. Offer optional AI drafts for summaries and translations.
 12. Monitor delivery outcomes, respect suppressions and recover safely from outages.
 
-## Six proposed acceptance checks
+## Six accepted safeguards
 
 | Case | Expected behavior |
 | --- | --- |
