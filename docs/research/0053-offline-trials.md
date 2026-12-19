@@ -1,6 +1,6 @@
 # Evaluate offline synchronization for a family research trip
 
-- Status: Open recommendations
+- Status: [Ten refinements, five checks and private diagnostics accepted](../adrs/0037-offline-sync.md)
 - Reviewed: 2026-12-18
 - Related: [15 proposals and private diagnostics](0052-offline-sync.md), [device recovery](../adrs/0009-recovery-and-succession.md) and [database isolation](../adrs/0036-database-architecture.md)
 
@@ -141,7 +141,7 @@ with authorized change hints only. Recheck access on pull and catch up
 after missed messages. Keep ordinary HTTP available to every host.
 [Durable Objects have separate request and duration accounting](https://developers.cloudflare.com/durable-objects/platform/pricing/).
 
-## Proposed acceptance checks
+## Acceptance checks
 
 ### Account switch trial
 
@@ -169,4 +169,4 @@ protect data from another script running on the same origin.
 5. **Verify diagnostic silence.** Seed synthetic markers in records, errors and file names. Check requests and host logs through failure, reconnect, account switch and withdrawal. Require no unsolicited analytics traffic and only the reviewed fields in an explicitly shared report.
 
 Only the single-tab handoff between synthetic users has been exercised
-here. These checks remain open alongside the original proposals.
+here. The remaining checks require implementation and validation.

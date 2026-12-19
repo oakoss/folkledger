@@ -49,6 +49,7 @@ This project is in research and architecture. The aim is a free, open-source app
 | [0034](adrs/0034-account-access.md) | Keep account access, revocation and shared limits database-backed with Redis optional. |
 | [0035](adrs/0035-drizzle.md) | Use Drizzle ORM and Kit 1.0.0-rc.6 with Better Auth Relations v2. |
 | [0036](adrs/0036-database-architecture.md) | Preserve evidence, tree isolation and access across database upgrades, retries and restores. |
+| [0037](adrs/0037-offline-sync.md) | Preserve offline edits and conflicting evidence, isolate device access and keep diagnostics private. |
 
 ## Research
 
