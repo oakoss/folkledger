@@ -54,6 +54,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0052 · Offline research](research/0052-offline-sync.md) | How can TanStack DB support disconnected research, safe retries and competing evidence? |
 | [0051 · Performance and privacy](research/0051-database-performance-and-privacy.md) | Which Drizzle and Better Auth optimizations preserve immediate revocation and minimize private data? |
 | [0050 · Database trials](research/0050-database-trials.md) | Which queries, migration paths and retry rules preserve family scope and reduce database work? |
 | [0049 · Database architecture](research/0049-database-architecture.md) | Can D1, SQLite and PostgreSQL preserve the same evidence, permissions and recovery behavior across upgrades? |
@@ -142,7 +143,8 @@ remain open.
 | Navigation and tree views | Can relatives find contributions, follow different family paths and return to unfinished research across devices? |
 | Design system | Can a reader recognize the same person, follow a relationship and evaluate uncertainty at every screen size? |
 | Review experience | How can a researcher inspect evidence and approve a specific change through an accessible interface? |
-| Application services | Which operations should MCP and the UI share? How should offline edits and provider changes reconcile? |
+| Offline research | Can two devices preserve independent evidence through lost connectivity, revoked access and interrupted uploads? |
+| Application services | Which operations should MCP and the UI share? How should provider changes reconcile? |
 | Storage and deployment | Can a local Worker safely resume interrupted D1 migrations and can other hosts restore equivalent evidence and permissions? |
 | Recovery | Can a researcher restore a Cloudflare installation on Docker without losing permitted research or access controls? |
 
