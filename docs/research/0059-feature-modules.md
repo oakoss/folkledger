@@ -1,12 +1,12 @@
 # Match feature modules across the web application and portable core
 
-- Status: Open recommendations
+- Outcome: [Accepted workflow and combined web architecture](../adrs/0039-developer-workflow.md)
 - Reviewed: 2026-12-18
 - Related: [Workspace boundaries](0057-workspace-boundaries.md), [Finance Tracker review](0058-finance-tracker.md), [localization](../adrs/0031-multilingual-access.md) and [diagnostics](../adrs/0012-operational-diagnostics.md)
 
 ## One feature name, different responsibilities
 
-Keep the four-package proposal. Use Finance Tracker's feature organization
+Keep the four-package layout. Use Finance Tracker's feature organization
 inside both apps/web and packages/core. An evidence correction illustrates
 why the folders should share names while their contents differ.
 
@@ -64,7 +64,7 @@ to genealogy. No library was added to the repository.
 
 ## What changes
 
-The proposed module convention sharpens the existing feature-ownership
+The module convention sharpens the existing feature-ownership
 recommendation. It adds no package or deployment. Prioritize the existing
 Oakoss UI toast and keep Sonner as a fallback. No compiler, logger,
 localization library or host adapter has been selected by this review.

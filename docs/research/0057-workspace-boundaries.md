@@ -1,6 +1,6 @@
 # Protect genealogy rules within a small workspace
 
-- Status: apps/web selected. The workspace boundaries and refinements remain open.
+- Outcome: [Accepted workflow and combined web architecture](../adrs/0039-developer-workflow.md)
 - Follow-up: [Finance Tracker reuse review](0058-finance-tracker.md)
 - Reviewed: 2026-12-18
 - Related: [Original direction and twelve recommendations](0056-developer-workflow.md), [evidence](../adrs/0003-reversible-identity.md), [offline edits](../adrs/0037-offline-sync.md) and [API access](../adrs/0038-api-architecture.md)
@@ -40,7 +40,7 @@ resolve all workspace dependencies without a private registry.
 
 ## One web project
 
-Use apps/web for the web project. The proposal puts the landing page
+Use apps/web for the web project. Put the landing page
 and workspace in the same TanStack Start project. Keep the shared root
 limited to document structure, theme and other public-safe defaults.
 Use [pathless layouts](https://tanstack.com/router/latest/docs/framework/react/routing/routing-concepts)
@@ -78,7 +78,7 @@ Never expose family names, counts or open registration through the homepage.
 Split the public site only when it needs a separate security origin or
 release cycle.
 
-### Four proposed release checks
+### Four release checks
 
 1. **Verify the deployed homepage.** [Cloudflare checks matching static assets first](https://developers.cloudflare.com/workers/static-assets/routing/worker-script/). For an invite-only root redirect, omit the public index from that build or run the Worker first on the relevant paths. Test direct requests on both hosts and verify that private HTML never enters the static output.
 2. **Bound speculative loading.** [Intent preloading](https://tanstack.com/router/latest/docs/framework/react/guide/preloading) can start on hover or touch. Disable preloading for public links into private data and for invitation or recovery actions. Keep loaders free of mutations. Test network requests before navigation.

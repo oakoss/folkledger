@@ -1,6 +1,6 @@
 # Reuse Finance Tracker patterns in the genealogy workspace
 
-- Status: Open research recommendations
+- Outcome: [Accepted workflow and combined web architecture](../adrs/0039-developer-workflow.md)
 - Follow-up: [Matched feature modules and supporting technologies](0059-feature-modules.md)
 - Reviewed: 2026-12-18
 - Related: [Workspace boundaries](0057-workspace-boundaries.md), [offline sync](../adrs/0037-offline-sync.md) and [shared operations](../adrs/0038-api-architecture.md)
@@ -21,7 +21,7 @@ was skipped. No local Finance Tracker tests, migrations or resets ran.
 The [accounts module](https://github.com/oakoss/finance-tracker/tree/bc95565e04f28aac426e0a9b5778c498dc85888c/src/modules/accounts)
 groups UI, queries, validators, services, schema and tests around one
 feature. Keep that discoverability through matching feature names across
-the proposed workspace. Create folders only as the feature needs them.
+the workspace. Create folders only as the feature needs them.
 
 | Example for a disputed birth year | Owner |
 | --- | --- |

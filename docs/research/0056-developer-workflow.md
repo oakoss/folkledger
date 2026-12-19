@@ -1,6 +1,6 @@
 # Make the development environment reproducible across hosts
 
-- Status: apps/web selected. The wider workflow recommendations remain open.
+- Outcome: [Accepted workflow and combined web architecture](../adrs/0039-developer-workflow.md)
 - Follow-up: [Four-package comparison and seven workflow refinements](0057-workspace-boundaries.md)
 - Reviewed: 2026-12-18
 - Related: [Database](../adrs/0036-database-architecture.md), [offline recovery](../adrs/0037-offline-sync.md), [API contracts](../adrs/0038-api-architecture.md) and [repository checks](../../AGENTS.md#repository-checks)
@@ -56,7 +56,7 @@ check for cycles and imports that bypass package exports.
 11. **Agent workflow.** Keep tm as the task record and AGENTS.md as the entry point. Provide narrow, noninteractive checks with concise failure output, stable exit codes and synthetic fixtures. Treat package-supplied skills as separately reviewed instructions. Keep networked integrations and production writes outside ordinary checks.
 12. **Onboarding.** Document one fresh-clone path for tool verification, frozen install, hook installation, local startup and checks. Keep pnpm scripts canonical. Make reset target only a named disposable fixture. Verify onboarding from a clean checkout without cloud credentials, external AI or a running Docker daemon.
 
-## Proposed dependency boundaries
+## Dependency boundaries
 
 | Unit | Owns | Can import |
 | --- | --- | --- |

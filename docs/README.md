@@ -51,6 +51,7 @@ This project is in research and architecture. The aim is a free, open-source app
 | [0036](adrs/0036-database-architecture.md) | Preserve evidence, tree isolation and access across database upgrades, retries and restores. |
 | [0037](adrs/0037-offline-sync.md) | Preserve offline edits and conflicting evidence, isolate device access and keep diagnostics private. |
 | [0038](adrs/0038-api-architecture.md) | Share research operations across Start, HTTP, MCP and optional WebMCP with caller-specific access and strict contracts. |
+| [0039](adrs/0039-developer-workflow.md) | Combine the landing page and workspace in apps/web and share portable rules across four workspace units. |
 
 ## Research
 
@@ -154,7 +155,7 @@ remain open.
 | Review experience | How can a researcher inspect evidence and approve a specific change through an accessible interface? |
 | Offline research | Can two devices preserve independent evidence through lost connectivity, revoked access and interrupted uploads? |
 | Application services | Can Start, HTTP and MCP preserve scoped results and safe retries across upgrades? How should provider changes reconcile? |
-| Developer workflow | How should pnpm and mise share version management, package boundaries and local and CI checks across Workers and Node? |
+| Developer workflow | Can a clean checkout run the same synthetic family workflow on Workers and Node without private dependencies or credentials? |
 | Storage and deployment | Can a local Worker safely resume interrupted D1 migrations and can other hosts restore equivalent evidence and permissions? |
 | Recovery | Can a researcher restore a Cloudflare installation on Docker without losing permitted research or access controls? |
 

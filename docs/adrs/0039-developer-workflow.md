@@ -1,0 +1,57 @@
+# Combine the web experience and keep genealogy rules portable
+
+- Status: Accepted
+- Date: 2026-12-18
+- Related: [Multilingual access](0031-multilingual-access.md), [offline work](0037-offline-sync.md) and [shared operations](0038-api-architecture.md)
+
+## Context
+
+One family may run an invitation-only site on Workers while another
+runs a public landing page and a private workspace on Node. Both need
+the same evidence rules, review process and protections for living people.
+A contributor must be able to reproduce those workflows locally.
+
+## Decision
+
+Keep the landing page and application together in **apps/web**. Use one
+TanStack Start deployment with pathless _public, _auth and _app layouts
+and separate API routes. Give / a single owner and use /dashboard for
+the signed-in home. Keep the shared root public-safe. Enforce permissions
+on the server for every operation, including direct links and preloads.
+
+Adopt all 40 items in the following groups. Acceptance of an evaluation
+commits us to the comparison. Library choices identified as candidates
+remain open.
+
+| Items | Scope |
+| --- | --- |
+| 1–12 | [Developer workflow](../research/0056-developer-workflow.md#twelve-recommendations) including mise, pnpm, strict TypeScript, local Turbo caching and independent host development |
+| 13–19 | [Workspace refinements](../research/0057-workspace-boundaries.md#seven-refinements-to-the-developer-workflow) including dependency checks, updates and Oakoss conventions |
+| 20–23 | [Web release checks](../research/0057-workspace-boundaries.md#four-release-checks) for homepage routing, speculative loads, device changes and public output |
+| 24–31 | [Finance Tracker patterns](../research/0058-finance-tracker.md#patterns-worth-adapting) covering access, commands, imports, providers and verification |
+| 32–36 | [Feature ownership](#five-clarifications) |
+| 37–40 | [Build and onboarding safeguards](#four-safeguards) |
+
+### Five clarifications
+
+1. Organize [web and core by feature](../research/0059-feature-modules.md#one-feature-name-different-responsibilities). Use matching names where responsibilities overlap. Create only the modules a feature needs.
+2. Keep packages/core pure. Put portable operation schemas in packages/contracts and authorized use cases, persistence and host integrations in packages/server. Web server functions adapt requests to those operations.
+3. Inspect the production client dependency graph including lazy chunks and re-exports. Test with a synthetic server-only marker.
+4. Prefer an existing accessible Oakoss UI component, including toast feedback. Use the agreed React Aria fallback for gaps and avoid duplicate implementations.
+5. Evaluate compiler, localization, logging and deployment candidates against [representative workflows](../research/0059-feature-modules.md#finance-tracker-technology-review) before choosing them.
+
+### Four safeguards
+
+1. Enforce [dependency direction](../research/0056-developer-workflow.md#dependency-boundaries) and reject cycles. Cross feature boundaries through public exports even inside one package.
+2. Assign generated files to an owner. Web owns routes and message output, server owns database generation, and contracts owns published operation shapes. Document the source, regeneration step and tracking policy for each. Verify reproducibility and review drift.
+3. Check production output for demo routes, development tools, synthetic fixtures and debug utilities. Keep them out of release builds.
+4. Verify a clean checkout with a frozen lockfile and synthetic data. Require no private Oakoss dependency, external credentials, paid service or Docker daemon for the baseline.
+
+## Consequences
+
+Keep one deployable web project and three internal packages. Extract
+additional units only when a consumer, runtime or release needs them.
+Shared deployment makes public output and cache isolation release concerns.
+Exercise both homepage modes and both hosts before claiming support.
+These checks describe future implementation work. No application has
+been scaffolded or deployment verified by this decision.
