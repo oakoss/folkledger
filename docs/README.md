@@ -59,6 +59,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0068 · Personal agent trials](research/0068-personal-agent-trials.md) | Which parts of TanStack Harness can we reuse, how do we isolate and update agents, and which runtimes can enforce a spending limit? |
 | [0067 · ArkType and Zod 4](research/0067-validator-comparison.md) | Which validator best fits Drizzle, authentication, TanStack, Workers and localized errors? |
 | [0066 · AI execution](research/0066-ai-execution.md) | Which providers and hosts can run a job within the user's permissions and budget? [Proposed release scope](research/0066-ai-execution.md#proposed-release-scope), [personal agents](research/0066-ai-execution.md#personal-research-agent) and [ChatGPT eligibility](research/0066-ai-execution.md#chatgpt-plan-eligibility-and-background-work) |
 | [0065 · Cloudflare tooling](research/0065-cloudflare-tooling.md) | How should cf, Wrangler and Alchemy v2 handle fresh installs, migrations and upgrades? |

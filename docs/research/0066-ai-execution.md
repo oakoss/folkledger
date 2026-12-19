@@ -27,6 +27,9 @@ context to a cloud model.
 
 ## Proposed release scope
 
+See the [six follow-up investigations](0068-personal-agent-trials.md)
+for the twelve proposed refinements, test results and outstanding release checks.
+
 Open review of the twelve recommendations below. Accepting an execution
 design would not certify a provider, subscription or deployment. Keep
 manual evidence review available throughout.
