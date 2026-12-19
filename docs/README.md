@@ -64,6 +64,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0077 · Genealogy product comparison](research/0077-genealogy-comparison.md) | What do 35 genealogy products offer, where do researchers struggle and which family workflows should we test? |
 | [0076 · Private release review](research/0076-release-review.md) | Which records survive corrections, which features ship, what might hosting cost and how will each decision be checked? |
 | [0075 · First release](research/0075-first-release.md) | Can a family investigate a disputed claim, correct an identity and hand off the evidence without exposing private work? |
 | [0074 · Service trials](research/0074-service-trials.md) | How do typed results, middleware, Drizzle, outbox consumers, caching and import checks behave under failure? |
