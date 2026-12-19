@@ -109,6 +109,40 @@ runtime parity remains unverified.
 - With base sensitivity, comparing “ä” and “a” returned 0 for German sorting and 1 for German searching and Swedish sorting. Keep search and display policies distinct.
 - English grapheme segmentation counted an e followed by a combining acute accent as one cluster. Include decomposed names in truncation tests.
 
+## Proposed time details
+
+For a completed import, research run or family edit, show a compact
+localized time with a subtle dotted underline. Offer a read-only preview
+on hover or keyboard focus. A timestamp button opens the same details
+on tap, click or keyboard activation. Keep any copy action in that
+popover. Avoid adding a focus stop per cell in dense histories by using
+the row's existing details control when available.
+
+| Example detail | Value |
+| --- | --- |
+| Your time · America/New_York (UTC−05:00) | 04 Feb 2026, 05:40:50 |
+| UTC | 04 Feb 2026, 10:40:50 |
+| Relative at the example viewing time | 3 hours ago |
+| ISO 8601 | 2026-02-04T10:40:50.143Z |
+
+An additional local `node -e` check with Intl.DateTimeFormat returned
+“04 Feb 2026, 05:40:50 GMT-05:00” for America/New_York and
+“04 Feb 2026, 10:40:50 GMT+00:00” for UTC. Use the offset at the event,
+including across repeated daylight saving hours. Use four-digit years.
+Recalculate relative time when opened. Show only recorded precision and
+omit duplicate zones. Keep consequential deadlines visible inline.
+
+Follow [W3C hover and focus guidance](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html).
+Allow Escape, pointer movement into the preview and enough time to read.
+[React Aria tooltips](https://react-aria.adobe.com/Tooltip) omit touch
+interactions. Give the details control an accessible name and return
+focus after dismissal.
+
+For “about 1880”, show the recorded wording, approximate precision,
+calendar if known and source. For a recorded clock time without a known
+zone, preserve the local reading. Never infer an instant from the viewer's
+zone. Label a record's import time separately from the historical event.
+
 ## Proposed first evaluation
 
 Use small original fixtures and a deliberately expanded test translation
