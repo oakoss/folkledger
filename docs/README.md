@@ -93,7 +93,7 @@ has been demonstrated.
 | [0065 · Cloudflare tooling](research/0065-cloudflare-tooling.md) | How should cf, Wrangler and Alchemy v2 handle fresh installs, migrations and upgrades? |
 | [0064 · Distribution and recovery](research/0064-distribution-and-recovery.md) | How can families provision, upgrade and recover a verified release independently? |
 | [0063 · Deployment and recovery](research/0063-deployment-and-recovery.md) | How can one family deploy on Workers or Docker and recover on another host without restoring revoked access? |
-| [0062 · Testing trials](research/0062-testing-trials.md) | Which tests catch a broken permission rule, shared state and invalid translation inputs? |
+| [0062 · Testing trials](research/0062-testing-trials.md) | Which tests catch a broken permission rule, shared state and invalid translation inputs? [Open follow-up on Oracles and Redact](research/0062-testing-trials.md#oracles-and-redact) |
 | [0061 · Message libraries](research/0061-message-libraries.md) | How do Paraglide and Lingui support [regional preferences](research/0061-message-libraries.md#account-menu-and-regional-preferences), RTL, type safety and translated approvals? |
 | [0060 · Testing architecture](research/0060-testing-architecture.md) | Which automated checks and human reviews protect evidence, privacy and recovery? |
 | [0059 · Feature modules](research/0059-feature-modules.md) | How can the web app and core share evidence rules, and which Finance Tracker libraries fit? |
