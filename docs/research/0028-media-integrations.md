@@ -113,6 +113,26 @@ Use these for allowed viewing copies only. Require [private video access](https:
 Keep masters separately and generate previews locally when the original
 must stay private. Check authorization before serving any derivative.
 
+## Responsive image delivery
+
+For a React frontend, evaluate [Unpic](https://unpic.pics/img/react/)
+with a [custom transformer](https://unpic.pics/custom/) that generates
+application URLs from a media revision and a small set of permitted widths.
+The browser selects a suitable image. As the [TanStack Start migration
+guide](https://tanstack.com/start/latest/docs/framework/react/migrate-from-next-js)
+explains, the component still needs prepared files or a resizing service.
+
+Try [Sharp](https://sharp.pixelplumbing.com/api-resize/) for local previews
+and optionally the [Cloudflare Images binding](https://developers.cloudflare.com/images/optimization/binding/)
+for approved processing of private bytes. The binding does not cache
+responses automatically. Check access before serving even a cached copy.
+Separate redacted versions by audience and revision. Never fall back to
+an original when a preview fails.
+
+Compare against plain responsive HTML using the same previews. Measure
+album bytes, resize calls and retained storage on repeat visits. Test
+revocation and verify that a grid request cannot fetch the master.
+
 ## Ten proposed storage safeguards
 
 1. Keep local and hosted storage optional and interchangeable without a required central service.
