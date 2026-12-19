@@ -1,6 +1,11 @@
 # Genealogy research and architecture
 
-This project is in research and architecture. The aim is a free, open-source application where a researcher can ask an assistant to investigate a family history question, inspect the evidence, and decide what belongs in their tree.
+This project is in research and architecture. The aim is a free, self-hosted application where a researcher can ask an assistant to investigate a family history question, inspect the evidence, and decide what belongs in their tree. The [distribution license](research/0012-licensing-and-costs.md) remains open, including how to reconcile the open-source goal with the proposed restriction on monetization.
+
+The [verification audit](verification.md) distinguishes experiments, documented
+behavior, incomplete checks, failed assumptions and external dependencies
+across all research notes and accepted decisions. No release milestone has
+been demonstrated.
 
 ## Product direction
 
@@ -156,6 +161,12 @@ The [first release](adrs/0046-first-release.md) defines scope and milestones.
 The following questions guide research and implementation sequencing.
 
 ### Current research checklist
+
+Start with the [verification priorities](verification.md#priority-and-release-boundaries).
+Before choosing a design tool, check the [Bell component workflow](verification.md#design).
+Before scaffolding, define the [synthetic investigation and build checks](verification.md#scaffold).
+Keep the [public access review](verification.md#public-access) separate from
+the first stable self-hosted release.
 
 Proposed order. [AI execution](adrs/0042-ai-execution.md) and
 [validation and hydration](adrs/0043-validation-and-hydration.md) are

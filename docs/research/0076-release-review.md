@@ -261,6 +261,11 @@ and recovery work before handling real family data or issuing invitations.
 
 ### Verification still required
 
+The [verification audit](../verification.md) links the evidence and gaps
+for these rows and the subsequent release and product experience decisions.
+Use its stage priorities alongside this matrix. The stage of a demonstration
+does not delay safeguards required before an earlier exposure.
+
 Specify the smallest manual demonstration at record and interaction
 level. Keep GEN-2 and GEN-3 open for actual identity and privacy review.
 The matrix is a planning aid. No application checks have passed by
