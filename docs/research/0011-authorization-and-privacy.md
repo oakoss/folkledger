@@ -1,5 +1,6 @@
 # Authorization and privacy across family research
 
+- Added to Git: 2026-12-18
 - Outcome: [Accepted with additional safeguards](../adrs/0008-authorization-and-privacy.md)
 - Related: [Collaboration](../adrs/0007-family-collaboration.md),
   [provider rights](../adrs/0002-provider-data.md), and
@@ -25,9 +26,9 @@ Start with one application policy module shared by Docker and Cloudflare.
 Store grants and revisions with research data so a local mutation can
 check both. Use the same policy for a single item and a filtered collection.
 Compare an external engine only if policy complexity or measured load
-justifies it. No library or deployment dependency is selected.
+justifies it. The policy engine remains open. [Better Auth](../adrs/0033-better-auth.md) handles authentication.
 
-## Proposed principles
+## Authorization principles
 
 1. Authenticate the actual actor. Bind the represented account, client,
    installation, tree, operation, purpose, destination, and resource
@@ -91,7 +92,7 @@ justifies it. No library or deployment dependency is selected.
     Avoid raw prompts, credentials, and personal details in operational
     logs. Keep research attribution separate. See [OWASP logging guidance](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html).
 
-## Proposed defaults by operation
+## Operation defaults to verify
 
 | Request | Initial result | What can change it |
 | --- | --- | --- |
@@ -124,14 +125,14 @@ actor. Add an invisible relative and verify unchanged visible outputs.
 Race revocation against writes and outbound requests on both deployment
 targets. Test backup restoration and a disconnected recipient separately.
 
-## Proposed verification target
+## Phased verification target
 
 Treat a small invitation-only tree as sensitive. A compromised relative's
 account, a curious helper, a lost device, a malicious import, or a leaked
 backup can expose people who have never used the application.
 
 Target all applicable [OWASP ASVS 5.0.0](https://owasp.org/www-project-application-security-verification-standard/)
-requirements through [Level 3](https://github.com/OWASP/ASVS/blob/master/5.0/en/0x03-What-is-the-ASVS.md).
+requirements through [Level 3](https://github.com/OWASP/ASVS/blob/master/5.0/en/0x03-What-is-the-ASVS.md) across the [exposure phases](../adrs/0011-phased-security.md).
 Track each versioned requirement, evidence, gaps, and reasons for exclusions
 by deployment. No implementation has been assessed. Review privacy
 separately using the [W3C Privacy Principles](https://www.w3.org/TR/privacy-principles/)
@@ -171,6 +172,9 @@ protected records. Map what metadata remains visible in either case.
 
 ## Remaining decisions
 
+Define who may classify a person as deceased, what evidence is enough
+and how disputes return a record to review. Test unknown and disputed
+cases against the private default. Review obligations for each jurisdiction.
 Define who may authorize living-person exceptions, how consent is recorded
 and withdrawn, which guest and agent sessions expire when, and how long
 to retain audit records. A self-hosted administrator with access to

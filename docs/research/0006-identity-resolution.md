@@ -148,8 +148,7 @@ Local recovery must remain possible without a remote undo operation.
 
 ## Open questions
 
-- How should existing bookmarks and incoming references resolve when a
-  combined profile splits and the intended person is ambiguous?
+- [Split safeguards](../adrs/0003-reversible-identity.md#safeguards) require explicit ambiguity. How should a bookmark show permitted alternatives without revealing hidden identities?
 - Which evidence changes should reopen a dismissed suggestion?
 - How should a large split handle simultaneous edits, restricted evidence,
   and incomplete provider mappings without disclosing private material?

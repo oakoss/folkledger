@@ -1,6 +1,6 @@
 # Browser assistance with WebMCP
 
-- Status: Research recommendation
+- Status: Optional under [ADR 0038](../adrs/0038-api-architecture.md). Browser trials remain open.
 - Reviewed: 2026-12-18
 - Related: [Authorization](../adrs/0008-authorization-and-privacy.md), [agent verification](../adrs/0016-agent-verification.md), [transparency](../adrs/0025-genetic-genealogy.md) and [interaction decisions](../adrs/0027-genealogy-ux.md)
 

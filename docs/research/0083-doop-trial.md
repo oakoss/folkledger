@@ -1,5 +1,8 @@
 # Doop, Penpot and OpenPencil with the Bell family
 
+- Added to Git: 2026-12-19
+- Status: Open recommendation. No editor selected.
+
 **Open recommendation, 19 December 2026.** Prefer Doop for this project's
 Codex-assisted web design if we keep one primary canvas and review token
 changes in Git. Prefer Penpot when multiple design files must follow one

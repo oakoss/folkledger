@@ -31,6 +31,8 @@ and the [five acceptance checks](../research/0053-offline-trials.md#five-checks-
 Before enabling offline writes, verify account isolation before restoration,
 reconciliation after host restore, cancellation after uncertain responses,
 interrupted local saves and diagnostic privacy.
+Set and test receipt retention, maximum offline duration and pack size
+together before enabling replay. Reconcile uncertain outcomes after expiry.
 
 ### Privacy-conscious telemetry
 

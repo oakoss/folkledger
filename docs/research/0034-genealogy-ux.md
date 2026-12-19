@@ -1,5 +1,6 @@
 # Finding family, following evidence and resuming research
 
+- Added to Git: 2026-12-18
 - Outcome: [UX principles accepted](../adrs/0027-genealogy-ux.md)
 - Follow-up: [Six UX comparisons, ten principles and five success criteria](0035-ux-discoverability.md)
 - Related: [Kinship](../adrs/0006-relationships-and-kinship.md), [collaboration](../adrs/0007-family-collaboration.md), [research planning](../adrs/0015-research-planning.md), [mobile work](../adrs/0024-family-media.md), [transparency](../adrs/0025-genetic-genealogy.md) and [citations](../adrs/0026-citations-and-reporting.md)

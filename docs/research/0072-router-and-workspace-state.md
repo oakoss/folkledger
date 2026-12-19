@@ -1,5 +1,6 @@
 # Router filters and research workspace behavior
 
+- Added to Git: 2026-12-18
 - Status: [Accepted in ADR 0044](../adrs/0044-state-management.md)
 - Related: [State ownership and extensions](0071-state-management.md), [offline work](../adrs/0037-offline-sync.md) and [validation](../adrs/0043-validation-and-hydration.md)
 
@@ -44,7 +45,8 @@ A disposable browser fixture used TanStack React Router 1.171.0,
 ArkType 3.0.11 and Zod 4.6.7. Both schemas worked directly with
 `validateSearch`. The optional 1.167.0 adapters were unnecessary.
 `pnpm peers check` reported their respective ranges as
-`>=2.0.0-rc <3` and `^3.23.8`. Retain ArkType.
+`>=2.0.0-rc <3` and `^3.23.8`. Neither covers the corresponding tested
+version. Retain direct ArkType validation.
 
 - `pnpm exec tsc --strict --module nodenext --target es2023 --noEmit routes.ts`
   accepted an invalid navigation value before [registering the router type](https://tanstack.com/router/latest/docs/framework/react/guide/type-safety).
@@ -71,7 +73,7 @@ reads. This implements [ADR 0043](../adrs/0043-validation-and-hydration.md).
 Router validates navigation and Form gives feedback. Neither can
 establish that a request is valid or authorized.
 
-- Use a narrow ArkType contract in `.validator()`. Reject unknown write
+- Validate server input with a narrow ArkType contract. Reject unknown write
   fields and unsupported versions. Bound pages, filters and batch sizes.
   A malformed filter must never expand a bulk action to all records.
 - Derive identity from the session and check access to the requested
@@ -81,7 +83,8 @@ establish that a request is valid or authorized.
   Use stable codes and approved field references for localized feedback.
   Avoid raw issues in responses and logs.
 
-In a disposable local Workers preview, `node ../check.mjs` called two
+The preview did not record a Start version. In a disposable local Workers
+preview, `node ../check.mjs` called two
 Start POST functions from Chrome without a form. Both accepted a numeric
 1841 and rejected a string year, an undeclared key and an unsupported
 version. Direct ArkType validation echoed the synthetic key in the error
@@ -94,7 +97,8 @@ not Better Auth endpoints, permission checks or database writes.
 
 ### 1. XState Store or a machine
 
-Keep ordinary selections, linked scrolling and draft edits in a store.
+Keep selections and linked scrolling in a scoped store. Form owns active
+fields. A recoverable revision has a separate persistence lifetime.
 Use a machine when legal stages and work that must stop on exit become
 hard to follow. For example, leaving an import check should prevent a
 late result from advancing to review. [Invoked actors](https://stately.ai/docs/invoke)
@@ -157,6 +161,9 @@ Version [persisted preferences](https://stately.ai/docs/xstate-store/persist).
 Validate each supported migration. Preserve unreadable originals and
 prevent older clients from overwriting future formats. An in-memory
 change alone cannot justify a saved indicator.
+
+Two examples cite `lifecycle.mjs`. Record separate scripts or fixture IDs
+for machine cancellation and persisted state when repeating these trials.
 
 In `node lifecycle.mjs`, version 1 migrated width 20 and version 2
 restored 21. A rejected future version and malformed JSON kept default

@@ -40,5 +40,7 @@ without handing over the conversation.
 
 Evaluate mistaken identities, unsupported answers, changed permissions,
 partial responses, accessible selection and accidental disclosure using
-the linked scenarios. Acceptance sets interaction requirements. It does
+the [record review](../research/0039-ai-interaction.md#first-evaluation) and
+[selection scenarios](../research/0040-contextual-ai.md#evaluation-during-implementation).
+Acceptance sets interaction requirements. It does
 not select a model, external UI protocol or implementation schedule.

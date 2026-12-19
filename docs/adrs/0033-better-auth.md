@@ -16,6 +16,9 @@ deployment alongside conventional hosting.
 Use Better Auth for authentication. Keep the application's existing
 responsibility for genealogy permissions, evidence, delegated actions
 and recovery of protected material.
+The [account review](../research/0047-account-access.md) describes a self-hosted
+framework with optional providers. That fits independent installations
+without requiring a hosted identity service.
 
 ## Consequences
 

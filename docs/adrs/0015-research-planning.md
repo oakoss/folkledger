@@ -45,5 +45,7 @@ assistant or subscription is unavailable.
 
 A researcher can change assistants or continue offline where rights allow.
 Summaries must be rebuildable from permitted records. Project closure does
-not delete independently held evidence. Reusable playbooks and the choice
-of agent orchestration remain open.
+not delete independently held evidence. [A18](0018-community-extensions.md)
+covers data-only playbooks, conditional on verification. [A16](0016-agent-verification.md)
+keeps coordination in the application. Playbook formats and the need
+for additional parallel workers remain open.

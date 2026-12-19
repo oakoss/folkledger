@@ -1,5 +1,6 @@
 # Historical maps, land records and ancestral migration
 
+- Added to Git: 2026-12-18
 - Outcome: [Accepted with ten safeguards](../adrs/0022-historical-geography.md)
 - Related: [Historical context](../adrs/0004-historical-context.md), [archival discovery](../adrs/0017-archival-discovery.md), [document intelligence](../adrs/0019-document-intelligence.md), [associations](../adrs/0020-fan-cluster-research.md) and [oral history](../adrs/0021-family-oral-history.md)
 
@@ -14,6 +15,8 @@ using an illustrative point at 91.82° W, 30.00° N. To repeat, open
 LA_Historical_Parishes.kmz inside the Louisiana archive, test longitude
 −91.82 and latitude 30.00 against each polygon exterior excluding holes,
 then compare the matching versions with the event date.
+The original download date and dataset revision were not recorded.
+Retain the archive digest and release metadata on repetition.
 
 | Observation date | Containing parish | Matching version in the download |
 | --- | --- | --- |
@@ -90,4 +93,4 @@ Do not assume every parcel began with a federal entry.
 - Disable the network. Check that the family can still inspect permitted evidence, understand uncertainties and identify the next repository.
 
 These checks remain proposed. Provider selection, regional coverage,
-operating costs and detailed delivery milestones remain open.
+operating costs and delivery of advanced GIS remain open. The [initial inventory](0076-release-review.md#3-bound-the-first-release-by-capability) includes optional dated places and basic maps.

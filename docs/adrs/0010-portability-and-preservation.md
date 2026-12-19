@@ -63,5 +63,8 @@ aimed at agents, and spreadsheet formulas. Preserve source readings
 separately from translations and conclusions. A recovery backup may contain
 private history unsuitable for a successor. Review the archive separately.
 
-Specific formats, parsers, performance thresholds, and verified application
-versions remain open. Acceptance establishes design requirements only.
+The [release inventory](../research/0076-release-review.md#3-bound-the-first-release-by-capability)
+specifies GEDCOM 7 import and export and 5.5.1 import. GEDZIP release
+placement, parser choice and application compatibility remain open.
+Test preservation against [erasure and restore restrictions](0009-recovery-and-succession.md).
+An archive cannot reinstate access or override required removal.

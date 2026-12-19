@@ -1,5 +1,8 @@
 # Genealogy products and community experience
 
+- Added to Git: 2026-12-19
+- Status: Comparison evidence for A47. Product claims require rechecking.
+
 Research snapshot of 18 December 2026. [ADR 0047](../adrs/0047-product-experience.md) records the accepted experience principles. The [accepted release plan](../adrs/0046-first-release.md) governs scope.
 
 ## How to read the comparison
@@ -32,6 +35,10 @@ For a parent and child comparing trees, [ID confusion](https://community.familys
 For Church members, keep [Ordinances Ready](https://www.familysearch.org/en/church/ordinances-ready) and the [community concern about duplicates](https://community.familysearch.org/en/discussion/comment/580303/) in view. Show the evidence for the relationship and any unresolved duplicate, then hand off to FamilySearch for the authorized workflow. Do not infer eligibility from a tree match.
 
 ## Desktop and companion apps
+
+Version-specific guides such as Family Historian 6, Reunion 13 and older
+RootsMagic tutorials document examples from those releases. Recheck current
+editions before relying on feature parity.
 
 | Product | Documented capabilities | What researchers value or struggle with |
 | --- | --- | --- |

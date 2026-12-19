@@ -1,5 +1,8 @@
 # OpenPencil trial with the Bell family
 
+- Added to Git: 2026-12-19
+- Status: Evaluation only. No editor selected.
+
 **Evaluation only, 19 December 2026.** Retain the [interactive journeys](0079-wireframes.html)
 for behavior. This trial evaluated OpenPencil for visual iteration.
 See the [three-editor comparison](0083-doop-trial.md) for the current
@@ -122,6 +125,10 @@ not rendered frame times or sustained drag performance.
 | 1,000 | 8.3 / 21.2 | 18.5 / 30.5 | 20/20 | 0/20 |
 | 1,023 | 12.4 / 16.3 | 14.3 / 17.0 | 20/20 | 0/20 |
 
+The [comparison table](0082-penpot-trial.md) also records 18.8 ms median and
+28.9 ms p95 for selection acknowledgments at 1,023 cards. These timings
+exclude verification that the selection changed.
+
 All 80 set_selection responses returned the requested ID. After a 60 ms
 pause, get_selection never confirmed it. In a separate control, clicking
 Person 999 in the layer list changed the inspector and get_selection to
@@ -139,7 +146,7 @@ computer. The container was removed after the trial.
 
 - `openpencil pages` reported 13 pages. The SDK inspection via
   `openpencil eval` found three instances on page 13 and 12 variables.
-  The library listed four assets. Re-exporting tokens and comparing the
+  The library listed four assets. That inventory does not establish a fourth component definition. Re-exporting tokens and comparing the
   directories with `diff -rq` found no differences.
 - All 13 regenerated PNGs kept their dimensions. Decoded RGBA comparison
   found different pixels on every page, ranging from 0.242% to 2.911%.

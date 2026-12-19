@@ -26,7 +26,7 @@ path. Optional integrations and verification trials retain their stated scope.
 ### Hosting and installation
 
 Run one writable installation. For the project owner's invitation-only
-site, prefer Workers, D1 and private R2. Use the project-pinned Cloudflare
+site, prefer Workers, D1 and private R2. Use the project-pinned (version due at scaffold) Cloudflare
 CLI (cf), typed cloudflare.config.ts and Cloudflare Vite plugin. Retain
 Wrangler for verified fallback procedures. Keep Alchemy v2 optional for
 future infrastructure automation. Require no shared Oakoss service.
@@ -57,6 +57,11 @@ snapshots. Keep Kopia an alternative and Litestream optional for local
 SQLite. Rebuild derived indexes. Restore in isolation and reconcile
 erasures, permissions, sessions and external effects before resuming work.
 Prevent the previous installation from accepting writes before cutover.
+
+The [D1 recovery path](../research/0063-deployment-and-recovery.md) with full-text
+search remains open. Restore all authoritative rows and media references
+from an independent export, rebuild derived indexes and verify search
+without relying on SQL export of virtual tables.
 
 ## Consequences
 

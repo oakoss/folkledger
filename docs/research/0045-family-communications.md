@@ -27,7 +27,7 @@ email cannot be recalled. Its link must check current access.
 | --- | --- |
 | [FamilySearch following](https://articles.familysearch.org/hc/en-us/articles/41090559498523-How-do-I-follow-or-unfollow-a-person-in-FamilySearch) and [family group messages](https://www.familysearch.org/en/help/helpcenter/article/send-a-message-to-a-family-group) | Follow a relative's changes and coordinate research in a group. Keep each conversation attached to an explicit audience. |
 | [GitHub notifications](https://docs.github.com/en/subscriptions-and-notifications/concepts/about-notifications) | Let readers save, clear or unsubscribe from a thread. Explain why each item arrived. |
-| [Nextcloud Activity](https://docs.nextcloud.com/server/stable/user_manual/tr/activity.html) | Separate chronological activity from email frequency and summaries. Prevent duplicate immediate and digest delivery for the same update by default. |
+| [Nextcloud Activity](https://docs.nextcloud.com/server/stable/user_manual/en/activity.html) | Separate chronological activity from email frequency and summaries. Prevent duplicate immediate and digest delivery for the same update by default. |
 | [W3C status messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) | Announce useful progress without moving focus or reading every event aloud. |
 
 ## Fifteen accepted principles
@@ -124,7 +124,8 @@ a translation service just because the recipient chose another language.
 First evaluate in-app Activity, Inbox, linked Review, contextual threads,
 basic controls and optional transactional email. Add scheduled summaries
 after testing permission changes and missed windows. Defer standalone
-chat, inbound email replies, SMS, mobile push and live cross-host messaging.
+chat, inbound email replies, SMS, native app push and live cross-host messaging.
+Browser push is a separate option. Its release placement remains open.
 
 Use synthetic families to test a revoked recipient during dispatch, a
 blocked mention, a late reply after mute, duplicate offline sends, an

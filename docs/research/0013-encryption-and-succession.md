@@ -1,5 +1,6 @@
 # Encryption, secure collaboration, recovery, and succession
 
+- Added to Git: 2026-12-18
 - Outcome: [Accepted with safeguards](../adrs/0009-recovery-and-succession.md)
 - Related: [Privacy](../adrs/0008-authorization-and-privacy.md),
   [collaboration](../adrs/0007-family-collaboration.md), and

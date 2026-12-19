@@ -47,5 +47,7 @@ authority. Only a recorded approval supports an “Approved by Alex” label.
 An independent submission carries Sam's own credit. A helper cannot widen
 access by changing the family relationships used to calculate a branch.
 
-The authorization engine, transfer format, succession procedure, and
-release order remain open.
+The [release inventory](../research/0076-release-review.md#3-bound-the-first-release-by-capability)
+places scoped review before automatic reconciliation. The policy engine,
+invitation expiry, portable copy protections, transfer format and later
+succession procedure remain open.

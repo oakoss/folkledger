@@ -64,7 +64,7 @@ At 200 GB steady [R2 Standard storage](https://developers.cloudflare.com/r2/pric
 subscription the illustrative total is $7.85. Existing Paid users within
 allowances would add only the storage charge in this example. At the
 announced $0.0185 rate those figures become $3.52 and $8.52. The change
-starts January 1, 2027 for new pay-as-you-go subscriptions and March 15
+starts January 1, 2027 for new or restarted pay-as-you-go subscriptions and March 15
 for existing ones. Excludes backups, excess operations, domains, taxes,
 email, AI and processing. See [media estimates](0028-media-integrations.md#cloudflare-cost-example).
 

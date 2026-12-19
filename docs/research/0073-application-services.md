@@ -1,5 +1,6 @@
 # Application services and business logic
 
+- Added to Git: 2026-12-18
 - Status: [Accepted in ADR 0045](../adrs/0045-application-services.md)
 - Related: [Feature layout](0059-feature-modules.md), [authorization](../adrs/0008-authorization-and-privacy.md), [database](../adrs/0036-database-architecture.md), [API](../adrs/0038-api-architecture.md) and [state](../adrs/0044-state-management.md)
 

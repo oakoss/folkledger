@@ -90,5 +90,6 @@ Test real phones, tablets and desktops under large imports, repeated outages,
 lock and restart, concurrent edits, revoked access, updates, quota exhaustion,
 provider removal and recovery to another host. Measure responsiveness,
 bytes resent and integrity. The research notes describe scenarios to test.
-TanStack, specific processors, provider compatibility, costs and performance
-remain provisional until demonstrated.
+[A37](0037-offline-sync.md) selects TanStack DB for interactive views.
+Transfer durability, processors, provider compatibility, costs and
+performance still require demonstration.

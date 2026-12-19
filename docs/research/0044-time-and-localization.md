@@ -24,6 +24,10 @@ session zone. Save an original zone, offset or source wording separately
 when material. A plain date can represent a resolved Gregorian day.
 Keep richer historical values in the evidence model.
 
+Select the SQLite and D1 encoding and precision during implementation.
+Round-trip equal instants with different offsets, fractional seconds and
+an unzoned date through both hosts. Never shift the date across midnight.
+
 For instant fields accept validated [RFC 3339](https://www.rfc-editor.org/rfc/rfc3339.html)
 with Z or an explicit numeric offset. Reject an unqualified wall time
 there. Return UTC with Z. Document supported precision and prevent silent
@@ -89,7 +93,7 @@ travel and a missed run. No deployment runtime has been verified.
 Try the same English catalog, expanded test language, Arabic plural
 example, command aliases, approval text and offline report in the two
 leading candidates. Compare type errors, missing strings, generated
-output, runtime dependencies and translator effort. No library selected.
+output, runtime dependencies and translator effort. [ADR 0040](../adrs/0040-testing-and-preferences.md) selects typed Paraglide.
 
 ## Unicode, CLDR and ICU
 

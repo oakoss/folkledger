@@ -1,5 +1,6 @@
 # Family testimony, interviews and intergenerational memory
 
+- Added to Git: 2026-12-18
 - Outcome: [Accepted with ten safeguards](../adrs/0021-family-oral-history.md)
 - Related: [Collaboration](../adrs/0007-family-collaboration.md), [privacy](../adrs/0008-authorization-and-privacy.md),
   [succession](../adrs/0009-recovery-and-succession.md), [preservation](../adrs/0010-portability-and-preservation.md),
@@ -179,4 +180,6 @@ This checks synthetic PCM and interval arithmetic only. Test encoded audio,
 video frames and alternate tracks, interrupted mobile capture, revoked
 permissions, narrator corrections, multiple speakers and offline restore
 separately. No microphone, camera, family material or transcription model
-was used. Recording law, format selection and release scope remain open.
+was used. Recording law and formats remain open. Test restricted
+testimony and consent withdrawal with supplied excerpts in beta.
+Dedicated capture, including off-record behavior, comes later.

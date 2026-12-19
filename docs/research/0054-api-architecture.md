@@ -16,7 +16,7 @@ draft. None of these actions changes the preferred conclusion.
 
 ## Interface boundaries
 
-| Caller | Proposed entry point | Responsibility |
+| Caller | Entry point to verify | Responsibility |
 | --- | --- | --- |
 | React app | [TanStack Start server functions](https://tanstack.com/start/latest/docs/framework/react/guide/server-functions) | Same-origin typed calls for interactive search, review and draft submission |
 | Offline clients and integrations | [Start server routes](https://tanstack.com/start/latest/docs/framework/react/guide/server-routes) | Stable HTTP contracts for sync, uploads, callbacks and explicitly supported integrations |

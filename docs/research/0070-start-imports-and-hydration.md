@@ -1,6 +1,7 @@
 # TanStack Start imports and hydration
 
-- Status: [Accepted in ADR 0043](../adrs/0043-validation-and-hydration.md), 2026-12-18
+- Added to Git: 2026-12-18
+- Status: Trial evidence for [ADR 0043](../adrs/0043-validation-and-hydration.md). Deployment verification remains open.
 - Related: [Repository layout](../adrs/0039-developer-workflow.md), [API](../adrs/0038-api-architecture.md), [multilingual access](../adrs/0031-multilingual-access.md) and [workspace trials](0069-validator-integrations.md)
 
 Keep the combined web app. Test three things independently. Can browser

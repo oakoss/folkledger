@@ -1,6 +1,7 @@
 # Genealogy and evidence models
 
 - Date: 2026-12-18
+- Status: Model comparison. Later decisions govern identity and exchange.
 - Related: [Research and review](../adrs/0001-research-and-review.md)
 
 ## Question
@@ -25,8 +26,8 @@ Explore reversible links between people as recorded and people in the accepted t
 
 Use a comparison matrix to display observations across sources. Keep source fragments reusable when a discovery raises another question. The hybrid model and its persistence design remain open.
 
-## Open questions
+## Decisions and remaining tests
 
-- How should a rejected match differ from positive evidence that two people are distinct?
-- Can we reverse a mistaken merge after both identities have received new information?
-- Which details can survive GEDCOM exchange, and which require a full research backup?
+- [Identity decisions](../adrs/0003-reversible-identity.md#decision) distinguish a dismissed match from evidence of distinct people. Test that an indirect link cannot bypass the distinction.
+- Reverse a mistaken merge after later edits to both identities. Check whether ambiguous references enter private review.
+- Compare [exchange and backup](../adrs/0010-portability-and-preservation.md) by field and recipient. Verify actual losses with round trips.

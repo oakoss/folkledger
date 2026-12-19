@@ -17,8 +17,9 @@ Adopt the [15 account principles](../research/0047-account-access.md#fifteen-acc
 [six safeguards](../research/0048-authentication-integration.md#six-accepted-safeguards)
 and [database-first approach with optional Redis](../research/0048-authentication-integration.md#do-we-need-redis).
 
-Use Better Auth with invitation-only enrollment, verified passkeys,
-independent recovery and revocable sessions. Require explicit provider
+Use Better Auth with invitation-only enrollment, independent recovery
+and revocable sessions. Support verified passkeys and MFA by stable.
+Require explicit provider
 linking and fresh proof for consequential actions. Keep actor identity,
 family permissions, protected data recovery and delegated work distinct.
 

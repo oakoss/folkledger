@@ -1,7 +1,8 @@
 # Private release scope and acceptance review
 
+- Added to Git: 2026-12-18
 - Status: [Accepted in ADR 0046](../adrs/0046-first-release.md)
-- Related: [First release proposal](0075-first-release.md), [service trials](0074-service-trials.md) and [Nashville report](0031-citations-and-reporting.md#four-families-worked-report)
+- Related: [First release scope](0075-first-release.md), [service trials](0074-service-trials.md) and [Nashville report](0031-citations-and-reporting.md#four-families-worked-report)
 - Scope: Seven refinements to the twelve release requirements and verification of the preceding 45 architecture decisions.
 
 **Success means another authorized relative can open the cited image,
@@ -85,18 +86,18 @@ Later items fall outside this release.
 
 | Capability | Required | Included option | Conditional or later |
 | --- | --- | --- | --- |
-| Access | Private installation, invitations, passkeys, MFA, session revocation, independent recovery | Account email where configured | Public signup later |
+| Access | Private installation, account menu and regional preferences, invitations, passkeys, MFA, session revocation, independent recovery | Account email where configured | Public signup later |
 | People | Profiles, tree and list, relationships, households, conflicting historical values, reversible identity decisions, manual associations as leads | Private kinship review and manual FamilySearch handoff | Sync conditional on provider approval. Cluster and network views later |
 | Evidence | Question, plan, coverage log, source version, manual transcription, citations, conflict review, cited finding | Short editable narrative, dated places and basic map where available | Printed OCR, field suggestions and translation conditional on processing checks. Handwriting recognition, advanced GIS and books later |
-| Collaboration | Named author and helper, scoped contribution, comments, review inbox, recipient preview and revocation | Reviewed branch transfer | Automatic cross-host reconciliation later |
+| Collaboration | Named author and helper, scoped contribution, comments, in-app notices, review inbox, recipient preview and revocation | Reviewed branch transfer | Automatic cross-host reconciliation later |
 | Media and offline | Private mixed album, resumable upload, limited offline drafts, one writer and conflict review | Selected offline research pack after device checks | Full offline replicas and broad connector catalog later |
-| Discovery | Exact, spelling variants, structured filters, full text and coverage disclosure | Semantic and hybrid search with approved inputs | Data-only catalogs and playbooks conditional on rights and scope checks. Connectors later |
-| Assistance | Manual continuation, history and approval controls | Scoped MCP. BYOK assistance after the key storage decision and verification. | Personal agent ships disabled until the host trial passes. Subscription execution requires GEN-1. Multi-agent fleets later. |
-| Exchange | Tested GEDCOM 7 import and export, 5.5.1 import, loss report, portable archive and restore | Printable relationship and research reports | 5.5.1 export after round trips. Further dialects later. |
-| Getting started | Blank workspace, reviewed import, isolated fictional tree and authorized invitation landing | Tips and guided discovery | — |
+| Discovery | Exact, spelling variants, structured filters, full text and coverage disclosure, manual catalog research | Semantic and hybrid search with approved inputs | Data-only catalogs and playbooks conditional on rights and scope checks. Connectors later |
+| Assistance | Manual continuation, history and approval controls | Scoped MCP. BYOK assistance after the key storage decision and verification. | Personal agent ships disabled until the host trial passes. GEN-1 covers Codex CLI only. Check eligibility per provider. Multi-agent fleets later. |
+| Exchange | Tested GEDCOM 7 import and export, 5.5.1 import, recipient export, loss report, portable archive and restore | Printable relationship and research reports | 5.5.1 export after round trips. Further dialects later. |
+| Getting started | English-first responsive PWA, multilingual records, blank workspace, reviewed import, isolated fictional tree and authorized invitation landing | Tips and guided discovery | — |
 | Sensitive research | Living-person safeguards, restricted testimony and reduced genetic screening from beta | Documentary hypotheses only | All structured genetic intake, genetic disclosure rule 7 and dedicated recording tools later |
-| Privacy and recovery | Transparency rules 1–6 and 8–10 by beta, owner recovery and portable archive | — | Client-side encryption and succession workflows later |
-| Operations | Workers and Compose releases, upgrades, backup, recovery, private diagnostics and resource limits | Configured mail and external storage | PostgreSQL after parity. Marketplace and public operation later. |
+| Privacy and recovery | Transparency rules 1–6 and 8–10 by beta, encryption and key custody, erasure, owner recovery and portable archive | — | Client-side encryption and succession workflows later |
+| Operations | Workers and Compose releases, upgrades, backup, recovery, private diagnostics and resource limits | Configured mail and external storage | PostgreSQL deployment after parity. Marketplace and public operation later. |
 
 The [printed OCR trial](0022-document-intelligence.md#local-experiment)
 used Apple Vision locally. Neither target host was tested. Verify each
@@ -197,6 +198,12 @@ failure risk. Keep an independent recovery copy.
   Preserve core reads and recovery when optional work reaches its limit.
   Do not enable an account-wide spending stop implicitly.
 
+At E, disconnect Oakoss services and the NAS during ordinary operation.
+Exercise manual research, export and recovery from an independent copy.
+Record the extra storage, transfer, restore time and operator costs separately.
+Run a small Free workload with an import burst and record where service
+stops. The Paid estimates cannot establish Free viability.
+
 ## 6. Reduce implementation complexity
 
 | Keep initially | Add only when the trigger is observed |
@@ -266,8 +273,8 @@ and recovery work before handling real family data or issuing invitations.
 | [0039 · Workspace](../adrs/0039-developer-workflow.md) | A | Build public and private routes from one web project. Check all four package boundaries. |
 | [0040 · Testing](../adrs/0040-testing-and-preferences.md) | B | Verify typed messages, separate regional preferences and negative privacy controls with synthetic fixtures. |
 | [0041 · Deployment](../adrs/0041-deployment-and-recovery.md) | E | On clean Workers and Compose installs, repeat A11 private-family controls, check first-run defaults and reject tampered updates. Interrupt an upgrade, retry safely, reject changed SQL under the same name and restore. Time recovery independently of media transfer. |
-| [0042 · AI execution](../adrs/0042-ai-execution.md) | D | Run with AI disabled. Test spending cutoff and cancellation before enabling each funded mode. |
-| [0043 · Validation](../adrs/0043-validation-and-hydration.md) | A | Reject malformed input, inspect serialized responses and verify matching hydration across locales. |
+| [0042 · AI execution](../adrs/0042-ai-execution.md) | D | Run with AI disabled. Inject hostile document instructions. Test spending cutoff and cancellation before enabling each funded mode. |
+| [0043 · Validation](../adrs/0043-validation-and-hydration.md) | A | Reject malformed input, verify function results and effects even on HTTP 200 and verify matching hydration across locales. |
 | [0044 · State](../adrs/0044-state-management.md) | C | Reopen A after B with changed access. Late responses, cache and undo cannot restore old private content. |
 | [0045 · Services](../adrs/0045-application-services.md) | C | Fail a dependent write and verify rollback. Fail dispatch after commit and verify a single retry. |
 
@@ -279,6 +286,6 @@ Use its stage priorities alongside this matrix. The stage of a demonstration
 does not delay safeguards required before an earlier exposure.
 
 Specify the smallest manual demonstration at record and interaction
-level. Keep GEN-2 and GEN-3 open for actual identity and privacy review.
+level. Use GEN-2 and GEN-3 for design review. Track release evidence separately.
 The matrix is a planning aid. No application checks have passed by
 virtue of appearing here.

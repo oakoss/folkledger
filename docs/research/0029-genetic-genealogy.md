@@ -1,5 +1,6 @@
 # Genetic genealogy, DNA matches and privacy
 
+- Added to Git: 2026-12-18
 - Outcome: [Accepted with safeguards](../adrs/0025-genetic-genealogy.md)
 - Related: [Research review](../adrs/0001-research-and-review.md), [provider data](../adrs/0002-provider-data.md), [identity](../adrs/0003-reversible-identity.md), [kinship](../adrs/0006-relationships-and-kinship.md), [privacy](../adrs/0008-authorization-and-privacy.md), [cluster research](../adrs/0020-fan-cluster-research.md) and [family media](../adrs/0024-family-media.md)
 
@@ -114,7 +115,7 @@ until the relevant permissions have been established.
 
 ### What the 23andMe incident changes
 
-The [joint Canadian and UK investigation, paragraphs 28–29](https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2025/pipeda-2025-001/)
+The [joint Canadian and UK investigation, paragraphs 20 and 28–29](https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2025/pipeda-2025-001/)
 found that access to 18,222 accounts in 2023 exposed information about
 almost seven million people through DNA Relatives. Paragraph 11 reports
 raw DNA compromise for some directly accessed accounts. Exposure through

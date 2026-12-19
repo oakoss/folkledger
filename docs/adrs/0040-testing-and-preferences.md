@@ -4,6 +4,12 @@
 - Date: 2026-12-18
 - Related: [Personalization](0030-onboarding.md), [multilingual access](0031-multilingual-access.md) and [workspace](0039-developer-workflow.md)
 
+## Context
+
+The same genealogy task crosses server rendering, offline editing and
+printed reports. A translated label alone cannot demonstrate that a date,
+relationship or disclosure retains its meaning across those boundaries.
+
 ## Decision
 
 Adopt the [15 testing recommendations](../research/0060-testing-architecture.md#fifteen-recommendations),
@@ -33,6 +39,8 @@ Keep historical dates separate from instants and conversions separate
 from formatting. Check rendered approvals and review translated meaning.
 
 Adopt the [account menu and regional preferences](../research/0061-message-libraries.md#account-menu-and-regional-preferences).
+The fields below specify what a user can override independently so a
+language change need not alter the calendar or local time.
 Show the active identity and group profile, contributions and research
 projects separately from settings. Include AI preferences, notifications,
 Language & region, appearance and accessibility. Separate sign-out.

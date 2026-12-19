@@ -25,7 +25,7 @@ set a baseline of pnpm workspaces with Turborepo, native ESM and TypeScript.
 The handoff is external to Git and its relevant findings are recorded here
 and in the database notes.
 It proposed Varlock for environment schemas, ArkType for domain validation
-and Oakum for releases. The current mise proposal adds runtime provisioning.
+and Oakum for releases. The accepted mise setup adds runtime provisioning.
 [Decide on Varlock at scaffold](../adrs/0039-developer-workflow.md#decision)
 after checking the Cloudflare build and Docker paths.
 
@@ -37,7 +37,7 @@ generated theme tokens, Fumadocs and registry-based component consumption.
 
 The original assistant proposed separate public web, authenticated app,
 docs, MCP and CLI entries. The deployment count and package list varied
-across sketches. The current [shared web project proposal](0057-workspace-boundaries.md#one-web-project)
+across sketches. The current [shared web project](0057-workspace-boundaries.md#one-web-project)
 keeps the landing page and authenticated workspace in apps/web.
 Preserve the modular monolith. Keep domain logic independent of React,
 TanStack and Drizzle. Route MCP through services, isolate providers and
@@ -62,7 +62,7 @@ check for cycles and imports that bypass package exports.
 
 | Unit | Owns | Can import |
 | --- | --- | --- |
-| apps/web | Public, authentication and signed-in layouts, TanStack Start UI, server functions, HTTP and MCP adapters, host entry points | Contracts and portable core exports, server package only in server modules |
+| apps/web | Public, authentication and signed-in layouts, TanStack Start UI, server functions, HTTP and MCP adapters, deployable host entry points | Contracts and portable core exports, server package only in server modules |
 | packages/contracts | Portable ArkType schemas, serializable operations, safe errors and fixtures for compatibility checks | Portable dependencies only |
 | packages/core | Portable evidence rules, identity, kinship, dates and conflict comparison | Pure domain code without framework or host dependencies |
 | packages/server | Research operations, access rules, jobs, Drizzle tables, migrations and host adapters | Core, contracts and server dependencies behind runtime-specific exports |

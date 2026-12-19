@@ -1,7 +1,8 @@
 # Genealogical citations and research reporting
 
+- Added to Git: 2026-12-18
 - Outcome: [Principles accepted](../adrs/0026-citations-and-reporting.md)
-- Follow-up: [Five-tool comparison and proposed refinements](0032-citation-tools.md)
+- Follow-up: [Five-tool comparison and accepted refinements](0032-citation-tools.md)
 - Related: [Genealogical Proof Standard](0001-genealogical-proof-standard.md), [research review](../adrs/0001-research-and-review.md), [archives](../adrs/0017-archival-discovery.md), [document anchors](../adrs/0019-document-intelligence.md), [stories](../adrs/0023-family-storytelling.md) and [transparency](../adrs/0025-genetic-genealogy.md)
 
 A reader should be able to follow a sentence to the exact item inspected,

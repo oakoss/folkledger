@@ -1,6 +1,7 @@
 # FamilySearch eligibility and integration
 
 - Date: 2026-12-18
+- Status: Provider eligibility remains unresolved.
 - Related: [Provider data and synchronization](../adrs/0002-provider-data.md)
 
 ## Question

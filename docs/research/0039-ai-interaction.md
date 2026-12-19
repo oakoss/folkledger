@@ -23,7 +23,7 @@ subscription disappears.
 | [OpenAI’s human review guidance](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals) describes pausing before sensitive operations. [GOV.UK’s review pattern](https://design-system.service.gov.uk/patterns/check-answers/) lets users change individual answers before submitting. | Persist review requests, show the exact effect, allow edits and recheck the revised proposal. |
 
 These studies and patterns inform the decision. Their effectiveness in
-family history research needs testing. No agent framework is selected.
+family history research needs testing. See [execution choices](../adrs/0042-ai-execution.md).
 
 ## Fifteen accepted principles
 
@@ -105,7 +105,7 @@ The page does not confirm the first name. Neither item settles ownership.”
 | Review field | Display |
 | --- | --- |
 | Work | Two of two assigned items inspected. The broader question remains open. |
-| Evidence | Directory page 118, image 132. Index R17 derives from the same entry. |
+| Evidence | Directory page 118, image 132. Index entry 17 derives from the same entry. |
 | Proposed change | Add a private observation to this question. Leave Mary Reed's profile unchanged. |
 | Consequences | Visible to the authorized researcher only. No new recipient, charge or provider update. |
 | Choices | Save observation, edit wording, request a fresh reading, defer or decline. |

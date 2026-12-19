@@ -1,5 +1,6 @@
 # FAN research, historical networks and indirect evidence
 
+- Added to Git: 2026-12-18
 - Outcome: [Accepted with ten safeguards](../adrs/0020-fan-cluster-research.md)
 - Related: [Proof standard](0001-genealogical-proof-standard.md),
   [identity](../adrs/0003-reversible-identity.md), [kinship](../adrs/0006-relationships-and-kinship.md),

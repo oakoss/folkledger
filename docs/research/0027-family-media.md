@@ -1,5 +1,6 @@
 # Family media, photograph identification and preservation
 
+- Added to Git: 2026-12-18
 - Outcome: [All 15 principles accepted with the storage and integration safeguards](../adrs/0024-family-media.md)
 - Related: [Preservation](../adrs/0010-portability-and-preservation.md), [document regions](../adrs/0019-document-intelligence.md), [oral history](../adrs/0021-family-oral-history.md) and [storytelling](../adrs/0023-family-storytelling.md)
 
@@ -96,5 +97,7 @@ large-scale visual search and external library synchronization.
 - Interrupt a home movie transfer and omit its audio companion. Confirm that the incomplete item cannot be marked fully preserved. Resume without duplicate contributions.
 - Recover an authorized collection offline on a clean device. Verify files, order, front and back links, playback, attribution and restrictions. Ask a relative to explain which identification is disputed.
 
-These are proposed checks using fictional or synthetic material. Storage
-backends, exchange formats, media processors and release scope remain open.
+These checks use fictional or synthetic material. [Deployment](../adrs/0041-deployment-and-recovery.md)
+pairs private R2 with Workers and local storage with Compose. [Release scope](0076-release-review.md#3-bound-the-first-release-by-capability)
+includes a private mixed album and resumable transfers. Additional
+backends, media processors and exchange details remain open.

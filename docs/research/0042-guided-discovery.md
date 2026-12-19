@@ -64,8 +64,8 @@ analytics automatically. Offer explicit record search or help when
 there is no match. Clear transient results when access or context changes.
 
 [Chrome shortcuts](https://support.google.com/chrome/answer/157179?hl=en)
-include Ctrl+K for search. Treat the earlier shortcut example as
-provisional. Check [TanStack Hotkeys input handling](https://tanstack.com/hotkeys/latest/docs/guides/inputs-and-browser-defaults)
+include Ctrl+K for search. Leave the default binding open until tested.
+Check [TanStack Hotkeys input handling](https://tanstack.com/hotkeys/latest/docs/guides/inputs-and-browser-defaults)
 with editors, composition, dictation and nested dialogs. Test remapping
 and browser conflicts before selecting platform defaults.
 

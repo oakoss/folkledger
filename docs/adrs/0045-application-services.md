@@ -30,6 +30,9 @@ invokes it. The classification adds no extra package or transport.
 | Workflow | `investigateAncestry` | Save progress across bounded steps. Support resumption, cancellation and explicit waits for approval. |
 
 A workflow may run queries and issue commands within its delegated scope.
+For work continuing beyond the request, persist the command result and
+pending dispatch together. Apply [durable job limits](0013-durable-execution.md)
+to retries. A service classification alone provides no delivery guarantee.
 A researcher who accepts a transcription has decided what the source says.
 Accepting a conclusion or publishing it requires a separate decision.
 

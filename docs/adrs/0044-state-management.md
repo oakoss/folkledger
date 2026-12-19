@@ -21,6 +21,10 @@ For each feature, identify the owner, lifetime and behavior on access loss.
 | Recoverable | Editor with an authorized, versioned draft store until submission, discard or expiry | Unsubmitted transcription |
 | Ephemeral | React or scoped XState Store and atoms until the interaction or workspace ends | Drag position or comparison selection |
 
+On submission, the offline queue owns retries until confirmation or
+conflict. Keep the submitted revision recoverable without creating a
+second writer. Further edits belong to a new revision.
+
 ## Router and workspace refinements
 
 Apply the [Router and workspace findings](../research/0072-router-and-workspace-state.md)

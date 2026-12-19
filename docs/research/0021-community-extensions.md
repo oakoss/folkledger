@@ -1,5 +1,6 @@
 # Community extensions and source connectors
 
+- Added to Git: 2026-12-18
 - Outcome: [Accepted with ten safeguards and clarifications](../adrs/0018-community-extensions.md)
 - Related: [Licensing](0012-licensing-and-costs.md), [authorization](../adrs/0008-authorization-and-privacy.md),
   [portability](../adrs/0010-portability-and-preservation.md), [planning](../adrs/0015-research-planning.md)
@@ -65,7 +66,7 @@ needed to test this direction.
    destinations or ownership. An approved signature does not establish
    genealogical accuracy. Provide local emergency disable and revocation.
 7. **Distribution.** Start with explicit local file installation and
-   inspectable previews. Later evaluate opt-in static indexes, private
+   inspectable previews. The accepted distribution model also supports opt-in static indexes, private
    registries and mirrors with publisher-scoped IDs and immutable versions.
    Pin exact artifacts. Reject conflicting files for the same identity
    and version. Evaluate [The Update Framework](https://theupdateframework.io/docs/security/)
@@ -171,9 +172,9 @@ An in-memory JavaScript exercise supplied a fictional record with surname
 number and note as unmapped. The simulated connector supported surname
 and county, so year was reported unsupported. A changed destination and
 an extra outgoing first-name field required review. A different contract
-version and missing last_name input stopped mapping. Removing each of the
-four checks separately let that case through, including a record that lost
-its surname. This exercised supplied rules only. It did not validate a
+version and missing last_name input stopped mapping. Removing the
+destination, field, version or required-input guard separately let its
+case through. This exercised supplied rules only. It did not validate a
 manifest parser, isolation boundary, extension runtime or provider.
 
 ## Suggested evaluation sequence
@@ -187,4 +188,4 @@ manifest parser, isolation boundary, extension runtime or provider.
   revoked credential, interrupted refresh and migration between deployments.
 - Evaluate an opt-in registry, browser companion and executable transforms
   separately. Require a concrete integration that simpler routes cannot
-  support. Package format, framework and release scope remain open.
+  support. Package format and framework remain open. [Release scope](0076-release-review.md#3-bound-the-first-release-by-capability) makes data-only catalogs and playbooks conditional and defers connectors.

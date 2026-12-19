@@ -20,13 +20,25 @@ The last column is open in every row. The stage is the recommended time to
 address that gap. A prerequisite for handling protected data applies earlier
 if the feature is exposed earlier.
 
+The R76 matrix places the main demonstration. This register schedules
+the earliest check of a specific risk. A synthetic alpha check can precede
+family review in beta and a clean installation rehearsal at stable.
+“Added to Git” dates the first commit for a note. It does not date an
+undated experiment or establish when a provider changed its terms.
+
+Keep fixture names separate. [R75](research/0075-first-release.md) uses Reed,
+Reid, García and Brooks for four branches. Index entry 17 is a locator.
+The Lane archive search, obituary examples and [Bell wireframes](research/0079-user-journeys.md)
+exercise different tasks. Only compare timings or results for equivalent
+inputs, access and tasks.
+
 | Evidence | Notes | Meaning for the named finding |
 | --- | ---: | --- |
-| Experiment | 15 | An observed result supports the narrow claim under the stated conditions. |
+| Experiment | 8 | An observed result supports the narrow claim under the stated conditions. |
 | Documented | 16 | The cited material supports a description or pattern. Local behavior remains untested. |
-| Partial | 24 | A relevant part ran. The target integration, role, device or outcome remains unverified. |
+| Partial | 26 | A relevant part ran. The target integration, role, device or outcome remains unverified. |
 | Deferred | 14 | The note gives an example, plan or unresolved choice without the required result. |
-| Failed | 12 | A recorded result contradicts a specific assumption. Preserve the failure even where a control worked. |
+| Failed | 17 | A recorded result contradicts a specific assumption. Preserve the failure even where a control worked. |
 | Blocked | 2 | An external eligibility or permission answer is missing for the named use. No rejection is implied. |
 
 These counts describe the selected findings, not tests passed, open defects
@@ -40,7 +52,7 @@ The baseline repeated the [checks below](#checks-repeated). The follow-up
 dependency drift and conflicting guidance. [Replay instructions](replays.md)
 preserve four reconstructions and identify missing trial material. The
 [acceptance map](acceptance.md) assigns planned tests to requirements.
-These checks leave the original evidence classifications intact. Recheck
+The register reflects the reviewed evidence, including failed controls. Recheck
 time-sensitive terms and actual account permissions before relying on them.
 
 ## Priority and release boundaries
@@ -81,8 +93,8 @@ are tests, not five additional releases.
    Repeat through search order, counts, citations, reports, exports,
    offline replay and recovery. A blank screen that also hides Q fails.
 4. **Keep the work tracker scoped.** GEN-2 covers identity and GEN-3
-   covers privacy before invitations. GEN-1 gates unattended subscription
-   use. GEN-4 is an isolated spike. GEN-5 tracks this documentation.
+   covers privacy before invitations. GEN-1 tests signed-in Codex CLI
+   execution. GEN-4 is an isolated spike. GEN-5 tracks this documentation.
    No new implementation backlog is implied.
 
 ## Checks repeated
@@ -123,8 +135,8 @@ before treating the navigation as validated.
 | --- | --- | --- | --- | --- |
 | [R34](research/0034-genealogy-ux.md) | [A27](adrs/0027-genealogy-ux.md) | Deferred | Three proposed journeys have no participant results. | Observe novice and experienced researchers finding the source, correcting a link and resuming after interruption. |
 | [R35](research/0035-ux-discoverability.md) | [A27](adrs/0027-genealogy-ux.md) | Documented | Discoverability patterns and renderer options are comparison evidence. | Compare tree and list, command search and keyboard recovery on identical tasks. Record wrong turns and lost context. |
-| [R36](research/0036-design-system.md) | [A27](adrs/0027-genealogy-ux.md), [A28](adrs/0028-design-system.md) | Documented | Design rules and component recipes describe intended presentation. | Check actual hit areas, text expansion, privacy previews and multi-page output before freezing patterns. |
-| [R38](research/0038-design-review.md) | [A28](adrs/0028-design-system.md) | Failed | The proposed teal border fell below 3:1 on the page in both modes. | Test essential connectors on adjacent surfaces, forced colors and zoom. Require text alternatives and non-drag controls. |
+| [R36](research/0036-design-system.md) | [A27](adrs/0027-genealogy-ux.md), [A28](adrs/0028-design-system.md) | Failed | The primary border measured 1.26:1 on the light page and 2.62:1 on dark. Neither reaches 3:1 for an essential boundary. | Check actual hit areas, text expansion, privacy previews and multi-page output before freezing patterns. |
+| [R38](research/0038-design-review.md) | [A28](adrs/0028-design-system.md) | Documented | The review uses [R36 measurements](research/0036-design-system.md) and flags the inherited blanket motion rule. Component behavior remains untested. | Check connectors, forced colors, zoom and non-drag controls. Exercise reduced motion, focus and progress with the inherited 0.01 ms rule. |
 | [R77](research/0077-genealogy-comparison.md) | [A47](adrs/0047-product-experience.md) | Documented | The 35-product survey combines feature claims and individual reports. | Treat reports as hypotheses. Observe real tasks before ranking features by user benefit. |
 | [R78](research/0078-genealogy-workflows.md) | [A47](adrs/0047-product-experience.md) | Deferred | The six-product investigation is a comparative walkthrough. | Have a researcher cite the address without accepting parentage. Test the same task without AI or a provider. |
 | [R79](research/0079-user-journeys.md) | [A46](adrs/0046-first-release.md), [A47](adrs/0047-product-experience.md) | Partial | The interactive study simulates twelve views. See [repeated checks](#checks-repeated) for layout and guest visibility. | Compare the accepted and alternative navigation in unaided sessions with assistive technology and physical phones. Repeat with real access controls in beta. |
@@ -144,8 +156,8 @@ to approve a synthetic starting slice.
 
 | Note | ADR | Evidence | Finding and limit | Next verification |
 | --- | --- | --- | --- | --- |
-| [R49](research/0049-database-architecture.md) | [A33](adrs/0033-better-auth.md), [A35](adrs/0035-drizzle.md), [A36](adrs/0036-database-architecture.md) | Partial | Relations v2 generation, login, options and signed-out rejection worked locally. Default generation used the older API. | Rebuild with Drizzle ORM and Kit 1.0.0-rc.6. Check generated relations and expiry decoding on both adapters before relying on them. |
-| [R55](research/0055-api-contracts.md) | [A38](adrs/0038-api-architecture.md) | Failed | A picked input retained privateNote and the generated update allowed a tree change. Strict rejection caught extras. | Test explicit input and output projections, field additions and denied callers. Discovery alone does not prove OAuth issuance. |
+| [R49](research/0049-database-architecture.md) | [A33](adrs/0033-better-auth.md), [A35](adrs/0035-drizzle.md), [A36](adrs/0036-database-architecture.md) | Partial | Relations v2 worked after default generation failed. A stale batch still inserted an observation. Changed SQL under the same name was skipped. The failed initializer showed no cooldown. | Verify generation and decoding on both adapters. Require a stale update to suppress dependent inserts and a changed migration checksum to halt deployment. |
+| [R55](research/0055-api-contracts.md) | [A38](adrs/0038-api-architecture.md) | Failed | A picked input retained privateNote and an update allowed a tree change. Strict checks caught extras, but MCP text and handler errors independently leaked a marker. | Test input, output, text, metadata and exception projections. Verify OAuth issuance separately from discovery. |
 | [R56](research/0056-developer-workflow.md) | [A39](adrs/0039-developer-workflow.md) | Experiment | A mismatched packageManager selected a different pnpm. Strict mismatch handling rejected it. | Decide on Varlock at scaffold after checking cf and Vite support. Pin matching tools and repeat a clean, credential-free install with the dependency age policy. |
 | [R57](research/0057-workspace-boundaries.md) | [A39](adrs/0039-developer-workflow.md) | Partial | A four-package fixture and in-memory preload guard exercised imports and navigation. | Check production client chunks, direct links and private preloads in the combined web app. Keep the public root safe. |
 | [R58](research/0058-finance-tracker.md) | [A39](adrs/0039-developer-workflow.md) | Documented | Finance Tracker patterns were inspected. Its test suite was not run. | List reused patterns and test request protection independently on server functions, callbacks and MCP. |
@@ -153,8 +165,8 @@ to approve a synthetic starting slice.
 | [R60](research/0060-testing-architecture.md) | [A40](adrs/0040-testing-and-preferences.md) | Deferred | The test plan describes intended coverage and CI scheduling. | Check that every required job feeds CI Summary. Fail or cancel one and confirm the gate fails. Seed a permission error. |
 | [R61](research/0061-message-libraries.md) | [A40](adrs/0040-testing-and-preferences.md) | Failed | Generated formatter arguments accepted invalid values in the type check. | Keep typed adapters. Prove invalid keys, wrong types and extra fields fail while reviewed localized output works. |
 | [R62](research/0062-testing-trials.md) | [A40](adrs/0040-testing-and-preferences.md) | Experiment | Full branch coverage missed an AND-to-OR mutation. Mixed cases caught it. Removing D1 reset exposed retained state. | Retain mixed grant cases, isolated storage and catalog drift failures in CI. |
-| [R67](research/0067-validator-comparison.md) | [A43](adrs/0043-validation-and-hydration.md) | Failed | Direct callable ArkType advertised empty MCP properties. A Standard Schema wrapper restored discovery. | Compare advertised and enforced inputs including invalid runtime refinements. Keep benchmark results specific to the tested shape. |
-| [R69](research/0069-validator-integrations.md) | [A43](adrs/0043-validation-and-hydration.md) | Partial | Local form builds exercised offline validation. Explicit UTF-8 fixed a hydration error. | Retest the selected compiler, package exports and invalid submissions across both hosts with localized feedback. |
+| [R67](research/0067-validator-comparison.md) | [A43](adrs/0043-validation-and-hydration.md) | Failed | Callable ArkType exposed empty MCP properties in R66. R67 also found failures in raw OpenAPI 3.0.3 export, French subpath import and precompiled German summaries. | Compare advertised inputs with enforced refinements, including scan B. Verify app-owned messages and schema conversion. Repeat outside the Vitest Worker harness. |
+| [R69](research/0069-validator-integrations.md) | [A43](adrs/0043-validation-and-hydration.md) | Failed | Strict Zod compilation ran in Vitest but failed in a separate Miniflare bundle. Standalone ArkType rejected external Drizzle and an uncompiled consumer could not call encode. A Wrangler-only config failed. | Retest compiled exports and offline forms on both hosts. Regress invalid plugin order and package typing. Inspect function outcomes even when valid and invalid calls both return HTTP 200. |
 | [R70](research/0070-start-imports-and-hydration.md) | [A43](adrs/0043-validation-and-hydration.md) | Failed | A shared re-export put a synthetic server marker in browser JS despite ClientOnly. Broader import protection rejected it. | Scan all workspace chunks and serialized data. Inject the marker again. Check hydration after preload and account changes. |
 
 ### Alpha
@@ -173,21 +185,21 @@ hosting from an in-memory encryption example.
 | [R02](research/0002-genealogy-models.md) | [A01](adrs/0001-research-and-review.md) | Documented | GDM, STEMMA and GEDCOM X separate different parts of evidence and identity. | Keep two mentions distinct through local acceptance. Verify that accepting one sends no external change. |
 | [R04](research/0004-provenance-and-privacy.md) | [A02](adrs/0002-provider-data.md) | Deferred | The rights example describes intended enforcement. | Trace a restricted fragment through derivatives. Deny AI and export even when an unrestricted source states the same fact. |
 | [R07](research/0007-historical-context.md) | [A04](adrs/0004-historical-context.md) | Documented | Historical name, calendar and jurisdiction formats. | Round-trip original spelling, disputed calendar and uncertain year. Changing a normalized candidate must leave the source intact. |
-| [R11](research/0011-authorization-and-privacy.md) | [A08](adrs/0008-authorization-and-privacy.md), [A11](adrs/0011-phased-security.md) | Experiment | In-memory grants denied a mixed-source summary and cross-scope export. | GEN-3 must cover unknown living status, counts, derived text and independent grants across real roles before invitations. |
+| [R11](research/0011-authorization-and-privacy.md) | [A08](adrs/0008-authorization-and-privacy.md), [A11](adrs/0011-phased-security.md) | Partial | In-memory grants denied a mixed-source summary and cross-scope export. | Use GEN-3 to inform tests of disputed or unknown living status, exceptions, counts and independent grants before invitations. |
 | [R13](research/0013-encryption-and-succession.md) | [A09](adrs/0009-recovery-and-succession.md) | Partial | In-memory key wrapping and revocation left earlier copies readable. | Restore an encrypted backup on a clean device. Distinguish login recovery from data access. Reapply erasures, deadlines and revocations. |
 | [R15](research/0015-logging.md) | [A12](adrs/0012-operational-diagnostics.md) | Failed | Removing name and authorization alone leaked a marker. Field selection plus code validation excluded it. | Force errors, sink failure and restore on both hosts. Inspect actual outputs, protected reports and missing audit behavior. |
-| [R16](research/0016-durable-execution.md) | [A13](adrs/0013-durable-execution.md) | Partial | SQLite interleavings and simulated clocks exercised leases and schedules. | Kill a worker after commit, let its lease expire and retry. Verify one effect and no duplicate charge. |
-| [R17](research/0017-search-and-retrieval.md) | [A14](adrs/0014-search-and-retrieval.md) | Failed | Hidden rows reversed visible BM25 order despite row filtering. See [repeated checks](#checks-repeated). | Keep ranking within authorized corpora. Repeat with fuzzy, hybrid and cached results, revoked grants and an unavailable index. |
+| [R16](research/0016-durable-execution.md) | [A13](adrs/0013-durable-execution.md) | Partial | SQLite exercised lease takeover and revocation. Simulated clocks covered calendar gaps and folds only. | Test overlap, missed runs and duplicate delivery. Kill a worker after commit and retry after lease expiry. Verify one effect and no duplicate charge. |
+| [R17](research/0017-search-and-retrieval.md) | [A14](adrs/0014-search-and-retrieval.md) | Failed | Hidden rows reversed visible BM25 order despite row filtering. See [repeated checks](#checks-repeated). | Compare isolated corpora with permitted-only scoring as grant combinations grow. Measure index size and revocation lag. Test fuzzy and cached results in alpha and hybrid in D. |
 | [R20](research/0020-archival-discovery.md) | [A17](adrs/0017-archival-discovery.md) | Partial | Public row count and synthetic coverage exercised discovery only. | Distinguish indexed, inspected and inaccessible records. Never turn a catalog count into evidence about a person. |
-| [R22](research/0022-document-intelligence.md) | [A19](adrs/0019-document-intelligence.md) | Partial | Printed-grid OCR confused month readings until header and vocabulary checks. | Anchor a manual reading to the exact image. Replace the scan and require re-review. Gate printed OCR, field suggestions and translation separately on host tests. Handwriting recognition comes later. |
+| [R22](research/0022-document-intelligence.md) | [A19](adrs/0019-document-intelligence.md) | Failed | At 1400 × 420 Apple Vision read 16 strings but placed only four correctly in raw order. At 308 × 92, header and month checks retained only two baptism dates. | Anchor a manual reading to the exact image. Replace the scan and require re-review. Gate printed OCR, field suggestions and translation separately on host tests. Handwriting recognition comes later. |
 | [R31](research/0031-citations-and-reporting.md) | [A26](adrs/0026-citations-and-reporting.md) | Deferred | The fictional store report is a worked example. | Navigate both ways between finding and fragment. A second reader must recover the search and unresolved ownership question. |
-| [R43](research/0043-multilingual-access.md) | [A31](adrs/0031-multilingual-access.md) | Experiment | Node Intl probes found locale-specific plural and collation behavior. | Test real regional preferences, RTL text and bidirectional names across browser and server. Preserve original strings. |
-| [R44](research/0044-time-and-localization.md) | [A31](adrs/0031-multilingual-access.md) | Experiment | Calendar days differed from 24 hours. Gap and skipped-day probes exercised disambiguation. | Check server-issued instants, IANA schedules, offline clock skew and date-only evidence without timezone shifts. |
-| [R47](research/0047-account-access.md) | [A33](adrs/0033-better-auth.md), [A34](adrs/0034-account-access.md) | Documented | Account assurance requirements are documented. Related database probes are narrower. | Complete a hardware passkey ceremony and MFA, revoke a session and recover the last owner without inheriting tree rights. |
-| [R51](research/0051-database-performance-and-privacy.md) | [A36](adrs/0036-database-architecture.md) | Experiment | Restricted PostgreSQL reads changed from two rows to zero without context and one with the test tree. | Repeat cross-tree isolation and query plans on first-release engines. PostgreSQL parity remains conditional. |
-| [R63](research/0063-deployment-and-recovery.md) | [A41](adrs/0041-deployment-and-recovery.md) | Partial | Mock D1 and R2 recovery detected corrupt media and held pending jobs. | Restore encrypted data independently with a stale grant and missing file. Block cutover until reconciled. |
-| [R71](research/0071-state-management.md) | [A44](adrs/0044-state-management.md) | Partial | Scoped collection keys and optimistic rollback worked in disposable fixtures. | Switch trees during an optimistic edit. Reject a late result without losing the permitted draft or reviving revoked state. |
-| [R72](research/0072-router-and-workspace-state.md) | [A44](adrs/0044-state-management.md) | Experiment | Router Back and Forward restored filters. Removing scope protection let old A data return. | Test A to B to newly authorized A with late responses, undo, history and no sensitive URL values. |
+| [R43](research/0043-multilingual-access.md) | [A31](adrs/0031-multilingual-access.md) | Experiment | Node 26.15.1 with ICU 78.3 showed locale differences. Rendering midnight UTC in Chicago moved a historical day back one date. | Test real regional preferences, RTL text and bidirectional names across browser and server. Preserve original strings. |
+| [R44](research/0044-time-and-localization.md) | [A31](adrs/0031-multilingual-access.md) | Experiment | Node 26.15.1 with tz data 2026e exercised gaps, folds and skipped days. Calendar days differed from 24 elapsed hours. | Check server-issued instants, IANA schedules, offline clock skew and date-only evidence without timezone shifts. |
+| [R47](research/0047-account-access.md) | [A33](adrs/0033-better-auth.md), [A34](adrs/0034-account-access.md) | Documented | Account assurance requirements are documented. R51 found a unique email constraint. Shared-mailbox support remains open. | Use separate identities with shared or unavailable email. Exercise enrollment, passkeys, MFA, revocation and independent owner recovery. Rehearse the full installation again in E. |
+| [R51](research/0051-database-performance-and-privacy.md) | [A36](adrs/0036-database-architecture.md) | Failed | A rebuild cascaded two linked claims to zero despite a clean foreign-key check. A reused PostgreSQL session retained tree A after commit. Reset and transaction-local scope limited exposure in the fixture. | Compare child identities and counts through success and rollback on D1 and SQLite. Test pooled connections before PostgreSQL support. |
+| [R63](research/0063-deployment-and-recovery.md) | [A41](adrs/0041-deployment-and-recovery.md) | Partial | Mock D1 and R2 recovery detected corrupt media and held pending jobs. | With FTS present, restore an independent encrypted export and rebuild indexes. Take local storage offline during normal Workers use. Withhold stale grants, missing files and unverified backups from cutover. |
+| [R71](research/0071-state-management.md) | [A44](adrs/0044-state-management.md) | Failed | Undo restored a private note after reset and clear. Write filtering allowed an injected note on restore. A delayed restore replaced 9 with 4. | Reject extra fields and stale restores. Switch users mid-edit and clear undo history, pending writes and caches. |
+| [R72](research/0072-router-and-workspace-state.md) | [A44](adrs/0044-state-management.md) | Failed | A note reached the document request before URL cleanup. An invalid page erased a valid filter. A default subscription missed a removal. Disabling scope protection restored stale data. | Check URL creation, per-field validation and initial subscription state. Assert function result and committed effects independently of HTTP status. Repeat A to B to newly authorized A. |
 | [R73](research/0073-application-services.md) | [A45](adrs/0045-application-services.md) | Partial | Five caller labels shared a policy fixture. Transaction probes rejected duplicate and stale operations. | Trace a real correction through each enabled transport with comparable rights and denied receipt access. |
 | [R75](research/0075-first-release.md) | [A46](adrs/0046-first-release.md) | Partial | A 12-node graph detected double counting and exposed derivatives. The manual investigation and performance targets remain untested. | Run the Reed manual case first. Record both locators, unresolved ownership and whether the same researcher can reverse a mistake and resume. Test handoff to a relative in beta. |
 
@@ -207,10 +219,10 @@ Defer rule 7 until genetic workflows are supported.
 
 | Note | ADR | Evidence | Finding and limit | Next verification |
 | --- | --- | --- | --- | --- |
-| [R06](research/0006-identity-resolution.md) | [A03](adrs/0003-reversible-identity.md) | Failed | Two of five unique exact matches were wrong. Context filtering lost valid candidates. | GEN-2 must reverse a mistaken link after intervening edits, retain both IDs and preserve independent support. |
+| [R06](research/0006-identity-resolution.md) | [A03](adrs/0003-reversible-identity.md) | Failed | Two of five unique exact matches were wrong. Context filtering lost valid candidates. | Use the GEN-2 research cases to reverse a link after intervening edits. Preserve IDs and independent support. |
 | [R08](research/0008-temple-and-family-history.md) | [A05](adrs/0005-temple-workflows.md) | Documented | Manual temple and relationship review patterns. | Follow a disputed path offline, preserve uncertainty and offer a human handoff without eligibility inference or submission. |
-| [R09](research/0009-relationships-and-kinship.md) | [A06](adrs/0006-relationships-and-kinship.md) | Experiment | Synthetic traversal separated adoption from genetic paths and excluded boarders. | Exercise pedigree collapse, cycles and hidden connections in both tree and list. Check counts too. |
-| [R10](research/0010-family-collaboration.md) | [A07](adrs/0007-family-collaboration.md) | Experiment | Simulated reconciliation detected changed baselines and revoked grants. | Use two accounts. Credit the author and helper, replay the same contribution once and deny a revoked acceptance. |
+| [R09](research/0009-relationships-and-kinship.md) | [A06](adrs/0006-relationships-and-kinship.md) | Partial | The traversal fixture excluded a boarder with explicit roles. Treating ambiguous GEDCOM labels as genetic admitted all three, including the boarder. Explicit-only admitted none. | Exercise pedigree collapse, cycles and hidden connections in both tree and list. Check counts too. |
+| [R10](research/0010-family-collaboration.md) | [A07](adrs/0007-family-collaboration.md) | Partial | Simulated reconciliation detected changed baselines and revoked grants. | Test author and helper attribution, invitation expiry, portable copy protection, duplicate replay and revoked acceptance across two accounts. |
 | [R23](research/0023-fan-cluster-research.md) | [A20](adrs/0020-fan-cluster-research.md) | Experiment | The SQLite association path vanished after splitting the assumed identity. | Repeat with a restricted witness and duplicate sources. Keep a shared associate as a lead without asserting kinship. |
 | [R24](research/0024-family-oral-history.md) | [A21](adrs/0021-family-oral-history.md) | Failed | Filtering captions by start time leaked a boundary-spanning cue. Removing overlaps corrected the fixture. | Withdraw testimony and check every derivative and handoff. Defer capture tests until dedicated recording is in scope. |
 | [R25](research/0025-historical-geography.md) | [A22](adrs/0022-historical-geography.md) | Experiment | The same point mapped to St. Martin in 1860 and Iberia in 1870. | Preserve historical and modern labels without inventing a move. Keep a usable list when map data is unavailable. |
@@ -222,7 +234,7 @@ Defer rule 7 until genetic workflows are supported.
 | [R45](research/0045-family-communications.md) | [A32](adrs/0032-family-communications.md) | Deferred | Notification audience and channel policies remain design rules. | Change the audience between scheduling and delivery. Suppress restricted previews and retain a permitted in-app path. |
 | [R48](research/0048-authentication-integration.md) | [A34](adrs/0034-account-access.md) | Deferred | Auth integration and shared limits have proposed scenarios. | Race two recovery attempts across instances. Verify one winner, shared limits and direct-route enforcement without Redis. |
 | [R52](research/0052-offline-sync.md) | [A37](adrs/0037-offline-sync.md) | Failed | A simulated follower displayed an offline claim with no pending entry and invoked the callback. | Allow one writer. Persist before reporting a save. Block a second writer and test leadership loss. |
-| [R53](research/0053-offline-trials.md) | [A37](adrs/0037-offline-sync.md) | Failed | After reopening, only the leader edit reached the mock endpoint. | Restart a real browser, switch accounts, restore the host and reconnect. Recover permitted drafts without replaying stale authority. |
+| [R53](research/0053-offline-trials.md) | [A37](adrs/0037-offline-sync.md) | Failed | Only the leader edit reached the mock endpoint after reopening. With shared storage, A’s draft appeared under B and its ID reached B’s endpoint. Separate user databases prevented both in the fixture. | Restart a real browser, switch accounts, restore the host and reconnect. Recover permitted drafts without replaying stale authority. |
 | [R74](research/0074-service-trials.md) | [A45](adrs/0045-application-services.md) | Experiment | Guarded writes produced two jobs on three local engines. Omitting the pending-work guard produced three. | Race real writers, fail dispatch after commit and replay. Verify one effect, no partial audit and no stale delivery. |
 | [R76](research/0076-release-review.md) | [A46](adrs/0046-first-release.md) | Partial | The 21-node scenario has four reported negative controls. The replay checks reachability. Costs are estimates. The 45-row matrix defines tests. | Repeat the correction on stored revisions and disconnected clients. Measure usage and recovery before stable release. |
 
@@ -230,6 +242,12 @@ Defer rule 7 until genetic workflows are supported.
 
 Rehearse independent Workers/D1/R2 and Compose/SQLite/local storage
 installations. Repeat private-family controls on each clean install.
+Record the operator, reviewer, host and evidence for each demonstration.
+The sign-off owner remains unassigned. Limit exclusions to disabled
+conditional paths and later features. Verify the disabled state itself.
+Use the [migration comparison](replays.md#migration-history-control) as
+a control before testing interruption and recovery on each host.
+
 Have an independent operator verify first-run privacy and reject an
 altered update. Measure the [operating targets](research/0075-first-release.md#11-set-measurable-operating-targets)
 on a declared workload. Verify at most 24 hours of lost confirmed work
@@ -249,8 +267,8 @@ scope decision.
 | Note | ADR | Evidence | Finding and limit | Next verification |
 | --- | --- | --- | --- | --- |
 | [R12](research/0012-licensing-and-costs.md) | [A18](adrs/0018-community-extensions.md), [A46](adrs/0046-first-release.md) | Deferred | The requested resale restriction and open-source description remain unreconciled. | Resolve terms, attribution, cost recovery and professional use before distributing a build or accepting an outside contribution, whichever comes first. Check each bundled dependency and provider separately. |
-| [R14](research/0014-portability-and-preservation.md) | [A10](adrs/0010-portability-and-preservation.md) | Partial | GEDZIP sample resolved five files including alternatives. A byte change broke the inventory. | Run GEDCOM 7 both ways and 5.5.1 import, undo a partial import and independently reopen a redacted archive with a loss report. |
-| [R18](research/0018-research-planning.md) | [A15](adrs/0015-research-planning.md) | Experiment | The toy scheduler resumed A, B, A, D, A without dispatching C. | Resume four branches without chat history. Preserve barriers and stop when grants or funding change. |
+| [R14](research/0014-portability-and-preservation.md) | [A10](adrs/0010-portability-and-preservation.md) | Partial | GEDZIP sample resolved five files including alternatives. A byte change broke the inventory. | In C, rehearse GEDCOM 7 both ways, 5.5.1 import and undo. In E, reopen a redacted archive independently, compare the loss report and verify expired records stay withheld. |
+| [R18](research/0018-research-planning.md) | [A15](adrs/0015-research-planning.md) | Partial | The toy scheduler resumed A, B, A, D, A without dispatching C. | Resume four branches without chat history. Preserve barriers and stop when grants or funding change. |
 | [R19](research/0019-agent-verification.md) | [A16](adrs/0016-agent-verification.md) | Partial | Fixtures detected supplied dependencies, without discovering actual copying. | Use a copied index and an independent record. Compare unsupported conclusions at equal cost and stop on budget. |
 | [R32](research/0032-citation-tools.md) | [A26](adrs/0026-citations-and-reporting.md) | Documented | Citation transfer expectations come from tools and manuals. | Edit a reused locator after exchange. Report structured fields lost even if the rendered note looks correct. |
 | [R39](research/0039-ai-interaction.md) | [A29](adrs/0029-ai-interaction.md) | Documented | Review and trust patterns draw on published studies. | Compare exact draft, destination and authority. Editing the proposal must invalidate approval. Declining AI must preserve work. |
@@ -270,15 +288,15 @@ such as email, verify them before use and preserve a safe unconfigured path.
 | Note | ADR | Evidence | Finding and limit | Next verification |
 | --- | --- | --- | --- | --- |
 | [R03](research/0003-familysearch.md) | [A02](adrs/0002-provider-data.md) | Blocked | FamilySearch eligibility, intended distribution, MCP and AI permissions remain unresolved. | Obtain an answer for the actual deployment and each use. Keep sync off and provider data out of AI pending authorization. |
-| [R05](research/0005-subscription-backed-research.md) | [A42](adrs/0042-ai-execution.md) | Partial | Scripted MCP replay and local plan sign-in only. | GEN-1 must demonstrate authorized desktop-closed work, revocation and actual plan cutoff without API fallback. |
-| [R21](research/0021-community-extensions.md) | [A18](adrs/0018-community-extensions.md) | Experiment | The mock mapper preserved 01 and flagged unmapped fields and destination changes. | Run core without extensions. For conditional data-only catalogs and playbooks, deny changed scopes, revoke credentials and remove each extension without losing permitted evidence. Connectors come later. |
+| [R05](research/0005-subscription-backed-research.md) | [A42](adrs/0042-ai-execution.md) | Partial | A scripted MCP replay ran. The historical sign-in observation lacks a captured command and result. No live inference or plan cutoff was tested. | For GEN-1 test a signed-in Codex CLI with the desktop closed, revocation and enforceable plan cutoff without paid fallback. Review other clients separately. |
+| [R21](research/0021-community-extensions.md) | [A18](adrs/0018-community-extensions.md) | Partial | The mock mapper preserved 01 and flagged unmapped fields and destination changes. | Run core without extensions. For conditional data-only catalogs and playbooks, deny changed scopes, revoke credentials and remove each extension without losing permitted evidence. Connectors come later. |
 | [R29](research/0029-genetic-genealogy.md) | [A25](adrs/0025-genetic-genealogy.md) | Deferred | Synthetic genetic reports illustrate interpretation only. | Apply the [beta screening checks](#beta). Keep structured intake disabled through stable. Before future enablement test consent, withdrawal, incidental uploads and disclosure with synthetic data. |
 | [R30](research/0030-dna-providers.md) | [A25](adrs/0025-genetic-genealogy.md) | Documented | Provider comparisons did not exercise signed-in export or integration. | Recheck permission, format, retention and onward disclosure for each provider before supporting it. |
 | [R33](research/0033-citation-template-licensing.md) | [A26](adrs/0026-citations-and-reporting.md) | Documented | Template terms and processors were surveyed. | Record rights for each style before bundling. Compare original-language output with a reviewed sample. |
 | [R37](research/0037-browser-assistance.md) | [A38](adrs/0038-api-architecture.md) | Documented | Browser tools and application MCP have different authority models. | Use feature detection. Test the no-tool path and deny an unapproved write from an open page. |
 | [R46](research/0046-communication-delivery.md) | [A32](adrs/0032-family-communications.md) | Documented | Email transport, plan limits and translation options were researched. | Use a mail sink before enabling delivery. Test invite and reset expiry, retries, translation review, bounce handling and cost limits. |
-| [R66](research/0066-ai-execution.md) | [A42](adrs/0042-ai-execution.md) | Blocked | Distributed ChatGPT plan eligibility remains unresolved. Scripted adapters accepted a fabricated source ID. | Require independent evidence lookup in every mode. Confirm account and licensing eligibility separately from BYOK and manual work. |
-| [R68](research/0068-personal-agent-trials.md) | [A42](adrs/0042-ai-execution.md) | Partial | A scripted Harness without a live provider denied a relative only with access configured. | Ship disabled until an isolated VM passes tests for pairing, cancellation, reconnect, storage scope, updates and spend with the desktop off. |
+| [R66](research/0066-ai-execution.md) | [A42](adrs/0042-ai-execution.md) | Blocked | Distributed ChatGPT plan eligibility remains unresolved. Scripted adapters accepted a fabricated source ID. Simulated 429 and 503 each caused three attempts by default. Production console output included a provider marker until debug was false. | Verify evidence lookup and one retry owner. Test log redaction, account eligibility, hostile document instructions and accuracy on held-out cases separately. |
+| [R68](research/0068-personal-agent-trials.md) | [A42](adrs/0042-ai-execution.md) | Partial | A scripted Harness without a live provider denied a relative only with access configured. | Keep disabled until a VM passes pairing, cancellation, reconnect, NAS denial, updates and spending tests with the desktop off. Test concurrent jobs and loss of quota. |
 
 ## Public access
 
@@ -290,6 +308,39 @@ access, revoked public links and the privacy of existing family trees.
 An internet-facing invitation endpoint needs protection from its first use.
 See [exposure phases](adrs/0011-phased-security.md) and
 [release limits](adrs/0046-first-release.md#three-release-milestones).
+
+## Threats to verify
+
+These are planned tests under [A11](adrs/0011-phased-security.md).
+All rows lack deployment evidence. The IDs refer to the
+[ASVS 5.0.0 requirements](https://raw.githubusercontent.com/OWASP/ASVS/v5.0.0_release/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.csv).
+They identify controls to review, not coverage of an entire level.
+
+| Threat | Test and expected result | ASVS 5.0.0 or project control |
+| --- | --- | --- |
+| Stolen session or lost factor | Revoke the factor and end the session. Attempt another write with each old credential. Require a fresh valid sign-in. | 6.5.6, 7.4.1 |
+| Revoked helper or wrong tree | Repeat an allowed read after revocation and across trees. Deny records, snippets, counts and offline replay while an independent grant still works. | 8.1.1, 8.2.2, 8.4.1 where tenant boundaries apply |
+| Malicious upload or tool result | Embed an instruction to publish or spend. Process the allowed content without changing grants, issuing an extra request or exposing protected data. | A18, A19, A42 |
+| Restored copy of erased material | Restore in isolation. Reconcile erasures and grants before serving reads, indexing or dispatching work. Verify an unrelated permitted record survives. | A09, A41 |
+| Compromised update or unsafe defaults | On each clean host deny public enrollment, reject a changed artifact and retain a recoverable prior version. | A11, A41 |
+
+For each host and applicable requirement, record build, configuration,
+actor, resource, expected allow and deny results, observed result, evidence
+and unresolved gap or justified exclusion. Repeat on changes to exposure.
+Full applicability review and independent assessment remain due before
+public access.
+
+### Open choices that affect the trials
+
+- Before invitations, settle disputed living status, invitation expiry,
+  shared or absent email recovery and jurisdiction-specific obligations.
+- Before search handles restricted data, select and demonstrate isolated
+  ranking statistics or scoring independent of hidden records.
+- Before claiming support, decide GEDZIP handling, browser capture, media
+  profile availability, Web Push and generated answers separately. A search
+  result or a manual transcription does not verify any of those features.
+- Keep the standalone research quality report in A16 open. Test independent
+  review and shared source detection even without that report.
 
 ## Updating a result
 

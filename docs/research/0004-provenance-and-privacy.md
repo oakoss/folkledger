@@ -1,6 +1,7 @@
 # Source provenance, usage rights, and privacy
 
 - Date: 2026-12-18
+- Status: Policy analysis supporting [provider controls](../adrs/0002-provider-data.md).
 - Related: [Provider data and synchronization](../adrs/0002-provider-data.md)
 
 ## Question
@@ -23,7 +24,7 @@ Separate how information was obtained, why a researcher believes it, who may acc
 
 A restricted provider profile and an independently obtained parish register report the same birth date. If the register permits AI use, generate the assistant's answer from that observation alone. A summary that used both inputs needs fresh evaluation. A search prompt containing the restricted date can disclose it before an assistant even starts searching.
 
-## Proposed enforcement
+## Enforcement under the accepted defaults
 
 Check user, client, tree, operation, provenance, affected people, and destination before returning data or running a job. Apply the same checks to search snippets, counts, media, exports, and cached summaries. A user-supplied inference key establishes who pays for processing. It grants no rights over the input.
 

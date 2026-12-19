@@ -1,5 +1,6 @@
 # Data portability, GEDCOM exchange, and archival preservation
 
+- Added to Git: 2026-12-18
 - Outcome: [Accepted with additional safeguards](../adrs/0010-portability-and-preservation.md)
 - Related: [Historical context](../adrs/0004-historical-context.md),
   [collaboration](../adrs/0007-family-collaboration.md),
@@ -66,8 +67,10 @@ evidence, and independent archive recovery in principles 15–25.
 1. Select destination, audience, scope, and purpose before preparing any
    output. Use equivalent previews and policy checks in the UI and MCP.
 2. Offer version-specific adapters and publish support by source program,
-   version, direction, and feature. Distinguish parsed, understood,
-   preserved opaquely, approximated, withheld, and unsupported information.
+   version, direction, and feature. Track parsing and understanding
+   separately from the [seven exchange outcomes](../adrs/0010-portability-and-preservation.md).
+   Map opaque retention to uninterpreted, and rights-based withholding
+   to restricted. A successful parse alone proves no preservation.
 3. Ingest into isolated staging with size, nesting, archive expansion,
    and file-count limits. Reject unsafe paths, conflicting normalized names,
    and unexpected links. Treat text as untrusted data. Never fetch remote

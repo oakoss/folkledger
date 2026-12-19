@@ -1,8 +1,9 @@
 # Licensing and operating costs
 
+- Added to Git: 2026-12-18
 - Status: Research recommendation
 - Related: [Provider rights](../adrs/0002-provider-data.md) and
-  [independent installations](../adrs/0007-family-collaboration.md)
+  [independent installations](../adrs/0007-family-collaboration.md). See [extension licensing](../adrs/0018-community-extensions.md) and the [release boundary](../adrs/0046-first-release.md).
 
 ## License choice
 
@@ -148,7 +149,7 @@ in public repositories and [public packages](https://docs.github.com/en/billing/
 offer a low-cost distribution route. Avoid larger paid runners and review
 retention and billing settings before enabling automation.
 
-Treat Cloudflare as an optional deployment target. [D1 Free](https://developers.cloudflare.com/d1/platform/pricing/)
+Operators can choose either host. Stable verification covers both. [D1 Free](https://developers.cloudflare.com/d1/platform/pricing/)
 can stop serving queries at daily limits. [R2 Standard](https://developers.cloudflare.com/r2/pricing/)
 can incur charges beyond its free allowance. Keep metered media storage
 opt-in. Verify representative import, search, media, and backup workloads
@@ -162,7 +163,7 @@ with separate accounts. Test two routes with synthetic data.
 - For private network access, use existing hardware, local media and
   backups, and a private connection such as [Tailscale Serve](https://tailscale.com/kb/1312/serve).
   The [Personal plan](https://tailscale.com/pricing) covers up to six
-  users. Restrict invitees to the app. Budget for power and backup storage.
+  users for noncommercial use. Restrict invitees to the app. Budget for power and backup storage.
 - For browser-only access, [protect production and preview URLs](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/)
   with Cloudflare Access and allow only invited addresses. The login
   endpoint is internet-facing. Check [Access seats](https://www.cloudflare.com/plans/zero-trust-services/),

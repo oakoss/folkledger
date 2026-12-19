@@ -1,5 +1,6 @@
 # Search, indexing and evidence retrieval
 
+- Added to Git: 2026-12-18
 - Outcome: [Accepted with nine safeguards and the Four Families reference scenario](../adrs/0014-search-and-retrieval.md)
 - Related: [Research and review](../adrs/0001-research-and-review.md),
   [provider rights](../adrs/0002-provider-data.md), [identity](../adrs/0003-reversible-identity.md),
@@ -8,7 +9,7 @@
 
 ## Start with the research question
 
-A researcher looking for “Élodie Veldin near 1880” may want a particular
+In a fictional search, a researcher looking for “Élodie Veldin near 1880” may want a particular
 person, every mention in a parish register, or evidence against a proposed
 parent. Show people, record mentions and conclusions separately. An
 unlinked witness should be discoverable without creating a tree person.
@@ -34,7 +35,7 @@ offers useful precedents for spelling patterns and principal roles.
    Score edit distance on those candidates and explain the differences.
    Treat phonetics as language-specific optional hints. Avoid aggressive
    expansion for short names. A spelling match cannot authorize a merge.
-5. Evaluate SQLite FTS5 for searchable transcriptions, notes and citations.
+5. Use SQLite FTS5 where supported and safe for searchable transcriptions, notes and citations.
    Use phrase and prefix matching first. Test trigram substring indexing
    selectively for longer fragments. Keep an exact route for short words.
    Separate OCR, transcription, translation and interpretation.
@@ -146,6 +147,9 @@ Preserve contradictory accounts even when less similar.
   [embedding risks](https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/).
 
 ## Five scenario safeguards
+
+These five apply to the example. The [nine retrieval safeguards](../adrs/0014-search-and-retrieval.md#nine-safeguards)
+govern the full feature. Four starting branches are a fixture setting.
 
 Use a fictional project exploring when four families first appear in
 the same city. Keep the number of branches, household structures and

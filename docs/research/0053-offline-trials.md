@@ -2,7 +2,7 @@
 
 - Status: [Ten refinements, five checks and private diagnostics accepted](../adrs/0037-offline-sync.md)
 - Reviewed: 2026-12-18
-- Related: [15 proposals and private diagnostics](0052-offline-sync.md), [device recovery](../adrs/0009-recovery-and-succession.md) and [database isolation](../adrs/0036-database-architecture.md)
+- Related: [15 accepted recommendations and private diagnostics](0052-offline-sync.md), [device recovery](../adrs/0009-recovery-and-succession.md) and [database isolation](../adrs/0036-database-architecture.md)
 
 ## 1. Sync engines
 

@@ -1,5 +1,6 @@
 # First release and end-to-end research architecture
 
+- Added to Git: 2026-12-18
 - Status: [Accepted in ADR 0046](../adrs/0046-first-release.md)
 - Reference: [Four Families in Nashville](../adrs/0014-search-and-retrieval.md#four-families-reference-scenario) and the [worked report](0031-citations-and-reporting.md#four-families-worked-report)
 - Scope: Private family research. Implementation and release verification remain outstanding.
@@ -11,13 +12,14 @@ without an AI account or a provider connection.
 
 ## 1. Start with one question across four branches
 
-Use fictional records only. The owner invites two relatives with separate
-accounts and trees. One contributes and the other reviews. Each branch
+Use fictional records only. In alpha the owner works alone. In beta the
+owner invites two relatives with separate accounts and trees. One
+contributes and the other reviews. Each branch
 gets an initial search and a next step.
 
 | Branch | Evidence and question | Expected result |
 | --- | --- | --- |
-| A · Reed | Did M. Reed own a Nashville store in 1904? Directory p. 118 lists a clerk. Index R17 says Mary. | Cite both, count one underlying entry, leave full identity and ownership unresolved. Seek the license register. |
+| A · Reed | Did M. Reed own a Nashville store in 1904? Directory p. 118 lists a clerk. Index entry 17 says Mary. | Cite both, count one underlying entry, leave full identity and ownership unresolved. Seek the license register. |
 | B · Reid | Two same-name households lived nearby. A copied tree assigns the clerk to one. | Compare dates, addresses and associates. Retain both candidates and the possibility of neither. Proximity cannot prove acquaintance. |
 | C · García | A Spanish entry places the family in Nashville in 1902. Testimony gives arrival dates of 1900 and 1903. A census search missed them. | Keep original wording, translation and competing accounts. Report earliest documented presence separately from arrival and describe search limitations. |
 | D · Brooks | A relative describes an adoptive relationship involving a living person in a restricted interview. | Preserve the relationship role privately. Withhold restricted paths and derived hints from the other relative and AI. |
@@ -34,7 +36,7 @@ image, linked citation, private draft, single-user correction and printable find
 It is a synthetic development milestone. Invite family only after the
 [private deployment checks](../adrs/0011-phased-security.md) pass.
 
-| Release tier | Proposed scope |
+| Release tier | Accepted scope |
 | --- | --- |
 | Required private release | Independent setup, owner recovery, invitations, scoped roles and revocation. English-first responsive PWA, multilingual records, accessible tree and list, search, question workspace, citations, reversible identity links, review, in-app notices and cited reports. |
 | Required continuity | Resumable private uploads, a small mixed album, eligible offline drafts, conflict review, portable archive, verified restore and recipient export. Include an explicit compatibility matrix for tested GEDCOM features. |
@@ -42,7 +44,7 @@ It is a synthetic development milestone. Invite family only after the
 | Conditional on verification | Target one [user-installed agent](../adrs/0042-ai-execution.md) after host trials. Enable subscription execution only with confirmed eligibility and enforceable limits. FamilySearch stays the first sync target. Require approval for each enabled provider use. |
 | Later candidates | Public accounts, automatic cross-installation reconciliation, a community extension marketplace, native mobile clients, advanced photo restoration, genetic analysis, complex maps, and multi-agent fleets. |
 
-Propose [GEDCOM 7](https://gedcom.io/specifications/FamilySearchGEDCOMv7.html)
+Use [GEDCOM 7](https://gedcom.io/specifications/FamilySearchGEDCOMv7.html)
 import and export plus 5.5.1 import for tested people, relationships,
 events and citations. Preview unsupported structures, preserve permitted
 originals and report losses. Start 5.5.1 compatibility export after
@@ -172,7 +174,7 @@ Test an intervening account switch and a delayed response from the old tree.
   independent Node, SQLite and local storage under Docker Compose. One
   writable installation at a time. Keep PostgreSQL conditional on parity.
   Core operation needs no Oakoss service, home connection or paid AI.
-- Propose zero additional recurring service commitments for the manual
+- Target zero additional recurring service commitments for the manual
   path. This is a design target, not a bill estimate. Before launch,
   measure CPU, requests, rows, storage, transfer, mail, backup and AI
   usage separately over a representative month or simulated workload.
@@ -181,13 +183,14 @@ Test an intervening account switch and a delayed response from the old tree.
 - Start synthetic tests with 1,000, 10,000 and 50,000 people. Vary visible
   relatives and attachment size independently. Compare cold and warm
   search, profile opening and tree expansion on phone and desktop.
-  Propose p95 under one second for a warm filtered search at 10,000
+  Target p95 under one second for a warm filtered search at 10,000
   people on a declared reference device and network. Publish the workload.
-- Use [Core Web Vitals](https://web.dev/articles/vitals) as proposed
+- Use [Core Web Vitals](https://web.dev/articles/vitals) as
   experience targets at the 75th percentile by device class. Aim for
   LCP at most 2.5 seconds, INP at most 200 ms and CLS at most 0.1.
-  Keep lab results separate from field evidence. External telemetry stays
-  off by default. Verify [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/)
+  Report field p75 only for a sufficient consenting cohort in each class.
+  With insufficient observations, record the gap and report lab data separately.
+  External telemetry stays off by default. Verify [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/)
   task paths with keyboard, screen reader, zoom, touch and RTL content.
 - Rehearse losing at most 24 hours of server-confirmed work and restoring
   private core access within a day of starting recovery. Measure full media
@@ -205,7 +208,7 @@ Test an intervening account switch and a delayed response from the old tree.
 | E · Private release rehearsal | Fresh install, upgrade and restore on both target hosts | Owner recovery, accessibility, isolation, cost and recovery checks pass. Unverified optional paths stay disabled and clearly described. |
 
 Review GEN-2 on identity reversal and GEN-3 on privacy against B.
-GEN-1 concerns subscription eligibility. GEN-4 is an isolated spike.
+GEN-1 concerns signed-in Codex CLI execution. GEN-4 is an isolated spike.
 Never migrate on an ordinary request. In E, interrupt a deploy-time
 upgrade, verify safe retry and reject changed SQL under an applied name.
 Apply the [license deadline](0012-licensing-and-costs.md#before-accepting-contributions-or-distributing-builds)

@@ -1,5 +1,6 @@
 # Research projects, autonomous planning, agent memory and strategies
 
+- Added to Git: 2026-12-18
 - Outcome: [Accepted with nine safeguards](../adrs/0015-research-planning.md)
 - Related: [Research and review](../adrs/0001-research-and-review.md),
   [privacy](../adrs/0008-authorization-and-privacy.md),

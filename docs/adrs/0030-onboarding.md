@@ -29,6 +29,8 @@ A guide or extension cannot confer permission.
 Keep navigation predictable. Let people preview and reverse workspace
 changes without losing drafts or changing access. Protect personal
 preferences, tip state and search history across devices and profiles.
+Keep layout and tip state local to each signed-in profile by default.
+Syncing a preference never grants someone else access to a view.
 
 ## Consequences
 

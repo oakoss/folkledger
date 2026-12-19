@@ -86,12 +86,12 @@ independent of the edge. Avoid a new service until measurements justify one.
 
 ## Checks before deploying Better Auth
 
-- Invite a parent using an independent account. Verify a revoked invitation, duplicate acceptance and an existing provider with the same email cannot grant unintended access. Check whether the [core user schema](https://better-auth.com/docs/concepts/database) fits households with shared or unavailable email. Do not invent deliverable addresses.
+- Invite a parent using an independent account. Verify a revoked invitation, duplicate acceptance and an existing provider with the same email cannot grant unintended access. The [generated SQLite schema](0051-database-performance-and-privacy.md) declared email unique. Test [shared mailboxes](0048-authentication-integration.md) and absent email against the [core user schema](https://better-auth.com/docs/concepts/database) before promising support. Do not invent deliverable addresses.
 - Demonstrate first passkey enrollment without public registration, and fresh verification for an existing account without changing the signed-in actor. Test each MFA route separately and preserve a draft across reauthentication.
 - Submit equivalent resend requests through the auth handler and a server function across two instances. Restart one instance. Verify the shared allowance and single delivery survive. Repeat with the shared store unavailable.
 - Revoke a helper during a live session, then reconnect a stale device. Test failed reset, lost phone, identity provider outage, owner recovery and a restored backup with pre-restore sessions.
 - Compare Worker and self-hosted deployment using pinned stable packages. Check migrations, cookies, server rendering, CPU, consistency and accessible keyboard and screen-reader flows.
 
-This is a documentation review. No packages were installed, accounts
-created or authentication flows exercised. External providers, session timings,
-fallback methods and deployment compatibility remain open.
+This review covered documentation only. The [database trial](0049-database-architecture.md)
+later exercised a subset of Better Auth. Verify each provider, recovery
+method and session policy on both deployment targets.

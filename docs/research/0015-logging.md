@@ -1,5 +1,6 @@
 # Logging, observability, error handling, monitoring, and diagnostics
 
+- Added to Git: 2026-12-18
 - Outcome: [Accepted with five safeguards](../adrs/0012-operational-diagnostics.md)
 - Related: [Attribution](../adrs/0007-family-collaboration.md),
   [privacy](../adrs/0008-authorization-and-privacy.md), and

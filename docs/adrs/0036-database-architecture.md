@@ -23,7 +23,8 @@ Adopt all 36 requirements in the following sections.
 | [Acceptance checks](../research/0051-database-performance-and-privacy.md#acceptance-checks) | 3 | Check evidence preservation, isolation on reused connections and privacy after restore. |
 
 Start with D1 on Workers and native SQLite on a single host. Maintain a
-separate PostgreSQL dialect with the same behavioral requirements. Move
+separate PostgreSQL dialect with the same behavioral requirements.
+Deployment support waits for [parity](../research/0076-release-review.md#3-bound-the-first-release-by-capability). Move
 between engines by verified transfer. Run reviewed migrations at D1
 deployment or coordinated self-hosted startup.
 

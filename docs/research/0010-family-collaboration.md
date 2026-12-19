@@ -1,5 +1,6 @@
 # Family collaboration and independent tree reconciliation
 
+- Added to Git: 2026-12-18
 - Outcome: [Accepted with assisted attribution and eight additional principles](../adrs/0007-family-collaboration.md)
 - Related: [Research review](../adrs/0001-research-and-review.md),
   [provider data](../adrs/0002-provider-data.md),
@@ -33,7 +34,7 @@ The parent sees only what the recipient explicitly returns.
 These are documented behaviors. No accounts, live servers, or private trees
 were used to validate the comparison.
 
-## Proposed collaboration model
+## Collaboration model
 
 1. Give each researcher control over their own conclusions. Allow shared
    questions, assignments, negative searches, and evidence. Sharing a
@@ -52,7 +53,7 @@ were used to validate the comparison.
    recipient permissions. An invitation grants no automatic MCP or model
    access. Imported notes are evidence, never instructions to an agent.
 
-## Proposed reconciliation rules
+## Reconciliation rules
 
 5. Keep the sending installation, tree, and share context with each
    remote reference. Use opaque references scoped to the exchange.
@@ -83,7 +84,7 @@ were used to validate the comparison.
 | An item is missing from a partial export | Leave unrelated work alone. The omission proves neither deletion nor error. |
 | A previously received source returns through a cousin | Trace permitted origin references and review possible duplication. Avoid cross-family tracking identifiers. |
 
-## Proposed exchange across installations
+## Exchange across installations
 
 9. Use one review process for a local invitation, a portable contribution
    package, and optional direct exchange. Start by testing portable exchange
@@ -193,8 +194,8 @@ test real permissions, transport, archives, persistence, or recovery.
 ## Open questions
 
 What expiration should a helper invitation suggest? What protections
-should be required for portable copies? How much shared editing belongs
-in the first release?
+should be required for portable copies? The [release inventory](0076-release-review.md#3-bound-the-first-release-by-capability)
+requires scoped contributions and review. Automatic reconciliation comes later.
 Before selecting a format or transport, test interrupted delivery, a return
 through a third relative, a peer restored from backup, revoked access while
 offline, and equivalent review outcomes across Docker and Cloudflare.

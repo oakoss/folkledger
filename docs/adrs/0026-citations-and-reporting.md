@@ -39,4 +39,5 @@ and [transfer scenarios](../research/0032-citation-tools.md#four-families-transf
 to verify corrections, audience changes and migration losses. Require
 separate decisions for accepting a conclusion, releasing an edition and
 publishing to a provider. Renderer selection, template licensing, export
-formats and compatibility claims remain open.
+formats, default note style, the minimum evidence for independent
+citation review and compatibility claims remain open.

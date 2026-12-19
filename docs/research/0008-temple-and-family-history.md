@@ -41,7 +41,7 @@ each publisher holds.
 | [Ancestral Quest](https://www.ancquest.com/t_t24.htm) | Choose a root person, show relationships, and limit a review to one branch. | Explain the path from a chosen person and let researchers narrow the scope. |
 | Take A Name (gallery description) | Offers a short route from finding names to checking ordinance readiness. | Offer one clear next step. Leave ordinance checks to FamilySearch. |
 
-## Proposed workflow without an API key
+## Manual workflow without an API key
 
 1. Select a starting person and branch in the local tree. Show the
    relationship path with evidence for each link. Mark disputed steps

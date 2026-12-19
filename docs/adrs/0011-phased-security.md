@@ -37,6 +37,8 @@ login. Opening registration never publishes existing research. Require
 explicit authorization for each publication. Allow registration to close
 without locking out existing users.
 
+Use the [threat and control checks](../verification.md#threats-to-verify) to plan negative tests for each host.
+
 ## Consequences
 
 - Build ownership, server-side authorization, isolation, privacy checks,

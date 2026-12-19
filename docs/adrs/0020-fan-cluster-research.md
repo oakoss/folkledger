@@ -46,5 +46,6 @@ assumption and help a researcher find an independent way to test it.
 
 An inquiry may end with a useful unlinked participant or a defensible
 indirect argument. Preserve the evidence needed for later analysis even
-when advanced visualization is unavailable. Detailed cadastral modeling,
-specialized graph tooling and feature release timing remain open.
+when advanced visualization is unavailable. [First-release scope](../research/0076-release-review.md#3-bound-the-first-release-by-capability)
+requires manual association leads. Network views come later. Specialized
+graph tooling and detailed cadastral modeling remain open.

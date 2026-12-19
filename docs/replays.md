@@ -10,7 +10,7 @@ does not give another researcher its contents, dependencies or input files.
 | Notes | What can be repeated from Git | Evidence still needed |
 | --- | --- | --- |
 | R06, R17, R76 | The four reconstructions below use only fictional inputs and in-memory state. | Original JavaScript run, production search, durable edits, permissions and measured usage remain separate questions. |
-| R09–11, R13–16, R18–25 | Rebuild scenarios from the notes. | Retain exact graphs, grants, clocks, import bytes and expected disclosures. Compare before and after a mistaken link, retry or withdrawal. |
+| R09–11, R13–16, R18–25 | Rebuild scenarios from the notes. | Capture the media commands, runtime versions and geographic dataset digest. Retain exact graphs, grants, clocks, import bytes and expected disclosures. Compare before and after a mistaken link, retry or withdrawal. |
 | R38, R43–44, R79 | Open the [wireframes](research/0079-wireframes.html) and repeat the [width check](verification.md#checks-repeated). | Preserve browser automation, locale and zone data, fonts and keyboard or assistive technology observations. The HTML only covers R79. |
 | R49–57, R59, R61–62 | Use the recorded commands and [version inventory](evidence-review.md#dependency-drift) as reconstruction inputs. | The external handoff’s SQLite fixture and first-request initializer used by R49 and R50 are missing from Git. Recover or rebuild lockfiles, migrations, schema fixtures, multi-package imports and failing builds. Keep local simulation separate from deployed results. |
 | R05, R63–65, R68 | Review the recorded environment and permissions. | Rerun with disposable resources and explicit authorization where required. Record tool identity, account class, redacted outputs and cleanup. A login cannot prove execution rights. |
@@ -23,6 +23,9 @@ actual output and a deliberately broken control. Keep only sanitized material.
 A reconstruction earns its own result. It cannot replace a historical failure.
 
 ## Four runnable checks
+
+All names, including Veldin and Landry, are synthetic placeholders.
+They assert no family relationships.
 
 Run the whole block as Python 3 with SQLite FTS5, without network access.
 The reference run used Python 3.15.3 and SQLite 3.55.0. A missing FTS5
@@ -115,3 +118,32 @@ each produced an assertion failure. Allow every mother, omit the hidden
 inserts, omit Q from the 21 identifiers, stop after one hop or remove
 the ten GB-month allowance. Apply
 only one change per run and restore the reference block between runs.
+
+## Migration history control
+
+This separate design check models the [R49 failure](research/0049-database-architecture.md).
+Keep the applied manifest independent of the candidate build. Accept an
+unchanged prefix and reject same-name edits, reordering and downgrade.
+
+```python
+from hashlib import sha256
+
+def manifest(files):
+    return [(name, sha256(sql).hexdigest()) for name, sql in files]
+
+def compatible(applied, build):
+    return applied == manifest(build)[:len(applied)]
+
+first = ("001.sql", b"CREATE TABLE source(id INTEGER);")
+second = ("002.sql", b"CREATE TABLE claim(id INTEGER);")
+applied = manifest([first])
+assert compatible(applied, [first, second])
+assert not compatible(applied, [(first[0], second[1])])
+assert not compatible(applied, [second, first])
+assert not compatible(manifest([first, second]), [first])
+print("R49 prefix checks passed")
+```
+
+The reference run printed `R49 prefix checks passed`. Replacing the digest
+with `None` failed the same-name assertion. This models a comparison only.
+Still test trusted manifest storage, interruption and retry on both hosts.

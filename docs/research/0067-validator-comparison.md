@@ -1,6 +1,7 @@
 # ArkType and Zod 4 for genealogy contracts
 
-- Status: [Accepted in ADR 0043](../adrs/0043-validation-and-hydration.md), 2026-12-18
+- Added to Git: 2026-12-18
+- Status: Comparison supporting [ADR 0043](../adrs/0043-validation-and-hydration.md) alongside the [integration trials](0069-validator-integrations.md).
 - Related: [Accepted API architecture](../adrs/0038-api-architecture.md), [database projections](0055-api-contracts.md) and [MCP discovery](0066-ai-execution.md#zod-4-and-arktype-discovery)
 
 The comparison supports retaining ArkType under ADR 0038. Zod 4 exposed strict MCP inputs
@@ -208,7 +209,7 @@ unsupported locale and a missing event index in wrong76.mts. These
 fixtures cover two messages in Node. Test actual forms, SSR, Workers,
 right-to-left focus order and assistive announcements before release.
 
-#### Proposed error contract
+#### Error contract example
 
 - Validate the field path against the operation. An invalid year at
   events[0].year became a stable invalid_year code and a checked index.

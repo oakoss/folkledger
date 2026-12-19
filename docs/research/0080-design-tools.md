@@ -1,5 +1,8 @@
 # Penpot and OpenPencil for the Bell family study
 
+- Added to Git: 2026-12-19
+- Status: Historical comparison. No editor selected.
+
 **Initial comparison.** See the [later three-editor trial](0083-doop-trial.md)
 for the current proposal. The initial recommendation was to start with OpenPencil locally for editable
 layouts and keep the [interactive study](0079-wireframes.html) for

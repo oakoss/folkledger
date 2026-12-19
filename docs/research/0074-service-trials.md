@@ -1,5 +1,6 @@
 # Service decisions for evidence corrections
 
+- Added to Git: 2026-12-18
 - Status: [Accepted in ADR 0045](../adrs/0045-application-services.md)
 - Related: [Application services](0073-application-services.md), [durable jobs](../adrs/0013-durable-execution.md), [API contracts](../adrs/0038-api-architecture.md) and [Start boundaries](0070-start-imports-and-hydration.md)
 
@@ -150,8 +151,9 @@ fixtures so a configuration change cannot silently disable a boundary.
 - With matching package-name patterns, [Oxlint](https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-restricted-imports.html)
   1.98.0 flagged a static import, re-export and literal dynamic import.
   [ESLint](https://eslint.org/docs/latest/rules/no-restricted-imports)
-  10.0.0 flagged the first two. Neither flagged the relative path with
-  those patterns. Both accepted the allowed file.
+  10.0.0 flagged the first two. Neither caught the relative path with
+  those patterns. Both accepted the allowed file. The repository checks
+  list ESLint 10.17.0 separately.
 - `node graph.mjs` checked esbuild's resolved inputs against a server
   directory. It printed “ok.js allowed” and “relative.js blocked”.
   Repeat with the actual Vite build, aliases, lazy routes and linked

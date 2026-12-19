@@ -1,5 +1,6 @@
 # Document intelligence and structured evidence extraction
 
+- Added to Git: 2026-12-18
 - Outcome: [Accepted with ten safeguards](../adrs/0019-document-intelligence.md)
 - Related: [Research and review](../adrs/0001-research-and-review.md),
   [historical context](../adrs/0004-historical-context.md), [verification](../adrs/0016-agent-verification.md),
@@ -22,7 +23,7 @@ main recognition stage. The request used accurate mode, English and French,
 and disabled language correction. Each resolution was rendered separately.
 The same expected grid was used to evaluate all four images.
 
-| Pixels | Exact strings found out of 16 | Correct positions if read as rows | Correct positions using known cell boundaries |
+| Pixels | Exact strings found out of 16 | Correct positions in raw output order | Correct positions using known cell boundaries |
 | --- | --- | --- | --- |
 | 1400 × 420 | 16 | 4 | 16 |
 | 448 × 134 | 16 | 4 | 16 |
@@ -32,7 +33,7 @@ The same expected grid was used to evaluate all four images.
 The first result sequence began with Entry, 0017, 0018, 0019. Grouping
 bounding boxes into known slots retained row and column assignments. At
 308 × 92 the Born header disappeared. Simply sorting by row and flattening
-gave two correct positions. Preserving empty slots gave eleven.
+gave two correct positions in a separate pass outside the table. Preserving empty slots gave eleven.
 
 At that size a date-shaped pattern returned six candidates including two
 readings of “Fcb” for “Feb”. Requiring a matching header left three including
@@ -130,8 +131,9 @@ separate evidence. A change to the heading reopens every dependent date.
 
 ## Deployment and evaluation
 
-Begin with manual regions, printed OCR and reviewable field suggestions
-on an authorized local worker. For Docker evaluate a resource-limited CPU
+Start with manual regions. Printed OCR, field suggestions and translation
+are conditional on [host checks](0076-release-review.md#3-bound-the-first-release-by-capability).
+For Docker evaluate a resource-limited CPU
 worker with models installed explicitly. For Cloudflare keep orchestration
 and status in the app. The [Workers limits](https://developers.cloudflare.com/workers/platform/limits/)
 list 128 MB per isolate and 10 ms CPU per Free HTTP request. Route intensive

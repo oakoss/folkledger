@@ -1,6 +1,9 @@
 # What makes genealogy research easier to finish?
 
-Follow-up to the [35-product survey](0077-genealogy-comparison.md), 18 December 2026. [ADR 0047](../adrs/0047-product-experience.md) accepts the eight principles, eight refinements and six safeguards. The [release inventory](0076-release-review.md#3-bound-the-first-release-by-capability) still controls scope.
+- Added to Git: 2026-12-19
+- Status: Workflow comparison informing A47. Trial suggestions remain open.
+
+Follow-up to the [35-product survey](0077-genealogy-comparison.md), 18 December 2026. [ADR 0047](../adrs/0047-product-experience.md) is authoritative for the eight principles, eight refinements and six safeguards. The [release inventory](0076-release-review.md#3-bound-the-first-release-by-capability) still controls scope.
 
 ## 1. Feature comparison
 

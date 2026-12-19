@@ -1,5 +1,6 @@
 # Collection catalogs, repository discovery, source acquisition and coverage
 
+- Added to Git: 2026-12-18
 - Outcome: [Accepted with eight safeguards and clarifications](../adrs/0017-archival-discovery.md)
 - Related: [Provider rights](../adrs/0002-provider-data.md), [historical context](../adrs/0004-historical-context.md),
   [search](../adrs/0014-search-and-retrieval.md), [planning](../adrs/0015-research-planning.md)
@@ -7,7 +8,7 @@
 
 ## Could this search have found the person?
 
-For Four Families, suppose a fictional Lane relative died in Nashville
+In a separate archival example, suppose a fictional Lane relative died in Nashville
 in 1901. [Metro Archives](https://library.nashville.gov/metro-archives/explore-our-collections/death-records)
 describes city death records for 1874–1913. The online city index covers
 1874–1904 and only surnames beginning A or B. The library identifies a
@@ -180,7 +181,7 @@ On 2026-12-18, a read-only curl request to the [NYC Open Data metadata
 endpoint](https://data.cityofnewyork.us/api/views/797j-9xvg.json) identified
 dataset 797j-9xvg and nine fields, including county, number and year.
 A second curl request to the [aggregate endpoint](https://data.cityofnewyork.us/resource/797j-9xvg.json?%24select=count%28%2A%29%20as%20total)
-returned `[{"total":"3725986"}]`. That is a row count for an
+reported 3,725,986 rows in an
 [index to digitized death certificates](https://data.cityofnewyork.us/d/797j-9xvg).
 It establishes neither unique people nor completeness. No individual rows
 were requested. Per-record identifiers, document access, reuse and refresh

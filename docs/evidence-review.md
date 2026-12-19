@@ -44,7 +44,7 @@ quotation, price, license or community report.
 | Question | Evidence and remaining boundary |
 | --- | --- |
 | Can a family installation use FamilySearch with an agent? | The [application](https://www.familysearch.org/innovate/apply) and [compatibility review](https://developers.familysearch.org/main/docs/compatibility-review-process) do not establish eligibility for this deployment. The [AI addendum](https://developers.familysearch.org/main/docs/ai-disclosure-addendum) distinguishes notice for AI-assisted submissions from prior written permission to use FamilySearch content with AI. Keep provider access, MCP and AI use separately gated. |
-| Can a subscription run unattended research? | [Sign-in terms](https://openai.com/policies/sign-in-with-chatgpt-terms/) address expressly authorized automation. [Preview limitations](https://developers.openai.com/siwc/token-sharing-open-source/preview-limitations) exclude the background request field and hosted MCP. Check [project eligibility](https://developers.openai.com/siwc/token-sharing-open-source) separately. GEN-1 remains open. |
+| Can a subscription run unattended research? | [Sign-in terms](https://openai.com/policies/sign-in-with-chatgpt-terms/) address expressly authorized automation. [Preview limitations](https://developers.openai.com/siwc/token-sharing-open-source/preview-limitations) exclude the background request field and hosted MCP. Check [project eligibility](https://developers.openai.com/siwc/token-sharing-open-source) separately. GEN-1 tests a separate signed-in Codex CLI path. |
 | Does the preferred license qualify? | The [Open Source Definition](https://opensource.org/osd) requires free redistribution and forbids field-of-use discrimination. A ban on selling the application conflicts with it. Keep licensing open and avoid relying on open-source eligibility. |
 | Do the budget examples still apply? | Rechecked [Workers](https://developers.cloudflare.com/workers/platform/pricing/), [D1](https://developers.cloudflare.com/d1/platform/pricing/) and [R2](https://developers.cloudflare.com/r2/pricing/). [R76](research/0076-release-review.md#5-estimate-cloudflare-capacity-and-cost) models both R2 rates and effective dates. The replay checks the calculation only. Verify subscription class and actual usage before deployment. |
 | Which adapter should a trial exercise? | The [Better Auth guide](https://better-auth.com/docs/adapters/drizzle) distinguishes the default relations adapter from the explicit `@better-auth/drizzle-adapter/relations-v2` entry point. Inspect generated SQL and run enrollment, revocation and rollback before relying on either path. |
@@ -54,8 +54,8 @@ quotation, price, license or community report.
 All 76 listed npm versions were present in the [registry](https://registry.npmjs.org/).
 Compare the exact key in each package's versions with its distribution tags.
 For a repeat, use `npm view package@version version peerDependencies` and
-`npm view package dist-tags --json` with each entry below. The eight
-differences from the default tag follow. No packages were upgraded.
+`npm view package dist-tags --json` with each entry below. Nine packages in eight
+rows differed from the default tag. No packages were upgraded.
 
 | Package | Recorded | Default tag at review | Repeat before changing |
 | --- | --- | --- | --- |
@@ -103,6 +103,40 @@ remote service behavior require a separate capture for each repeat.
 | [R80](research/0080-design-tools.md) | `@open-pencil/cli@0.18.0`, `@open-pencil/mcp@0.18.0` |
 | [R82](research/0082-penpot-trial.md) | `mcp-remote@0.19.0` |
 | [R83](research/0083-doop-trial.md) | `tailwindcss@4.3.5` |
+
+### Additional version checks
+
+On 19 December 2026, the following checks supplemented the original
+inventory. Registry presence alone says nothing about which binary ran.
+
+| Trial | Version evidence and limits |
+| --- | --- |
+| R49 | `npm view` found `auth@1.7.31` and `@better-auth/passkey@1.7.31`. The same query for `@better-auth/cli@1.7.31` returned E404. Use the recorded auth CLI name. |
+| R50–51 | Distinguish [PostgreSQL 18.7](https://www.postgresql.org/docs/18/release-18-7.html) from PGlite. Repeat engine-specific locking and policy tests on the actual server. |
+| R55, R66 | The R55 registry entry for the OAuth provider does not prove which module served MCP. R66 used SDK 1.32.3 for replay and server 2.6.0 for discovery with protocol 2025-11-25. Repeat against the [target profile](research/0055-api-contracts.md). |
+| R56–57 | `arktype@3.0.10` and `3.0.9` were controls for the age and conflicting catalog checks. Compare against the recorded 3.0.11 application trials. |
+| R67, R72 | R67 tested Start client core 1.170.40. R55 separately lists React Start 1.170.1. R72 lacks the preview version. At 1.167.0 the optional `@tanstack/arktype-adapter` and `@tanstack/zod-adapter` report `>=2.0.0-rc <3` and `^3.23.8` respectively. Neither covers the validators used directly. |
+| R68 | Registry versions matched `@openai/codex@0.179.0` and `@anthropic-ai/claude-code@2.1.353`. `opencode-ai@2.0.29` returned E404. Retain 2.0.29 only as observed CLI output. Help output verifies no account permissions. |
+| R74 | The import check used `eslint@10.0.0`. Repeat with the repository inventory version 10.17.0 and the relative-path failure case. |
+
+### Dated service checks
+
+Reviewed 19 December 2026. Recheck each limit for the intended account
+and region at deployment.
+
+- [Vectorize Free](https://developers.cloudflare.com/vectorize/platform/pricing/)
+  lists 5 million stored and 30 million queried dimensions per month.
+  [Dynamic Workers](https://developers.cloudflare.com/dynamic-workers/pricing/)
+  requires Paid. The [Workers limits](https://developers.cloudflare.com/workers/platform/limits/)
+  distinguish 128 MB per isolate from 10 ms CPU per Free HTTP request.
+- [Email Service](https://developers.cloudflare.com/email-service/platform/pricing/)
+  lists 3,000 included outbound messages monthly on Workers Paid and
+  $0.35 per additional thousand. Verify delivery and throttling independently.
+- [Tailscale Personal](https://tailscale.com/pricing) lists up to six users.
+  Keep a private network optional and check eligibility before relying on it.
+- R20 cites EAD3 and IIIF Presentation 3.0 as format examples. Negotiate
+  versions with each repository. R19 uses an earlier MCP architecture
+  reference than the [2026-07-28 profile](https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices).
 
 ## Cross-document decisions
 

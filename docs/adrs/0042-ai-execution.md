@@ -38,6 +38,10 @@ and disabled tests in demonstration D, or an explicit scope revision.
 31. Preserve job-wide budgets across restarts, delegation and provider changes.
 32. Authorize included usage, promotional credits, purchased credits and new charges separately.
 
+A switch from included usage to paid usage requires a separate decision.
+Metered BYOK and local execution describe how a job runs. Record the
+funding source independently.
+
 ## Six clarifications
 
 1. **Accountability.** Distinguish the authorizing person, executing agent, provider and model, reviewer and person accepting a change.
@@ -49,9 +53,14 @@ and disabled tests in demonstration D, or an explicit scope revision.
 
 ## Release checks
 
-GEN-1 remains open. Verify account eligibility, permitted credentials,
-actual spending cutoffs, desktop-off execution, recovery and model quality
-before enabling the corresponding modes. Pause before dispatch when a
+GEN-1 covers a synthetic signed-in Codex CLI run only. Before enabling
+each mode, verify account eligibility, permitted credentials, spending
+cutoffs, recovery, model quality and any promised desktop-off execution.
+Pause before dispatch when a
 required limit cannot be enforced. Keep restricted sources excluded
 unless their rights permit the intended processing. No provider approval,
 live deployment or validator change follows from this decision.
+
+Test concurrent dispatch and retries against account and installation
+limits. Quota sizes and enforcement mechanisms remain open. Include a
+hostile source instruction and held-out conflicting evidence in evaluation.

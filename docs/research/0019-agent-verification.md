@@ -1,5 +1,6 @@
 # Agent orchestration, independent verification and research quality
 
+- Added to Git: 2026-12-18
 - Outcome: [Accepted with nine safeguards](../adrs/0016-agent-verification.md)
 - Related: [Research and review](../adrs/0001-research-and-review.md),
   [durable execution](../adrs/0013-durable-execution.md),
@@ -98,7 +99,7 @@ The [OpenAI Agents SDK](https://openai.github.io/openai-agents-js/guides/multi-a
 illustrates code-driven orchestration, specialist tools and handoffs.
 [LangGraph's JavaScript guide](https://docs.langchain.com/oss/javascript/langgraph/workflows-agents)
 illustrates parallel, orchestrator-worker and evaluator workflows.
-[MCP](https://modelcontextprotocol.io/specification/2025-11-25/architecture)
+The [2025-11-25 MCP architecture](https://modelcontextprotocol.io/specification/2025-11-25/architecture)
 offers a host/client/server boundary for tools. Keep permissions, durable
 state and human decisions in the application across integrations. No
 framework selection, subscription entitlement or hosted dependency follows.
@@ -136,7 +137,7 @@ calibrated against human judgments. Keep a regression set for failures.
 
 An in-memory JavaScript exercise linked one obituary to its scan, an index
 of that scan, a tree entry copied from the index and a draft based on the
-tree. The scan, tree entry and draft counted as three items with one origin.
+tree. The three items counted were the scan, tree entry and draft. The index linked the copies to one origin.
 A separate register produced a second origin. A missing source reference
 and a circular chain both returned unresolved.
 With explicit conflict and stale-revision flags, the check requested

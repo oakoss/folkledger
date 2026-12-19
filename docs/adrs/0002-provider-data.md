@@ -12,6 +12,8 @@ Two records may supply the same date under different usage conditions. A remote 
 Preserve provenance and applicable permissions for each use of information. Enforce them in shared services across the application, MCP, background processing, exports, and synchronization. Human approval cannot grant rights withheld by a provider.
 
 Compare the last permitted synchronized state with the current accepted local state and the current remote state. Keep provider identifiers separate from local identity.
+Without the common baseline, a difference cannot tell us which side
+changed. Route it to review before replacing any accepted value.
 
 | Baseline | Local | Remote | Result |
 | --- | --- | --- | --- |

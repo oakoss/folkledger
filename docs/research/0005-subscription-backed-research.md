@@ -1,6 +1,7 @@
 # Subscription-backed research
 
 - Date: 2026-12-18
+- Status: Open Codex experiment under [A42](../adrs/0042-ai-execution.md).
 - Related: [Research and review](../adrs/0001-research-and-review.md)
 
 ## Question
@@ -39,8 +40,10 @@ authorized research tools, with no direct access to the database or media.
 
 The [execution comparison](0066-ai-execution.md#isolated-experiments)
 verified scoped replay with synthetic MCP tools and a scripted model.
-Local CLI checks confirmed plan sign-in was available. They did not
-establish the active billing boundary for an unattended worker.
+The original note reported a local sign-in option without preserving
+the command, client version or output. Treat plan access and billing
+as unverified. GEN-1 specifically tests a signed-in Codex CLI on a
+separate worker. Other subscriptions require separate evidence.
 No live inference was attempted. Still verify a dedicated worker,
 desktop-closed operation, approval isolation and effective plan limits
 before offering this mode.

@@ -1,5 +1,6 @@
 # Historical context, social history and evidence-backed family stories
 
+- Added to Git: 2026-12-18
 - Outcome: [Accepted with ten safeguards](../adrs/0023-family-storytelling.md)
 - Related: [Research and review](../adrs/0001-research-and-review.md), [verification](../adrs/0016-agent-verification.md), [oral history](../adrs/0021-family-oral-history.md) and [historical geography](../adrs/0022-historical-geography.md)
 

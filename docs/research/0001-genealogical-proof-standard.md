@@ -1,6 +1,7 @@
 # Genealogical Proof Standard
 
 - Date: 2026-12-18
+- Status: Research basis for [human review](../adrs/0001-research-and-review.md).
 - Related: [Research and review](../adrs/0001-research-and-review.md)
 
 ## Question

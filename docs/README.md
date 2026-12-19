@@ -11,7 +11,7 @@ has been demonstrated.
 
 ## Product direction
 
-- Make the research workflow available through MCP. Keep the application useful without AI inference. Users bring their own keys for optional embedded AI.
+- Include scoped MCP tools as an option. Keep the application useful without AI inference. Users bring their own keys for optional embedded AI.
 - Support independent Docker and Cloudflare installations. Prefer no runtime dependency on Oakoss infrastructure and aim for no additional monthly cost.
 - Keep the research database independent of external trees. FamilySearch is the first synchronization target. Access remains unconfirmed.
 - Use synthetic records for development. Keep credentials, private genealogy, and real provider responses out of project documentation.
@@ -184,9 +184,10 @@ replay. Check what each caller can see and do after access changes.
    Evaluate the [22 experience principles](adrs/0047-product-experience.md)
    with the [proposed journeys and wireframes](research/0079-user-journeys.md)
    before testing assisted research.
-   Use the fictional Nashville store investigation to compare manual review,
-   an external MCP assistant and an unattended job. Trace a mistaken identity
-   and revoked access through each record, citation and report. Finish the
+   Start with the Bell wireframes and the manual Reed store investigation.
+   Trace a mistaken identity and revoked access through records, citations
+   and reports. Compare MCP at demonstration D. Exercise an unattended
+   job only after its host and provider checks. Finish the
    identity (GEN-2) and privacy (GEN-3) reviews before family invitations.
 2. **Set provider and distribution boundaries.** Resolve the
    [license](research/0012-licensing-and-costs.md#before-accepting-contributions-or-distributing-builds)
@@ -202,14 +203,15 @@ replay. Check what each caller can see and do after access changes.
    runtime with a small companion service. Check isolation, updates,
    hardware use, denial of job access to the NAS, cancellation and recovery with
    the desktop off. Start locally. GEN-1 separately requires a verified
-   subscription limit with no paid fallback.
+   Codex CLI subscription limit with no paid fallback.
 4. **Check connectivity options.** Measure idle cost and wake-up latency
    for polling and WebSockets. Compare T3 Code pairing and reconnects,
    private access through Tailscale, Headscale, NetBird or WireGuard,
    and Cloudflare Zero Trust or Tunnel. Keep independent installations
    possible. Defer multiple hosts until one agent is reliable.
 5. **Verify [validation and hydration](adrs/0043-validation-and-hydration.md) on Workers and Docker.**
-   Local combined builds passed. Before release, check deployed behavior,
+   Some local builds passed. The [register](verification.md#verification-register)
+   also records type-check failures and exposure risks. Before release, check deployed behavior,
    spoken feedback, regional editing and recovery of real draft revisions.
    Check [Start import boundaries and hydration](research/0070-start-imports-and-hydration.md)
    alongside the validator build, especially shared exports and loader data.

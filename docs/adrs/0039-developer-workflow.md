@@ -29,7 +29,7 @@ remain open.
 | 13–19 | [Workspace refinements](../research/0057-workspace-boundaries.md#seven-refinements-to-the-developer-workflow) including dependency checks, updates and Oakoss conventions |
 | 20–23 | [Web release checks](../research/0057-workspace-boundaries.md#four-release-checks) for homepage routing, speculative loads, device changes and public output |
 | 24–31 | [Finance Tracker patterns](../research/0058-finance-tracker.md#patterns-worth-adapting) covering access, commands, imports, providers and verification |
-| 32–36 | [Feature ownership](#five-clarifications) |
+| 32–36 | [Five clarifications](#five-clarifications) |
 | 37–40 | [Build and onboarding safeguards](#four-safeguards) |
 
 **Open at scaffold.** Decide whether to use Varlock when scaffolding.

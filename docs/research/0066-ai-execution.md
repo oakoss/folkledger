@@ -94,7 +94,9 @@ relay, inbound home port or remote shell.
 1. Run one isolated service per owner, for example a container on a
    dedicated Proxmox VM. Configure the installation URL locally. Keep
    provider credentials, allowed models and resource limits on that host.
-   No hypervisor access, shared NAS mounts or Docker socket by default.
+   Exclude hypervisor access, shared NAS mounts and the Docker socket.
+   Verify that local credential storage is permitted for the specific host and client.
+   Web sign-in does not authorize copying a token to that VM.
 2. In Settings → Research agents, confirm the installation, owner, host
    and matching short-lived code on a signed-in device. Follow the
    [device authorization pattern](https://www.rfc-editor.org/rfc/rfc8628.html)
@@ -204,7 +206,7 @@ storage, real agents, subscription billing or a deployed network.
 
 1. **Provider boundary.** Define operations such as extract observations, compare candidates and draft an argument. Keep typed request and proposal schemas in contracts, evidence rules in core and provider adapters in server. Keep UI streams, provider thread IDs and SDK objects out of the evidence model.
 2. **Subscription clients.** Start with external MCP clients. Trial an individually registered Codex worker next, with Claude Code as a separate candidate. Require an identified payer, a permitted execution mode and verified limits. Never pool a family subscription or upload a user's CLI login to the shared application.
-3. **Funding choices.** Distinguish included plan usage, authorized credits, metered BYOK and local inference. Default to no paid fallback. Keep application login, permission to use a provider and consent to send particular evidence separate. Where will each owner’s API key be stored and who can retrieve it? Keep BYOK off until [A42’s storage decision](../adrs/0042-ai-execution.md#decision) and verification are complete. Keep keys out of browser bundles, model context, job payloads and logs.
+3. **Funding choices.** Distinguish included plan usage, authorized credits, metered BYOK and local inference. Never switch automatically to paid usage. Separate promotional and purchased credit authorization. Keep application login, permission to use a provider and consent to send particular evidence separate. Where will each owner’s API key be stored and who can retrieve it? Keep BYOK off until [A42’s storage decision](../adrs/0042-ai-execution.md#decision) and verification are complete. Keep keys out of browser bundles, model context, job payloads and logs.
 4. **Local models.** Trial [Ollama local-only mode](https://docs.ollama.com/faq) and [LM Studio offline operation](https://lmstudio.ai/docs/app/offline). Check installed model identity, deployment rights, tool support, context limits, memory and outbound traffic. Keep model servers private. Do not accept arbitrary endpoint URLs from a tool call. Verify local-only behavior with external connections blocked.
 5. **Framework.** Start with [TanStack AI](https://tanstack.com/ai/latest/docs/getting-started/overview), React bindings for streaming UI and one direct provider adapter per enabled service. Use ArkType and preserve the existing application job ledger. Evaluate SDK persistence only for a distinct chat need. Keep [Vercel AI SDK](https://ai-sdk.dev/docs/ai-sdk-core/provider-management) as the comparison and direct provider SDKs for verified gaps. Defer another orchestration engine until a specific requirement warrants one.
 6. **MCP roles.** Expose scoped application operations to external assistants. Separately allow the application to consume explicitly approved [MCP tools](https://tanstack.com/ai/latest/docs/tools/mcp). Do not automatically bridge every configured server. Prevent recursive delegation. Reauthorize each call and filter nested results. For untrusted document extraction begin with no tools. Separate reading, proposing, accepting and publishing.
@@ -217,10 +219,13 @@ storage, real agents, subscription billing or a deployed network.
 
 ## Subscription and privacy findings
 
+Provider documentation reviewed 19 December 2026. Recheck credentials,
+plan terms and account settings before enabling any provider.
+
 - **Codex.** [Non-interactive execution](https://learn.chatgpt.com/docs/non-interactive-mode) supports saved authentication. [MCP tool lists](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) narrow the application interface. The [TanStack Codex adapter](https://tanstack.com/ai/latest/docs/adapters/codex) defaults to API-key mode. Host mode is explicit. Its tool choice limits bridged tools while built-in tools remain available. Require separate isolation and verify effective credentials. [Usage can consume allowance or credits](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan).
 - **Direct ChatGPT plan use.** [OpenAI's client guide](https://developers.openai.com/cookbook/articles/sign-in-with-chatgpt) describes open-source projects, local personal projects and selected private apps. The [licensing preference](0012-licensing-and-costs.md) leaves public eligibility unresolved. Do not assume an invitation-only web host qualifies. [Preview restrictions](https://developers.openai.com/siwc/token-sharing-open-source/preview-limitations) include streaming with storage disabled, no background parameter, no hosted MCP and no max_output_tokens. Evaluate as a distinct client integration. Do not repurpose an existing CLI token.
 - **API credits.** Eligible users may have [OpenAI API credits](https://developers.openai.com/api/docs/guides/chatgpt-api-credits) or [Claude plan API credits](https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan). Treat a linked API account as BYOK. OpenAI documents that purchased balances can be used after included credits and excludes API-key Codex usage from that benefit.
-- **Claude Code.** Anthropic documents that plan-authenticated headless and Agent SDK usage draws from subscription limits. Check extra usage and [distribution terms](https://code.claude.com/docs/en/legal-and-compliance) before integrating. The [TanStack Claude Code adapter](https://tanstack.com/ai/latest/docs/adapters/claude-code) defaults to API-key mode and bypassPermissions. Disable unnecessary tools and require an independent execution boundary before enabling it.
+- **Claude Code.** [Anthropic documents](https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan) that plan-authenticated headless and Agent SDK usage draws from subscription limits. Check extra usage and [distribution terms](https://code.claude.com/docs/en/legal-and-compliance) before integrating. The [TanStack Claude Code adapter](https://tanstack.com/ai/latest/docs/adapters/claude-code) defaults to API-key mode and bypassPermissions. Disable unnecessary tools and require an independent execution boundary before enabling it.
 - **Google.** [Google ended consumer Gemini CLI access](https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals) on June 18, 2026. Evaluate [Antigravity CLI MCP](https://antigravity.google/docs/cli/mcp/) separately. Keep Gemini API BYOK distinct. Review [unpaid service data terms](https://ai.google.dev/gemini-api/terms) and applicable regional exceptions before sending any data.
 - **Retention.** [OpenAI API data controls](https://developers.openai.com/api/docs/guides/your-data) distinguish abuse monitoring, application state and residency. Do not infer zero retention from disabling response storage, or apply API terms to a consumer login. Reverify each provider profile before enabling sensitive workflows.
 
@@ -241,7 +246,7 @@ The [devkit license](https://github.com/openai/sign-in-with-chatgpt-devkit/blob/
 - The [preview](https://developers.openai.com/siwc/token-sharing-open-source/preview-limitations) rejects the background parameter and hosted MCP. Have the runner stream each request with storage disabled, save minimal checkpoints locally and invoke approved genealogy tools through local function calls or Codex app-server MCP. Pause on disconnect, revoked access or exhausted allowance. Never switch silently to BYOK.
 - OpenAI documents [self-hosted VMs](https://developers.openai.com/siwc/token-sharing-open-source/self-hosted-vms) and allows exclusively user-controlled remote execution, yet the terms prohibit persistent remote token storage. Seek written clarification before importing credentials onto a Proxmox VM. Keep unattended VM support unverified.
 
-For GEN-1, use synthetic records. Close the web UI while the personal runner stays online. Verify an authorized schedule completes, a relative's edit triggers zero requests, and revoking consent before retry prevents further calls. Check plan or credit consumption separately from API billing. Repeat with the desktop powered off only after confirming an eligible always-on host.
+For the signed-in Codex CLI test in GEN-1, use synthetic records. Close the web UI while the personal runner stays online. Verify an authorized schedule completes, a relative's edit triggers zero requests, and revoking consent before retry prevents further calls. Check plan or credit consumption separately from API billing. Repeat with the desktop powered off only after confirming an eligible always-on host.
 
 ## Isolated experiments
 
@@ -268,6 +273,8 @@ to outside servers independently authorized.
 In a disposable Node trial with @tanstack/ai-mcp 1.5.0 and
 @modelcontextprotocol/server 2.6.0, node mcp68.mjs sent tools/list and
 tools/call requests directly to server.fetch using MCP 2025-11-25.
+This discovery test used a different SDK from the 1.32.3 replay. Neither
+establishes the [2026-07-28 profile](0055-api-contracts.md) on a deployed server.
 Passing a callable ArkType 3.0.11 schema directly advertised empty
 properties, even though a numeric id failed runtime validation. Passing
 the same schema's toJsonSchema() result advertised the required string
@@ -278,8 +285,8 @@ did not verify authentication, remote clients or deployed Workers.
 
 ### Zod 4 and ArkType discovery
 
-Open recommendation. Keep ArkType and test a small Standard Schema adapter
-before adding a second validator. Use Zod 4 strict objects as the comparison.
+[ADR 0043](../adrs/0043-validation-and-hydration.md) retains ArkType with an explicit
+adapter. The Zod comparison below informs that decision.
 
 In the same disposable Node setup, `node compare71.mjs` reproduced empty
 properties for direct ArkType. Zod 4.6.7 `z.strictObject({ id: z.string() })`
@@ -302,11 +309,12 @@ checks inference and local Workers behavior. Deployed Workers remain unverified.
 
 ## First release experiment
 
+The embedded script tests tool behavior only. Test unattended recovery separately.
 Use the same scan with competing years in a manual review, an external
 MCP client and a scripted embedded run. Compare what each can see, whether
 the reviewer can locate the exact line, and whether interrupted work
 duplicates proposals. Exercise real inference only with a verified funding
 boundary and synthetic evidence. Compare local models and a BYOK endpoint
 on the same held-out examples before choosing a default model. Keep
-[GEN-1](0005-subscription-backed-research.md) open until an independent
+[GEN-1](0005-subscription-backed-research.md) open until the signed-in Codex
 worker actually resumes with the desktop closed and billing verified.

@@ -1,12 +1,15 @@
 # Running a personal research agent
 
+- Added to Git: 2026-12-18
+- Status: Personal agent refinements accepted. Host trial outstanding.
+
 [ADR 0042](../adrs/0042-ai-execution.md) accepted the [twelve recommendations](0066-ai-execution.md#twelve-recommendations)
 and the refinements below on 2026-12-18. No provider account was charged
 or connected for these experiments.
 
 ## 1. TanStack AI Harness
 
-Use TanStack AI for bounded generation. Evaluate [Harness](https://tanstack.com/ai/latest/docs/harness/overview)
+Use TanStack AI for bounded generation. Use [Harness](https://tanstack.com/ai/latest/docs/harness/overview)
 inside the personal service when a task needs conversational turns, tools
 or waits. Keep the app authoritative for [durable execution](../adrs/0013-durable-execution.md),
 source permissions, budgets and review. A simple extraction can skip
@@ -123,13 +126,14 @@ context. Follow [the verification decision](../adrs/0016-agent-verification.md).
 | [Antigravity](https://antigravity.google/docs/plans/) | Google documents a setting to stop use of AI credits after baseline quota. | Verify the effective account, setting, CLI version and behavior when quota is exhausted. |
 | BYOK and local models | The app can restrict its own dispatch and network access. | Separate model charges, paid tools, archive fees, hardware and hosting. An estimate alone cannot promise a hard cap. |
 
-Default to no paid fallback. Distinguish no new purchases from no credit
+Never switch automatically to paid usage. Distinguish no new purchases from no credit
 consumption. Reserve a job-wide amount across restarts and child steps.
 Require a reliable provider cutoff for strict spending promises. If
 unavailable, pause before dispatch. Test low allowance, concurrent use,
 a funded secondary account and interrupted requests in a controlled
 environment without deliberately spending credits. The [funding simulation](0066-ai-execution.md#funding-simulation)
-only verifies local decisions. GEN-1 stays open.
+only verifies local decisions. GEN-1 covers Codex CLI alone. Verify each
+other provider's terms, credentials and spending behavior separately.
 
 ## Twelve accepted refinements
 

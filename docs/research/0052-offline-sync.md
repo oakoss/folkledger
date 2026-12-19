@@ -80,7 +80,7 @@ The optional feedback flow offers a useful pattern for reviewing the
 exact report before sending. This was a source review, not a traffic audit.
 
 Under [our diagnostics decision](../adrs/0012-operational-diagnostics.md),
-keep external reporting off by default. Proposed first release behavior:
+keep external reporting off by default. [ADR 0037](../adrs/0037-offline-sync.md) governs these examples.
 
 - Count retry outcomes and storage failures locally. Avoid stable identifiers, exact times, feature names that expose sensitive research and small-group breakdowns.
 - Offer a previewable, one-time report with a fixed error category, app version and recovery outcome. Let the user download it without contacting a central service. Exclude raw errors, screenshots, conversation text and queued edits.

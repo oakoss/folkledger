@@ -1,5 +1,8 @@
 # Follow a disputed identity through twelve family history journeys
 
+- Added to Git: 2026-12-19
+- Status: Proposed usability study. Navigation remains under evaluation.
+
 **Proposed for review.** [Open the interactive wireframes](0079-wireframes.html)
 in a browser. Use fictional entries only. The file runs locally with no
 dependencies. Reset study or reload to discard changes. Actions opens a
@@ -66,7 +69,8 @@ panels and basic Back navigation only.
 
 The first column matches the Actions menu. A means personal alpha,
 B private family beta and S stable-release verification. These are the
-earliest useful trials. Optional paths remain optional.
+earliest useful trials. Optional paths remain optional. These labels identify trial stages.
+R75 uses A–D for fictional families and A–E for release demonstrations.
 
 | Task | Walkthrough | Wrong turn or interruption | What to verify |
 | --- | --- | --- | --- |

@@ -1,5 +1,8 @@
 # Local Penpot and OpenPencil comparison
 
+- Added to Git: 2026-12-19
+- Status: Historical comparison. No editor selected.
+
 **Two-editor comparison, 19 December 2026.** See the [three-editor trial](0083-doop-trial.md)
 for the current proposal. Of the two editors tested here, prefer Penpot for the shared
 design file. The strongest evidence is a cross-file component update that

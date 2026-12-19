@@ -1,5 +1,6 @@
 # State management for a research workspace
 
+- Added to Git: 2026-12-18
 - Status: [Accepted in ADR 0044](../adrs/0044-state-management.md)
 - Related: [Offline sync](../adrs/0037-offline-sync.md), [durable execution](../adrs/0013-durable-execution.md), [validation and hydration](../adrs/0043-validation-and-hydration.md)
 

@@ -1,5 +1,6 @@
 # Storage choices and self-hosted media integrations
 
+- Added to Git: 2026-12-18
 - Outcome: [Accepted direction, ten storage safeguards and five integration clarifications](../adrs/0024-family-media.md). Technology choices remain open.
 - Related: [Family media](0027-family-media.md), [preservation](../adrs/0010-portability-and-preservation.md), [extensions](../adrs/0018-community-extensions.md) and [authorization](../adrs/0008-authorization-and-privacy.md)
 
@@ -56,7 +57,7 @@ renditions and permissions. Neither gets direct access to another
 application's database. Keep separate records for a file version, its
 storage locations, each contribution and the evidence attached to it.
 
-- Evaluate local files and private S3-compatible storage together for the first release. Include Amazon S3 directly. Validate [Cloudflare R2](https://developers.cloudflare.com/r2/api/s3/api/) and [Backblaze B2](https://www.backblaze.com/docs/cloud-storage-s3-compatible-api) separately. Their documented compatibility differs, including versioning operations and object permissions. Keep provider-specific features optional.
+- Test local files and private R2 on their respective hosts. Evaluate direct Amazon S3 as an optional destination. Validate [Cloudflare R2](https://developers.cloudflare.com/r2/api/s3/api/) and [Backblaze B2](https://www.backblaze.com/docs/cloud-storage-s3-compatible-api) separately. Their documented compatibility differs, including versioning operations and object permissions. Keep provider-specific features optional.
 - Use a private destination scoped to the installation. Separate read-only source access from writes to managed storage and backup permissions. Never let an agent receive provider credentials. Limit preview access to the authorized audience.
 - Treat [S3 version IDs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html) as optional provider references. An [S3 multipart ETag](https://docs.aws.amazon.com/AmazonS3/latest/API/API_Object.html) cannot serve as a file digest. Record a verified independent checksum when bytes are available and distinguish unverified inventory from verified copies.
 - Keep working media immediately readable. [Deep Archive](https://docs.aws.amazon.com/AmazonS3/latest/userguide/archived-objects.html) requires a restore before reading. Show the expected delay, retrieval, temporary copy and transfer costs. Never let a browsing request silently launch a restore.
@@ -96,8 +97,9 @@ allowances. Exclude application hosting, backups, tax and excess operations.
 | 2 TB of originals | $29.85 | $36.82 |
 
 The first 10 GB of Standard storage are free. The rate increases from
-$0.015 to $0.0185 per GB-month on January 1 for new pay-as-you-go
-subscriptions and March 15 for existing ones. Direct R2 egress is free.
+$0.015 to $0.0185 per GB-month on January 1, 2027 for new or restarted
+pay-as-you-go subscriptions and March 15, 2027 for older ones. Contract
+timing differs. Direct R2 egress is free.
 Infrequent Access costs $0.01 per GB-month plus $0.01 per GB retrieved,
 with separate operation fees, a 30-day minimum and no free tier. Reading
 an entire 1 TB copy once adds $10 in retrieval to $10 of monthly storage.

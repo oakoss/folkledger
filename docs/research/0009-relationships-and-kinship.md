@@ -1,5 +1,6 @@
 # Relationships, households, family groups, and kinship
 
+- Added to Git: 2026-12-18
 - Outcome: [Accepted](../adrs/0006-relationships-and-kinship.md)
 - Related: [Identity](../adrs/0003-reversible-identity.md),
   [historical context](../adrs/0004-historical-context.md), and
@@ -27,7 +28,7 @@ either path. Keep Dan searchable as an associate.
 | [Family group trees](https://articles.familysearch.org/hc/en-us/articles/41819974887963-About-family-group-trees) | A group can share information about living people. | Keep access membership and provider-specific copies separate from local identity and kinship. |
 | [RootsMagic calculator](https://help.rootsmagic.com/RM11/relationship-calculator.html) | Its blood relationship search excludes in-laws and offers a chart for a selected result. | Name the search scope and let a researcher open each explanation. |
 
-## Proposed model
+## Relationship model
 
 1. Preserve each relationship statement with its original wording, endpoint
    mentions, reference person, date, and citation. Allow an unresolved
@@ -49,7 +50,7 @@ either path. Keep Dan searchable as an associate.
    them to individual links. Report any loss on export. Grouping people
    together grants no access and establishes no new pairwise facts.
 
-## Proposed traversal and calculation
+## Traversal and calculation
 
 7. Select the question first. Follow parent links up for ancestors, reverse
    them for descendants, and follow other branches down from an ancestor

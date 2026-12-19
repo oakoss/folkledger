@@ -1,5 +1,6 @@
 # Background jobs, scheduling, queues, and durable workflows
 
+- Added to Git: 2026-12-18
 - Outcome: [Accepted with eight additions and phased implementation](../adrs/0013-durable-execution.md)
 - Related: [Subscription-backed research](0005-subscription-backed-research.md),
   [privacy](../adrs/0008-authorization-and-privacy.md),
