@@ -175,3 +175,31 @@ Times include local MCP transport and browser rendering. The earlier
 editor tests moved and zoomed the viewport and selected native objects.
 These results cannot rank pan speed, frame rate or selection reliability
 across all three tools.
+
+## Three visual identities
+
+**19 December 2026 · Open comparison.** In the local Bell design lab,
+open *Family history · Three identities*. The configured Doop MCP bridge
+created 18 tokens, three reusable brand components, one comparison board
+and nine screens. The board shows the marks in color and at 32, 24 and
+16 pixels in one color. Each column uses its own landing page and the same
+[fictional Bell case](0079-user-journeys.md#one-case-three-people-using-it)
+at desktop and phone sizes. The census excerpt is illustrative.
+
+| Candidate | Visual direction | Design review |
+| --- | --- | --- |
+| Folkledger | Open book and branching tree, Georgia, forest and antique gold | The book connects family research to records. Simplify the small leaves for a favicon. |
+| Gleanfield | Wheat, Palatino, olive and clay | The field illustration feels welcoming. Without the tagline, the mark could suggest agriculture. |
+| Kinstrand | Interwoven lines, Trebuchet MS, indigo and teal | The simplest silhouette at small sizes. Check whether viewers infer a DNA service. |
+
+Doop initially rendered Kinstrand in a serif face on the server. Adding
+a sans-serif fallback corrected the mobile preview. System fonts still
+vary by host. Doop’s inspect_frame reported zero problems on the ten
+design frames. In local Chrome, scroll dimensions matched the viewport
+on all nine screens at 1,200 × 744, 1,200 × 740 and 390 × 844 respectively.
+
+These are static studies. The separate offline gallery switches views
+and candidates. The screens do not implement research actions. The
+assessment is visual judgment. Test unaided recognition, pronunciation
+and the unresolved relationship before choosing a name. No name, logo,
+editor or palette has been adopted.
