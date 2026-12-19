@@ -189,6 +189,7 @@ replay. Check what each caller can see and do after access changes.
    with the [proposed journeys and wireframes](research/0079-user-journeys.md)
    before testing assisted research.
    Start with the Bell wireframes and the manual Reed store investigation.
+   Compare the [Bell layouts](research/0079-user-journeys.md#eight-questions-for-the-next-trial) using the [proposed design review](research/0083-doop-trial.md#design-skills-for-the-next-trial).
    Trace a mistaken identity and revoked access through records, citations
    and reports. Compare MCP at demonstration D. Exercise an unattended
    job only after its host and provider checks. Finish the

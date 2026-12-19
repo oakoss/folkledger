@@ -138,6 +138,30 @@ Test journey 6 with both layouts. Can a reader point to the source of
 “Boarder”, explain why identity is open and save the address without
 assigning it to either cousin? These are design hypotheses.
 
+### Eight questions for the next trial
+
+Keep the fictional data, brand and available actions fixed. Compare the
+current screen with a record-led view and a comparison-led view. The
+first opens at the selected census line. The second starts with both
+cousins and opens the supporting line in place. Neither preselects a
+person. Use the same missing citation and unresolved outcome in each.
+
+| Area | What to try | What to observe |
+| --- | --- | --- |
+| Visual hierarchy | Use [Carbon’s product and editorial typography](https://www.carbondesignsystem.com/building-blocks/foundations/typography/overview) to distinguish tools from stories. Give prose a [comfortable line length](https://practicaltypography.com/line-length.html). | Does the reader notice the disputed line before the brand, title or navigation? |
+| Professional tools | Let navigation recede as in [Linear](https://linear.app/now/behind-the-latest-design-refresh). Show common actions beside the selection and expose the same commands through a [Raycast-style action panel](https://manual.raycast.com/keyboard-shortcuts). | Can a relative find the citation with a tap and a frequent researcher do it from the keyboard? |
+| Dense information | Follow [USWDS tables](https://designsystem.digital.gov/components/table/). Align birth year, parent and supporting source. At narrow widths repeat the field labels alongside each value. | Can readers tell which cousin a date belongs to with long names, missing dates and enlarged text? |
+| Research workspaces | Model a [Zotero annotation](https://www.zotero.org/support/pdf_reader). Make the cited quotation reopen the corresponding region. | Does returning restore the same row, zoom and working note? |
+| Historical material | Separate the image, [literal transcription](https://transcription.si.edu/instructions/transcribe) and interpretation. Show a legible transcript when the image is unavailable. | Can readers distinguish the recorded word from a relative’s interpretation and see what they cannot verify? |
+| Genealogy | Combine [Source Linker’s in-place details](https://www.familysearch.org/en/help/helpcenter/source-linker-learning-center) with a preview of which facts would survive a [merge](https://gramps-project.org/wiki/index.php/Merging_People). Keep merging outside the citation action. | Can the address be cited without identifying Alex or creating a relationship? |
+| Interaction | Make [system status visible](https://www.nngroup.com/articles/ten-usability-heuristics/) and scope [undo](https://developer.apple.com/design/human-interface-guidelines/undo-and-redo) to the specific action. | Can the reader tell a local draft from a saved citation and reverse a wrong link without losing Jo’s note? |
+| Distinctive design | Follow [Anthropic’s subject-led design guidance](https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design/SKILL.md). Hide the logo and color. Keep the original line, quotation and competing claims visible. | Can someone tell what is being investigated and why? If only the title gives it away, reconsider the layout. |
+
+Use the [design tool review](0083-doop-trial.md#design-skills-for-the-next-trial)
+to prepare the brief and critique. A screenshot can reveal a missing
+candidate. Only an interactive test can show whether someone can return
+to the correct record after opening a cousin.
+
 ## Validation plan
 
 Use goal-based prompts without giving participants button names, following
