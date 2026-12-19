@@ -96,7 +96,8 @@ a native input. A React controlled input lost it on the next render.
 React Aria reset it during startup. Text entered after hydration survived
 the next render in all three controls.
 
-**Proposed integration.** Keep primary forms on Start's
+**[Accepted integration](adrs/0043-validation-and-hydration.md#form-readiness).**
+Keep primary forms on Start's
 [normal hydration path](https://tanstack.com/start/latest/docs/framework/react/guide/deferred-hydration).
 Use [`useHydrated()`](https://github.com/TanStack/router/blob/main/packages/react-router/src/ClientOnly.tsx#L40-L71)
 from `@tanstack/react-router` for the JavaScript readiness check. Replacing
@@ -108,9 +109,7 @@ hook alone cannot tell whether draft recovery has finished.
 In the guarded comparison, show a loading message, render the note
 read-only and disable Save until the field is ready. All three engines
 blocked early typing and retained the later value through simulated
-submission. This delays entry and requires working JavaScript. Where
-immediate editing matters, test the native field through submission
-and draft recovery before relying on it.
+submission. This delays entry and requires working JavaScript.
 
 **Rendering and navigation.** All three engines retained nine tracked
 nodes on the dark 390 px comparison. In Chrome, changing the heading
@@ -137,6 +136,33 @@ after settling. Three forced-color warnings reported 1.04:1 while
 Chrome's computed styles and sampled screenshots showed black on white.
 Keep native contrast themes, assistive technology, mobile Safari,
 authenticated navigation and both deployment targets open.
+
+### Immediate entry and submission
+
+[TanStack Start](https://tanstack.com/start/latest/docs/framework/react/guide/server-functions#progressive-enhancement)
+documents posting a native form to a server function's `.url`.
+[React Router](https://reactrouter.com/api/components/Form) lets the browser
+submit a server-rendered form before JavaScript loads. In contrast,
+[Next.js](https://nextjs.org/docs/app/getting-started/mutating-data)
+queues Client Component form submissions to Server Actions while the
+client loads. Neither submission strategy establishes that a field kept
+unsent keystrokes. [React Aria](https://react-aria.adobe.com/forms)
+recommends uncontrolled forms for many cases. Test the rendered control
+even when the caller supplies no value prop.
+
+The disposable `/immediate` route used a native input and standalone
+Oakoss `Input` outside `TextField`, each with an explicit label and name.
+A native multipart POST sent fictional values to a Start server function.
+With scripts disabled, and again with typing before script release and
+submission after hydration, Chrome 159, Firefox 157 and WebKit 27.2
+returned 200 “Matched” for “Bell 1871” and “Bell 1874”. Changing the
+second value to “Wrong” returned 422 “Different” in each engine.
+Run `node immediate.mjs` against the trial preview to repeat.
+
+Standalone `Input` is a candidate for simple immediate entry. The tested
+endpoint only compares strings. It provides no evidence for persistence,
+authorization, offline recovery or error handling in the real application.
+Keep the guarded path for draft-dependent fields.
 
 ## 2. Coverage by workflow
 
@@ -262,7 +288,7 @@ filter, permission or revision change.
    Their registry dependency closure contains 18 items including theme.
    This is a manifest calculation. The trial added runtime themes separately.
 2. **Before relying on draft entry**, repeat the early input test with
-   delayed scripts, failed chunks, real persistence and account changes.
+   failed chunks, real persistence and account changes during recovery.
    Verify that the value submitted matches what the user typed.
 3. **Before bulk media work**, test file selection on a phone and desktop.
    Consider an upstream picker only if it solves a reusable interaction.

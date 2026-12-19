@@ -34,7 +34,7 @@ found separate risks in imports, serialized responses and initial rendering.
     Check account, tree and revision before offering recovery.
 17. Default to server rendering. Use accessible fallbacks for client-only
     controls and defer hydration only for secondary content. Keep navigation,
-    approvals and recovery immediately interactive.
+    approvals and recovery on the normal hydration path.
 18. Run import leakage and hydration regression tests in CI. Include
     negative controls that expose deliberate violations.
 
@@ -58,6 +58,26 @@ found separate risks in imports, serialized responses and initial rendering.
 24. Count hydration mismatches by route template, release and browser
     family under existing telemetry preferences. Exclude identifiers,
     raw URLs, family text, DOM snapshots and error diffs.
+
+## Form readiness
+
+The [consumer trial](../oakoss-ui.md#consumer-trial) found that a field
+can lose text during startup even when React retains the input node.
+Apply these six decisions to the web application.
+
+1. Keep server rendering enabled for forms and their surrounding pages.
+2. Use `useHydrated()` from `@tanstack/react-router` for controls that
+   require JavaScript. Keep affected fields read-only and dependent
+   actions disabled until ready. Explain any delay.
+3. For recoverable drafts, wait for reconciliation against the current
+   account, tree and revision before enabling edits.
+4. Hydrate critical interactions normally. Do not defer forms people
+   need immediately, search, navigation, approvals or recovery.
+5. In CI, delay scripts and try typing before hydration. Verify both
+   the displayed value and the submitted value, or that the field
+   blocks editing until ready. Include an unguarded failure case.
+6. Keep native inputs available when immediate typing matters. Verify
+   preservation across startup and submission for each chosen control.
 
 ## Consequences
 

@@ -174,8 +174,9 @@ informed the [revised prototype](research/0083-doop-trial.md#applying-both-revie
 The [first visit session](research/0083-doop-trial.md#first-visit-session-pending)
 is ready for an unfamiliar participant.
 Use the [Oakoss component inventory](oakoss-ui.md#component-inventory)
-and [consumer trial](oakoss-ui.md#consumer-trial) to plan draft entry
-and keyboard tests. Follow
+and [consumer trial](oakoss-ui.md#consumer-trial) to implement the
+[form readiness decisions](adrs/0043-validation-and-hydration.md#form-readiness)
+and plan keyboard tests. Follow
 the [Doop decision](adrs/0028-design-system.md#design-editor) and
 [Bell component workflow](verification.md#design).
 Compare the [first visual studies](research/0083-doop-trial.md#three-visual-identities) with the [nine-name screen and matched comparison](research/0084-name-screen.md#matched-comparison-after-review).
