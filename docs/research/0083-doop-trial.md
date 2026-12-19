@@ -262,3 +262,42 @@ the repository. No change to Codex hooks or the Doop canvas.
   question and the relationship panel described in the
   [Bell critique](0079-user-journeys.md#proposed-design-critique-for-the-bell-case).
   Screenshot review cannot establish keyboard behavior or usability.
+
+## Bell research desk
+
+19 December 2026. Open *Bell · Research desk* in the local Bell design
+lab. The [comparison brief](0079-user-journeys.md#direction-for-the-next-trial)
+uses the existing fictional excerpt, including the recorded age of 19.
+The age ranges are derived from birth years. Neither profile is selected.
+The copied tree supplies no original citation. No other workspace changed.
+
+The canvas has 14 tokens, five components and ten design frames. Each
+desktop and phone pair shows one state. Compare the cousins, inspect
+the census, preview an address citation, read the transcription without
+the image, or inspect the saved citation and undo option. The working
+name and colors are provisional.
+
+The screenshot critique found that a label column shifted values away
+from the corresponding family branches. Shared labels now sit above
+each pair. The prototype keeps the source separate from both candidates
+and restores focus to the source button when the record closes.
+
+- Retrieved [Google’s guidance](0038-design-review.md#modern-web-guidance-findings)
+  again for responsive tables, dialogs, accessibility, HTML, CSS and
+  JavaScript. Used table headers, a narrow layout with repeated labels,
+  visible focus and a native confirmation dialog in the offline prototype.
+- Doop inspection reported zero problems on eight frames. The desktop
+  and phone citation previews returned 20 and 21 overlap reports. They
+  involve the modal over the underlying record. Keep the obscured page
+  inactive during confirmation. Canvas frames alone cannot test focus.
+- Impeccable initially flagged the pedigree inset. After adding space
+  and aligning the values, the final offline HTML scan returned no findings.
+- In the separate local prototype, Chrome passed checks at 320, 390, 768,
+  941 and 1360 CSS pixels and at doubled root text size at 390 and 1280.
+  Checks covered page overflow, source zoom, focus return, Escape, cancel,
+  save, undo and missing media. Forcing a 2200 px page and disabling focus
+  return each broke the corresponding check. No HTTP requests were observed.
+
+The offline prototype and its checks are local trial materials outside
+Git. Reloading loses the simulated save. Real persistence, participant
+comprehension, assistive technology and physical devices remain untested.

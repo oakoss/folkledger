@@ -162,7 +162,7 @@ Keep the original screen as a baseline. Test journey 6 without revealing
 button names. Can a reader distinguish the cousins, find “Boarder” in one
 action, explain why identity is open and cite the address without assigning
 it to either cousin? Include a missing image and a keyboard-only return.
-No trial or participant results are implied.
+The [desktop and phone trial](0083-doop-trial.md#bell-research-desk) exercises the interaction. Participant testing remains open.
 
 ### Eight questions for the next trial
 
