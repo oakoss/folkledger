@@ -168,6 +168,55 @@ containers and volumes remain for rollback. The copies do not sync.
    rejected the stale push with exit 3. Reading the frame confirmed that
    the remote edit survived. No silent overwrite occurred in this case.
 
+### Button and Badge fidelity trial
+
+The hosted import used `inputs-button--default` and `data-badge--default`.
+Doop's `server/storybook/fidelity.ts` matched across the two builds.
+It resizes the preview to the story crop, counts a difference if any RGB
+channel differs by more than 32 and penalizes unequal dimensions. A perfect
+score allows small color differences. It says nothing about interaction.
+
+Two effects explained the observed scores in isolated Chromium replays.
+
+- The Mac reference used San Francisco and the hosted preview used DejaVu
+  Sans. Badge has a long label, so changing glyph widths moves much of it.
+  Its crop grew from 227 to 232 pixels. Button stayed at 67 pixels because
+  the wider type offset a missing border.
+- The capture retained `.border` but lost the registered initial value
+  of `--tw-border-style`. The transparent border computed to zero instead
+  of one pixel on each side. With the same font, the resulting two-pixel
+  width loss forced Doop to stretch the entire image.
+
+| Reference and preview | Button | Badge |
+| --- | ---: | ---: |
+| Mac story against hosted frame with canvas colors | 88.7% | 72.9% |
+| Same comparison with border restored alone | 86.8% | 75.3% |
+| Linux story against corrected kit in hosted image | 100% | 100% |
+| Mac story against corrected kit on Mac | 100% | 100% |
+| Linux control with border disabled again | 85.4% | 75.9% |
+
+Proposed for the import preview only, scoped to these two Default stories:
+
+```css
+[data-slot="badge"].border,
+[data-slot="button"].border {
+  border-style: var(--tw-border-style, solid);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+}
+```
+
+Capture in an isolated Linux container matching the hosted Chromium build
+(156.0.8078.149). The shorter stack avoids loading Roboto in the preview
+when the source used Liberation Sans. Both Linux source PNGs were identical
+before and after the override. The Mac check used the original Mac PNGs.
+Compare each platform to its own reference. The platforms still differ.
+
+The dry run intercepted CLI captures locally, ran Doop's `buildKit` and
+rendered the generated CSS in copies of the existing frame markup with
+the relevant canvas colors. No hosted write or production CSS change.
+Before adopting, confirm with a separate hosted import, a repeat push,
+long and localized text, icons, dark mode and interactive states.
+
 ## Starter library options
 
 Proposed approach: start with oakoss/ui stories for components and use
