@@ -30,12 +30,52 @@ never grants access to private facts.
 | packages/core | Evidence, identity, kinship, dates, geography, provenance and conflict rules | Pure domain modules with explicit inputs. No UI, storage, network, authentication or transport dependencies. |
 | packages/server | Use cases, current authorization, jobs, provider adapters, database and migrations | Maps contracts to core and coordinates side effects. Isolate Node and Worker entry points. |
 
-Reserve apps/web for the public site. Add documentation, CLI and standalone
+Add documentation, CLI and standalone
 MCP entries when their delivery requirements justify them. Extract provider,
 database or UI packages when a second consumer, incompatible runtime or
 independent release needs the separation. Preserve the Oakoss registry
 boundary for reusable UI. Verify that a standalone Cloudflare release can
 resolve all workspace dependencies without a private registry.
+
+## One web project
+
+Start with one TanStack Start project in apps/app. Keep the shared root
+limited to document structure, theme and other public-safe defaults.
+Use [pathless layouts](https://tanstack.com/router/latest/docs/framework/react/routing/routing-concepts)
+to separate navigation, loading and error handling. The directory names
+do not appear in URLs.
+
+| Route under src/routes | URL | Purpose |
+| --- | --- | --- |
+| _public/index.tsx | / | Generic landing page with a link to the workspace |
+| _public/about.tsx | /about | Public project information |
+| _public/sign-in.tsx | /sign-in | Dynamic authentication UI, excluded from static output |
+| _app/dashboard.tsx | /dashboard | Signed-in home |
+| _app/trees/$treeId.tsx | /trees/$treeId | Tree with its own access check |
+
+In an isolated fixture with router-generator 1.169.1, node check.mjs
+generated the landing, about, dashboard and tree paths under their
+respective route.tsx parents. Adding _app/index.tsx produced conflicting
+paths for / and /. Removing it restored generation. The sign-in route
+and runtime behavior were not tested.
+
+Use [beforeLoad](https://tanstack.com/router/latest/docs/framework/react/guide/authenticated-routes)
+in _app/route.tsx for navigation. Check the offline unlock and grant
+before restoring private data without connectivity. Reauthorize each
+server operation. Both layouts share an origin. Keep third-party
+marketing scripts off that origin and personal data out of the shared
+root, public HTML and public caches.
+
+Explicitly [prerender](https://tanstack.com/start/latest/docs/framework/react/guide/static-prerendering)
+only reviewed public pages. Disable automatic discovery and crawling
+for this allowlist. Keep the landing page independent of sessions.
+For an invite-only installation, / can lead directly to sign-in or the
+workspace without serving a marketing page. Keep that response uncached.
+Never expose family names, counts or open registration through the homepage.
+
+Test public output, anonymous direct requests, signed-in and signed-out
+transitions, offline unlock and cache isolation. Split the public site
+only when it needs a separate security origin or release cycle.
 
 ## Seven refinements to the developer workflow
 
