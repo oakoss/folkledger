@@ -128,3 +128,15 @@ apply to the tested inputs only.
 - tsc --noEmit --strict --allowImportingTsExtensions --module nodenext safe.mts exited 0. The negative fixture bad.mts with skipLibCheck produced seven errors for an unknown ID, omitted name, string count, boolean amount, string date, unsupported locale and extra literal field.
 - Changing the schema key n to qty triggered TS2344 in the key comparison and TS2741 at the generated call. Restoring n passed.
 - node safe.mts rendered “AR two 2” for a valid count. The count schema rejected false, a string, a negative, a fraction, NaN, infinity and an extra property. Production validation should additionally test invalid dates, unknown locale inputs and domain-specific numeric bounds.
+
+## Oracles and Redact
+
+Open proposals based on documentation. Neither tool has been tested here.
+
+[TanStack Oracles](https://tanstack.com/oracles/latest/docs/overview) checks generated sequences of actions against an independent model. Try it first in development with synthetic data. Define expected outcomes from reviewed permission rules without calling the production authorization code.
+
+- Queue a research request offline, revoke access, reconnect and retry. Expect zero calls to the AI provider.
+- Keep access valid, commit a proposal, lose the acknowledgment and retry. Expect exactly one proposal.
+- Deliberately skip the permission recheck and then disable duplicate protection in separate trials. Require each fault to produce a reproducible failure. Compare coverage and maintenance effort with the existing Vitest, fast-check and Stryker plan before adopting another tool.
+
+[TanStack Redact](https://tanstack.com/redact/latest/docs/start) is a React-compatible rendering runtime. It provides no privacy filtering. Its [synchronous rendering](https://tanstack.com/redact/latest/docs/compatibility) makes responsiveness on large pedigrees worth measuring. Wait for a React baseline, then compare compressed JavaScript size, hydration and input latency while filtering a large tree during a streamed response. Verify React Aria focus handling, keyboard navigation and right-to-left layouts before considering a switch.
