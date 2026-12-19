@@ -39,6 +39,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0025 · Historical geography](research/0025-historical-geography.md) | Did the family move, did the jurisdiction change, and where should we look for the next record? |
 | [0024 · Family oral history](research/0024-family-oral-history.md) | How can relatives tell, review and pass on stories while controlling who can hear or reuse them? |
 | [0023 · FAN and cluster research](research/0023-fan-cluster-research.md) | Which historical associations help distinguish namesakes, and what can indirect evidence establish? |
 | [0022 · Document intelligence](research/0022-document-intelligence.md) | How can we read, translate and extract claims while preserving the original words and their position on the page? |
@@ -84,6 +85,7 @@ remain open.
 | Document intelligence | Which local processors reduce review time without assigning a name, date or relationship to the wrong person? |
 | Cluster research | Can we find useful leads through associates while exposing circular reasoning, copied sources and uncertain identities? |
 | Oral history | Can the next generation recover an authorized family edition offline without exposing a restricted passage? |
+| Historical geography | Can a fixed address change parishes without creating an ancestral journey? |
 | Background execution | How much work fits in one step on Docker and Cloudflare, and where does a separate worker become necessary? |
 | Search and retrieval | Can we isolate ranking, restore indexes and improve evidence discovery beyond keyword search within a family's budget? |
 | Review experience | How can a researcher inspect evidence and approve a specific change through an accessible interface? |
