@@ -62,6 +62,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0073 · Application services](research/0073-application-services.md) | How can multiple callers safely propose one correction and schedule follow-up work only when the change commits? |
 | [0072 · Router and workspace state](research/0072-router-and-workspace-state.md) | Which filters belong in URLs, and how do live views behave at scale and across workspace changes? |
 | [0071 · State management](research/0071-state-management.md) | Which layer owns each value, and how do two trees stay isolated while drafts remain recoverable? |
 | [0070 · Start imports and hydration](research/0070-start-imports-and-hydration.md) | Can shared packages expose server code or data, and how do we hydrate a personalized page consistently? |
@@ -149,6 +150,8 @@ accepted with deployment verification outstanding.
 The [34 state management decisions](adrs/0044-state-management.md) are accepted.
 Test tree switching, late results, accessible filtering and draft recovery
 in the first investigation.
+Review the [15 application service recommendations](research/0073-application-services.md#fifteen-recommendations)
+using an evidence correction submitted from the web, an agent and offline replay.
 
 1. **Define the first investigation.** Use synthetic namesakes, conflicting
    dates, a restricted source and two relatives. Compare manual review,
