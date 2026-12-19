@@ -93,11 +93,11 @@ Later items fall outside this release.
 | Media and offline | Private mixed album, resumable upload, limited offline drafts, one writer and conflict review | Selected offline research pack after device checks | Full offline replicas and broad connector catalog later |
 | Discovery | Exact, spelling variants, structured filters, full text and coverage disclosure, manual catalog research | Semantic and hybrid search with approved inputs | Data-only catalogs and playbooks conditional on rights and scope checks. Connectors later |
 | Assistance | Manual continuation, history and approval controls | Scoped MCP. BYOK assistance after the key storage decision and verification. | Personal agent ships disabled until the host trial passes. GEN-1 covers Codex CLI only. Check eligibility per provider. Multi-agent fleets later. |
-| Exchange | Tested GEDCOM 7 import and export, 5.5.1 import, recipient export, loss report, portable archive and restore | Printable relationship and research reports | 5.5.1 export after round trips. Further dialects later. |
+| Exchange | Tested GEDCOM 7 import and export, 5.5.1 import, recipient export, loss report, portable archive and restore | Additional print layouts for relationship and research reports | 5.5.1 export after round trips. GEDZIP placement open. Further dialects later. |
 | Getting started | English-first responsive PWA, multilingual records, blank workspace, reviewed import, isolated fictional tree and authorized invitation landing | Tips and guided discovery | — |
 | Sensitive research | Living-person safeguards, restricted testimony and reduced genetic screening from beta | Documentary hypotheses only | All structured genetic intake, genetic disclosure rule 7 and dedicated recording tools later |
 | Privacy and recovery | Transparency rules 1–6 and 8–10 by beta, encryption and key custody, erasure, owner recovery and portable archive | — | Client-side encryption and succession workflows later |
-| Operations | Workers and Compose releases, upgrades, backup, recovery, private diagnostics and resource limits | Configured mail and external storage | PostgreSQL deployment after parity. Marketplace and public operation later. |
+| Operations | Workers and Compose releases, upgrades, backup, recovery, private diagnostics and resource limits | Configured mail and external storage | Direct Amazon S3 support remains open. PostgreSQL deployment after parity. Marketplace and public operation later. |
 
 The [printed OCR trial](0022-document-intelligence.md#local-experiment)
 used Apple Vision locally. Neither target host was tested. Verify each

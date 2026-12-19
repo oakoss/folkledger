@@ -19,8 +19,10 @@ and [database-first approach with optional Redis](../research/0048-authenticatio
 
 Use Better Auth with invitation-only enrollment, independent recovery
 and revocable sessions. Support verified passkeys and MFA by stable.
-Require explicit provider
-linking and fresh proof for consequential actions. Keep actor identity,
+Password support remains open. If offered, require a verified authenticator
+code alongside the password under the [sign-in rules](../research/0047-account-access.md).
+Require explicit provider linking and fresh proof for consequential
+actions. Keep actor identity,
 family permissions, protected data recovery and delegated work distinct.
 
 Use the application database as the initial authority for sessions and

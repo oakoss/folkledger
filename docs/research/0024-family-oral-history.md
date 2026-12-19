@@ -140,10 +140,11 @@ from ordinary family access.
 
 ## Recording and preservation choices
 
-- Start with import, text and short audio. Support existing video before
-  investing in live multi-party recording. Separate permission to upload
-  from permission to capture on-device. Keep client-protected processing
-  on an approved unlocked device.
+- Start with text and imported recordings, including short audio. Import
+  permission never authorizes on-device capture. Dedicated recording
+  tools come later. First-release voice-note capture remains undecided.
+  If client-side encryption is introduced, keep protected processing on
+  an approved unlocked device.
 - [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/dataavailable_event)
   documents delays during browser and device interruptions. The
   [recording specification](https://www.w3.org/TR/mediastream-recording/)
@@ -175,6 +176,9 @@ control differed. A separate caption test used four cues. Filtering by cue
 start left a cue spanning 0.85–1.10 seconds across the private boundary.
 Excluding all overlaps left two cues, with the final one moved from
 2.00–2.70 to 1.00–1.70 seconds. A reviewer can re-caption a safe portion.
+
+The original command and script are unavailable in Git. Record the exact
+filter and boundary inputs on repetition.
 
 This checks synthetic PCM and interval arithmetic only. Test encoded audio,
 video frames and alternate tracks, interrupted mobile capture, revoked

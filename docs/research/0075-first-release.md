@@ -221,7 +221,9 @@ index, a candidate identity with downstream employment and story claims,
 an unrelated registry and two restricted source chains. Traversing to
 roots counted one underlying directory entry. Reversing the candidate
 flagged employment and the story. Three synthetic visibility profiles
-matched their expected node sets.
+matched their expected node sets. The original node list, edges and expected sets are missing
+from Git. The 12-node count is reported only. The 21-node R76 replay
+uses a different fixture.
 
 Counting copies independently doubled the source count. Following only
 direct links missed the story. Filtering only restricted originals left

@@ -37,6 +37,7 @@ together before enabling replay. Reconcile uncertain outcomes after expiry.
 ### Privacy-conscious telemetry
 
 Adopt the [private feedback recommendations](../research/0052-offline-sync.md#private-feedback-about-sync-failures).
+The following ADR rules also govern session replay and support reports.
 Keep operational measurements local by default. Disable external analytics
 and crash delivery by default. Prohibit session replay. Require explicit
 approval for agent feedback and each shared support report. Show exact

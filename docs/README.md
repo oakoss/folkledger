@@ -207,7 +207,7 @@ replay. Check what each caller can see and do after access changes.
 4. **Check connectivity options.** Measure idle cost and wake-up latency
    for polling and WebSockets. Compare T3 Code pairing and reconnects,
    private access through Tailscale, Headscale, NetBird or WireGuard,
-   and Cloudflare Zero Trust or Tunnel. Keep independent installations
+   Cloudflare Zero Trust and the [Tunnel option](research/0066-ai-execution.md#personal-research-agent). Keep independent installations
    possible. Defer multiple hosts until one agent is reliable.
 5. **Verify [validation and hydration](adrs/0043-validation-and-hydration.md) on Workers and Docker.**
    Some local builds passed. The [register](verification.md#verification-register)

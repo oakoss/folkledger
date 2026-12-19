@@ -18,9 +18,9 @@ last. Exercise both direct auth routes and server functions.
 | Organization plugin | Defer unless installation membership warrants it. If used for mail invitations, explicitly [require verified email](https://better-auth.com/docs/plugins/organization). Tree branches, sources, private people and helper rights still require application checks. |
 | Session cache | Start with database sessions. [Cookie caching](https://better-auth.com/docs/concepts/session-management) can delay revalidation. Require a current session and grant for sensitive actions and verify the active account again at commit. |
 
-Use [direct D1](https://better-auth.com/blog/1-5) as the first Worker
-trial. Compare the [Drizzle adapter](https://better-auth.com/docs/adapters/drizzle)
-for schema management across self-hosted SQLite and PostgreSQL. Maintain
+The initial comparison proposed [direct D1](https://better-auth.com/blog/1-5).
+Use the [Relations v2 adapter selected in A35](../adrs/0035-drizzle.md)
+for the integration trial. Keep direct D1 as a comparison only. Maintain
 one migration path per backend with the enabled plugin schema. Keep
 credentials and session tables out of TanStack DB sync and family exports.
 
@@ -179,5 +179,5 @@ independently. Verify concurrency before relying on a particular adapter.
 2. **Concurrent recovery.** Two devices redeem the same recovery credential at once. Only one redemption succeeds. A failed response must not cause another credential change or duplicate notice.
 3. **Shared-device switching.** When a relative switches accounts, clear the previous user's visible drafts, search results, push association and active requests. Ignore late responses belonging to the former session.
 4. **Restoration and cloning.** Before opening a restored installation, invalidate potentially replayable sessions, challenges and delegated grants. Reconcile access changes since the snapshot. A test clone must never contact real users.
-5. **Last-owner recovery.** Practice recovery with email and the household identity provider both unavailable. Confirm that restoring installation control grants no automatic access to another person's client-protected material.
+5. **Last-owner recovery.** Practice recovery with email and the household identity provider both unavailable. Confirm that restoring installation control grants no automatic access to another person's restricted material. Repeat for client-protected content if that later mode ships.
 6. **Storage changes and outages.** Verify that introducing a cache or changing rate-limit storage leaves session authority intact. With the authoritative store unavailable, preserve permitted drafts, explain the interruption and pause protected operations.

@@ -144,6 +144,8 @@ Family members need only the app to follow progress and review proposals.
   becomes necessary, evaluate a dedicated [Workers VPC service](https://developers.cloudflare.com/workers-vpc/configuration/vpc-services/)
   through Cloudflare Tunnel. Neither a tunnel nor a VPN is required for
   agent-initiated polling of the internet-facing app.
+  A broader Cloudflare Zero Trust comparison remains open. Test access
+  revocation and recovery if the private access provider is offline.
 
 This is a deployment proposal. No private network was configured or tested.
 

@@ -24,7 +24,7 @@ receives a response. Each interruption needs a safe recovery path.
 8. Define time zone, overlap, missed runs and daylight-saving rules per schedule. Deduplicate intended occurrences, store UTC instants and show expected local runs. Enforce elapsed deadlines independently.
 9. Bound concurrency per installation, user and provider. Reserve capacity for interactive work and revocation. Prevent starvation.
 10. Assign one retry owner per failure. Limit attempts and elapsed time, back off with jitter and route exhausted work to protected review for deliberate resume or discard.
-11. Route by capability, privacy and current rights. Require an approved unlocked endpoint for client-protected inputs. Keep sensitive material and credentials out of queue messages.
+11. Route by capability, privacy and current rights. If the later [client-protected mode](0009-recovery-and-succession.md#encryption-recovery-and-succession) is enabled, require an approved unlocked endpoint for those inputs. Keep sensitive material and credentials out of queue messages.
 12. Show authorized users progress, checkpoint time, next actions and confirmed or uncertain costs. Keep personal content out of operational metrics.
 13. Version handlers, checkpoints, input revisions and relevant algorithms, models, prompts and policies. Resume compatibly, migrate explicitly or pause. After restoration invalidate claims and reconcile grants, erasure, budgets and remote effects before dispatch.
 14. Register and approve workers individually. Prefer outbound connections and device-local credentials. Issue revocable identities and short-lived task grants. Limit remote workers to scoped operations and show authorized devices and activity.

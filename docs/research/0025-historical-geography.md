@@ -18,6 +18,12 @@ then compare the matching versions with the event date.
 The original download date and dataset revision were not recorded.
 Retain the archive digest and release metadata on repetition.
 
+On 19 December 2026 the [Atlas download page](https://publications.newberry.org/ahcb/downloads/states.html)
+permitted lawful commercial and noncommercial reuse without library fees
+and identified older notices bundled with some files as obsolete. Keep
+the current terms and attribution with any dataset selected for distribution.
+This check does not identify the revision used in the original exercise.
+
 | Observation date | Containing parish | Matching version in the download |
 | --- | --- | --- |
 | 1 June 1860 | St. Martin | 15 April 1847 through 29 October 1868 |

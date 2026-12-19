@@ -16,7 +16,7 @@ assessment and the permitted family edition separately.
 
 1. Support testimony without recording, tree identity or a genealogical claim. Distinguish quotations, notes, experiences, family tradition and editorial summaries.
 2. Separate narrator, interviewer, recorder, helper, translator, contributor, subjects and steward. Preserve credit and limits on each role. A helper cannot assume release authority.
-3. Document a versioned agreement before capture. Explain storage, audiences, uses and withdrawal limits. Require affirmative agreement from all participants by default and pause for newcomers. Review jurisdiction, authority and safeguards for minors separately.
+3. Document a versioned agreement before capture. Explain storage, audiences, uses and withdrawal limits. Require affirmative agreement from all participants by default and pause for newcomers. Review jurisdiction, authority and safeguards for minors separately. Kinship alone never establishes consent.
 4. Default to private. Scope capture, retention, transcription, local AI, external processing, evidence extraction, quotation, playback, download, sharing, publication and succession by audience, segment and revision. Respect third-party rights.
 5. Use open questions, avoid suggested answers and offer skip, stop, delete take and off-record controls. Stop capture and processing while off record. Resume with confirmation and no backfill.
 6. Record session context, speakers, language, prompts, materials shown, capture history and gaps. Restrict legacy recordings with unclear authority pending review.
@@ -46,6 +46,9 @@ assessment and the permitted family edition separately.
 ## Consequences
 
 A descendant may hear an approved story without receiving the full interview.
-Preservation remains subject to consent and retention limits. Detailed
+Under the [release inventory](../research/0076-release-review.md#3-bound-the-first-release-by-capability),
+restricted testimony is in beta and dedicated recording tools come later.
+Capture controls apply whenever capture is enabled. Preservation remains
+subject to consent and retention limits. Detailed
 recording-law review, automatic time-based releases, specific formats, model
 selection and delivery dates remain open.

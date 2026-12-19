@@ -15,7 +15,8 @@ version being installed.
 ## Decision
 
 Adopt all 26 items. The tooling comparison settles the primary Cloudflare
-path. Optional integrations and verification trials retain their stated scope.
+path. A local build cannot verify account provisioning or a hosted install.
+Optional integrations and verification trials retain their stated scope.
 
 | Items | Accepted scope |
 | --- | --- |

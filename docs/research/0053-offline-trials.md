@@ -22,6 +22,7 @@ those capabilities becomes more expensive than operating another service.
 
 ### Two-tab browser trial
 
+The automation library and version were not recorded for this run.
 In an isolated Chrome 159 context, node browser.mjs loaded TanStack DB
 1.0.0-rc.1.10 and offline-transactions 1.2.1 with default browser storage
 and election. Two tabs inserted synthetic claims A and B while offline.

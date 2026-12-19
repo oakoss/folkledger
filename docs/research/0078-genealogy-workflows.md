@@ -111,7 +111,10 @@ Retain the web-first direction. Test limited drafts and resumable uploads on act
 
 The strongest opportunity is carrying uncertainty through ordinary family work. A relative should be able to say “that's our street” without also endorsing “that's our grandfather.” None of the comparisons establishes market exclusivity.
 
-| Existing proposal | Refinement to evaluate | Earliest useful demonstration |
+The comparisons below suggest tests. Use [A47 items 9–16](../adrs/0047-product-experience.md#eight-refinements)
+for the accepted refinements and [17–22](../adrs/0047-product-experience.md#six-safeguards) for safeguards.
+
+| Workflow | Comparison to test | Earliest useful demonstration |
 | --- | --- | --- |
 | Direct tree editing | Reach existing or new relative selection in one or two actions. Include uncertain roles and a non-chart path. | Personal alpha |
 | Intelligent hints | Show origin, differences and prior decisions. Preserve an unknown origin when lineage cannot be established. | Personal alpha with manually supplied records |

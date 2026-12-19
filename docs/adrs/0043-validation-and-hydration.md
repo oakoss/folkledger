@@ -43,6 +43,9 @@ found separate risks in imports, serialized responses and initial rendering.
 19. [TanStack Form](https://tanstack.com/form/latest/docs/framework/react/guides/submission-handling)
     supplies input values on submission. Explicitly parse when transformed
     output is needed. Independently validate the server request.
+    Check the function result and stored effects on rejection. The
+    [server trials](../research/0072-router-and-workspace-state.md) returned
+    HTTP 200 for both accepted and rejected inputs.
 20. Exercise older clients against newer contracts, including offline
     replay. Preserve incompatible drafts and block unsafe submissions.
 21. Use `.server.ts` for privileged helpers, `.client.ts` for device code,

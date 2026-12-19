@@ -59,7 +59,7 @@ email cannot be recalled. Its link must check current access.
 14. **Recheck at delivery.** Resolve rights, visibility, channel consent, quiet hours, current state and suppression before dispatch. Deliver updates only to verified addresses. Keep initial invitations and address verification separate, minimal and rate-limited. Respect bounces, complaints and unsubscribe. Never use another provider silently.
 15. **Recover safely.** Commit an event reference with the originating change. Derive one notification per authorized recipient and deduplicate sends by recipient, event or digest window, and channel. Reconcile uncertain results before retry. Preserve in-app access on failure and show operators minimal diagnostics.
 
-## Proposed defaults
+## Event defaults to verify
 
 | Event | In the application | Outside the application |
 | --- | --- | --- |

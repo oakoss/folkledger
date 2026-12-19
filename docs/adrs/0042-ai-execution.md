@@ -61,6 +61,9 @@ required limit cannot be enforced. Keep restricted sources excluded
 unless their rights permit the intended processing. No provider approval,
 live deployment or validator change follows from this decision.
 
+Under [A13](0013-durable-execution.md), verify one retry owner. Where the
+job retries, check that provider retries are disabled or accounted for
+within the same attempt and spending limits.
 Test concurrent dispatch and retries against account and installation
 limits. Quota sizes and enforcement mechanisms remain open. Include a
 hostile source instruction and held-out conflicting evidence in evaluation.

@@ -48,5 +48,7 @@ what the helper can do.
 An owner may authorize a researcher to read a source while withholding
 it from a model. A revoked grant must stop a queued transfer. Consent
 procedures, encryption boundaries, recovery mechanisms, policy tooling,
-and retention periods remain open. The verification target does not
+and retention periods remain open. Determine who may resolve disputed
+living status and review jurisdiction-specific obligations before sharing.
+The verification target does not
 establish compliance.

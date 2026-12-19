@@ -44,7 +44,8 @@ requires evidence about the family.
 
 ## Consequences
 
-Start with dated places, historical jurisdiction lookup, source-linked
+For the [optional map experience](../research/0076-release-review.md#3-bound-the-first-release-by-capability),
+start with dated places, historical jurisdiction lookup, source-linked
 coordinates, manual placement, timelines and basic interactive maps. Keep
 core research usable offline without global downloads, paid services or
 Oakoss infrastructure. Phase in overlays, parcels, migration comparisons,

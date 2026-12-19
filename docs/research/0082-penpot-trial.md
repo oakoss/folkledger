@@ -20,6 +20,8 @@ contains an offline gallery and two native Penpot exports.
 
 1. **Installation.** Ran the [Penpot 2.20.0 stack](https://github.com/penpot/penpot/blob/2.20.0/docker/images/docker-compose.yaml)
    with Docker on OrbStack. `docker compose ps` showed eight services up.
+   The [earlier MCP probe](0080-design-tools.md) used a separate 2.15.4
+   tool build. These version numbers describe different components.
    Only the editor and test mailbox published host ports, both on loopback
    (9001 and 8025). Telemetry was configured off. A Docker stats sample
    during testing totaled about 4.5 GiB. Measure idle usage separately.

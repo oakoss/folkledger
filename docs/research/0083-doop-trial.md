@@ -19,6 +19,8 @@ All examples use fictional people. No app dependency was added.
 
 On 19 December 2026 the user confirmed that Doop Desktop 0.17.1 on macOS
 connected to the local Docker instance and displayed the trial components.
+The server build was 0.19.0. This pairing records one observation,
+without establishing a supported version range.
 Editing from the desktop, seeing those changes in a second client and
 reconnecting after restart remain unverified.
 

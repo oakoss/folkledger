@@ -17,8 +17,8 @@ excludes the interview. Restoring an older backup must respect that boundary.
 ### Encryption, recovery, and succession
 
 1. Explain who can decrypt each collection before import or sharing. Require approval for new disclosures.
-2. Protect content and derivatives together. Minimize and disclose visible metadata. Search client-protected content locally.
-3. Separate sign-in, device, data, recovery, and backup keys. Use established envelope encryption without a universal administrator key for client-protected records.
+2. Protect content and derivatives together. Minimize and disclose visible metadata. If client-side encryption is introduced [after stable](../research/0076-release-review.md#3-bound-the-first-release-by-capability), search that content locally.
+3. Separate sign-in, device, data, recovery, and backup keys. Use established envelope encryption. In the later client-protected mode, exclude a universal administrator key.
 4. Version encrypted formats, bind data to its context and revision, and verify authorship and freshness separately. Disclose unverified freshness.
 5. Plan key enrollment, rotation, compromise response, archival access, and retirement together.
 6. Verify devices and recipients independently. Grant only selected collections and history.

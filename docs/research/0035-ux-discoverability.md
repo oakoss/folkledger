@@ -108,8 +108,9 @@ user pins in genealogy. Keep visible controls available without shortcuts.
 #### TanStack Hotkeys
 
 Use TanStack Hotkeys for application shortcuts.
-Evaluate the [React adapter](https://tanstack.com/hotkeys/latest/docs/framework/react/guides/hotkeys). The [repository](https://github.com/tanstack/hotkeys) identifies an
-MIT license. No package has been installed.
+[A27](../adrs/0027-genealogy-ux.md) selects TanStack Hotkeys. Trial the [React adapter](https://tanstack.com/hotkeys/latest/docs/framework/react/guides/hotkeys). The [repository](https://github.com/tanstack/hotkeys) identifies an
+MIT license. This review tested no package version. Record the adapter
+version and binding conflicts alongside the first keyboard trial.
 
 - Define each action once with a stable ID, plain label, synonyms, permitted context and handler. Use it for buttons, command search and shortcuts. Group search results by people, records and actions. Choosing “Merge people” opens comparison with the usual authorization and review.
 - Use [scopes](https://tanstack.com/hotkeys/latest/docs/framework/react/guides/hotkeys-provider-and-scopes) for the tree, viewer, editor and dialogs. Give dialogs exclusive handling where needed. Escape closes only the active layer and returns focus. A selection behind a dialog must never change.

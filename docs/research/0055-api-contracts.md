@@ -111,8 +111,10 @@ single reviewed migration ledger.
 Follow the [browser draft](https://webmachinelearning.github.io/webmcp/)
 and [Chrome guidance](https://developer.chrome.com/docs/ai/webmcp).
 Register only relevant tools after opt-in. Keep names and descriptions
-free of family details. Begin with opening a comparison or preparing a
-visible draft. Recheck selection, user and tree at invocation. Remove
+free of family details. Start with the [synthetic demonstration](0037-browser-assistance.md)
+without a family session or writes. Opening a comparison or preparing an
+unsaved visible draft is a later proposal. Recheck selection, user and
+tree at invocation. Remove
 tools on navigation or withdrawal. Preserve the ordinary interface.
 The [earlier browser probe](0054-api-architecture.md#integration-findings)
 did not establish production availability.
