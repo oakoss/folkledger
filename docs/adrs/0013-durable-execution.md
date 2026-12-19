@@ -51,6 +51,9 @@ initial jobs must reject obsolete inputs and respect revocation. Apply
 
 ## Consequences
 
+Surface authorized job controls and outcomes through the shared
+[activity center](0024-family-media.md#transfers-and-activity-center).
+
 Progress survives worker loss, but unattended work needs an eligible online
 worker. Queues can accelerate dispatch. Specific engines, polling intervals,
 batch sizes and provider support remain open pending workload tests.

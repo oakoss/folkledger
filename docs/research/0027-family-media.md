@@ -1,6 +1,6 @@
 # Family media, photograph identification and preservation
 
-- Status: Research recommendation
+- Outcome: [All 15 principles accepted with the storage and integration safeguards](../adrs/0024-family-media.md)
 - Related: [Preservation](../adrs/0010-portability-and-preservation.md), [document regions](../adrs/0019-document-intelligence.md), [oral history](../adrs/0021-family-oral-history.md) and [storytelling](../adrs/0023-family-storytelling.md)
 
 A grandchild should be able to find a photograph, turn it over, learn
@@ -39,7 +39,7 @@ establishes neither employment nor ownership.
 - The [National Archives](https://www.archives.gov/preservation/family-archives/digitizing) recommends retaining physical originals after digitization. [FADGI](https://www.digitizationguidelines.gov/guidelines/digitize-technical.html) provides a reference for advanced capture quality assessment. Offer practical guidance for a phone capture and record when a better scan would help.
 - The [Library of Congress](https://blogs.loc.gov/thesignal/2011/10/four-easy-tips-for-preserving-your-digital-photographs/) emphasizes selection, organization and copies. Use the [NDSA preservation levels](https://www.ndsa.org/publications/levels-of-digital-preservation/) to identify gaps and suggest concrete recovery checks.
 
-## Proposed principles
+## Accepted principles
 
 1. Separate the depicted scene or work, physical carrier, digital file, acquisition, derivative and collection placement. Allow uncertain relationships and born-digital items without a physical carrier.
 2. Preserve original order and context. Represent boxes, albums, pages, envelopes, front and back, loose items and missing positions. Support multiple curated collections through references with captions and order specific to each use.
@@ -73,7 +73,7 @@ necessary. The first file received by the application may already be altered.
 ## Operation on a family budget
 
 See [storage choices and self-hosted integrations](0028-media-integrations.md)
-for the proposed safeguards and provider comparison.
+for the accepted storage safeguards and provider comparison.
 
 - Keep metadata and evidence links in the existing database. Allow self-hosters to choose encrypted local files, private hosted storage such as AWS S3, or both. Use stable identifiers across storage moves. Keep third-party processing optional and separately authorized.
 - Start with managed copies. For a collection too large to ingest, allow inventory-only entries and report what is missing. A link to a relative's drive provides no verified backup.

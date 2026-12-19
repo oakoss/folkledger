@@ -41,6 +41,9 @@ without exposing private records or repeating consequential actions.
 
 ## Consequences
 
+The [activity center](0024-family-media.md#transfers-and-activity-center)
+shows private task progress separately from operator diagnostics.
+
 Keep detailed import reports with protected research. Rotating logs
 cannot erase revision history. A monitoring outage cannot establish
 healthy status. Exact retention periods, diagnostic tools, alert thresholds,

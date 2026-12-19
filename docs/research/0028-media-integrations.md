@@ -1,6 +1,6 @@
 # Storage choices and self-hosted media integrations
 
-- Status: Research recommendation
+- Outcome: [Accepted direction, ten storage safeguards and five integration clarifications](../adrs/0024-family-media.md). Technology choices remain open.
 - Related: [Family media](0027-family-media.md), [preservation](../adrs/0010-portability-and-preservation.md), [extensions](../adrs/0018-community-extensions.md) and [authorization](../adrs/0008-authorization-and-privacy.md)
 
 Keep hosted storage available to families who want AWS or another provider.
@@ -133,7 +133,7 @@ Compare against plain responsive HTML using the same previews. Measure
 album bytes, resize calls and retained storage on repeat visits. Test
 revocation and verify that a grid request cannot fetch the master.
 
-## Phones and tablets — open recommendation
+## Phones and tablets
 
 Start with one responsive web application. An invited relative can open a
 link and contribute without installing anything. Offer home screen installation
@@ -176,7 +176,7 @@ researching on any device. Closing the progress panel or navigating
 within the app must leave transfers running. This requirement applies
 regardless of the eventual client technology.
 
-Propose one transfer queue shared across screens. Keep a small, accessible
+Use one transfer queue shared across screens. Keep a small, accessible
 progress indicator with optional per-file details, pause, resume, retry and
 cancel. A failed item should leave the rest of the batch running. Limit
 concurrent transfers so the tree and editor stay responsive. Report
@@ -204,7 +204,7 @@ once on the intended person. Repeat after screen lock and reopening.
 
 A family must be able to finish a large import across repeated outages
 without restarting the batch or losing completed work. Keep navigation
-and editing responsive throughout. The following approach is proposed.
+and editing responsive throughout.
 
 1. Build the file list incrementally. Keep a stable batch and item ID,
    destination, source identity and progress per item. Save pending work
@@ -265,7 +265,7 @@ loader. Limit offline access to authorized material on a trusted device.
 This is a proposed combination. Browser persistence, cross-device sync
 and recovery on the target devices still need a prototype.
 
-## Ten proposed storage safeguards
+## Ten accepted storage safeguards
 
 1. Keep local and hosted storage optional and interchangeable without a required central service.
 2. Support managed, referenced and catalog-only items side by side.
@@ -287,4 +287,4 @@ and recovery on the target devices still need a prototype.
 
 This comparison uses published documentation. No live integrations,
 provider bills, restoration times or round trips have been tested.
-The media principles and storage safeguards remain under review.
+The implementation sequence and provider-specific behavior still need testing.
