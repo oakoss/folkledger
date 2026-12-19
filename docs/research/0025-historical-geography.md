@@ -1,6 +1,6 @@
 # Historical maps, land records and ancestral migration
 
-- Status: Research recommendation
+- Outcome: [Accepted with ten safeguards](../adrs/0022-historical-geography.md)
 - Related: [Historical context](../adrs/0004-historical-context.md), [archival discovery](../adrs/0017-archival-discovery.md), [document intelligence](../adrs/0019-document-intelligence.md), [associations](../adrs/0020-fan-cluster-research.md) and [oral history](../adrs/0021-family-oral-history.md)
 
 Start with two questions a family can answer from the same dated evidence.
@@ -44,7 +44,7 @@ each person meant.
 3. Compare a fire insurance sheet with the block. Check the [Library of Congress guide](https://guides.loc.gov/fire-insurance-maps/sanborn-interpreting) for symbols and pasted corrections. A later correction may date only part of a sheet.
 4. Seek a deed for the land, a lease for tenancy and business records for a proprietor. Check the parties, legal description, dates and interest conveyed. A clerk could also have owned the property. Leave both questions open until supported.
 
-## Proposed principles
+## Accepted principles
 
 1. Preserve the original place wording and event role. Link candidate places to stable local identifiers with dated names, languages, external references, evidence and alternatives. Allow unmapped places.
 2. Give each location estimate its own source, method, time range and precision. Distinguish a building, parcel, street segment, district and representative point. A parish label pin cannot become a home address.
@@ -80,7 +80,7 @@ For federal public land, consult [National Archives land entry files](https://ww
 Follow subsequent private conveyances through the appropriate local records.
 Do not assume every parcel began with a federal entry.
 
-## Checks before adoption
+## Implementation checks
 
 - Replay Louisiana across the change, with an uncertain year, a point on a boundary and a date outside coverage. Never infer a move from the parish name.
 - Replay Nashville with a street rename, a renumbered block and two people of the same name. Require independent support for identity and ownership.
@@ -89,5 +89,5 @@ Do not assume every parcel began with a federal entry.
 - Restrict one interview segment. Verify its location cannot be recovered from map bounds, search, accessible text, agent responses, exports or cached views.
 - Disable the network. Check that the family can still inspect permitted evidence, understand uncertainties and identify the next repository.
 
-These checks remain proposed. Provider selection, regional coverage, operating
-costs and release scope remain open.
+These checks remain proposed. Provider selection, regional coverage,
+operating costs and detailed delivery milestones remain open.
