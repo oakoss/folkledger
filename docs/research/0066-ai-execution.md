@@ -66,6 +66,27 @@ operation. Keep multi-host scheduling in the expanded phase of
 [separate subscription restrictions](#chatgpt-plan-eligibility-and-background-work)
 before enabling any plan-backed mode.
 
+### Optional private networking
+
+Keep outbound HTTPS as the default for a Cloudflare-hosted app. Each
+owner can pair a home agent without joining another family's network.
+Family members need only the app to follow progress and review proposals.
+
+- For owner access, use [Tailscale Serve](https://tailscale.com/docs/features/tailscale-serve)
+  to share an optional local status page privately. Avoid public Funnel
+  exposure. If both app and agent are private, the same HTTPS polling
+  protocol can use an address reachable on their shared private network.
+- Review existing broad access rules before adding a host. Limit
+  [grants](https://tailscale.com/docs/features/access-control/grants)
+  to the necessary devices and ports. Avoid routing the entire home LAN.
+  Keep device approval, job authorization and revocation in the app.
+- A Worker would need its own path to initiate private requests. If that
+  becomes necessary, evaluate a dedicated [Workers VPC service](https://developers.cloudflare.com/workers-vpc/configuration/vpc-services/)
+  through Cloudflare Tunnel. Neither a tunnel nor a VPN is required for
+  agent-initiated polling of the internet-facing app.
+
+This is a deployment proposal. No private network was configured or tested.
+
 ### Local handoff check
 
 In a disposable loopback HTTP simulation, node personal77.mjs exited the
