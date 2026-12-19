@@ -1,6 +1,7 @@
 # Reuse Finance Tracker patterns in the genealogy workspace
 
 - Status: Open research recommendations
+- Follow-up: [Matched feature modules and supporting technologies](0059-feature-modules.md)
 - Reviewed: 2026-12-18
 - Related: [Workspace boundaries](0057-workspace-boundaries.md), [offline sync](../adrs/0037-offline-sync.md) and [shared operations](../adrs/0038-api-architecture.md)
 
@@ -26,7 +27,7 @@ the proposed workspace. Create folders only as the feature needs them.
 | --- | --- |
 | Evidence comparison, navigation, form and query hooks | apps/web/src/modules/evidence |
 | Permitted reading, citation and correction request schemas | packages/contracts/src/evidence |
-| Compare claims, preserve uncertainty and identify conflicts offline | packages/core/src/evidence |
+| Compare claims, preserve uncertainty and identify conflicts offline | packages/core/src/modules/evidence |
 | Check tree access, load current records, commit the decision and record provenance | packages/server/src/evidence |
 
 Keep route modules thin. An MCP proposal and a web proposal should reach

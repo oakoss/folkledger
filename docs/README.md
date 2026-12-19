@@ -56,6 +56,7 @@ This project is in research and architecture. The aim is a free, open-source app
 
 | Note | Question |
 | --- | --- |
+| [0059 · Feature modules](research/0059-feature-modules.md) | How can the web app and core share evidence rules, and which Finance Tracker libraries fit? |
 | [0058 · Finance Tracker](research/0058-finance-tracker.md) | Which existing layout, import, access and testing patterns fit the genealogy workspace? |
 | [0057 · Workspace boundaries](research/0057-workspace-boundaries.md) | Which package boundaries protect portable genealogy rules, and which tools catch violations? |
 | [0056 · Developer workflow](research/0056-developer-workflow.md) | How can pnpm and mise reproduce the same checks while keeping private server code out of browser bundles? |
