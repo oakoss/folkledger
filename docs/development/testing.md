@@ -93,6 +93,21 @@ For CI Summary, verify required jobs actually ran. Exercise a failure
 and a cancellation separately. Keep local simulations distinct from
 hosted CI evidence. Follow [A40](../adrs/0040-testing-and-preferences.md#eight-safeguards).
 
+## Replace a research replay
+
+Check the [replacement map](../replays.md#replacement-map) before writing
+a regression test. For example, GEN-12 should alter previously applied SQL
+without changing its filename. Verify deployment stops on both stores.
+Then bypass digest comparison on a disposable copy. The test must fail
+because the altered upgrade was accepted. Restore the guard and confirm
+the test passes. Record the evidence and follow the
+[retirement steps](../replays.md#replay-retirement).
+
+Keep application test discovery scoped to the workspace packages.
+Inspect the collected test list for research files under `docs/replays/`
+and confirm a known application test is present. A zero-test run cannot
+pass this check. Keep documentation lint and personal-data scanning active.
+
 ## Record the result
 
 Use a separate entry for local Workers/D1 and Compose/SQLite. Include

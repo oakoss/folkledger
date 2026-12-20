@@ -24,6 +24,10 @@ its commands are still to be created. Paths below describe the target layout.
 | A fixture, regression or CI check | [Testing](testing.md) | GEN-8 and GEN-10 |
 | A change ready for review | [Definition of done](definition-of-done.md) | GEN-31 and GEN-32 |
 
+When replacing a research experiment, check the
+[replay retirement policy](../replays.md#replay-retirement) and record
+the replacement on the implementation issue.
+
 ## Follow a correction
 
 For GEN-22, read [A.2](../specs/reed.md#walkthrough-and-acceptance).

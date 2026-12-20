@@ -19,5 +19,6 @@ explain why. For documentation only, include the source and link checks.
 ## Review
 
 - [ ] I checked the diff and artifacts for personal data and secrets.
+- [ ] For replaced replays, I linked the permanent test and fault evidence, removed superseded code and recorded remaining gaps.
 - [ ] I documented changes to permissions, stored evidence and retry behavior.
 - [ ] I recorded remaining risks and any required follow-up.

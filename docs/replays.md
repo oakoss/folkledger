@@ -25,6 +25,60 @@ runtime and locked dependencies, command, synthetic inputs, expected result,
 actual output and a deliberately broken control. Keep only sanitized material.
 A reconstruction earns its own result. It cannot replace a historical failure.
 
+## Replay retirement
+
+A research replay is temporary scaffolding for a question. Keep the finding,
+decision, assumptions, measurements and limitations available after its
+test moves into the application. Use the relevant tm issue to track the
+handoff. The checks below are pending until the replacement runs.
+
+1. **Research.** Keep a reproducible example with synthetic inputs, expected
+   results and a fault that exposes the risk. Run it in isolation. Keep
+   research files out of workspace builds and routine test discovery.
+2. **Implementation.** Give the behavior a permanent test in the package
+   or integration suite that owns it. Carry over the meaningful fixture,
+   positive assertions and failure controls. Exercise the real code path.
+3. **Verification.** Run the replacement on the applicable hosts. Introduce
+   the original fault in isolation and confirm the intended assertion fails.
+   Restore the guard and rerun. Record the case, replacement path and test
+   name, build, hosts and observed results in tm. A setup failure, a skipped
+   host or a passing happy path alone cannot establish equivalence.
+4. **Retirement.** Remove the superseded script, code block and obsolete
+   instructions with the verified replacement. Update this map and incoming
+   links to point to the test. Record the last Git revision containing the
+   example. Recheck links and run the replacement without the old fixture.
+   Preserve the historical result and any remaining gaps.
+
+Retire individual checks when coverage is partial. Keep shared setup until
+its last consumer moves. If a check still has a unique purpose, record the
+gap and next verification point in tm. Keep an external archive's provenance
+and digest even after retiring its instructions. This policy applies to
+research harnesses only. Retain product tests, source evidence and research
+history under their own rules.
+
+### Replacement map
+
+GEN-7 keeps research code out of the build. GEN-10 checks application
+test discovery for accidental inclusion and empty runs. Follow the
+[test discovery checks](development/testing.md#replace-a-research-replay).
+
+| Research check | Implementation owner | Evidence needed before removal |
+| --- | --- | --- |
+| [Relations and enrollment](#reed-database-replay) | GEN-11 · [S35](specs/platform.md#s35) | Verify generated types, permitted projections, nested reads and enrollment. Missing edges, excluded fields and an unscoped join must be detectable. |
+| [Revoked sessions](#reed-database-replay) | GEN-15 · [S34](specs/platform.md#s34) | Compare cached and fresh reads after revocation across instances. Check tree authority separately. |
+| [Query and session measurements](#reed-database-replay) | GEN-29 · [S36.3](specs/platform.md#s36) | Compare equivalent results and work with and without the index, including joined session reads. Preserve historical timings as observations. |
+| [Migration prefix](#migration-history-control) | GEN-12 · [S36](specs/platform.md#s36) | Reject changed SQL, reorder and downgrade on both hosts. Detect the missing digest. Keep the GEN-4 first-request experiment separate. |
+| [Early form input](#oakoss-consumer-replay) | GEN-18 · [S43](specs/foundation.md#s43) | Catch silent input loss in an unguarded control and compare the actual submitted value with the visible one. |
+| [Affected records](#four-runnable-checks) | GEN-24 · [S03](specs/genealogy.md#s03) | Detect a one-hop traversal and preserve independent support. Keep the Brooks revocation case until [S08](specs/collaboration.md#s08) covers it in B. |
+| [Search isolation](#four-runnable-checks) | GEN-29 · [S48](specs/operations.md#s48) | Hidden inserts must not change permitted ordering. Keep a control that detects ranking on the shared corpus. |
+| [Native fallback](service-worker.md#repeat-the-trial) | GEN-30 · [S37](specs/platform.md#s37) | Check request selection, cache contents, update lifecycle, offline behavior and both digest and private-response faults against the built worker. |
+| [Cost model](#four-runnable-checks) | GEN-30 · [S46.4](specs/operations.md#s46) | Preserve the rate assumptions. Check allowance boundaries separately from the manual path's usage report. |
+| [Candidate matching](#four-runnable-checks) | Demonstration B · [S03](specs/genealogy.md#s03) | Recheck namesake candidate sets with a missing or conflicting parent. Reversing a seeded link alone cannot replace matching tests. |
+
+GEN-31 reviews the handoffs for Reed. Record remaining research-only
+checks and later-stage obligations separately. Do not count a replay
+as a passing application case or require B coverage to complete A.
+
 ## Reed database replay
 
 The [database fixtures](replays/database/) cover the follow-up work in

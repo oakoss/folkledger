@@ -43,6 +43,7 @@ scope and acceptance criteria.
 | Change a command, database or migration | [Data changes](docs/development/data-changes.md) and [architecture](docs/development/architecture.md) |
 | Handle permissions, errors or diagnostics | [Security](docs/development/security.md) and [logging](docs/development/logging.md) |
 | Add tests or reproduce a bug | [Testing](docs/development/testing.md) and [Reed cases](docs/specs/reed.md#walkthrough-and-acceptance) |
+| Replace a research experiment | [Replay retirement](docs/replays.md#replay-retirement) and [replacement map](docs/replays.md#replacement-map) |
 | Change dependencies, CI or prepare review | [Workflows](docs/development/workflows.md) and [definition of done](docs/development/definition-of-done.md) |
 
 ## Repository checks

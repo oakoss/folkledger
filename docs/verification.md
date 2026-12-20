@@ -51,7 +51,8 @@ manual research or independent installations.
 The baseline repeated the [checks below](#checks-repeated). The follow-up
 [documentation review](evidence-review.md) checks external references,
 dependency drift and conflicting guidance. [Replay instructions](replays.md)
-preserve four reconstructions and identify missing trial material. The
+identify missing trial material. The [retirement map](replays.md#replacement-map)
+tracks which checks still need application evidence. The
 [acceptance map](acceptance.md) assigns planned tests to requirements.
 The register reflects the reviewed evidence, including failed controls. Recheck
 time-sensitive terms and actual account permissions before relying on them.
