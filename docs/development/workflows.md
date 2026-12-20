@@ -2,7 +2,8 @@
 
 ## Start from the issue
 
-Run `tm prime` and inspect the issue, its parent and blockers. For Reed,
+For work tracked in tm, run `tm prime` and inspect the issue, its parent
+and blockers. For Reed,
 use `tm list parent:GEN-6`. Read the linked specification, ADR clauses
 and failure case. Start the issue with `tm start KEY` when work begins.
 Record progress and limitations with `tm comment`. Keep future experiments
@@ -27,25 +28,13 @@ tm start GEN-33
 git switch -c docs/gen-33-publication
 ```
 
-Check the suggestion from `tm start` before creating the branch. With tm
-0.6.0 a fresh clone can omit the prefix. Add it when missing and choose
-the type that fits the change, such as `docs/` or `ci/` for a task.
+Adjust the suggestion from `tm start` to fit the change, adding a prefix
+such as `docs/` or `ci/` if needed. Without a local issue, skip `tm start`
+and use the shorter pattern.
 
-Without a local issue, skip `tm start` and use the shorter pattern. Reserve
-the leading `gen-` for a positive issue number without leading zeros.
-The [branch checker](../../scripts/check-branch.ts) validates spelling only.
-It cannot tell whether a task exists or whether a change has a local issue.
-
-For GitHub reverts and web edits, replace suggested names like
-`revert-1-ci/gen-10-verification` or `author-patch-1` with a valid branch
-name before opening the PR. For example, use `revert/gen-36-restore-checks`
-for a revert. If the web editor offers no choice, create the branch locally.
-
-Lefthook checks the destination of every branch push. It leaves `main`
-to the repository rules and skips tags and deletions. CI checks the
-source branch of human pull requests, including forks. Bot-authored PRs
-skip only the naming step. Neither check requires tm.
-Use `git branch -m <new-name>` to rename an unpublished current branch.
+Branch names are a convention. Neither local hooks nor CI enforce them.
+GitHub-generated names for reverts and web edits can stay as they are.
+Use a conventional PR title because it becomes the squash commit subject.
 
 ## Review a change
 

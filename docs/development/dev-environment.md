@@ -31,7 +31,7 @@ These checks need no running database or external service account.
    ```
 
 Local installs allow only Lefthook's dependency build to install the
-pre-commit, commit-msg and pre-push hooks. CI uses a frozen lockfile and skips
+pre-commit and commit-msg hooks. CI uses a frozen lockfile and skips
 install scripts. To repair missing hooks in an existing checkout, run
 `pnpm exec lefthook install`.
 
