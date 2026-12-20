@@ -9,12 +9,14 @@ export interface Migration {
 
 type Command = { sql: string; args?: (string | number)[] };
 export type Store = {
+  readonly kind: 'sqlite' | 'd1';
   read: (sql: string) => Promise<Record<string, unknown>[]>;
   commit: (commands: Command[]) => Promise<void>;
 };
 
 export function sqliteDeployment(client: DatabaseSync): Store {
   return {
+    kind: 'sqlite',
     async read(sql) {
       return client.prepare(sql).all();
     },
@@ -38,6 +40,7 @@ export function sqliteDeployment(client: DatabaseSync): Store {
 
 export function d1Deployment(client: D1Database): Store {
   return {
+    kind: 'd1',
     async read(sql) {
       return (await client.prepare(sql).all()).results;
     },
@@ -90,8 +93,12 @@ export async function migrate(
       throw new Error('Incomplete migration plan.');
     checkHistory(candidate, reviewed);
   }
-  const objects = await store.read(
-    "SELECT name FROM sqlite_schema WHERE name NOT GLOB 'sqlite_*'",
+  const schema = await store.read(
+    "SELECT type, name FROM sqlite_schema WHERE name NOT GLOB 'sqlite_*'",
+  );
+  const objects = schema.filter(
+    (row) =>
+      !(store.kind === 'd1' && row.type === 'table' && row.name === '_cf_KV'),
   );
   if (
     objects.length &&
