@@ -97,3 +97,28 @@ At scaffold, include the [documentation layout](../README.md#adding-documentatio
 directory index coverage and local link and heading checks in CI Summary.
 Test each failure with a misplaced page, an omitted entry, a missing file
 and a stale fragment. Confirm the repaired documents pass.
+
+## Review code scanning
+
+The [CodeQL workflow](../../.github/workflows/codeql.yml) runs
+`security-extended` for GitHub Actions and JavaScript/TypeScript on PRs
+to `main`, pushes to `main`, Mondays at 06:17 UTC and manual runs.
+Keep GitHub's default CodeQL setup disabled so the workflow can upload
+results. Update both CodeQL action pins together.
+
+Review both language jobs and the code scanning alerts for the same
+revision. A successful upload can still contain findings. CodeQL runs
+separately from the required CI Summary.
+
+## Pullfrog reviews
+
+The Oakoss GitHub App dispatches the [Pullfrog workflow](../../.github/workflows/pullfrog.yml).
+Manage [PR review triggers](https://pullfrog.com/docs/pr-reviews) and model
+access in the Pullfrog console. The workflow accepts dispatches from
+`pullfrog[bot]`, disables Git pushes by the agent and passes no provider
+secrets from GitHub. Keep review prompts and examples fictional.
+
+Check the Pullfrog run and the review on the PR. A skipped job provides
+no review. Treat findings as review feedback, separate from CI Summary.
+When upgrading, check the [pinned CLI version](https://pullfrog.com/docs/versioning)
+as well as the action SHA.
