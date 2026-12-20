@@ -211,7 +211,7 @@ access controls, independent recovery and encrypted restore under the
 
 ### Current research checklist
 
-Review the [dependency recommendations](dependencies.md#review-before-planning),
+Review the [Reed readiness findings and proposed versions](dependencies.md#reed-readiness-review),
 [package register](dependencies.csv) and [native worker trial](service-worker.md)
 before planning implementation. The [Freshbos comparison](freshbos.md)
 informs the proposed trials. No package change is implied by a registry check.

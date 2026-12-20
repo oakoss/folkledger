@@ -1,6 +1,6 @@
 # Dependency audit for Folkledger
 
-19 December 2026 · Source review and disposable resolution trials.
+20 December 2026 UTC · Source review and disposable resolution trials.
 Version recommendations remain open except for existing pins. The
 [Tabler repeat](version-review.md#tabler-repeat) records the 20 December
 follow-up to the accepted library choice.
@@ -16,10 +16,154 @@ Node hosting and SQLite pairing alongside Workers/D1. Keep the proposed
 PWA build plugin on hold pending the [resolution findings](#resolution-trials).
 Neither issue requires changing the research model.
 
+## Reed readiness review
+
+**Ready to plan the fictional milestone after version review.** The
+owner has already approved [Reed](specs/reed.md) and the review split.
+The versions and ownership below are proposals except where already
+pinned. Keep the first build and each later release gate distinct.
+
+### Candidate versions and ownership
+
+Use Node 26.15.1 and pnpm 12.30.1 for the first reproduction. Match
+mise and packageManager. The disposable manifest used 18 dependencies
+and 28 development dependencies in one directory. The table assigns
+each name once for review. Each real package must declare what it
+imports, including shared test or type dependencies. Add a dependency
+when its first consumer lands. The four-package build remains untested.
+
+| Proposed owner | Use | Exact candidates |
+| --- | --- | --- |
+| packages/core | Domain rules | No runtime dependencies |
+| packages/contracts | Runtime | arktype 3.0.11 |
+| packages/server | Runtime | drizzle-orm 1.0.0-rc.6, better-auth, @better-auth/drizzle-adapter and @better-auth/passkey 1.7.31 each |
+| apps/web | Runtime | react and react-dom 19.3.1, react-aria-components 1.23.0, @tabler/icons-react 3.60.0, tailwind-merge 3.7.3, @inlang/paraglide-js 3.5.1 |
+| apps/web | Runtime | @tanstack/react-start 1.170.1, @tanstack/react-router 1.171.0, @tanstack/react-query 5.108.9, @tanstack/react-form 1.33.6, @tanstack/react-hotkeys 1.0.1, @xstate/store 4.3.0, @xstate/store-react 2.1.0 |
+| packages/server | Development | drizzle-kit 1.0.0-rc.6, auth 1.7.31 |
+| apps/web | Development | vite 8.4.4, @vitejs/plugin-react 6.3.1, cf 1.2.0, @cloudflare/vite-plugin 2.2.0, tailwindcss and @tailwindcss/vite 4.3.5, @types/react 19.3.4, @types/react-dom 19.3.0 |
+| apps/web | Development | storybook, @storybook/react-vite and @storybook/addon-a11y 11.0.7 each, @playwright/test 1.66.1, @axe-core/playwright 4.14.1 |
+| Workspace | Development | typescript 7.1.2, @types/node 26.6.12, turbo 2.11.17, lefthook 2.3.3, oxlint 1.98.0, oxfmt 0.83.0, eslint 10.17.0, knip 6.56.2, syncpack 15.6.0 |
+| Workspace | Development | vitest and @vitest/coverage-v8 5.1.2, @cloudflare/vitest-plugin 1.13.0, fast-check 5.0.1 |
+
+Use the existing isolated markdownlint-cli2 0.24.2 hook. Keep Knip
+advisory, Syncpack in detection mode until catalog drift is caught,
+and ESLint limited to demonstrated gaps. Keep the [Drizzle pins](adrs/0035-drizzle.md).
+Client code must never import the server package at runtime. If the web
+client imports Better Auth directly, declare it there too.
+
+### Resolution and controls
+
+On macOS arm64, repeat the [Tabler sample](version-review.md#tabler-repeat)
+in fresh directories with strict peers and minimumReleaseAge 1440.
+Run `pnpm install --ignore-scripts --lockfile-only`, then
+`pnpm install --ignore-scripts --frozen-lockfile` for the candidate.
+Compare `pnpm audit --json` and `pnpm outdated --format json`.
+
+- **48 entries.** Add turbo, lefthook, oxlint, oxfmt, eslint, knip,
+  syncpack, cf, @tailwindcss/vite and markdownlint-cli2 0.24.2.
+  Knip 6.57.0 and globster
+  1.0.2 failed the age rule. With Knip 6.56.2 the lockfile passed.
+  Production audit returned zero. The full audit flagged one low
+  [KaTeX advisory](https://github.com/advisories/GHSA-238p-pmpm-9mq7)
+  via markdownlint-cli2. Keep tracking this in the actual hook.
+  Separating the hook does not remediate it.
+- **44 entries.** Remove markdownlint-cli2, better-sqlite3, its types
+  and the passkey plugin. The frozen install passed. The audit returned
+  zero. This control lacks the passkey schema.
+- **46 entries.** Restore @better-auth/passkey and add the auth CLI.
+  The frozen install printed “Lockfile passes supply-chain policies”.
+  The lockfile had 740 application package records. The full audit
+  returned zero advisories. Only the two Drizzle entries appeared in
+  the [outdated report](version-review.md#tabler-repeat). Repeat with
+  the workspace lockfile, generated UI imports and any host adapter.
+  No package scripts or bundled skills were approved by the trial.
+
+### Host and database checks
+
+Prefer built-in node:sqlite for the first Node trial. Keep better-sqlite3
+13.2.0 as the fallback pending Linux, concurrency, backup and latency
+checks. Both drivers reported SQLite 3.54.1 locally. Use Drizzle D1 for
+Workers. The two local engines and the simulator do not prove Compose
+or hosted D1 parity.
+
+1. **Connection identity.** Create an in-memory DatabaseSync client
+   and a marker table containing 77. With drizzle-orm/node-sqlite RC.6,
+   `drizzle(client)` failed TypeScript with TS2345. In JavaScript its
+   `$client` differed and reading the marker returned “no such table”.
+   `drizzle({ client })` preserved identity and returned 77. Keep this
+   control against accidental writes to another store.
+2. **Generation.** Use the Relations v2 adapter, SQLite provider,
+   passkey and twoFactor plugins. Run `pnpm exec auth generate` twice
+   with the same configuration and distinct output paths. Compare
+   the files and run Drizzle Kit generate into separate SQLite
+   directories. The six-table schema and migration SQL matched byte
+   for byte across generations, including the corrected connection.
+   The corrected configuration and generated schema passed strict
+   TypeScript with skipLibCheck. The temporary package warned about
+   implicit ESM. Declare the module type explicitly. Generation alone
+   did not catch the incorrect client. Repeat [S35](specs/platform.md#s35)
+   with enrollment and decoding.
+3. **Atomicity.** In a Node transaction or local D1 batch, advance one
+   row from revision 0 to 1 only at 0. Immediately insert an effect with
+   a unique operation key using `INSERT … SELECT … WHERE changes() = 1`.
+   A retry and a different stale operation left one effect. Advancing
+   again then duplicating its key rolled back. An unconditional insert
+   after the stale update produced two effects. This guard describes
+   only the immediately preceding statement. Test every dependent write,
+   receipt and permission separately. Miniflare 5.20261216.0 rejected
+   sqlite_version(), so keep that diagnostic Node-only.
+
+### Build and test boundaries
+
+- **Hosts.** Keep [A41](adrs/0041-deployment-and-recovery.md). Test cf,
+  typed Cloudflare configuration and the Vite plugin on Workers.
+  Compare a minimal Start Node host with the proposed Nitro adapter. Do not
+  infer a runnable Node server from Vite resolution. Require a clean
+  Compose start, real cookies, revocation, shutdown, interrupted
+  migrations and same-name drift controls. GEN-4 stays isolated.
+- **Configuration.** [Varlock PR 1351](https://github.com/dmno-dev/varlock/pull/1351)
+  was open at review. Start with server-validated configuration. Omit
+  the integration unless a released version passes both host builds
+  and the private marker stays out of browser outputs. Decide at
+  scaffold under [A39](adrs/0039-developer-workflow.md).
+- **Offline.** Favor the [native public fallback](service-worker.md).
+  The unchanged replay passed Chromium 161.0.8219.4, Firefox 162.0.1
+  and WebKit 27.2 with Playwright 1.66.1. Keep private research out
+  of the cache. Repeat in production builds before enabling it.
+- **Tests.** Run cloudflareTest with local DB, nodejs_compat and
+  compatibility date 2026-12-16. With retries off, two edits at
+  revision 6 produced only effect a. Removing the guard added b
+  and failed the assertion. The guarded file passed alone. An earlier
+  2026-01-01 run warned about node:inspector despite passing. Neither
+  date sets the deployment policy. Keep targeted manual mutations
+  while Stryker is held. Repeat [Storybook and browser checks](version-review.md#browser-and-component-trial)
+  with the installed Tabler controls, named and unnamed buttons,
+  delayed hydration, localized forms and server-only import failures.
+
+### Backlog readiness
+
+The [specifications](specs/README.md), [acceptance map](acceptance.md)
+and [release matrix](research/0076-release-review.md#7-verify-decisions-by-milestone)
+cover the same 48 decisions. All stage labels matched. The check failed
+with a missing row and with A01 moved to E in memory. All 128 named
+specification cases had distinct IDs. All seven [walkthrough cases](specs/reed.md#walkthrough-and-acceptance)
+have a pass condition and failure control. Coverage does not establish
+that an implementation passes.
+
+Plan the reproducible build and authorized read first. Prove the
+connection, schema, atomic writes and hydration before A.1–A.2.
+Then exercise A.3–A.4 withdrawal, A.5 issuance and A.6 resumption.
+Run the separate Bell regression A.7 once link withdrawal and comparison
+exist. Preserve the approved sign-off split. Every task needs its
+case, binding clauses, prerequisites, host, positive and negative
+evidence and reviewer. Keep conditional packages out of unrelated tasks.
+The [later gates](specs/README.md#decision-audit) still apply before
+personal data, invitations, assistance, outside contributions or distribution.
+
 ## Reading the register
 
-The [dependency register](dependencies.csv) contains 170 package-version
-records for 166 distinct npm names. It includes every entry in the
+The [dependency register](dependencies.csv) contains 172 package-version
+records for 168 distinct npm names. It includes every entry in the
 [original 76](evidence-review.md#versions-checked), every direct name in
 [Freshbos](freshbos.md) and additional comparison candidates. Two
 Better Auth MCP versions distinguish its reference and our trial.
@@ -53,10 +197,10 @@ a choice, not a commitment to ship the package at that stage.
 
 **Proposed disposition.** Preserve the 38 Keep entries and the two
 Drizzle pins at their relevant milestones. These are not 40 direct
-runtime dependencies. Leave ten entries indirect, 13 for tooling only
+runtime dependencies. Leave ten entries indirect, 14 for tooling only
 and Wrangler as the fallback. Retain 20 alternatives as comparison
 evidence. Defer 18, hold 11 and exclude the deprecated email components
-package. The remaining 56 entries are trials. None becomes a prerequisite
+package. The remaining 57 entries are trials. None becomes a prerequisite
 merely by appearing in the register.
 
 The original register understated the accepted

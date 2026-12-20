@@ -22,7 +22,7 @@ No implementation, task creation or release is authorized by this record.
 Each S number implements the matching A number in the
 [acceptance map](../acceptance.md). Include its binding prose and
 incorporated requirements even when a scenario exercises only one part.
-The two named scenarios per specification are minimum checks. Expand
+All named scenarios in each specification are minimum checks. Expand
 their inputs using the clause identifiers in that map. Related requirements
 indicate dependencies in behavior, not a requirement to finish an entire
 later milestone first.

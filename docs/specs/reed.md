@@ -79,6 +79,9 @@ Run the [first build checks](../verification.md#scaffold) on local
 Workers/D1 and Compose/SQLite. Record separate results for each host,
 including failed controls, database effects and remaining limitations.
 Exercise S39, S43, S45 and S36 before relying on persisted corrections.
+Include [S35.1–2](platform.md#s35) for the generated account schema
+and the [SQLite connection control](../dependencies.md#host-and-database-checks)
+when verifying which store receives each write.
 Use these [acceptance references](../acceptance.md#assign-a-case) for
 the walkthrough. Include S08 access checks and applicable S46 and S48
 safeguards from the first relevant action.

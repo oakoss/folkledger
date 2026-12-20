@@ -1,6 +1,8 @@
 # Folkledger dependency version review
 
-20 December 2026 UTC · Proposed, pending approval.
+20 December 2026 UTC · Proposed, pending approval. Start with the
+[Reed candidate set](dependencies.md#reed-readiness-review) for the
+current recommendation. The comparisons below record earlier samples.
 
 Keep the accepted Drizzle pair. Prioritize the matched Vitest and coverage
 upgrade, then the React types and Query patch. Test Storybook 11 separately
@@ -93,8 +95,10 @@ separate. With pnpm 12.30.1 and the same policies, the lockfile contained
 Lucide. The frozen lockfile-only install printed “Lockfile passes
 supply-chain policies” and `pnpm audit --json` returned zero advisories.
 `pnpm outdated --format json` listed only drizzle-orm and drizzle-kit.
-Their default tags pointed to 1.0.0-rc.5-5935859. Keep the accepted
-1.0.0-rc.6 pair.
+The pnpm report displayed 1.0.0-rc.5-5935859 for both. Separate
+`npm view drizzle-kit dist-tags.latest` and `npm view drizzle-orm dist-tags.latest`
+checks returned 0.31.11 and 0.45.4 respectively. Keep the accepted
+1.0.0-rc.6 pair. Neither comparison justifies a downgrade.
 
 This disposable resolution excludes generated registry code. Verify
 [S28.3](specs/experience.md#s28) on the actual build. The earlier
