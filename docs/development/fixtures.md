@@ -6,6 +6,27 @@ as the source for labels, wording and expected relationships.
 
 ## Pick a starting state
 
+Run `node tests/fixtures/cases.mjs reed` from the repository root.
+Choose `empty`, `reed`, `bell`, `drafts` or `isolation`. Each run prints a
+new temporary directory. The generator takes no destination or credentials.
+It uses Node built-ins and never connects to an application or database.
+Run `node --test tests/fixtures.test.mjs` to compare fresh copies and
+exercise refusals. Discard only the generated directory after a manual run.
+
+Read `inputs.json` as a recipe. Only `initial` records exist at the start
+of each tree. Map labels to fresh storage IDs within that tree. Keep
+`expected.json` outside the application. Reed and the separate `drafts`
+control include a synthetic page image. The drafts control uses the
+uncorrected reading in two arguments to test [S01.3](../specs/research.md#s01).
+
+For every failure control, regenerate the case and repeat only the steps
+before the fault. In Reed, open the prompt through the UI, attach the
+sources and record the first two searches. Stop before accepting the
+correction for A.2. For A.3 and A.4, continue through human approval of L
+before applying `afterApproval` in order. Record the third search in A.5.
+Use the [walkthrough](../specs/reed.md#walkthrough-and-acceptance) for
+the remaining steps. Generated expectations do not demonstrate host behavior.
+
 | State | Set up | Avoid |
 | --- | --- | --- |
 | Empty installation | Start a new local store and apply deployment migrations. Leave optional integrations off. | Preloading a question or requiring an import to reach first run. |
