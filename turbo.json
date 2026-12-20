@@ -1,5 +1,6 @@
 {
   "$schema": "https://turborepo.dev/schema.json",
+  "remoteCache": { "enabled": false },
   "globalDependencies": ["tsconfig.base.json", ".nvmrc"],
   "tasks": {
     "typecheck": {
@@ -7,6 +8,37 @@
     },
     "build": {
       "cache": false
+    },
+    "dev": {
+      "persistent": true,
+      "cache": false,
+      "passThroughEnv": ["FOLKLEDGER_MODE"]
+    },
+    "build:node": {
+      "cache": false
+    },
+    "build:worker": {
+      "cache": false
+    },
+    "//#lint": {
+      "cache": false
+    },
+    "//#format:check": {
+      "cache": false
+    },
+    "//#typecheck:tools": {
+      "cache": false
+    },
+    "//#test": {
+      "cache": false
+    },
+    "//#test:build": {
+      "dependsOn": ["@folkledger/web#build"],
+      "cache": false
     }
-  }
+  },
+  "globalPassThroughEnv": [
+    "CLOUDFLARE_CF_FETCH_ENABLED",
+    "WRANGLER_SEND_METRICS"
+  ]
 }

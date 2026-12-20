@@ -202,6 +202,15 @@ direct conflict. The build tests rejected a browser marker and a Worker
 bundle containing `.env.sample`. Restoring clean inputs passed both suites.
 Vitest discovery excluded the six database replay test files.
 
+With Turbo 2.11.17, a warm run reused four package typechecks after
+a documentation edit, two after a core edit, three after a web edit
+and none after a shared TypeScript config edit. The source stage stopped
+a deliberate type error before the build. A single Turbo invocation
+requesting both stages started the build before reporting the error.
+Six concurrent Node and Worker trials passed the build tests, including
+three with new routes. They do not establish safe concurrent writes
+to the shared generated route tree.
+
 For development, the Node response test checks HTML type, sniffing protection
 and absence of cross-origin permission for an untrusted origin (ASVS 5.0.0
 3.2.1 and 3.4.2). Both output trees are checked for configuration and

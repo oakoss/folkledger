@@ -3,11 +3,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "pnpm --filter @folkledger/web dev",
+    "dev": "turbo run dev",
     "build": "turbo run build",
-    "build:node": "pnpm --filter @folkledger/web build:node",
-    "build:worker": "pnpm --filter @folkledger/web build:worker",
-    "typecheck": "tsc -p tsconfig.tools.json && turbo run typecheck",
+    "build:node": "turbo run build:node",
+    "build:worker": "turbo run build:worker",
+    "typecheck": "turbo run typecheck typecheck:tools",
+    "typecheck:tools": "tsc -p tsconfig.tools.json",
     "lint": "oxlint && eslint --max-warnings 0 . && pnpm lint:deps",
     "lint:deps": "syncpack lint --dependency-types prod,dev",
     "format": "oxfmt",
@@ -18,8 +19,8 @@
     "test:build": "vitest run --project build",
     "check": "pnpm check:source && pnpm check:build",
     "check:workspace": "pnpm lint:deps && vitest run --project source tests/architecture",
-    "check:source": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test",
-    "check:build": "pnpm build && pnpm test:build"
+    "check:source": "turbo run lint format:check typecheck typecheck:tools test",
+    "check:build": "turbo run test:build"
   },
   "devDependencies": {
     "@commitlint/cli": "21.2.3",

@@ -57,8 +57,17 @@ When testing version drift, invoke the mismatched executable directly
 so a version manager cannot mask the error.
 Verify this on a clean hosted runner in GEN-10.
 
-Use pnpm scripts for the shared interface and Turbo for ordering and
-local caching. Keep secrets and private fixtures out of cacheable output.
+Use pnpm scripts for the shared interface. [Turbo](../../turbo.json)
+caches only package typechecks locally. Changes to upstream packages
+invalidate their consumers. Changes to `.nvmrc` or `tsconfig.base.json`
+invalidate all four. Keep remote caching disabled and keep secrets and
+private fixtures out of cacheable output.
+
+Keep the two stages of `pnpm check` separate so failed source checks
+prevent builds. Both Vite targets can regenerate the same route tree.
+Keep the combined build sequential while they share that file. Pass
+`FOLKLEDGER_MODE` through to development only.
+
 Record which jobs ran. Route every required job into one CI Summary
 with `needs` and `if: always()`. Check failure and cancellation explicitly.
 Investigate unexpected skips before treating a result as evidence.

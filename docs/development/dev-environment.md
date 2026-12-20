@@ -41,10 +41,13 @@ The local Worker configuration supplies that value.
 
 `pnpm check` runs two stages in order.
 
-- `pnpm check:source` runs lint, formatting checks, type checks and Vitest
-  source tests, including dependency and package boundary checks.
+- `pnpm check:source` lets Turbo run lint, formatting checks, type checks
+  and Vitest source tests concurrently, including dependency and package
+  boundary checks. Use `pnpm typecheck` for package and tooling types alone.
   Use `pnpm format` to apply formatting changes.
-- `pnpm check:build` builds both targets and runs the Vitest build tests.
+- `pnpm check:build` runs after source checks pass. Turbo builds Node and
+  Workers in sequence before running Vitest against the fresh output.
+  Use `pnpm test:build` to inspect an existing build without rebuilding.
 
 For a focused dependency check, run `pnpm check:workspace`. See the
 [testing guide](testing.md#run-the-tests) for watch mode and coverage.
