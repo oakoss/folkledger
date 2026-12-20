@@ -144,6 +144,29 @@ export function verifyResearch() {
     expect(commit).toHaveBeenCalledOnce();
   });
 
+  test('preserves stored transcription and locator text on reads and retries', async () => {
+    const { store, row, permitted } = fixture();
+    await call(store, create);
+    const page = 'M. Reed, clerk. '.repeat(300);
+    const evidence = [
+      { ...permitted, reading: page, locator: 'D, page 118' },
+      { ...permitted, fragmentId: 'L', reading: '', locator: 'D, ' + page },
+    ];
+    row.evidence = evidence.map((item) => ({
+      ...item,
+      treeId: grant.treeId,
+      permitted: true,
+    }));
+    expect(await call(store, read)).toMatchObject({
+      status: 'read',
+      question: { evidence },
+    });
+    expect(await call(store, create)).toMatchObject({
+      status: 'alreadyApplied',
+      question: { evidence },
+    });
+  });
+
   test('rejects forged authority, unrecognized fields and malformed intents before lookup', async () => {
     const { store, commit } = fixture();
     const auth = vi.spyOn(store, 'authorize');

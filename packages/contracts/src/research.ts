@@ -36,8 +36,8 @@ const evidence = type({
   fragmentId: id,
   sourceRevision: revision,
   readingRevision: revision,
-  locator: text,
-  reading: text,
+  locator: 'string',
+  reading: 'string',
 });
 const question = type({
   '+': 'reject',
