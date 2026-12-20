@@ -19,11 +19,17 @@ and separate API routes. Give / a single owner and use /dashboard for
 the signed-in home. Keep the shared root public-safe. Enforce permissions
 on the server for every operation, including direct links and preloads.
 
+**Owner decision, 2026-12-19 (local date).** The owner asked to use pnpm
+for project dependencies and let contributors choose their Node manager.
+This supersedes the mise guidance in R56 item 1 and R57 items 5 and 6.
+The project adopted the following implementation in `b87b93e`.
+
 Keep the Node version in the root `.nvmrc` and pin pnpm in the root
 `package.json` via `packageManager`. Contributors choose how to install
 Node. Use the same pins in CI and run project commands through pnpm.
 
-Adopt all 40 items in the following groups. Acceptance of an evaluation
+Adopt all 40 items in the following groups with that toolchain revision.
+Acceptance of an evaluation
 commits us to the comparison. Library choices identified as candidates
 remain open.
 

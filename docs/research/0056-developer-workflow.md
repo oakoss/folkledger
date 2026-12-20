@@ -45,7 +45,11 @@ check for cycles and imports that bypass package exports.
 
 ## Twelve recommendations
 
-1. **Toolchain.** Pin pnpm in `packageManager` and Node in `.nvmrc`. Use [pmOnFail: error](https://pnpm.io/settings/cli) to surface pnpm drift and pnpm scripts for project tasks.
+The original toolchain recommendation is preserved below.
+The [owner’s toolchain decision](../adrs/0039-developer-workflow.md#decision)
+supersedes the mise guidance. Use the Node and pnpm pins in A39.
+
+1. **Toolchain.** Use [mise](https://mise.jdx.dev/dev-tools/) to provision exact Node and pnpm versions. Match the packageManager declaration and use [pmOnFail: error](https://pnpm.io/settings/cli) to surface drift. Change both pins together. Keep project tasks in pnpm scripts so contributors with matching tools can run them without a second task interface.
 2. **Repository.** Choose a [pnpm workspace](https://pnpm.io/workspaces) with one root lockfile. A single package would have less setup but would leave browser and server boundaries to directory conventions. Multiple repositories would require coordinated releases for each shared contract change.
 3. **Boundaries.** Start with the four units below. Use workspace:* for internal dependencies and explicit package exports. Check forbidden imports and inspect the actual client bundle. Keep features such as people, sources and citations as modules until extraction serves a concrete consumer.
 4. **TypeScript.** Share strict checks, noUncheckedIndexedAccess and exactOptionalPropertyTypes. Give browser, Worker and Node entry points separate environment types. Keep portable contracts free of ambient host globals. Start with direct source imports through public exports for bundled consumers. Add [composite project references](https://www.typescriptlang.org/docs/handbook/project-references.html) when declaration builds or measured incremental checks justify them. Verify unbundled Node consumers separately.
