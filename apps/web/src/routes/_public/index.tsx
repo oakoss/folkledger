@@ -6,7 +6,7 @@ export const Route = createFileRoute('/_public/')({ component: Home });
 
 function Home() {
   return (
-    <main>
+    <main className="welcome">
       <img className="oak" src={oak} alt="" />
       <h1>
         <img src={wordmark} alt="Folkledger" />

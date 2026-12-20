@@ -1,3 +1,5 @@
+import { paraglideVitePlugin } from '@inlang/paraglide-js';
+import tailwindcss from '@tailwindcss/vite';
 import { cloudflare } from '@cloudflare/vite-plugin';
 import { tanstackStart } from '@tanstack/react-start/plugin/vite';
 import react from '@vitejs/plugin-react';
@@ -29,8 +31,17 @@ function verifyGraph(): Plugin {
 }
 
 export default defineConfig(({ mode }) => ({
+  resolve: { tsconfigPaths: true },
   build: mode === 'production' ? { outDir: 'dist/worker' } : {},
   plugins: [
+    tailwindcss(),
+    paraglideVitePlugin({
+      project: './project.inlang',
+      outdir: './src/paraglide',
+      strategy: ['baseLocale'],
+      outputStructure: 'message-modules',
+      emitTsDeclarations: true,
+    }),
     (mode === 'production' || mode === 'worker') &&
       cloudflare({ viteEnvironment: { name: 'ssr' } }),
     tanstackStart({

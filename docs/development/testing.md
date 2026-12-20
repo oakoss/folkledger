@@ -98,6 +98,23 @@ Use [S39.1](../specs/foundation.md#s39) for the host matrix and expected results
 Local production builds do not establish a hosted deployment. Keep
 the portable checkout checks independent of Docker and live credentials.
 
+## Isolated controls
+
+Run `pnpm --filter @folkledger/web run test:controls` for the Chromium
+check used in CI. With all three Playwright browsers installed, run
+`pnpm --filter @folkledger/web exec playwright test --config tests/controls/playwright.config.ts --browser=all`
+after generating messages with the first command or the web type check.
+
+The [fixture](../../apps/web/tests/controls/fixture.tsx) renders on a local
+Vite server and hydrates in the browser. Check Tree and Cite with hidden
+icons, keyboard and touch input, long labels, RTL, reduced motion and
+enlarged text. The reading field must protect input until hydration and
+expose its validation error. Keep the CLI and Vite on physical message
+modules so the fixture can also run after a build.
+
+Role checks and axe cover the isolated example. Verify the integrated
+form, physical devices and screen reader output separately.
+
 ## Build trustworthy fixtures
 
 - Use the [fictional inputs](../specs/reed.md#question-and-fixture).

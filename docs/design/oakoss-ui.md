@@ -67,10 +67,16 @@ a Vite 8.4.4 preview with the [four additional packages](../dependencies/README.
 Chromium rendered an Oakoss Alert with `intent="info"` and the SVG class
 `tabler-icon-info-circle`.
 
-Resolve any remaining Lucide imports before removing the dependency.
-Repeat in the pnpm workspace and check Tree, Cite, focus, RTL and
-accessible names under [S28](../specs/experience.md#s28). The single control
-does not verify styling, SSR or the full registry.
+The pnpm workspace also installed Lucide through base. We removed it
+after checking generated imports. Repeat that check on upgrades and run
+the [isolated controls](../development/testing.md#isolated-controls)
+for [S28](../specs/experience.md#s28).
+
+Keep generated files under `src/oakoss`. The registry passes explicit
+`undefined` to optional props, so only its declaration build disables
+`exactOptionalPropertyTypes`. Preserve the explicit type of `own` in
+`hooks/use-field-requirement.ts` until declaration emit can name the
+inferred React Aria type. Check both exceptions again before overwriting.
 
 ### Consumer trial
 
