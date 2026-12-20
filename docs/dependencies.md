@@ -4,6 +4,9 @@
 Recommendations are open. Accepted ADRs retain their existing scope.
 No application manifest, lockfile, task or dependency was added.
 
+See the [25 version differences](version-review.md) for compatibility,
+breaking changes, measured costs and proposed upgrade groups.
+
 **For Reed, keep the four-package architecture.** Test the smallest
 working path from a permitted scan through a reviewed correction to a
 printable report. Two package choices need early attention. Prove the

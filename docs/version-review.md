@@ -1,0 +1,148 @@
+# Folkledger dependency version review
+
+20 December 2026 UTC · Proposed, pending approval.
+
+Keep the accepted Drizzle pair. Prioritize the matched Vitest and coverage
+upgrade, then the React types and Query patch. Test Storybook 11 separately
+before relying on the Doop bridge. Leave the lint hook unchanged for now.
+No change to the [native service worker proposal](service-worker.md).
+
+## All 25 differences
+
+The [register](dependencies.csv) includes reference projects and alternatives.
+These are the rows where the recorded version differs from the npm latest
+tag, rechecked against both manifests. The two Drizzle tags would move
+backwards. The [RC release](https://github.com/drizzle-team/drizzle-orm/releases/tag/v1.0.0-rc.6)
+and [ArkType integration](https://orm.drizzle.team/docs/arktype) matter
+more here than tag order.
+
+Package links give upstream context. Version links give candidate metadata.
+Δ KiB is the change in npm unpacked size rounded to the nearest KiB.
+It excludes dependencies. Zero can hide a small difference. Runtime speed
+is unmeasured except for the specific process comparisons below.
+
+### Tooling, persistence and execution
+
+| # | Package | Recorded → latest | Δ KiB | Recommendation and risk |
+| ---: | --- | --- | ---: | --- |
+| 1 | [markdownlint-cli2](https://github.com/DavidAnson/markdownlint-cli2/blob/main/CHANGELOG.md) | 0.24.2 → [0.25.0](https://registry.npmjs.org/markdownlint-cli2/0.25.0) | +2 | Keep the current hook pin through review. The candidate adds module controls and inherited overrides and strips ANSI output. Check output consumers and update hook and instructions together. Both passed lint and share the advisory below. |
+| 2 | [drizzle-kit](https://github.com/drizzle-team/drizzle-orm/releases/tag/v1.0.0-rc.6) | 1.0.0-rc.6 → [0.31.11](https://registry.npmjs.org/drizzle-kit/0.31.11) | +2664 | Keep RC.6. Moving back to 0.x drops the ./cli and ./api-* export paths. Keep schema generation paired with the ORM and rehearse interrupted migrations on both hosts. |
+| 3 | [drizzle-orm](https://orm.drizzle.team/docs/relations-v1-v2) | 1.0.0-rc.6 → [0.45.4](https://registry.npmjs.org/drizzle-orm/0.45.4) | +5411 | Keep RC.6. The default tag predates the selected Relations v2 and integrated ArkType path. Recheck generated schemas, SQL and query plans with the adapter before upgrades. |
+| 4 | [knip](https://github.com/webpro-nl/knip/releases/tag/knip%406.57.0) | 6.56.2 → [6.57.0](https://registry.npmjs.org/knip/6.57.0) | +9 | Try 6.57 in report mode after the release-age window. Reporter and markdownlint discovery changes can move the unused-file baseline. Check generated routes and translations before enforcing. |
+| 5 | [syncpack](https://github.com/JamieMason/syncpack/releases/tag/15.6.0) | 15.5.0 → [15.6.0](https://registry.npmjs.org/syncpack/15.6.0) | +1 | Prefer 15.6. Catalog handling changed. Both detect explicit drift below. Repeat with pnpm catalog references before enforcing. |
+| 6 | [playwright-core](https://playwright.dev/docs/release-notes) | 1.64.0 → [1.66.1](https://registry.npmjs.org/playwright-core/1.66.1) | +485 | Let @playwright/test 1.66.1 select its core and browsers. Rerun all three engines with retries off first. Browser revisions and retry behavior can change outcomes. Earlier service-worker evidence used core 1.64.1. |
+| 7 | [vitest](https://vitest.dev/guide/migration.html) | 4.1.12 → [5.1.2](https://registry.npmjs.org/vitest/5.1.2) | +971 | Prefer 5.1.2 with matching coverage on Node 26 and Vite 8. Drops Node 20 and exports including ./suite and ./reporters. Check custom reporters, workspace projects and mutation runner separately. |
+| 8 | [@oakoss/oakum](https://github.com/oakoss/oakum/releases) | 0.12.0 → [0.21.0](https://registry.npmjs.org/@oakoss/oakum/0.21.0) | +56 | Trial 0.21 only at release rehearsal. Invalid --from now fails, installer distribution changed and JSON diagnostics may affect scripts. Check dry runs and review optional agent integration separately. |
+| 9 | [openai](https://github.com/openai/openai-node/releases/tag/v7.80.0) | 7.79.0 → [7.80.0](https://registry.npmjs.org/openai/7.80.0) | +317 | Keep as an alternative. If needed, prefer 7.80 and test HTTP error timeouts, interrupted streams and cancellation separately. Upstream CPU improvements lack local confirmation. |
+
+### Integrations and UI
+
+| # | Package | Recorded → latest | Δ KiB | Recommendation and risk |
+| ---: | --- | --- | ---: | --- |
+| 10 | [@tanstack/react-query](https://github.com/TanStack/query/releases/tag/%40tanstack%2Freact-query%405.108.9) | 5.108.8 → [5.108.9](https://registry.npmjs.org/@tanstack/react-query/5.108.9) | +33 | Prefer 5.108.9. Numeric page parameters infer more precisely. Type-check stored cursors and mixed pagination before adoption. Identical sample bundle size. |
+| 11 | [effect](https://github.com/Effect-TS/effect-smol/blob/main/MIGRATION.md) | 3.22.6 → [4.2.1](https://registry.npmjs.org/effect/4.2.1) | +50602 | Leave out. Moving to 4 requires an ESM and API migration across services. The larger distribution alone says little about runtime cost. |
+| 12 | [@better-auth/mcp](https://better-auth.com/docs/plugins/mcp) | 1.7.30 → [1.7.31](https://registry.npmjs.org/@better-auth/mcp/1.7.31) | 0 | Keep optional. If evaluated, use 1.7.31 with matching auth and core peers (^1.7.31). Check authorization and token handling independently of the MCP server choice. |
+| 13 | [vite-plus](https://github.com/voidzero-dev/vite-plus/releases/tag/v1.11.1) | 1.11.0 → [1.11.1](https://registry.npmjs.org/vite-plus/1.11.1) | +295 | Keep standard Vite. For a separate trial use the patched 1.11.1. Check configuration side effects under static extraction before comparing cold builds. |
+| 14 | [better-call](https://github.com/better-auth/better-call/releases) | 1.4.6 → [1.4.9](https://registry.npmjs.org/better-call/1.4.9) | +32 | Leave indirect. The combined fixture resolves 1.4.6. Before taking 1.4.9 through Better Auth, test cookie serialization and Node error hooks on both hosts. |
+| 15 | [@better-auth/core](https://github.com/better-auth/better-auth/releases/tag/v1.7.31) | 1.7.30 → [1.7.31](https://registry.npmjs.org/@better-auth/core/1.7.31) | 0 | Keep indirect with Better Auth 1.7.31. The patch touches API-key session cookies and SQLite diagnostics. Exercise session separation, passkeys and migrations on both hosts. |
+| 16 | [lucide-react](https://github.com/lucide-icons/lucide/releases/tag/1.94.0) | 1.17.0 → [1.94.0](https://registry.npmjs.org/lucide-react/1.94.0) | +7041 | Prefer 1.94 with named imports. All prior export names survived. Check changed shapes at small sizes and accessible labels. Sample grew 758 gzip bytes. |
+| 17 | [tailwind-merge](https://github.com/dcastil/tailwind-merge/releases/tag/tailwind-merge%403.7.3) | 3.6.0 → [3.7.3](https://registry.npmjs.org/tailwind-merge/3.7.3) | +95 | Follow the UI component dependency. Check 3.7.3 class conflicts and screenshots at responsive widths. Auto-column behavior changed and the sample grew 558 gzip bytes. |
+
+### Types and test infrastructure
+
+| # | Package | Recorded → latest | Δ KiB | Recommendation and risk |
+| ---: | --- | --- | ---: | --- |
+| 18 | [@types/better-sqlite3](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/better-sqlite3) | 7.6.13 → [9.6.0](https://registry.npmjs.org/@types/better-sqlite3/9.6.0) | 0 | Trial 9.6 only if needed. Installed index.d.ts files were byte-identical. Type acceptance leaves native 13.2.0 loading, transactions and throughput unproven. |
+| 19 | [@types/node](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/node) | 25.9.1 → [26.6.12](https://registry.npmjs.org/@types/node/26.6.12) | +190 | Match 26.6.12 to Node 26 tooling. New ffi and vfs declarations can hide host mistakes. Compile Workers separately with their own globals. |
+| 20 | [@types/react-dom](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react-dom) | 19.2.3 → [19.3.0](https://registry.npmjs.org/@types/react-dom/19.3.0) | +3 | Use 19.3.0 with the next row. Requires React types ^19.3.0. Check server rendering and hydration signatures in the actual Start build. |
+| 21 | [@types/react](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react) | 19.2.16 → [19.3.4](https://registry.npmjs.org/@types/react/19.3.4) | +1 | Prefer 19.3.4 for React 19.3.1. Wider Usable and new FragmentInstance declarations warrant strict checks on refs and wrappers. Types add no runtime code. |
+| 22 | [storybook](https://storybook.js.org/docs/migration-guide) | 10.6.10 → [11.0.7](https://registry.npmjs.org/storybook/11.0.7) | -5897 | Prefer the 11.0.7 trio for a trial. Core removed internal/babel. Audit presets and measure cold start and static build before adopting. |
+| 23 | [@storybook/react-vite](https://storybook.js.org/docs/migration-guide) | 10.6.10 → [11.0.7](https://registry.npmjs.org/@storybook/react-vite/11.0.7) | +221 | Align to 11.0.7. Vite 8 and TypeScript 7 fit peers. Optional docgen was absent. Verify prop tables, Doop imports and the audit again if enabled. |
+| 24 | [@storybook/addon-a11y](https://storybook.js.org/docs/migration-guide) | 10.6.10 → [11.0.7](https://registry.npmjs.org/@storybook/addon-a11y/11.0.7) | 0 | Align to 11.0.7. The ./postinstall export disappeared. Run a known failing accessibility story and its corrected control in the browser and CI. |
+| 25 | [@vitest/coverage-v8](https://vitest.dev/guide/migration.html) | 4.1.12 → [5.1.2](https://registry.npmjs.org/@vitest/coverage-v8/5.1.2) | +7 | Pair exactly with Vitest 5.1.2. Both versions covered the tiny Node rule. Compare branch maps and thresholds on representative files before enforcing coverage. |
+
+## Combined resolution
+
+Repeat the [testing sample](dependencies.md#testing-tool-follow-up) with
+Storybook 11 and no Stryker. Use the proposed versions in rows 7, 10 and
+25. Add rows 16–17 as dependencies and 18–21 as development dependencies
+for this comparison. Retain both Drizzle pins. Use strict peers, a
+1,440-minute minimum release age and disabled install scripts.
+
+The 38 direct entries resolved to 465 package records excluding pnpm.
+`pnpm install --ignore-scripts --frozen-lockfile --lockfile-only` printed
+“Lockfile passes supply-chain policies”. `pnpm audit --json` reported zero
+advisories. `pnpm why better-call --lockfile-only` showed 1.4.6 under
+@better-auth/core 1.7.31. This checks resolution only.
+
+In the earlier paired comparison without Stryker, Storybook 10 → 11
+reduced the count from 559 to 470 and moderate findings from four to zero.
+With Stryker, six remained on 11. Keep the mutation trial separate.
+The smaller graph gives no measurement of build time.
+
+## Paired trials
+
+Two disposable installations used Node 26.15.1 on macOS arm64, pnpm
+12.30.1, React and React DOM 19.3.1, Vite 8.4.4, TypeScript 7.1.2,
+@cloudflare/vitest-plugin 1.13.0 and esbuild 0.28.2. Change rows 1, 5,
+7, 10, 16–21 and 25 together from recorded to candidate versions.
+Use the same peer, age and script settings as above.
+
+Both tool audits reported one low [KaTeX advisory](https://github.com/advisories/GHSA-238p-pmpm-9mq7)
+through markdownlint-cli2, markdownlint and micromark-extension-math.
+Upgrading the CLI alone did not remove it. Recheck the dependency path
+before changing the hook. Reachability was not assessed.
+
+### Behavior and controls
+
+- Run `vitest run` on all four boolean combinations of
+  `grant && current`, expecting access only when both are true.
+  Both runners passed in Node and local Workers. Node V8 coverage
+  reported 1/1 statement and 2/2 branches. Replacing AND with OR failed
+  both Node runs with “expected true to be false”. Restoring AND passed.
+- Run `vitest run --config d1.config.mjs d1.test.mjs` using cloudflareTest,
+  local Miniflare, compatibility date 2026-12-01, nodejs_compat and D1
+  binding DB. Seed revision 1 with M. Reed. Batch a draft at 2 and a
+  duplicate at 1. Both runs rejected the batch and retained only M. Reed.
+  Changing the duplicate to 3 caused both rejection assertions to fail.
+  Restoring 1 passed. Hosted D1 remains untested.
+- In a two-manifest pnpm workspace, `syncpack lint` exited 1 for React
+  19.3.1 at root and 19.2.0 in the app. Both versions exited 0 after
+  alignment to 19.3.1.
+- With initialPageParam 1, an async query returning pageParam and
+  getNextPageParam returning undefined, emitted declarations for
+  `data?.pageParams` changed from optional `unknown[]` to optional
+  `number[]`. The strict consumer also referenced React server rendering,
+  better-sqlite3 and node:sqlite types. No native driver ran.
+- `twMerge("auto-cols-2 auto-cols-min")` retained both classes before and
+  only `auto-cols-min` after. Lucide's CommonJS export count rose from
+  5,879 to 7,565 with no missing old names. Check the rendered icons.
+
+### Performance
+
+One warm-up followed by five alternating process runs per set. Values
+are median wall time in milliseconds with min–max. The spread overlaps
+and eleven packages changed together. No speed improvement or regression
+is established.
+
+| Workload | Recorded | Candidate |
+| --- | ---: | ---: |
+| Node rule, Vitest with V8 text coverage | 457 (348–713) | 359 (317–392) |
+| markdownlint-cli2, same 155 files, zero issues | 1,425 (1,383–2,251) | 1,600 (1,291–2,094) |
+| Strict TypeScript consumer, no emit, NodeNext and ES2022 | 282 (239–304) | 295 (245–428) |
+
+Minified browser ESM bundles from esbuild with React and React DOM
+external, compressed with Node gzip. Individual bundles compress
+independently. These are sample transfer costs.
+
+| Named exports | Recorded bytes | Candidate bytes | Change |
+| --- | ---: | ---: | ---: |
+| BookOpen, UserRound, TreePine, FileText, Search | 1,575 | 2,333 | +758 |
+| twMerge | 8,492 | 9,050 | +558 |
+| QueryClient, useInfiniteQuery | 10,270 | 10,270 | 0 |
+| Combined | 20,253 | 21,507 | +1,254 |
+
+Before pinning the affected groups, repeat browser journeys with matching
+Playwright binaries, exercise the Storybook bridge and check UI output.
+Measure route bytes and hydration in the production build when available.
+Keep real host and native checks in the [existing audit](dependencies.md#what-still-needs-the-actual-build).
