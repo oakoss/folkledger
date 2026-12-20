@@ -87,16 +87,31 @@ The [database fixtures](database/) cover the follow-up work in
 and [R51](../../research/0051-database-performance-and-privacy.md#reed-performance-follow-up).
 They are isolated research material. Do not import them into the application.
 
-Copy that directory into an empty temporary directory outside the
-checkout. In that copy, create a private ESM package with the
-[46 exact versions](../../dependencies/README.md#reed-versions-and-ownership).
-Use Node 26.15.1, pnpm 12.30.1, strict peers and minimumReleaseAge 1440.
-Regenerate the table definitions inside the copy. The shared
-[schema fixture](database/schema.mjs) contains the original
-six-table SQL and indexes. Compare two generated outputs before running.
+Copy the contents of `database/` into an empty directory outside the
+checkout. Use Node 26.15.1 and pnpm 12.30.1. Create one package.json
+with `private: true`, `type: "module"` and `packageManager: "pnpm@12.30.1"`.
+From the [46 pins](../../dependencies/README.md#reed-versions-and-ownership)
+put all 18 Runtime rows in `dependencies` and the 28 Development rows in
+`devDependencies` at exact versions, ignoring the Owner column. Keep
+the type-only package added below separate from the 46-pin trial.
+Use these pnpm-workspace.yaml settings in the disposable directory.
+
+```yaml
+strictPeerDependencies: true
+minimumReleaseAge: 1440
+pmOnFail: error
+```
+
+Run from that directory. The environment setting and fixture `cf: false`
+disable Miniflare's default Cloudflare metadata fetch. This is not a
+network isolation test. Package downloads still require a populated cache
+or registry access. The [schema fixture](database/schema.mjs) contains
+the six-table SQL and indexes.
 
 ```sh
+export CLOUDFLARE_CF_FETCH_ENABLED=false WRANGLER_SEND_METRICS=false
 pnpm install --ignore-scripts
+pnpm add -D -E --ignore-scripts @cloudflare/workers-types@5.20261216.1
 pnpm exec auth generate --config ./auth.ts --output ./generated.ts -y
 pnpm exec auth generate --config ./auth.ts --output ./generated-again.ts -y
 cmp generated.ts generated-again.ts
@@ -109,30 +124,39 @@ node family.mjs
 node lookup.mjs
 ```
 
-For the type controls, copy negative.ts.txt to negative.ts in the temporary
-directory. Run each check separately. The second must fail on the invalid
-schema option, unavailable query keys, nonexistent edge and omitted token.
-A missing module or config error does not count.
+Run the [type checker](database/check-types.mjs) in the same shell.
+It loads Node and Workers declarations explicitly. Keep negative.ts.txt
+unchanged when copying so the line-specific checks match.
 
 ```sh
-pnpm exec tsc --ignoreConfig --noEmit --strict --skipLibCheck --allowImportingTsExtensions --module nodenext --target esnext --types node positive.ts
-pnpm exec tsc --ignoreConfig --noEmit --strict --skipLibCheck --allowImportingTsExtensions --module nodenext --target esnext --types node negative.ts
+cp negative.ts.txt negative.ts
+pnpm exec node check-types.mjs
 ```
 
-**Review run.** The generated files matched. The positive type check
-passed and the negative one rejected the intended cases. These probes
-use the driver's binding type. The earlier standalone workers-types
-probe is separate. Six local Worker tests passed. The Node and Worker
+**Expected results.** Schema generation succeeds twice and `cmp` is silent.
+The checker prints “Positive types passed and all expected diagnostics
+matched.” It requires a clean positive build and eleven specific errors
+for invalid schema options, missing query keys, unknown edges and excluded
+token access. An unrelated failure or missing diagnostic fails the replay.
+Changing the positive binding to `any` must fail. These are consumer checks
+with `skipLibCheck`, not a full type check of dependencies.
+
+Six local Worker tests passed. The Node and Worker
 cases retained eight query keys with the complete map, exposed both
 trees in the deliberately unscoped join and counted two session queries
 without joins versus one with joins. Only the cache-enabled control
 reused a revoked session. A fresh database check denied it.
 
+The graph control prints “single-key returned A+B” only after checking
+scoped A/B/A reads. The lookup trial reports query plans and timing pairs.
 The family trial compares per-person, bulk and nested reads in that
 order. On local D1, rows read went from 200060, 10241 and 200060 to
 260, 280 and 260 after indexing. The SQLite zero in the row-count
-column means unmeasured. Compare statement counts and result equality
-before timings. The benchmark uses Miniflare from the selected Vite
+column means unmeasured. Both hosts must issue 21, 2 and 1 statements
+in each phase and return equal results. Timings vary. In a disposable
+copy skip the CREATE INDEX call while retaining the second measurement.
+Expect an assertion on indexed D1 method 0 (200060 instead of 260).
+Restore the fixture and verify a clean exit. The benchmark uses Miniflare from the selected Vite
 plugin. Recheck that import on upgrades. Neither test covers deployed
 D1 or Linux Compose. Dependency resolution can vary without the original
 transitive lockfile.
@@ -221,6 +245,22 @@ db.executemany("INSERT INTO shared VALUES (?,0)", [("Veldin",)]*10)
 check((first("shared"), first("permitted")), ("Landry", "Veldin Veldin"))
 db.execute("DELETE FROM shared WHERE allowed=0")
 check(first("shared"), first("permitted"))
+names = ["Élodie", "O'Neil", "Veldin", "Veldinot", "Velden", "Li"]
+for table, tokenizer in (("words", "unicode61"), ("grams", "trigram")):
+    db.execute(f"CREATE VIRTUAL TABLE {table} USING fts5(name, tokenize='{tokenizer}')")
+    db.executemany(f"INSERT INTO {table} VALUES (?)", [(name,) for name in names])
+
+def hits(table, term):
+    return [row[0] for row in db.execute(
+        f"SELECT name FROM {table} WHERE {table} MATCH ? ORDER BY rowid", (term,)
+    )]
+
+check(hits("words", "Elodie"), ["Élodie"])
+check(hits("words", "ONeil"), [])
+check(hits("words", "Veldin*"), ["Veldin", "Veldinot"])
+check(hits("grams", "eldi"), ["Veldin", "Veldinot"])
+check(hits("grams", "Li"), [])
+check(hits("words", "Li"), ["Li"])
 print("R17", sqlite3.sqlite_version, "shared ranking changed and recovered")
 
 inputs = dict(D="", I="D", O="D", H="", L="IH", J="OL", K="LH", S="J",

@@ -4,7 +4,7 @@ import { DatabaseSync } from "node:sqlite";
 import { relations, schema, tables, authRelations } from "./relations.ts";
 import { drizzleAdapter } from "@better-auth/drizzle-adapter/relations-v2";
 declare const client: DatabaseSync;
-declare const binding: Parameters<typeof d1>[0];
+declare const binding: D1Database;
 node({ client, schema }).query.user.findMany();
 d1(binding, { schema }).query.user.findMany();
 node({ client, schema, relations });

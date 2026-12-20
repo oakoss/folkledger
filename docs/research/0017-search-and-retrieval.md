@@ -94,8 +94,8 @@ Avoid taking a global top set and filtering it afterward. Test changes
 to hidden content against the entire visible response.
 
 In a separate six-row check, default `unicode61` matched Elodie to Élodie,
-but ONeil missed O'Neil. `Veldin*` found Veldineaux and missed Baban.
-Default trigram MATCH found “abin” within Veldin and Veldineaux but missed
+but ONeil missed O'Neil. `Veldin*` found Veldinot and missed Velden.
+Default trigram MATCH found “eldi” within Veldin and Veldinot but missed
 “Li”, which word search found. These are distinct retrieval problems.
 [Spellfix1](https://sqlite.org/spellfix1.html) is a loadable extension.
 Keep the portable fuzzy matcher independent of its availability.

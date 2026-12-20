@@ -14,9 +14,12 @@ export async function exercise(factory, assert) {
     { id: '1', treeId: 'A' },
     { id: '2', treeId: 'B' },
   ]);
-  await db
-    .insert(schema.user)
-    .values({ id: 'u', name: 'Example', email: 'dummy@example.invalid' });
+  await db.insert(schema.user).values({
+    id: 'u',
+    name: 'Example',
+    email: 'dummy@example.invalid',
+    image: null,
+  });
   await db.insert(schema.session).values({
     id: 's',
     userId: 'u',
@@ -84,11 +87,10 @@ export async function exercise(factory, assert) {
         (await q.tree.findMany({ with: { entries: true } })).length,
         2,
       );
-      assert.equal(
-        (await q.session.findFirst({ with: { user: true } })).user
-          .emailVerified,
-        false,
-      );
+      const session = await q.session.findFirst({ with: { user: true } });
+      assert.equal(session.user.id, 'u');
+      assert.equal(session.user.image, null);
+      assert.equal(session.user.emailVerified, false);
       assert.deepEqual(
         await db.select({ id: schema.user.id }).from(schema.user),
         [{ id: 'u' }],

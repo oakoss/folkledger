@@ -11,6 +11,7 @@ const { Miniflare, convertV4MiniflareOptions } = createRequire(
 )('miniflare');
 const mf = new Miniflare(
   await convertV4MiniflareOptions({
+    cf: false,
     modules: true,
     script: "export default {fetch(){return new Response('ok')}}",
     d1Databases: ['DB'],

@@ -11,6 +11,7 @@ const { Miniflare, convertV4MiniflareOptions } = createRequire(
 )('miniflare');
 const mf = new Miniflare(
   await convertV4MiniflareOptions({
+    cf: false,
     modules: true,
     script: "export default {fetch(){return new Response('ok')}}",
     d1Databases: ['DB'],
@@ -125,6 +126,7 @@ try {
         const result = await methods[j]();
         if (!expected) expected = result;
         assert.deepEqual(result, expected);
+        assert.equal(result.length, ids.length);
         assert(
           result.every(
             (p) =>
@@ -144,6 +146,15 @@ try {
                 .all()
             ).meta.rows_read;
         console.log(host, indexed, j, l.length, reads);
+        assert.equal(l.length, [21, 2, 1][j], host + ' statement count');
+        if (host === 'D1') {
+          const counts = indexed ? [260, 280, 260] : [200060, 10241, 200060];
+          assert.equal(
+            reads,
+            counts[j],
+            'D1 rows read, indexed=' + indexed + ', method=' + j,
+          );
+        }
       }
       const times = [[], [], []];
       for (let i = 0; i < 33; i++)

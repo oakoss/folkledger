@@ -131,7 +131,7 @@ so wrappers preserve the actual query keys.
 
 **Replay.** Use the [46-entry sample](../dependencies/README.md#resolution-and-controls)
 with generated SQLite tables and two synthetic research tables. Run
-the same assertions on Node 26.15.1 and in local workerd through
+the shared checks with `node:assert/strict` on Node 26.15.1 and in local workerd through
 cloudflareTest, DB binding, nodejs_compat and date 2026-12-16.
 Use a fresh store per test. The following checks passed on both.
 
@@ -141,8 +141,11 @@ Use a fresh store per test. The following checks passed on both.
   emailVerified survive, and the reverse session.user path resolves.
   Read verification with findMany and check the user ID with a plain select.
   Strict TypeScript with skipLibCheck rejected a missing edge and access
-  to the excluded token. The Worker type probe used workers-types
-  5.20261216.1, separate from the runtime test.
+  to the excluded token. The [revised replay](../verification/replays/README.md#reed-database-replay)
+  uses an explicit D1Database from workers-types 5.20261216.1 and
+  checks each expected diagnostic. It now inserts and asserts the null
+  image. The earlier fixture omitted that assertion and used looser
+  equality on Workers.
 - Enable synthetic email enrollment alongside passkey and twoFactor.
   Sign up, retrieve the session by cookie, match the user and session
   IDs, check the credential provider, sign out and reject the old cookie.

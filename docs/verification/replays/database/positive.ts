@@ -4,9 +4,11 @@ import { DatabaseSync } from 'node:sqlite';
 import { relations, tables } from './relations.ts';
 import { drizzleAdapter } from '@better-auth/drizzle-adapter/relations-v2';
 declare const client: DatabaseSync;
-declare const binding: Parameters<typeof d1>[0];
+declare const binding: D1Database;
+type RequireTyped<T> = 0 extends 1 & T ? never : T;
+const checked: RequireTyped<typeof binding> = binding;
 const n = node({ client, relations });
-const d = d1(binding, { relations });
+const d = d1(checked, { relations });
 export async function checks() {
   for (const db of [n, d]) {
     drizzleAdapter(db, { provider: 'sqlite', schema: tables });

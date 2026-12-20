@@ -49,7 +49,7 @@ unexplained WebKit failure in seven 1.64.1 runs. Treat repeatability on
 that version as unresolved.
 
 **Revised replay.** With Playwright Core 1.66.1 the block below passed
-once in Chromium 161.0.8219.4, Firefox 162.0.1 and WebKit 27.2.
+three times each in Chromium 161.0.8219.4, Firefox 162.0.1 and WebKit 27.2.
 Each server received two POSTs and handled one before the simulated outage.
 Five isolated predicate checks vary method, mode, origin, path and query
 one at a time. Removing each corresponding guard failed its assertion.
@@ -178,13 +178,7 @@ async function run(engine) {
     }
     await a.evaluate(async () => {
       await navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' })
-      const reg = await navigator.serviceWorker.ready
-      const active = reg.active
-      if (active.state !== 'activated') await new Promise(resolve => {
-        active.addEventListener('statechange', () => {
-          if (active.state === 'activated') resolve()
-        })
-      })
+      await navigator.serviceWorker.ready
       await caches.open('unrelated')
     })
     await a.reload()
@@ -256,10 +250,7 @@ async function run(engine) {
     await inspect(b,[1,3])
     await b.close()
     const c = await open()
-    await c.waitForFunction(async () => {
-      const names = await caches.keys()
-      return names.includes('reed-public-3') && !names.includes('reed-public-1')
-    })
+    assert(await c.evaluate(() => !!navigator.serviceWorker.controller))
     await inspect(c,[3])
     offline = true
     await c.reload()
