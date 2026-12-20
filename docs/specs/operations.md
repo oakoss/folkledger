@@ -28,6 +28,7 @@ Offer a useful retry or recovery action. Preview diagnostic exports. Keep shared
 
 - **S12.1** — Fail a synthetic import with a unique marker. Trace the error via its reference while the owner can inspect the permitted record.
 - **S12.2** — Search logs, metrics, traces, crash reports, notifications and support exports for the marker and credentials. Fail on any occurrence or transmission after opt-out.
+- **S12.3** — Start offline with local measurements only. Disable external analytics and crash delivery by default and prohibit session replay. Require explicit approval for agent feedback and each shared report after showing exact fields and destination. Allow local inspection, download and deletion. Reconnect and confirm no automatic report replay. Keep required security auditing separate.
 
 Related requirements — [S08](collaboration.md#s08).
 
@@ -67,6 +68,8 @@ Report pass, fail or unverified per scenario and host. Require A for personal al
 
 - **S46.1** — Repeat the Reed correction from a clean session and inspect the report. Carry its evidence forward with the later branch, recovery and assistance checks.
 - **S46.2** — Drop one required check at each stage. No promotion. A disabled optional feature still needs a safe fallback test and cannot excuse a required capability.
+- **S46.3** — Follow the [operating targets](../research/0075-first-release.md#11-set-measurable-operating-targets). Test 1,000, 10,000 and 50,000 synthetic people. Report cold and warm search, profile and tree timings by device and network, including the warm filtered search p95 target under one second at 10,000. Keep lab results separate from consenting field data.
+- **S46.4** — Report service usage by category on a representative or simulated month. Confirm no automatic paid fallback. Treat zero new recurring commitments as a target and record budget approval before paid work.
 
 Related requirements — [S11](operations.md#s11), [S47](experience.md#s47).
 

@@ -28,6 +28,8 @@ Render the same initial locale, timezone and values on both sides. Hydrate essen
 
 - **S43.1** — Delay scripts and type a correction. The actual saved value matches what was visible, or the field stayed unavailable with a reason. Repeat on each target.
 - **S43.2** — Send an extra private field and a changed tree through a crafted submission. Check the returned outcome and unchanged rows even on HTTP 200. Fail a build containing the seeded secret.
+- **S43.3** — Keep server rendering on. Use `useHydrated()` for JavaScript-dependent forms with read-only fields, disabled dependent actions and an accessible explanation until ready. For immediate input, compare native field values before startup, after hydration and at submission. Exercise an unguarded failure fixture and confirm the test detects lost text.
+- **S43.4** — Reopen an interrupted draft from a stale client. Check account, tree, authorization and revision before unlocking. Preserve eligible input through recovery without submitting it automatically.
 
 Related requirements — [S39](foundation.md#s39).
 
@@ -54,6 +56,7 @@ Use a visible review for external effects. Disabling an interface removes its op
 
 - **S38.1** — Compare one allowed reading and one rejected correction across transports. Verify actual credential issuance, cancellation and grant expiry before D.
 - **S38.2** — Seed a private marker in nested data and an exception. Require absence in every output. A forged caller or changed target cannot write. Tool discovery alone fails the check.
+- **S38.3** — Verify remote access is off on a fresh install. In D run MCP enabled and disabled. Confirm manual work remains available and disabled tools cannot execute. Repeat without WebMCP support.
 
 Related requirements — [S45](foundation.md#s45), [S34](platform.md#s34).
 

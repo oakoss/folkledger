@@ -1,6 +1,6 @@
 # Folkledger implementation specifications
 
-**Baseline 1.** The owner requires specifications before tasks. The
+**Baseline 1.1.** The owner requires specifications before tasks. The
 [Reed milestone](reed.md) and its sign-off split are approved. The
 accepted ADRs define scope. The specifications below describe how to
 observe that scope. Examples and test values do not settle open choices.
@@ -100,7 +100,7 @@ keep accepted commitments separate from unfinished evaluations.
 | Personal research | Stay fictional until personal controls pass. | Verify passkeys, MFA, recovery, encryption, restore and applicable security controls. Record operator visibility. |
 | Family invitations | Require the private-family checks on top of personal controls. | Resolve identity and privacy reviews, verify disabled genetic intake and repeat recovery, isolation and grant tests. |
 | Optional processing | Keep unverified provider, recognition, recording and extension paths disabled. | Record authorization, provider-specific rights, consent, costs and host evidence for each path. No inference from the editor choice. |
-| Assisted research | Preserve manual work. Test Harness, safe FTS5 use and extension distribution at their applicable boundaries. | Trial MCP SDK v2 before D. Decide BYOK custody before enabling it. Verify personal-agent host isolation and subscription eligibility separately. |
+| Assisted research | Preserve manual work. Test Harness, safe FTS5 use and extension distribution at their applicable boundaries. | Trial MCP SDK v2 before D. Resolve custody before enabling BYOK. D requires [both BYOK paths](intelligence.md#s42). Verify personal-agent host isolation and subscription eligibility separately. |
 | Stable distribution | Required options must work even when operators can turn them off. | Verify both installations, independent monitoring and restore. Disabled mandatory capabilities require remediation or explicit scope review. |
 | Outside contribution or build distribution | Resolve the [license](../research/0012-licensing-and-costs.md#before-accepting-contributions-or-distributing-builds) before either event, whichever is first. | The owner must choose terms. Public repository visibility does not settle them. |
 | Later demonstrations | Sign-off for A belongs to the project owner. | Assign B–E reviewers before their respective sign-offs. Verify public exposure separately. |

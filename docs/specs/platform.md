@@ -15,6 +15,8 @@ Show enrollment, verification, recovery and expired challenge states. Verify use
 
 - **S33.1** — Before protected use, enroll and authenticate, lose the everyday device, recover through independent material and verify old credentials no longer work.
 - **S33.2** — Try an unverified passkey and a password alone. Neither may complete the protected flow. An address collision must never link family identities.
+- **S33.3** — Separate initial owner enrollment from invitation-only enrollment. After setup reject a second bootstrap, uninvited signup and a reused invitation. A passkey with user verification can satisfy ordinary sign-in. Require equivalent assurance before enabling password plus TOTP.
+- **S33.4** — Repeat passkey, MFA and independent recovery checks before protected personal use, before invitations and on clean Workers and Compose installs. Test shared and absent email separately before enabling either.
 
 Related requirements — [S35](platform.md#s35).
 
@@ -67,6 +69,9 @@ Show pending, conflicted, synchronized and locked states. Reauthenticate and rea
 
 - **S37.1** — Before beta, trial seven days of authorization, 30 days of receipts and a 250 MB pack under pressure. Interrupt and resume. Reconcile expired receipts before retry.
 - **S37.2** — Replay revision 6 against 7 and revoke while offline. Require no overwrite or automatic renewal. Another account sees no draft. Explain disconnected revocation delay.
+- **S37.3** — Open two tabs in one workspace. Only one may write offline. Transfer ownership, preserve unsent input and reject a late commit by the old writer. Retry an unchanged operation and confirm one effect.
+- **S37.4** — Interrupt local persistence. Show “Saved on this device” only after the specific operation is durable. Distinguish host acknowledgement from verified backup. On authorized reconnect compare base, draft and current revision. Changed content requires a new reviewed intent.
+- **S37.5** — Restore the host to before a delivered invitation. Detect the changed host generation, reconcile receipts and external effects before replay and verify no duplicate delivery. Resolve uncertain cancellation against the host before reporting a final outcome.
 
 Related requirements — [S45](foundation.md#s45), [S34](platform.md#s34).
 

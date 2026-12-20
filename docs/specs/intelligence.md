@@ -15,6 +15,7 @@ Show matching text, active filters and reasons. Offer exact lookup and manual br
 
 - **S14.1** — Compare exact, fuzzy and enabled hybrid results with and without a hidden high-ranking hit. Visible order, counts and suggestions remain identical.
 - **S14.2** — Drop the index and revoke a source during search. No cached hit or embedding can disclose it. Keep manual lookup usable.
+- **S14.3** — Search short names and spelling variants with structured filters and full text. Compare complete, stale and partially built indexes in the UI and MCP. Disclose permitted coverage and gaps. No partial result establishes absence. Test included semantic and hybrid options on and off.
 
 Related requirements — [S08](collaboration.md#s08), [S36](platform.md#s36).
 
@@ -54,6 +55,8 @@ Show destination, consent, remaining cost, cancellation and checkpoint. Keep BYO
 
 - **S42.1** — Run with AI off, then with a simulated bounded provider. Race two reservations against the same allowance. Only permitted work proceeds and cancellation prevents new dispatch.
 - **S42.2** — Inject instructions into a document, exhaust subscription capacity and disconnect a worker. No additional authority, NAS access, secret exposure or paid fallback is permitted.
+- **S42.3** — Before enabling BYOK, verify per-owner encrypted credentials with independently managed keys on both hosts. Test authorized retrieval, cross-owner denial, rotation, revocation, recovery and deletion. Keep the feature off on failure.
+- **S42.4** — Demonstration D requires BYOK enabled and disabled. A simulated provider covers budget logic only. If custody is unresolved or either path remains unverified, D cannot pass without an explicit scope change.
 
 Related requirements — [S08](collaboration.md#s08), [S13](operations.md#s13).
 

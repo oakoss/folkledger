@@ -15,6 +15,7 @@ Deny absent or expired authority. Apply restrictions to derivatives and pending 
 
 - **S08.1** — Grant a contributor Brooks interview F, then revoke. Remove F, N, A and W from visible results, counts, citations and caches. Independent Q remains.
 - **S08.2** — Run the same check as owner, reviewer and agent with mixed permissions. A guessed age, changed client role or inherited access to a parent cannot authorize release.
+- **S08.3** — Use a temporary grant for F distinct from the ordinary contributor role. Revoke it with the contributor offline, a search pending and a disclosure queued. Reconnect and reject the disclosure and stale result, including export metadata. Another viewer with an independent grant still sees F.
 
 Related requirements — No prerequisite feature.
 
@@ -41,6 +42,8 @@ Show actual actor, assisted account and original author where permitted. Preview
 
 - **S07.1** — Accept one photo annotation, decline an unrelated link and resend the same contribution. Show one contribution with complete attribution. Keep the trees independent.
 - **S07.2** — Expire an unused invitation and revoke an active helper mid-edit. Neither can write. Never attribute a helper’s action solely to the owner or silently extend access.
+- **S07.3** — Share a selected snapshot, then add a record. The recipient sees no addition. Require explicit authorization for dynamic sharing and evaluate each new inclusion. Check transfer and retention rights at origin and import rights at destination.
+- **S07.4** — Submit a comment, citation and proposed change to the review inbox. Filter by author, branch and question. Accept just the citation. Receipt and discussion do not imply agreement. Deny self-approval under the contributor grant. Revoke access and remove the thread from that viewer’s inbox and notifications.
 
 Related requirements — [S08](collaboration.md#s08), [S34](platform.md#s34).
 
@@ -80,6 +83,8 @@ Show compatibility, missing items and recipient preview. Approve before import o
 
 - **S10.1** — Round-trip supported fields and one unknown tag. Open the permitted archive independently. Undo the batch after a later edit without losing that edit.
 - **S10.2** — Reject unsafe archive paths and out-of-scope media before extraction. Disable GEDZIP and verify plain exchange still reports omissions. Recheck permission after preview.
+- **S10.3** — Require GEDCOM 7 import and export and 5.5.1 import. Keep 5.5.1 export gated on round-trip results. Test GEDZIP import and export enabled and disabled. Record supported versions, directions, media paths and losses in the compatibility matrix.
+- **S10.4** — Compare the authorized operator’s loss report with the recipient package after excluding a private person. Neither manifest, omission report, filenames nor dangling references may reveal the withheld person to the recipient.
 
 Related requirements — [S08](collaboration.md#s08), [S24](collaboration.md#s24).
 
@@ -93,5 +98,7 @@ Preview consequences and remaining recovery time. Restore only after current aut
 
 - **S09.1** — Delete and restore a permitted record, then repeat near expiry. Verify grant changes survive and no new retention window appears.
 - **S09.2** — Restore an old backup after erasure or revocation. Reconcile before access, prevent reappearance and refuse expired recovery. A successor gains no automatic rights.
+- **S09.3** — Check delete, restore and permanent erasure separately. Require human approval for destructive changes to accepted work and fresh authentication for permanent purge, mass destruction and key destruction. A delete grant alone cannot purge.
+- **S09.4** — Pause cleanup after deletion. Ordinary reads, derivatives, jobs, sharing and AI lose access immediately. Restore while still eligible and reject stale cleanup. Refuse restoration once irreversible removal starts. Report remaining backup expiry and external copy limits.
 
 Related requirements — [S08](collaboration.md#s08), [S36](platform.md#s36).

@@ -88,11 +88,12 @@ Related requirements — [S04](genealogy.md#s04), [S17](research.md#s17).
 
 **Keep genetic intake disabled** · [A25](../adrs/0025-genetic-genealogy.md) · Demonstration B
 
-Allow documentary questions only in the first release. Screen recognizable raw files and GEDCOM genetic tags before indexing or AI. Exclude structured matches, lists and typed shared-cM figures.
+Allow documentary questions only in the first release. Disable structured genetic intake at every entry point. From beta isolate recognizable raw DNA files and genetic GEDCOM tags before OCR, indexing, AI or general reuse. Exclude structured matches, lists and typed shared-cM figures.
 
 Explain isolation and detection limits without echoing genetic content. Offer a safe removal path. Apply transparency rules 1–6 and 8–10 by beta. Hold rule 7 for the genetics phase.
 
 - **S25.1** — Import synthetic mixed material. Verify only permitted documentary content reaches review and users can see what was withheld and why.
 - **S25.2** — Submit typed figures or rename a recognizable test file. Verify no match entity, search result, provider call or genetic inference. Record unsupported detection cases.
+- **S25.3** — Use a synthetic tagged exchange and raw file on each supported intake path. Check that no recognition job or general derivative is created from isolated data. Offer private reporting and explain that unfamiliar formats, renamed tags, prose and images can evade detection.
 
 Related requirements — [S08](collaboration.md#s08), [S10](collaboration.md#s10).

@@ -1,7 +1,7 @@
 # Navigation, language and family updates
 
 A relative can follow a citation, return to a dispute and contribute by phone, keyboard or pointer without learning a separate expert interface.
-Use the accepted navigation and the Bell comparison as the design reference. Prototype behavior does not certify accessibility or security.
+Use the [accepted navigation](../research/0076-release-review.md#4-organize-navigation-around-tasks) and the Bell comparison as the design reference. Prototype behavior does not certify accessibility or security.
 
 Apply the [shared contract](README.md#shared-contract) to each operation.
 
@@ -15,6 +15,7 @@ Support keyboard and touch, preserve position, offer neither and leave pending. 
 
 - **S27.1** — Start from a direct link, inspect the address, return and leave the comparison unresolved. Repeat from tree and list without losing context.
 - **S27.2** — Hide one profile. No placeholder count, branch label, shortcut or focus target may identify it. A pending comparison cannot imply a winner.
+- **S27.3** — Reach Home, Tree, Research, Sources and Family by keyboard, screen reader and touch. Keep current tree and workspace visible, with global account, help and activity access. Return from a cited region without losing the draft. Verify WCAG 2.2 AA paths with zoom and RTL content.
 
 Related requirements — [S06](genealogy.md#s06), [S44](platform.md#s44).
 
@@ -41,6 +42,7 @@ Show the next action in context and through the command palette. Provide visible
 
 - **S30.1** — Find citation review through command search, dismiss help and repeat it unaided from the record. Leave the example without copying it to a real tree.
 - **S30.2** — Revoke an invitation after the palette opens. Remove the target, reject cached activation and offer a safe return without revealing the tree.
+- **S30.3** — Open the English-first responsive PWA on phone and desktop. Start blank, stage a reviewed import, explore the isolated example and follow an invitation separately. Repeat with tips off. A demo edit must never appear in real research.
 
 Related requirements — [S08](collaboration.md#s08), [S44](platform.md#s44).
 
@@ -67,6 +69,7 @@ Offer an in-app inbox and permitted history, delivery status and retry. Disable 
 
 - **S32.1** — Change preferences between scheduling and delivery. Honor the new setting and deduplicate the event. Simulate mail failure and preserve the appropriate in-app path.
 - **S32.2** — Revoke access before sending a digest. Exclude the event and counts. A stale deep link and a shared lock screen reveal no family context.
+- **S32.3** — Draft a translation using only approved templates and fictional examples. Require review before release and fill private variables locally. Without separate permission no family content may be sent for translation.
 
 Related requirements — [S08](collaboration.md#s08), [S13](operations.md#s13).
 
@@ -78,7 +81,8 @@ Connect each task to its evidence, review state, audience and next action. Retai
 
 Show outstanding conflicts with links to the exact issue. Recover from interruptions and explain denied actions without dropping permitted work. Provide an accessible path to the source.
 
-- **S47.1** — In A correct the Bell link and preserve the census wording. In B review an annotation. In C revoke during offline edit. In E independently reopen the permitted archive.
+- **S47.1** — In A correct the Bell link and preserve the census wording. In B review an annotation. In C revoke during offline edit. In E independently reopen the permitted archive and verify the cited address and disputed parentage remain intact.
 - **S47.2** — Remove permission mid-review. Verify the old preview cannot release and the reader still sees independently permitted evidence and unresolved parentage.
+- **S47.3** — Enter one household with several recorded roles. Reuse the citation across people. Check each role against the source and confirm no family relationship was inferred from co-residence.
 
 Related requirements — [S27](experience.md#s27), [S26](research.md#s26), [S37](platform.md#s37).

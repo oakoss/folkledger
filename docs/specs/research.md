@@ -15,6 +15,7 @@ Present uncertainty and the option to defer. A human may accept a local conclusi
 
 - **S01.1** — Accept the clerk reading, close the session and resume at the missing license register. Verify ownership and full identity remain unresolved.
 - **S01.2** — Present the index as independent corroboration or accept an agent draft automatically. Both fail. Verify zero provider writes after local acceptance.
+- **S01.3** — Reuse one reading in two arguments with different evidence roles. Change the reading while refresh is paused. Both arguments show stale support at read and approval time. Preserve independent support and reject the old approval. Refresh in bounded batches and terminate on circular references.
 
 Related requirements — [S45](foundation.md#s45), [S04](genealogy.md#s04).
 
@@ -54,6 +55,9 @@ Navigate in both directions. Print notes, contradictions, unresolved answers and
 
 - **S26.1** — Print Reed with page 118 and entry 17, two locators for one origin. A second reader can identify the clerk wording and the missing register.
 - **S26.2** — Remove permission to a fragment after preview. Block stale release and rebuild without its text, title or revealing footnote. Short forms must resolve after renumbering.
+- **S26.3** — Record evidence revisions, contribution credits, template version, formatting, audience, restrictions and release decision for each edition. Explain revisions and keep citation IDs stable across renumbering. A broken URL alone does not erase an observation.
+- **S26.4** — Show contextual links to permitted conflicts, incomplete citations, broken links, uncited or unsupported conclusions, possible duplicates, stale reports and unchecked AI references. Test each issue before and after restriction. Neither a quality score nor a hidden issue count may substitute for the permitted findings.
+- **S26.5** — Record who imported, located, inspected, checked the transcription and independently reviewed each source, with times. Distinguish unavailable and withdrawn access. An import cannot count as inspection or a second review.
 
 Related requirements — [S19](research.md#s19), [S08](collaboration.md#s08).
 
