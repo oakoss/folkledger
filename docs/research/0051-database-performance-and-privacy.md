@@ -17,6 +17,76 @@ ran against a deployed Worker or real family data.
 | node joins.mjs with joins disabled and enabled, then node pgjoins.mjs | A counting logger around one fresh getSession call reported 2 statements without joins and 1 with joins on Node SQLite, Miniflare D1 and PostgreSQL. Login, registration options and rejection of the signed-out cookie succeeded in both modes. | Trial joins first. Measure rows, bytes and end-to-end latency before making the setting universal. |
 | node pgjoins.mjs using a restricted role | The same query returned 2 rows before row security, 0 with the policy and no tree context, then 1 with the test tree selected. | PostgreSQL can add an independent check. The trial used a simple tree filter. It did not verify real memberships, pooled connections or writes. |
 
+## Reed performance follow-up
+
+20 December 2026 UTC · The owner prefers starting with Better Auth's
+generated schema and tuning it when evidence warrants a change. Use
+the [Relations v2 setup](0049-database-architecture.md#relational-queries-on-rc6).
+Review generated SQL before applying it. Keep required constraints
+from the start. If a plan or workload warrants another index, express
+it in maintained schema inputs or a reviewed migration. Generate again
+and check for a dropped index, a duplicate or unexpected SQL drift.
+Do not rely on hand edits to replaceable output.
+
+### Loading family records
+
+In the [46-entry trial](../dependencies.md#resolution-and-controls),
+compare a page of 20 people with ten events per person. Seed trees 1
+and 2 with the same local IDs. In each, use person IDs 1–1,000 and
+event IDs 1–10,000. Assign event i to person 1 + ((i − 1) modulo 1,000).
+Both tables start with a primary key on (tree, id). Fetch people 1–20
+in tree 1, returning ID and name, and event ID, person and label.
+Join on both tree and person. Order people and their events by ID.
+
+| Read strategy | Statements | Local D1 rows read before → after index | Indexed SQLite median | Indexed local D1 median |
+| --- | ---: | ---: | ---: | ---: |
+| People, then one query per person | 21 | 200,060 → 260 | 0.88 ms | 280.50 ms |
+| People, then all matching events with IN | 2 | 10,241 → 280 | 0.48 ms | 28.14 ms |
+| Drizzle findMany with nested events | 1 | 200,060 → 260 | 0.60 ms | 13.94 ms |
+
+Add an event index on (tree, person, id) and repeat. Rotate the three
+methods for three warm-up rounds and 30 measured rounds per condition.
+Check identical ordered results and tree-specific labels outside the
+timer. Sum meta.rows_read by replaying each synthetic query separately.
+Before indexing, the nested SQLite median was 35.46 ms.
+The two-query form took 2.57 ms without that index. For this page,
+reducing calls alone did little to reduce scans.
+
+Start with a bounded, indexed nested read. Compare two bulk reads for
+larger child collections. Keep child projections small and verify
+permissions on every edge. For high fan-out, page the children rather
+than expanding an entire pedigree. Each [D1 database](https://developers.cloudflare.com/d1/platform/limits/)
+processes work serially. Watch [rows read and written](https://developers.cloudflare.com/d1/best-practices/use-indexes/)
+alongside response size, query count and latency. Include write costs
+before retaining a new index.
+
+### Session lookup and host limits
+
+On one fresh synthetic account, alternate 50 getSession calls per
+mode after five warm-ups each. Use the same cookie and database with
+cookie caching off. Check identity and statement count every time.
+SQLite query plans used the generated unique token and user ID indexes
+in both modes. No additional index was justified for this lookup.
+
+| Better Auth mode | Statements | SQLite median / p95 | Local D1 median / p95 |
+| --- | ---: | ---: | ---: |
+| Separate reads | 2 | 1.43 / 4.66 ms | 42.46 / 92.29 ms |
+| Joined read | 1 | 1.43 / 7.47 ms | 20.95 / 43.90 ms |
+
+These are single-process diagnostics with Node SQLite in memory or
+Node calling a Miniflare D1 binding. Timings include driver and local
+bridge overhead. They do not measure disk contention, deployed Worker
+latency or Cloudflare charges. Repeat with concurrent sessions and
+[revocation controls](0048-authentication-integration.md#session-revocation-with-joins)
+before enabling joins. Avoid drawing conclusions from the small p95 sample.
+
+For Compose, measure event-loop delay during reports and imports because
+[DatabaseSync](https://nodejs.org/api/sqlite.html) executes synchronously.
+Keep writes short. Test [WAL](https://sqlite.org/wal.html) on local
+storage with concurrent readers, one writer, checkpoints and restore.
+Do not weaken durability for throughput. Measure cold and warm requests
+on both hosts before introducing a cache or a different driver.
+
 ## Apply the vendor guidance selectively
 
 1. **Select less.** Use [Drizzle partial selects](https://orm.drizzle.team/docs/select) for each view. Avoid loading private notes into a list or serializing full account and session rows into page data. Validate output fields even after authorized joins.

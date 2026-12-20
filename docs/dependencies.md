@@ -113,6 +113,9 @@ or hosted D1 parity.
    The [session revocation control](research/0048-authentication-integration.md#session-revocation-with-joins)
    distinguishes joined queries from cookie caching. Repeat it with
    actual tree permissions before relying on joined reads.
+   Start with the generated Better Auth schema. Use the
+   [read and session measurements](research/0051-database-performance-and-privacy.md#reed-performance-follow-up)
+   to guide later tuning and verify changes survive regeneration.
 3. **Atomicity.** In a Node transaction or local D1 batch, advance one
    row from revision 0 to 1 only at 0. Immediately insert an effect with
    a unique operation key using `INSERT … SELECT … WHERE changes() = 1`.
