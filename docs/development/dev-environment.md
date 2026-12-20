@@ -21,25 +21,17 @@ These checks need no running database or external service account.
    changes the global Node version. Use it only if you want that global change.
 2. Use the [pinned pnpm release](../dependencies/README.md#reed-versions-and-ownership)
    locally and in CI. Check `pnpm --version` against the root `packageManager`.
-   Test a mismatched executable directly so a version manager cannot mask
-   the error. Use one pnpm workspace and one root lockfile. Review the
-   initial resolution and dependency builds. Verify a frozen
-   install in a second clean checkout without credentials, private registry
-   access or Docker. Check the Node version in the shell and a workspace
-   script against `.nvmrc` before running the suite.
-3. Run the portable checks before starting services. Verify the four
-   [package boundaries](architecture.md#package-boundaries) and compare
-   resolved versions across consumers.
-4. From the repository root, run the following. No login or database is needed.
+3. From the repository root, run the following. No login or database is needed.
 
    ```sh
-   pnpm install --frozen-lockfile
+   pnpm install
    pnpm check
    FOLKLEDGER_MODE=fictional pnpm dev
    ```
 
 Local installs allow only Lefthook's dependency build to install the
-pre-commit and commit-msg hooks. CI keeps `--ignore-scripts`. To repair
+pre-commit and commit-msg hooks. CI uses a frozen lockfile and skips
+install scripts. To repair
 missing hooks in an existing checkout, run `pnpm exec lefthook install`.
 
 Open the loopback URL printed by Vite. Expect the Folkledger preview.

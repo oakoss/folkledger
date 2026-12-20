@@ -50,7 +50,7 @@ scope and acceptance criteria.
 ## Repository checks
 
 Use the Node version in `.nvmrc` and pnpm for project tools. From the root,
-run `pnpm install --frozen-lockfile` to install dependencies and Git hooks.
+run `pnpm install` to install dependencies and Git hooks.
 Run `pnpm check` for the workspace, source and builds.
 Use `type(scope): summary` for [commit messages](docs/development/workflows.md#review-a-change).
 Run `git hook run pre-commit` to check staged paths without rewriting files.

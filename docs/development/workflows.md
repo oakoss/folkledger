@@ -43,16 +43,18 @@ applying the scan. Keep GEN-32 for the owner's verdict.
 2. Review the one-day age rule, peer ranges, lifecycle builds, advisories
    and lockfile delta. Keep Drizzle ORM and Kit aligned. Test schema changes
    on disposable copies.
-3. Reproduce a frozen install and run the [S39.3 duplicate-version check](../specs/foundation.md#s39).
+3. Run the [S39.3 duplicate-version check](../specs/foundation.md#s39).
    Inject one conflicting version, then restore the approved graph.
 
 ## Keep local checks and CI aligned
 
-After checkout, use [pnpm/setup v3](https://github.com/pnpm/setup/tree/731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1)
+Use `pnpm install` locally. In CI, use [pnpm/setup v3](https://github.com/pnpm/setup/tree/731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1)
 for both tools. Pin the action to a reviewed full commit SHA. Set
 `node-version-file: .nvmrc` and omit `version` so the root
 `packageManager` selects pnpm. Set `install: false` to check both
-versions before running `pnpm install --frozen-lockfile` once.
+versions before running `pnpm install --frozen-lockfile --ignore-scripts` once.
+When testing version drift, invoke the mismatched executable directly
+so a version manager cannot mask the error.
 Verify this on a clean hosted runner in GEN-10.
 
 Use pnpm scripts for the shared interface and Turbo for ordering and
