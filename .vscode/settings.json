@@ -1,0 +1,40 @@
+{
+  "[css]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+  "[javascript]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+  "[javascriptreact]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+  "[json]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+  "[jsonc]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+  "[typescript]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+  "[typescriptreact]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+  "[yaml]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+  "biome.enabled": false,
+  "editor.codeActionsOnSave": { "source.fixAll.oxc": "always" },
+  "editor.formatOnSave": true,
+  "editor.formatOnSaveMode": "file",
+  "editor.quickSuggestions": { "strings": "on" },
+  "eslint.workingDirectories": [{ "mode": "auto" }],
+  "files.readonlyInclude": {
+    "**/.tanstack/**": true,
+    "**/routeTree.gen.ts": true,
+    "pnpm-lock.yaml": true
+  },
+  "files.watcherExclude": {
+    "**/.cloudflare/**": true,
+    "**/.tanstack/**": true,
+    "**/.turbo/**": true,
+    "**/dist/**": true,
+    "pnpm-lock.yaml": true
+  },
+  "js/ts.preferences.importModuleSpecifier": "non-relative",
+  "js/ts.tsdk.path": "node_modules/typescript",
+  "js/ts.tsdk.promptToUseWorkspaceVersion": true,
+  "prettier.enable": false,
+  "search.exclude": {
+    "**/.cloudflare/**": true,
+    "**/.tanstack/**": true,
+    "**/.turbo/**": true,
+    "**/dist/**": true,
+    "**/routeTree.gen.ts": true,
+    "pnpm-lock.yaml": true
+  }
+}
