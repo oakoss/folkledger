@@ -29,6 +29,11 @@ printf '%s\n' 'docs(reed): clarify the correction step' |
   pnpm exec commitlint --verbose
 ```
 
+CI checks the incoming commit range and the proposed squash title.
+Editing a pull request title reruns the check. The first push to an
+empty repository checks the full incoming history. Use
+`pnpm exec commitlint --from main --to HEAD` to review a local branch.
+
 Move work to review when the [completion checks](definition-of-done.md)
 are ready. Use a closing reference such as `Closes GEN-7` only when that
 change completes the issue. After integration, refresh the tracked main
@@ -55,7 +60,8 @@ for both tools. Pin the action to a reviewed full commit SHA. Set
 versions before running `pnpm install --frozen-lockfile --ignore-scripts` once.
 When testing version drift, invoke the mismatched executable directly
 so a version manager cannot mask the error.
-Verify this on a clean hosted runner in GEN-10.
+The [local setup trial](../verification/README.md#gen-10-verification)
+uses a clean Linux container. Record the first hosted run separately.
 
 Use pnpm scripts for the shared interface. [Turbo](../../turbo.json)
 caches only package typechecks locally. Changes to upstream packages

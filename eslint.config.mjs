@@ -2,6 +2,8 @@ export default [
   {
     ignores: [
       '**/dist/**',
+      '**/.output/**',
+      '**/.nitro/**',
       '**/.cloudflare/**',
       '**/.tanstack/**',
       '**/coverage/**',
