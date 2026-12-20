@@ -211,8 +211,9 @@ access controls, independent recovery and encrypted restore under the
 
 ### Current research checklist
 
-Consider the [Freshbos dependency and documentation comparison](freshbos.md)
-when planning first-build and Reed verification. The trials are proposals.
+Use the [dependency audit](dependencies.md) and [package register](dependencies.csv)
+to review first-build choices. The [Freshbos comparison](freshbos.md)
+informs the proposed trials. No package change is implied by a registry check.
 
 Start with the [verification priorities](verification.md#priority-and-release-boundaries).
 Use the [accepted workspace direction](adrs/0028-design-system.md#everyday-workspace)

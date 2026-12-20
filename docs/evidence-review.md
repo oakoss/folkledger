@@ -70,6 +70,11 @@ execution rights or billing behavior for GEN-1.
 
 ## Dependency drift
 
+The [expanded dependency audit](dependencies.md#resolution-trials)
+rechecked the original entries and additional candidates. Use its
+[register](dependencies.csv) for the later tag snapshot. The figures
+below preserve the original review.
+
 The [Freshbos comparison](freshbos.md) distinguishes direct dependency
 overlap from verified integration and identifies trials for the first build.
 
