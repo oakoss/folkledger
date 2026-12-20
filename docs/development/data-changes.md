@@ -73,7 +73,15 @@ Run `pnpm check` to check the types and exercise enrollment on in-memory
 SQLite and local D1. Confirm the application and
 migration use the intended store with the
 [connection control](../dependencies/README.md#host-and-database-checks).
-Apply migrations at deployment. Reject changed SQL under an existing
+Apply migrations at [deployment](dev-environment.md#exercise-each-host-in-gen-9).
+Append reviewed statements to the [release](../../packages/database/src/deployment.server.ts).
+Record their position, name and SHA-256 of the UTF-8 JSON statement array
+in the [readiness check](../../packages/database/src/readiness.server.ts).
+Keep prior steps immutable. Review statement order, constraints, indexes
+and the corresponding readiness query. The digest compares SQL with a
+trusted release. It cannot authenticate a replacement of both files.
+
+Reject changed SQL under an existing
 name by comparing the applied digest with the candidate migration.
 Stop writes on uncertain schema state. Interrupt an upgrade, retry and
 inspect history for duplicate effects. An ordinary page request must

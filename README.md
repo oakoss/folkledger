@@ -26,7 +26,7 @@ create a disposable SQLite database and start the development server.
 ```sh
 pnpm install
 export FOLKLEDGER_SQLITE_PATH="$(mktemp -d)/reed.sqlite"
-node apps/web/scripts/initialize-sqlite.ts
+node apps/web/scripts/migrate-sqlite.ts
 FOLKLEDGER_MODE=fictional pnpm dev
 ```
 

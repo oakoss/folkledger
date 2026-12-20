@@ -312,7 +312,7 @@ and repeat the application controls on both hosts in GEN-31.
 
 | Note | ADR | Evidence | Finding and limit | Next verification |
 | --- | --- | --- | --- | --- |
-| [R49](../research/0049-database-architecture.md) | [A33](../adrs/0033-better-auth.md), [A35](../adrs/0035-drizzle.md), [A36](../adrs/0036-database-architecture.md) | Partial | Relations v2 worked after default generation failed. A stale batch still inserted an observation. Changed SQL under the same name was skipped. The failed initializer showed no cooldown. | [GEN-11](replays/README.md#reed-database-replay) verified generation and decoding on SQLite and local Workers/D1. Require a stale update to suppress dependent inserts and a changed migration checksum to halt deployment. |
+| [R49](../research/0049-database-architecture.md) | [A33](../adrs/0033-better-auth.md), [A35](../adrs/0035-drizzle.md), [A36](../adrs/0036-database-architecture.md) | Partial | Relations v2 worked after default generation failed. A stale batch still inserted an observation. Changed SQL under the same name was skipped. The failed initializer showed no cooldown. | [GEN-11](replays/README.md#reed-database-replay) verified generation and decoding on SQLite and local Workers/D1. [GEN-12](replays/README.md#migration-history-control) rejected changed SQL on both local stores. Repeat on hosted D1 and require a stale update to suppress dependent inserts. |
 | [R55](../research/0055-api-contracts.md) | [A38](../adrs/0038-api-architecture.md) | Failed | A picked input retained privateNote and an update allowed a tree change. Strict checks caught extras, but MCP text and handler errors independently leaked a marker. | Test input, output, text, metadata and exception projections. Verify OAuth issuance separately from discovery. |
 | [R56](../research/0056-developer-workflow.md) | [A39](../adrs/0039-developer-workflow.md) | Experiment | A mismatched packageManager selected a different pnpm. Strict mismatch handling rejected it. | Verify server configuration without Varlock. Match the Reed pins and repeat a clean, credential-free install with the dependency age policy. |
 | [R57](../research/0057-workspace-boundaries.md) | [A39](../adrs/0039-developer-workflow.md) | Partial | A four-package fixture and in-memory preload guard exercised imports and navigation. | Check production client chunks, direct links and private preloads in the combined web app. Keep the public root safe. |
@@ -403,8 +403,8 @@ Record the operator, reviewer, host and evidence for each demonstration.
 The project owner reviews A. Sign-off for B–E remains unassigned.
 Limit exclusions to disabled
 conditional paths and later features. Verify the disabled state itself.
-Use the [migration comparison](replays/README.md#migration-history-control) as
-a control before testing interruption and recovery on each host.
+Repeat the [migration tests](replays/README.md#migration-history-control)
+before testing interruption and recovery on each deployed host.
 
 Have an independent operator verify first-run privacy and reject an
 altered update. Measure the [operating targets](../research/0075-first-release.md#11-set-measurable-operating-targets)

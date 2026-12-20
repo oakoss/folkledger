@@ -34,7 +34,10 @@ export default defineConfig({
       {
         test: {
           name: 'build',
-          include: ['tests/integration/**/*.test.ts'],
+          include: [
+            'tests/integration/**/*.test.ts',
+            'apps/web/tests/integration/**/*.test.ts',
+          ],
           unstubEnvs: true,
         },
       },

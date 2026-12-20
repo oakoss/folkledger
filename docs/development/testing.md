@@ -85,7 +85,7 @@ untested paths beside the result.
 Use [S39.1](../specs/foundation.md#s39) for the host matrix and expected results.
 
 1. GEN-9 starts each run with a [fresh disposable store](fixtures.md).
-   Apply deployment migrations when available. Assert visible content
+   Apply deployment migrations before serving. Assert visible content
    and asset loads even when the root returns HTTP 200. Break an asset
    only in an isolated copy, then restore it and repeat.
 2. GEN-16 adds the authenticated deep link. Delay the old response until

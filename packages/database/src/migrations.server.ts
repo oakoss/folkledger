@@ -1,5 +1,6 @@
 import type { DatabaseSync } from 'node:sqlite';
 import type { D1Database } from '@cloudflare/workers-types';
+import { checkHistory } from './readiness.server.ts';
 
 export interface Migration {
   readonly name: string;
@@ -7,7 +8,7 @@ export interface Migration {
 }
 
 type Command = { sql: string; args?: (string | number)[] };
-type Store = {
+export type Store = {
   read: (sql: string) => Promise<Record<string, unknown>[]>;
   commit: (commands: Command[]) => Promise<void>;
 };
@@ -78,8 +79,17 @@ async function manifest(plan: readonly Migration[]) {
   );
 }
 
-export async function migrate(store: Store, plan: readonly Migration[]) {
+export async function migrate(
+  store: Store,
+  plan: readonly Migration[],
+  reviewed?: readonly { position: number; name: string; digest: string }[],
+) {
   const candidate = await manifest(plan);
+  if (reviewed) {
+    if (reviewed.length !== candidate.length)
+      throw new Error('Incomplete migration plan.');
+    checkHistory(candidate, reviewed);
+  }
   const objects = await store.read(
     "SELECT name FROM sqlite_schema WHERE name NOT GLOB 'sqlite_*'",
   );
@@ -95,15 +105,11 @@ export async function migrate(store: Store, plan: readonly Migration[]) {
     : [];
   if (objects.length && !applied.length)
     throw new Error('Empty migration history.');
-  for (const [index, row] of applied.entries()) {
-    const next = candidate[index];
-    if (
-      !next ||
-      row.position !== index ||
-      row.name !== next.name ||
-      row.digest !== next.digest
-    )
-      throw new Error('Incompatible migration history.');
+  checkHistory(applied, candidate);
+  if (reviewed && applied.length) {
+    const markers = await store.read('SELECT marker FROM reed_host');
+    if (markers.length !== 1 || markers[0]?.marker !== 77)
+      throw new Error('Unrecognized database.');
   }
   for (const { position, name, digest, statements } of candidate.slice(
     applied.length,

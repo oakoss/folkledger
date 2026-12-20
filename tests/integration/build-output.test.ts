@@ -1,8 +1,9 @@
 import { spawn, spawnSync } from 'node:child_process';
+import { DatabaseSync } from 'node:sqlite';
 import { once } from 'node:events';
 import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { initialize } from '../../apps/web/scripts/initialize-sqlite.ts';
+import { migrateSQLite } from '../../apps/web/scripts/migrate-sqlite.ts';
 import { dirname, join } from 'node:path';
 import { expect, test } from 'vitest';
 
@@ -63,6 +64,7 @@ test.each([
       env: { ...loopback, ...settings },
       encoding: 'utf8',
       timeout: 3000,
+      killSignal: 'SIGKILL',
     });
     expect(result.status).toBe(1);
     expect(result.stderr).toContain(message);
@@ -72,13 +74,48 @@ test.each([
   },
 );
 
+test('Nitro refuses altered history before listening and leaves the file intact', async ({
+  onTestFinished,
+}) => {
+  const dir = mkdtempSync(join(tmpdir(), 'reed-drift-'));
+  onTestFinished(() => rmSync(dir, { recursive: true, force: true }));
+  const path = join(dir, 'reed.sqlite');
+  await migrateSQLite(path);
+  const client = new DatabaseSync(path);
+  try {
+    client.exec(
+      "UPDATE folkledger_migrations SET digest='changed' WHERE position=0",
+    );
+  } finally {
+    client.close();
+  }
+  const before = readFileSync(path);
+  const result = spawnSync(process.execPath, [nodeEntry], {
+    env: {
+      ...loopback,
+      FOLKLEDGER_MODE: 'fictional',
+      FOLKLEDGER_SQLITE_PATH: path,
+    },
+    encoding: 'utf8',
+    timeout: 3000,
+    killSignal: 'SIGKILL',
+  });
+  expect(result.status).toBe(1);
+  expect(result.stderr).toContain('SQLite store not ready');
+  expect(result.stdout + result.stderr).not.toContain('Listening');
+  await expect(migrateSQLite(path)).rejects.toThrow(
+    'Incompatible migration history',
+  );
+  expect(readFileSync(path).equals(before)).toBe(true);
+});
+
 test('the public page renders without private markers or cross-origin access', async ({
   onTestFinished,
 }) => {
   const dir = mkdtempSync(join(tmpdir(), 'reed-build-'));
   onTestFinished(() => rmSync(dir, { recursive: true }));
   const path = join(dir, 'reed.sqlite');
-  initialize(path);
+  await migrateSQLite(path);
   const server = spawn(process.execPath, [nodeEntry], {
     env: {
       ...loopback,

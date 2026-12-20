@@ -1,5 +1,11 @@
 import { expect, test } from 'vitest';
 import { migrate } from './migrations.server.ts';
+import { deploy, release } from './deployment.server.ts';
+import {
+  expectedHistory,
+  readinessQuery,
+  requireReady,
+} from './readiness.server.ts';
 
 const initial = {
   name: '001.sql',
@@ -14,6 +20,52 @@ const upgrade = {
 };
 
 export function verifyMigrations(open: () => Parameters<typeof migrate>[0]) {
+  test('verifies reviewed SQL before first use and recovers the real release after interruption', async () => {
+    const store = open();
+    const altered = [
+      release[0],
+      { ...release[1], statements: ['CREATE TABLE wrong(id INTEGER)'] },
+    ];
+    await expect(migrate(store, altered, expectedHistory)).rejects.toThrow(
+      'Incompatible migration history',
+    );
+    expect(
+      await store.read("SELECT name FROM sqlite_schema WHERE name='reed_host'"),
+    ).toEqual([]);
+    const interrupted = {
+      ...store,
+      async commit(commands: Parameters<typeof store.commit>[0]) {
+        await store.commit(commands);
+        throw new Error('Stopped after first transaction');
+      },
+    };
+    await expect(deploy(interrupted)).rejects.toThrow(
+      'Stopped after first transaction',
+    );
+    expect(
+      await store.read('SELECT position FROM folkledger_migrations'),
+    ).toEqual([{ position: 0 }]);
+    expect(await store.read(readinessQuery)).toEqual([]);
+    await deploy(store);
+    await deploy(store);
+    const history = await store.read(readinessQuery);
+    expect(history).toEqual(expectedHistory);
+    requireReady(history);
+    await store.commit([
+      {
+        sql: "UPDATE folkledger_migrations SET digest='changed' WHERE position=1",
+      },
+    ]);
+    const changed = await store.read(readinessQuery);
+    expect(() => requireReady(changed)).toThrow(
+      'Incompatible migration history',
+    );
+    await expect(deploy(store)).rejects.toThrow(
+      'Incompatible migration history',
+    );
+    expect(await store.read(readinessQuery)).toEqual(changed);
+  });
+
   test('refuses to initialize an unrelated store', async () => {
     const store = open();
     await store.commit([{ sql: 'CREATE TABLE unrelated(id INTEGER)' }]);
