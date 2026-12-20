@@ -16,6 +16,19 @@ Review the staged diff before each signed commit. Use
 `type(scope): summary` and one logical, testable change per commit.
 Follow [project instructions](../../AGENTS.md) for repository checks.
 
+The `commit-msg` hook runs [Commitlint](../../.commitlintrc.yml) with
+Conventional Commits rules. Choose a short scope that identifies the area
+you changed, such as `docs(reed): clarify the correction step` or
+`fix(auth): reject expired invitations`. The header can contain up to
+200 characters. Body and footer lines can include long links and references.
+
+To check a draft before committing, pipe it to the same linter.
+
+```sh
+printf '%s\n' 'docs(reed): clarify the correction step' |
+  mise x npm:@commitlint/cli@21.2.3 -- commitlint --verbose
+```
+
 Move work to review when the [completion checks](definition-of-done.md)
 are ready. Use a closing reference such as `Closes GEN-7` only when that
 change completes the issue. After integration, refresh the tracked main
