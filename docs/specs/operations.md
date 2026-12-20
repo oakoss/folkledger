@@ -13,7 +13,7 @@ Record requested exposure, applicable safeguards, operator, reviewer, build and 
 
 Show storage, spending, integration health, job status and backup readiness without family data. Show unmet checks and keep the earlier exposure. Verify applicable Level 2 and selected Level 3 before personal use. Repeat protections for private family use and both clean stable installs.
 
-- **S11.1** — Exercise each transition with current evidence. Before public registration or sharing require applicable controls through Level 3 and independent assessment.
+- **S11.1** — Exercise each transition with current evidence. Before public registration or public research sharing, require applicable controls through Level 3 and an independent assessment.
 - **S11.2** — Remove recovery evidence before personal use, isolation evidence before invitations and update integrity before stable. Each respective decision must stay blocked.
 
 Related requirements — [S08](collaboration.md#s08), [S34](platform.md#s34).
@@ -65,7 +65,7 @@ Related requirements — [S36](platform.md#s36), [S09](collaboration.md#s09), [S
 
 Associate an exact build and dataset with A manual investigation, B family review, C continuity, D assistance and E independent installation. Retain prior results and document changed assumptions.
 
-Report pass, fail or unverified per scenario and host. Require A for personal alpha, B and C for private beta, D and E for stable. Additional protections apply before exposure.
+For each scenario and host, [record the outcome](acceptance.md#record-a-result) as passed, failed, blocked or unrun, or justify its exclusion. Require A for personal alpha, B and C for private beta, D and E for stable. Additional protections apply before exposure.
 
 - **S46.1** — Repeat the Reed correction from a clean session and inspect the report. Carry its evidence forward with the later branch, recovery and assistance checks.
 - **S46.2** — Drop one required check at each stage. No promotion. A disabled optional feature still needs a safe fallback test and cannot excuse a required capability.

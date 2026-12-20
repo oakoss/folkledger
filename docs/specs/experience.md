@@ -54,7 +54,7 @@ Related requirements — [S08](collaboration.md#s08), [S44](platform.md#s44).
 
 Keep interface language, region, zone, calendar and measurement preferences separate in the account menu. Preserve original text, direction and date precision. Use Intl for display and IANA zones for civil schedules.
 
-Expose TimeDetails by focus and touch with local, UTC, relative and precise instant values. Never fabricate an instant for a historical date. Keep machine translations reviewable.
+Expose TimeDetails by pointer, keyboard and touch with local, UTC, relative and precise instant values. Never fabricate an instant for a historical date. Keep machine translations reviewable.
 
 - **S31.1** — Switch regional preferences while viewing Spanish evidence, a right-to-left name and a date-only record. Verify reading order, focus and an unchanged original on reload.
 - **S31.2** — Exercise a repeated or missing local hour. Require explicit handling without silent rescheduling. A translated label cannot rewrite a source or reveal a private field.

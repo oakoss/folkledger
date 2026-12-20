@@ -65,7 +65,7 @@ Related requirements — [S08](collaboration.md#s08), [S24](collaboration.md#s24
 
 **Resume and protect an original** · [A24](../adrs/0024-family-media.md) · Demonstration C
 
-Track stable media ID, original digest, source version, upload receipt, verified parts, rights, storage location and derivative lineage. Default to Standard. Offer Minimal and Preservation with cost and storage previews.
+Track stable media ID, original digest, source version, upload receipt, verified parts, rights, storage location and derivative lineage. Default to Standard. Offer Minimal and Preservation. Preview storage and cost before Preservation processing begins, as specified in [A48 item 12](../adrs/0048-product-defaults.md#product-defaults).
 
 Let the user leave the page, inspect progress, pause, resume or cancel. Explain browser and lock limits. Verify bytes before completion. Keep identification proposals and restorations separate.
 

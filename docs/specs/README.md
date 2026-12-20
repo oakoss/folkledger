@@ -7,9 +7,13 @@ the [duplicate-version check](foundation.md#s39). The
 [Reed milestone](reed.md) and its sign-off split are approved. The
 accepted ADRs define scope. The specifications below describe how to
 observe that scope. Examples and test values do not settle open choices.
-No implementation, task creation or release is authorized by this record.
+Scaffolding and release still require separate owner approval.
 
 ## Approval and revision history
+
+The owner separately approved creating tasks in tm. GEN-6 through GEN-32
+cover the [Reed milestone](../roadmap.md#first-development-milestone).
+GEN-33 and GEN-34 cover publication and release preparation.
 
 The owner chose [Folkledger and Heritage](../adrs/0028-design-system.md#folkledger-identity),
 [Tabler only](../adrs/0028-design-system.md#interface-icons), the fictional

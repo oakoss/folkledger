@@ -16,9 +16,15 @@ revocation and flag any audit gap. Never sample away required audit events.
 ## Report a failed correction
 
 For the researcher, explain that the scan changed and offer a fresh
-comparison if authorized. For operations, an illustrative event is
-`operation=reviewCorrection outcome=stale host=worker`. Use validated
-categories with bounded values. Exclude names, search terms, text,
+comparison if authorized. An operational event for the same correction
+includes the [S12 fields](../specs/operations.md#s12).
+
+```text
+category=revision_conflict correlation=demo-7f3a component=research operation=reviewCorrection outcome=stale host=worker
+```
+
+Use an opaque correlation reference and bounded categories.
+Exclude names, search terms, text,
 record identifiers, raw exceptions, cookies and request bodies.
 
 Use a safe support reference for recovery. Possession of the reference

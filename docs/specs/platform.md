@@ -11,7 +11,7 @@ Apply the [shared contract](README.md#shared-contract) to each operation.
 
 Better Auth connects credentials and verified factors to an account ID. Keep contact addresses and genealogical profiles separate. Prefer verified passkeys. Require TOTP with any enabled password fallback.
 
-Show enrollment, verification, recovery and expired challenge states. Verify user presence and user verification as required. Replacing an authenticator changes no tree membership.
+Show enrollment, verification, recovery and expired challenge states. Test passkey enrollment and sign-in with [user verification](../adrs/0034-account-access.md#decision). Replacing an authenticator changes no tree membership.
 
 - **S33.1** — Before protected use, enroll and authenticate, lose the everyday device, recover through independent material and verify old credentials no longer work.
 - **S33.2** — Try an unverified passkey and a password alone. Neither may complete the protected flow. An address collision must never link family identities.
@@ -39,7 +39,7 @@ Related requirements — [S33](platform.md#s33), [S08](collaboration.md#s08).
 
 Pin drizzle-orm and drizzle-kit to 1.0.0-rc.6. Generate and consume Better Auth Relations v2 consistently. Review generated SQL before deployment.
 
-Maintain equivalent logical identifiers, unique constraints and value decoding on D1 and SQLite. Stop the upgrade on an incompatible diff and retain the last known schema.
+Maintain equivalent logical identifiers, unique constraints and value decoding on D1 and SQLite.
 
 - **S35.1** — Generate twice from the same source, inspect the diff, enroll a synthetic account and round-trip timestamps, nulls and relations on both adapters. Repeat the [query controls](../research/0049-database-architecture.md#relational-queries-on-rc6) for missing relations, excluded fields and cross-tree links.
 - **S35.2** — Use the older relations generator as a control. Reject incompatible output before applying a migration. Fail on a decoded value with changed meaning.

@@ -67,7 +67,7 @@ Related requirements — [S45](foundation.md#s45), [S34](platform.md#s34).
 
 Run isolated fixtures with fixed clocks and storage reset. Validate typed Paraglide keys and formatter arguments. Route every required workflow into CI Summary with explicit failure and cancellation handling.
 
-Report the affected case and host without family data. Keep localized output snapshots separate from source values. Record which jobs actually ran.
+Report the affected case and host without family data. Record which jobs actually ran.
 
 - **S40.1** — Pass valid plural and date examples and a mixed-grant matrix. Repeat on a fresh database. From scaffold onward, automatically scan tracked content for personal data. Introduce a prohibited synthetic marker in a tracked file. Fail with the rule and location without exposing the value. Remove the marker and pass the approved fictional fixtures. Document exclusions, false positives and manual checks for uncovered media and metadata. Verify a green aggregate with every required job complete.
 - **S40.2** — Change AND to OR, retain a prior test row, pass the wrong formatter type and cancel a required job in separate runs. Each must prevent a clean result.
