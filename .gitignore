@@ -4,6 +4,7 @@
 /.agents/skills/modern-web-guidance/
 /.agents/skills/ux-writing/
 .rumdl_cache/
+.arbitre/run/
 .DS_Store
 
 .env

@@ -51,6 +51,20 @@ applying the scan. Keep GEN-32 for the owner's verdict.
 3. Run the [S39.3 duplicate-version check](../specs/foundation.md#s39).
    Inject one conflicting version, then restore the approved graph.
 
+## Check GitHub Actions
+
+Run [Arbitre 3.1.0](https://github.com/jdx/arbitre/releases/tag/v3.1.0)
+with ShellCheck on your path when changing workflows. From the repository
+root, run `shellcheck --version` and `arbitre --no-online --strict-exit`.
+If you use mise locally, the equivalent pinned invocation is
+`mise x packslip:github.com/jdx/arbitre@3.1.0 -- arbitre --no-online --strict-exit`.
+
+The [Workflows job](../../.github/workflows/ci.yml) requires ShellCheck
+and runs the default Arbitre rules. Findings block CI Summary. The action
+downloads the release binary. Online GitHub API checks are disabled.
+Use `arbitre run ci --list` to inspect job dependencies. Listing jobs
+does not execute them.
+
 ## Keep local checks and CI aligned
 
 Use `pnpm install` locally. In CI, use [pnpm/setup v3](https://github.com/pnpm/setup/tree/731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1)
