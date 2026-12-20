@@ -9,8 +9,9 @@ Run `tm prime` at session start. Inspect the Reed milestone with
 The owner authorized the [GEN-7 scaffold](docs/roadmap.md#first-development-milestone).
 Use fictional data only. Keep design reviews separate from implementation evidence.
 
-Group related code, tests and documentation on one branch per independently
-reviewable and releasable change.
+Start independent work from `main`. Use [branch names](docs/development/workflows.md#name-a-branch)
+like `feat/gen-11-database` for each reviewable change. Include a standalone
+`Closes GEN-11` line in the PR body only when it completes that issue.
 
 Keep the [roadmap](docs/roadmap.md), research notes, and decision records
 current as findings and decisions emerge. Record proposals as open until

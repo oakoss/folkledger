@@ -1,5 +1,11 @@
 lefthook: pnpm exec lefthook
 
+pre-push:
+  jobs:
+    - name: branch-names
+      use_stdin: true
+      run: node scripts/check-branch.ts
+
 commit-msg:
   jobs:
     - name: commitlint

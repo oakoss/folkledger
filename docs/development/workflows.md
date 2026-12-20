@@ -8,10 +8,38 @@ and failure case. Start the issue with `tm start KEY` when work begins.
 Record progress and limitations with `tm comment`. Keep future experiments
 separate from evidence about the application.
 
+## Name a branch
+
+Start independent changes from an up-to-date `main`. Use the suggestion
+from `tm start KEY`, adjusting the type and shortening the description.
+For example, for a documentation task the commands might be:
+
+```sh
+git switch main
+tm start GEN-33
+git switch -c docs/gen-33-publication
+```
+
+Use `<type>/gen-<number>-<short-description>` with the task or shared
+parent ID. Choose a conventional commit type and lowercase words separated
+by hyphens, such as `ci/gen-10-verification` or `feat/gen-11-database`.
+For untracked maintenance use `chore/<short-description>`.
+
+For GitHub reverts and web edits, replace suggested names like
+`revert-1-ci/gen-10-verification` or `author-patch-1` with a valid branch
+name before opening the PR. For example, use `revert/gen-36-restore-checks`
+for a revert. If the web editor offers no choice, create the branch locally.
+
+Lefthook checks the destination of every branch push. It leaves `main`
+to the repository rules and skips tags and deletions. CI checks the
+source branch of human pull requests, including forks. Bot-authored PRs
+skip only the naming step. Neither check needs access to your tm database.
+Use `git branch -m <new-name>` to rename an unpublished current branch.
+
 ## Review a change
 
-Group work that ships and reverts together. Start independent changes
-from the default branch. Stack dependent branches in dependency order.
+Group work that ships and reverts together. Stack dependent branches
+in dependency order.
 Review the staged diff before each signed commit. Use
 `type(scope): summary` and one logical, testable change per commit.
 Follow [project instructions](../../AGENTS.md) for repository checks.
@@ -35,10 +63,11 @@ empty repository checks the full incoming history. Use
 `pnpm exec commitlint --from main --to HEAD` to review a local branch.
 
 Move work to review when the [completion checks](definition-of-done.md)
-are ready. Use a closing reference such as `Closes GEN-7` only when that
-change completes the issue. After integration, refresh the tracked main
-branch when a remote exists and inspect `tm git scan --dry-run` before
-applying the scan. Keep GEN-32 for the owner's verdict.
+are ready. For each completed issue, put a standalone line such as
+`Closes GEN-7` in the PR body. Keep it in the squash commit message.
+For partial work, mention the key without a closing line. After merging,
+run `git fetch origin`, inspect `tm git scan --dry-run`, then run
+`tm git scan` to apply the expected closures. Keep GEN-32 for the owner's verdict.
 
 ## Update a dependency
 
