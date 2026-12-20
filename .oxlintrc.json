@@ -18,8 +18,11 @@
             "patterns": [
               {
                 "group": [
-                  "**/packages/*",
-                  "**/apps/web",
+                  "**/packages/**",
+                  "**/../server/src/**",
+                  "**/../contracts/src/**",
+                  "**/../core/src/**",
+                  "**/apps/web/**",
                   "**/verification/replays/**",
                   "@folkledger/*/src/**"
                 ],
@@ -39,8 +42,11 @@
             "patterns": [
               {
                 "group": [
-                  "**/packages/*",
-                  "**/apps/web",
+                  "**/packages/**",
+                  "**/../server/src/**",
+                  "**/../contracts/src/**",
+                  "**/../core/src/**",
+                  "**/apps/web/**",
                   "**/verification/replays/**",
                   "@folkledger/*/src/**",
                   "@folkledger/**",
