@@ -1,5 +1,7 @@
 import { expect, expectTypeOf, test, vi } from 'vitest';
+import { defaultParseSearch } from '@tanstack/react-router';
 import {
+  parseQuestionReference,
   parseResearchInput,
   type ResearchInput,
   type ResearchResult,
@@ -97,6 +99,27 @@ async function call(store: ResearchStore | undefined, data: unknown) {
 }
 
 export function verifyResearch() {
+  test('resumes only a complete question reference from sign-in search', () => {
+    const search = '?treeId=reed&questionId=Q';
+    expect(parseQuestionReference(defaultParseSearch(search))).toEqual({
+      treeId: 'reed',
+      questionId: 'Q',
+    });
+    for (const query of [
+      '',
+      '?questionId=Q',
+      '?treeId=reed',
+      '?treeId=reed&questionId=%2F%2Fexample.org',
+      '?treeId=..&questionId=Q',
+      `?treeId=reed&questionId=${'Q'.repeat(129)}`,
+      `${search}&treeId=other`,
+      `${search}&redirect=https://example.org`,
+      `${search}&kind=createQuestion`,
+    ]) {
+      expect(parseQuestionReference(defaultParseSearch(query))).toBeUndefined();
+    }
+  });
+
   test('consumes the contract through the web function signature', () => {
     expectTypeOf<
       Parameters<typeof submitResearch>[0]['data']
