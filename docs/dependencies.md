@@ -114,9 +114,10 @@ Counts overlap. These are dependency reports, not measurements of
 exploitability. The 11.0.7 graph omitted the optional docgen plugin.
 Recheck after choosing real addons.
 
-Trial Storybook 11 separately before changing the design workspace.
-Check the component registry, Doop bridge, accessibility, generated
-controls and builds. Hold the 10.2.0 Stryker pair for dependency review.
+The [browser and component trial](version-review.md#browser-and-component-trial)
+covered source imports, local Doop conversion and accessibility.
+Recheck registry installation and hosted updates during integration.
+Hold the 10.2.0 Stryker pair for dependency review.
 Use explicit broken-guard controls in the meantime. Keep the accepted
 mutation-testing requirement and repeat resolution before selecting
 versions. No upgrade or permanent replacement is approved here.
@@ -149,7 +150,8 @@ both ways in D. Never send a real record to compare providers.
 
 Use the [Oakoss component checks](oakoss-ui.md#implementation-checks)
 before adding class utilities, wrappers or a second component library.
-Inspect generated imports, Lucide labels, CSS, fonts and licenses.
+Inspect generated imports, icon labels, CSS, fonts and licenses.
+The [icon shortlist](icon-study.md) remains open.
 Retain the React Aria fallback. Prefer built-in hooks for component state
 and Intl for presentation. Use Paraglide with typed arguments and test
 separate locale requests for server-rendered forms.

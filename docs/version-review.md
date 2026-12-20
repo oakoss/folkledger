@@ -142,7 +142,96 @@ independently. These are sample transfer costs.
 | QueryClient, useInfiniteQuery | 10,270 | 10,270 | 0 |
 | Combined | 20,253 | 21,507 | +1,254 |
 
-Before pinning the affected groups, repeat browser journeys with matching
-Playwright binaries, exercise the Storybook bridge and check UI output.
 Measure route bytes and hydration in the production build when available.
 Keep real host and native checks in the [existing audit](dependencies.md#what-still-needs-the-actual-build).
+
+## Browser and component trial
+
+20 December 2026 UTC · Recommend Playwright 1.66.1 and the Storybook
+11.0.7 trio for the first workspace trial. Keep explicit controls and
+separate captures for markup changes. Versions remain open.
+
+### Playwright
+
+In a disposable copy of the combined sample, install with frozen lockfile
+and scripts disabled. Run `pnpm exec playwright install chromium firefox webkit`.
+Point PW at playwright-core 1.66.1 for the [worker replay](service-worker.md).
+Node 26.15.1 on macOS arm64 printed PASS for Chromium 161.0.8219.4,
+Firefox 162.0.1 and WebKit 27.2. Repeat the two documented mutations in
+each engine. Removing digest verification accepted the bad update
+(“installed”). Caching the synthetic private response exposed
+`PRIVATE /api/records`. Both mutated runs exited 1 with three failures each.
+These are [Playwright browsers](https://playwright.dev/docs/browsers).
+Physical devices and real account data were outside the trial.
+
+### Storybook
+
+Use Vite 8.4.4, React 19.3.1, the 11.0.7 core, React Vite framework and
+[accessibility addon](https://storybook.js.org/docs/writing-tests/accessibility-testing).
+The temporary stories imported Oakoss UI Button and Badge at 057a6ad
+using the UI checkout's Tailwind plugin and CSS. Deduplicate React,
+React DOM and React Aria Components. Supply Phosphor Search, Plus and
+Check equivalents through IconResolverContext. See the [icon study](icon-study.md).
+This exercised source imports. Registry installation and the entire
+upstream Storybook were outside the sample.
+
+- `pnpm exec storybook build --disable-telemetry` completed with docgen
+  disabled and with react-docgen 8.0.5 installed. The nine-story disabled
+  build took 4.0 seconds on its first run. Vite warned about large chunks
+  including axe and the preview. This measures tooling only. The expanded
+  disposable fixture including the icon candidates and docgen returned
+  zero advisories from `pnpm audit --json`. Stryker was absent.
+- Serve the generated directory on loopback. Read the served index to
+  avoid mixing builds. Use three browser projects with zero retries.
+  The final ten stories cover the seven captures below, an unnamed
+  icon button, a French disclosure and a fictional Reed correction.
+  `pnpm exec playwright test` reported “3 passed (27.7s)”.
+- WebKit initially reported “Axe is already running”. Wait for the
+  Storybook storyFinished event before the separate Playwright axe
+  scan. Check the addon reporter on the nine component stories and
+  scan the story root. All engines reported the expected addon error
+  and button-name violation for the unnamed button. The same icon with
+  the accessible name “Search sources” passed. The French control
+  opened via the story play function, closed with Enter and reopened
+  with Space.
+- Open the correction dialog with Enter, submit blank, then fill
+  M. Reed and submit. All engines found the alert, confirmation and
+  return of focus to the trigger. No axe violations were reported in
+  those three states. No persistence or manual assistive technology
+  testing was involved.
+
+### Local Doop bridge
+
+Repeat the seven [capture cases](research/0083-doop-trial.md#hosted-verification)
+in the network-isolated Doop container with Chromium 156.0.8078.149.
+Use the static build, font directory and import stylesheet read-only.
+Call acquireComponent then buildKit. This checks the capture and conversion
+path locally. No hosted import, database write or desktop sync was attempted.
+
+The first capture without controls produced no editable size property.
+Declaring a select with md and sm in argTypes exposed size on the four
+Inputs/Button stories. Installing docgen did not expand the captured
+controls. Doop warned that size changes markup and preserved only root
+class changes for that variant. Separate captures retained all three
+expected SVGs, seven story references and 14 tokens. Building twice
+from the same captures produced matching component hashes.
+
+Replay each generated root with its CSS, token CSS and import stylesheet
+on an HTML page from the same origin as the fonts. Check Inter loads
+and await font readiness. An initial replay with no matching loaded
+Inter face shortened six text crops by 1–6 px. A JSON document also
+invalidated the comparison by rendering markup as text. With the proper
+HTML and font origin, these light crops matched in dimensions and had
+zero pixels differing by more than 32 in any RGB channel. Black control
+images differed in every case. This is a local crop comparison, separate
+from the hosted editor's fidelity score.
+
+| Capture | Width × height in pixels |
+| --- | ---: |
+| Default Button | 108 × 36 |
+| Small Button | 108 × 32 |
+| Button with icon and text | 121 × 36 |
+| Icon-only Button | 38 × 36 |
+| Disabled Button | 55 × 36 |
+| Default Badge | 46 × 20 |
+| Badge with icon | 87 × 20 |
