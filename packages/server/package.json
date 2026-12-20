@@ -9,9 +9,19 @@
     }
   },
   "scripts": {
+    "generate:auth": "auth generate --config ./src/auth/generate.server.ts --output ../database/src/auth.generated.ts -y && pnpm -w exec oxfmt packages/database/src/auth.generated.ts",
     "typecheck": "tsc --noEmit"
   },
+  "dependencies": {
+    "@better-auth/drizzle-adapter": "1.7.31",
+    "@better-auth/passkey": "1.7.31",
+    "@folkledger/database": "workspace:*",
+    "better-auth": "1.7.31"
+  },
   "devDependencies": {
-    "@types/node": "catalog:"
+    "@types/node": "catalog:",
+    "auth": "1.7.31",
+    "drizzle-orm": "1.0.0-rc.6",
+    "miniflare": "5.20261216.0"
   }
 }

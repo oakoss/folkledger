@@ -116,7 +116,6 @@ pnpm exec auth generate --config ./auth.ts --output ./generated.ts -y
 pnpm exec auth generate --config ./auth.ts --output ./generated-again.ts -y
 cmp generated.ts generated-again.ts
 node queries-node.mjs
-node graph-node.mjs
 node enroll-node.mjs
 node session-node.mjs
 pnpm exec vitest run --maxWorkers=1
@@ -151,8 +150,12 @@ trees in the deliberately unscoped join and counted two session queries
 without joins versus one with joins. Only the cache-enabled control
 reused a revoked session. A fresh database check denied it.
 
-The graph control prints “single-key returned A+B” only after checking
-scoped A/B/A reads. The lookup trial reports query plans and timing pairs.
+The SQLite graph runner last appears in `8b71062`. The
+[store tests](../../../packages/server/src/auth/store.test.ts) now exercise
+prepared A/B/A reads and reverse links on SQLite and a local D1 binding.
+Dropping tree scope from the parent join exposed the other tree on both.
+Keep the standalone Worker case until its replacement runs inside workerd.
+The lookup trial reports query plans and timing pairs.
 The family trial compares per-person, bulk and nested reads in that
 order. On local D1, rows read went from 200060, 10241 and 200060 to
 260, 280 and 260 after indexing. The SQLite zero in the row-count
