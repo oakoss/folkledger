@@ -31,6 +31,29 @@ leave the account without access. A retry must resume the same enrollment
 without creating a duplicate or using a revoked invitation. Verify CPU,
 latency and concurrent writes separately for each host.
 
+### Session revocation with joins
+
+20 December 2026 UTC · Partial evidence for [S34.1](../specs/platform.md#s34).
+Use the [Reed candidate](../dependencies.md#candidate-versions-and-ownership)
+and the [Relations v2 setup](0049-database-architecture.md#relational-queries-on-rc6).
+Two Better Auth instances shared a secret and one database within each
+test. Run on Node SQLite and in local workerd with D1. Enable
+`advanced.database.joins` and omit Redis. Create two sessions for
+one synthetic account, read both, then use the first to revoke the
+second. Replay the original second cookie through the other instance.
+
+| Session setting | Ordinary getSession after revocation | With disableCookieCache |
+| --- | --- | --- |
+| Cookie cache off | Null | Null |
+| Cookie cache on, 300-second trial lifetime | Revoked session returned | Null |
+
+Both runtimes produced these results. Only one session row remained and
+the first session still worked. The cache-on case is a negative control.
+Keep [cookie caching](https://better-auth.com/docs/concepts/session-management)
+off for the initial database sessions. Joined reads still require current
+grants. This test did not exercise separate processes, remote replicas,
+an actual protected write or a grant revoked while the session stays valid.
+
 ## 2. Pacer and abuse prevention
 
 Use [Pacer](https://tanstack.com/pacer/latest/docs/framework/react/guides/rate-limiting)

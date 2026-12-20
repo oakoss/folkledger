@@ -77,6 +77,11 @@ Compare `pnpm audit --json` and `pnpm outdated --format json`.
   the [outdated report](version-review.md#tabler-repeat). Repeat with
   the workspace lockfile, generated UI imports and any host adapter.
   No package scripts or bundled skills were approved by the trial.
+- **47 entries, separate Node option.** Add only nitro 3.0.261211-rc
+  as a development dependency to the 46. The same lockfile-only
+  resolution reported 746 packages and the full audit reported zero
+  advisories. This checks compatibility at resolution only. Keep it
+  outside the baseline until the [Node hosting comparison](https://tanstack.com/start/latest/docs/framework/react/guide/hosting).
 
 ### Host and database checks
 
@@ -105,6 +110,9 @@ or hosted D1 parity.
    with enrollment and decoding. The [RC.6 query follow-up](research/0049-database-architecture.md#relational-queries-on-rc6)
    checks the full relations map, Better Auth sessions and a cross-tree
    join control on Node and inside a local Worker.
+   The [session revocation control](research/0048-authentication-integration.md#session-revocation-with-joins)
+   distinguishes joined queries from cookie caching. Repeat it with
+   actual tree permissions before relying on joined reads.
 3. **Atomicity.** In a Node transaction or local D1 batch, advance one
    row from revision 0 to 1 only at 0. Immediately insert an effect with
    a unique operation key using `INSERT … SELECT … WHERE changes() = 1`.
