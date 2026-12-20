@@ -3,6 +3,7 @@ import {
   authTables,
   currentGrant,
   insertReedOwner,
+  verifyOwnerStore,
   type AuthDatabase,
 } from '@folkledger/database/auth';
 import { betterAuth } from 'better-auth';
@@ -25,6 +26,13 @@ export async function bootstrapReedOwner(
     password.length > 128
   )
     throw new Error('Use a synthetic password of 16 to 128 characters.');
+  try {
+    await verifyOwnerStore(store);
+  } catch {
+    throw new Error(
+      'Reed store not ready. Check the selected store and run migrations before owner setup.',
+    );
+  }
   try {
     await insertReedOwner(store, email, await hashPassword(password));
   } catch {

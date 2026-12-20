@@ -17,8 +17,11 @@ pnpm --filter @folkledger/web run bootstrap:owner sqlite
 pnpm --filter @folkledger/web run bootstrap:owner d1
 ```
 
-Remove the password from the environment after setup. A second attempt
-must fail. Never reset an existing installation to change credentials.
+Remove the password from the environment after setup. If the store is
+not ready, confirm the selected file or binding and migration history
+before retrying. A second attempt on a ready store must fail with
+`Reed owner setup refused`. Other write failures can also cause that
+message. Never reset an existing installation to change credentials.
 The D1 command targets local Miniflare state. Run SQLite setup against
 the intended file with the server stopped, including when using the
 Compose development image and its mounted volume.

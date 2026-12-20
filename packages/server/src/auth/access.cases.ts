@@ -29,6 +29,19 @@ export function verifyAccess(
     connect: () => AuthDatabase;
   },
 ) {
+  test('owner setup distinguishes an unmigrated store from a refused commit', async () => {
+    const { store } = open();
+    const password = crypto.randomUUID();
+    await expect(bootstrapReedOwner(store, settings, password)).rejects.toThrow(
+      'Reed store not ready. Check the selected store and run migrations before owner setup.',
+    );
+    await deploy(store);
+    await bootstrapReedOwner(store, settings, password);
+    await expect(bootstrapReedOwner(store, settings, password)).rejects.toThrow(
+      'setup refused',
+    );
+  });
+
   test('a single fictional owner survives competing setup attempts and cannot be replaced', async () => {
     const { store, connect } = open();
     await deploy(store);

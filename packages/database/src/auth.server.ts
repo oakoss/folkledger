@@ -30,12 +30,15 @@ export type AuthDatabase =
   | NodeSQLiteDatabase<typeof relations>
   | DrizzleD1Database<typeof relations>;
 
+export async function verifyOwnerStore(store: Store) {
+  requireReady(await store.read(readinessQuery));
+}
+
 export async function insertReedOwner(
   store: Store,
   email: string,
   hash: string,
 ) {
-  requireReady(await store.read(readinessQuery));
   const id = crypto.randomUUID();
   // A competing bootstrap must roll back its credentials with the singleton claim.
   await store.commit([
