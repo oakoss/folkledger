@@ -5,8 +5,8 @@
 The [optical-size follow-up](pierre-trials.md#1-icon-candidates) compares
 Pierre's redesigned icons with three finalists using eight shared roles.
 
-The [five-family Doop trial](#five-family-doop-trial) keeps the choice
-open after the [wider comparison](#wider-comparison).
+The [final Doop comparison](#tabler-and-nodo-linear) recommends Tabler
+alone. The library decision remains open.
 Tabler led the [six-screen comparison](#six-screen-doop-comparison).
 The initial symbol review favored Phosphor. Its open book,
 square quotation marks and sideways tree suit the desk. Tabler has a
@@ -216,3 +216,36 @@ returned body, main, navigation and primary controls within each group.
 The inspector missed nested SVGs, so compare the rendered pixels.
 The local viewer passed 72 selections each in desktop Chromium and
 phone-width WebKit. These are static frames without prototype actions.
+
+## Tabler and Nodo Linear
+
+20 December 2026 UTC · Open recommendation. Use Tabler at its default
+stroke of 2 for the 22 desk roles. Keep a second library as a last
+resort. Both sets cover these roles, and neither needs a borrowed icon.
+
+Open *Folkledger · Tabler and Nodo Linear* in the Bell design lab or
+the local *Folkledger-Tabler-Nodo.html* viewer. Pages 01–06 show Tabler,
+Nodo Linear and tuned Nodo from left to right, desktop above phone.
+Page 07 compares strokes on white and green at 14, 16, 17, 18, 20 and
+24 px. Review at 100% zoom. These are visual judgments at screenshot
+resolution. Recognition and physical-device testing remain open.
+
+Rendered the Nodo symbols with @nodo-icons/react 0.2.0. Raising the
+FamilyTree stroke from 1.5 to 2 crowded its small faces. For the tuned
+screens use 1.75 throughout, DecisionTree for Tree and ArrowsExpand
+for View census. Scale Quote from 17 to 20 px inside its existing slot.
+Keep the text labels in every variant.
+
+| Screens | What the comparison showed |
+| --- | --- |
+| Home and Family tree | DecisionTree makes the two branches easier to distinguish in phone navigation. It loses the people motif and its diamond suggests a flowchart. Tabler's Sitemap matches the pedigree without that ambiguity. |
+| Person timeline and Family review | The intermediate stroke helps Nodo's people and locks stand out. Both families leave the names and access labels prominent. |
+| Compare cousins | The larger Nodo quotes separate cleanly on green and the simpler diagonal arrows are clearer than Fullscreen. Tabler's compact quotes work at the original size. |
+| Sources | Both framed photos read clearly beside View original. The tuned Nodo outline gives the small landscape more definition. |
+
+Doop reported no problems on 36 static screen frames and one size
+study. All screen screenshots matched the baseline dimensions.
+Returned body, main, navigation and primary control rectangles matched
+within each trio. Checked icon details in rendered screenshots. The
+viewer decoded the size study and passed 48 screen, layout and family
+selections each in desktop Chromium and phone-width WebKit.
