@@ -1,6 +1,6 @@
 # Folkledger implementation specifications
 
-**Baseline 1.2.** The owner requires specifications before tasks.
+**Baseline 1.2, editorial corrections.** The owner requires specifications before tasks.
 This revision incorporates the [24 accepted dependency and performance
 decisions](../dependencies/README.md#accepted-decisions) and
 the [duplicate-version check](foundation.md#s39). The
@@ -24,6 +24,11 @@ and ADRs 34–37, 39–41 and 48 item 26. The version labels identify editorial
 revisions. Neither label records a separate owner vote on the full text.
 The eight follow-up cases in the linked specifications clarify existing ADR requirements within
 their assigned stages. They do not expand Reed to later features.
+
+The [Freshbos adaptations](../research/comparisons/freshbos.md#adopted-contributor-practices)
+clarify the scaffold checks in [S39.1](foundation.md#s39) and
+[S40.1](foundation.md#s40). These editorial corrections put the observable
+outcomes here. The guides describe how to exercise them.
 
 ## Inventory
 

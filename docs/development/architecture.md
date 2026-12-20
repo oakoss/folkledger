@@ -22,7 +22,8 @@ For a correction proposal, the route collects the reading, locator, reason
 and reviewed revision. The server function validates the operation input.
 The application service resolves current authority and loads the exact
 source. Core evaluates the change against supplied facts. The service
-persists the proposal and receipt together and projects a safe result.
+saves the proposal in [one atomic operation](../specs/foundation.md#s45)
+and projects a safe result.
 The UI shows the proposal awaiting review. The current reading stays intact.
 
 An approval is a new command. A future sync or MCP caller must reach the
@@ -36,6 +37,11 @@ comparison belongs in core if the same inputs always yield the same
 result. Its dialog belongs in web. Loading the versions belongs in server.
 The portable request and result belong in contracts. Create only the
 modules the change needs.
+
+Follow [A43 item 21](../adrs/0043-validation-and-hydration.md#additional-safeguards).
+Use `.server.ts` for privileged helpers, `.client.ts` for device code and
+`.functions.ts` for callable wrappers. Keep portable modules neutral and
+never mix server and client exports in a barrel.
 
 Review the resolved imports, including lazy chunks and re-exports. Test a
 deliberately forbidden edge. Inspect production assets for a synthetic

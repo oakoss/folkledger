@@ -43,9 +43,8 @@ applying the scan. Keep GEN-32 for the owner's verdict.
 2. Review the one-day age rule, peer ranges, lifecycle builds, advisories
    and lockfile delta. Keep Drizzle ORM and Kit aligned. Test schema changes
    on disposable copies.
-3. Reproduce a frozen install and check for duplicate React, React DOM,
-   Router, Better Auth and Drizzle ORM versions. Inject one conflicting
-   version to test the check, then restore the approved graph.
+3. Reproduce a frozen install and run the [S39.3 duplicate-version check](../specs/foundation.md#s39).
+   Inject one conflicting version, then restore the approved graph.
 
 ## Keep local checks and CI aligned
 

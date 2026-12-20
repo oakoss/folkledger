@@ -51,19 +51,15 @@ untested paths beside the result.
 
 ## Scaffold smoke tests
 
-GEN-9 runs the same small check in four combinations. Start local
-Workers/D1 and Compose/SQLite in development, then repeat with freshly
-built production artifacts served locally. Record each result separately.
-Use a [fresh disposable store](fixtures.md) and no optional integrations.
+Use [S39.1](../specs/foundation.md#s39) for the host matrix and expected results.
 
-1. Apply deployment migrations when available. Start from empty application
-   data. Open the public root and verify expected visible content and
-   required assets. A successful HTTP status alone is insufficient.
-2. Verify no private marker appears in public output. Break an asset in
-   an isolated copy and confirm the affected check fails. Restore and rerun.
-3. In GEN-16, add the signed-out deep link, sign-in and authorized read.
-   Repeat after switching trees. Check that the old response is discarded.
-4. GEN-10 wires available checks into CI Summary. GEN-31 repeats them on
+1. GEN-9 starts each run with a [fresh disposable store](fixtures.md).
+   Apply deployment migrations when available. Assert visible content
+   and asset loads even when the root returns HTTP 200. Break an asset
+   only in an isolated copy, then restore it and repeat.
+2. GEN-16 adds the authenticated deep link. Delay the old response until
+   after the tree switch to expose stale results.
+3. GEN-10 wires available checks into CI Summary. GEN-31 repeats them on
    the reviewed build. Record unimplemented steps as unverified.
 
 Local production builds do not establish a hosted deployment. Keep
@@ -74,8 +70,8 @@ the portable checkout checks independent of Docker and live credentials.
 - Use the [fictional inputs](../specs/reed.md#question-and-fixture).
   Keep fixture labels separate from database keys. Start the full run
   with a blank fictional tree and create the question through the app.
-- Keep P and U independent. Add J, K, S and T only after approving L.
-  Add X and Y afterward. On withdrawal, assert both the review flags
+- Follow the [Reed setup order](../specs/reed.md#question-and-fixture).
+  On withdrawal, assert both the review flags
   and the survival of the independent residence and unrelated edit.
 - Keep Bell separate. Use a second synthetic tree with a recognizable
   private marker. Check nested output, errors, HTML, preload data,
@@ -91,7 +87,7 @@ Track flaky critical checks with an owner even when a retry passes.
 
 For CI Summary, verify required jobs actually ran. Exercise a failure
 and a cancellation separately. Keep local simulations distinct from
-hosted CI evidence. Follow [A40](../adrs/0040-testing-and-preferences.md#eight-safeguards).
+hosted CI evidence. Follow [S40](../specs/foundation.md#s40).
 
 ## Replace a research replay
 

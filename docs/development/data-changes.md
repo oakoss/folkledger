@@ -22,8 +22,9 @@ Classify each operation by what it does under
    Compare the reviewed diff with current state. If the scan changed,
    return a fresh review path and preserve the old reference.
 3. Let the outer command own the commit. Guard dependent writes on the
-   winning revision. Use a guarded batch on D1. Commit history, actor,
-   reason, stale evidence uses, receipt and required pending work together.
+   winning revision. Use a guarded batch on D1. Follow the
+   [atomic write rule](../specs/foundation.md#s45), including audit and
+   provenance. Mark affected evidence uses stale in the same operation.
 4. Return a permitted outcome. Keep the original image and index reading.
    Pause background refresh in a test and confirm the old arguments
    already show stale support and cannot be approved.
@@ -32,7 +33,7 @@ Classify each operation by what it does under
 
 | What happened | Expected behavior |
 | --- | --- |
-| A dependent insert failed | Roll back the change, receipt and pending work. |
+| A dependent insert failed | Roll back the [whole operation](../specs/foundation.md#s45). |
 | The response was lost after commit | Recheck access and reconcile the same intent against its receipt. Return the permitted result once. |
 | The ID was reused with different content | Reject the conflicting intent. |
 | The receipt expired | Check authoritative history or require review before repeating the effect. |

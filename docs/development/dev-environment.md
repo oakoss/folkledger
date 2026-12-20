@@ -1,7 +1,8 @@
 # Development environment
 
 The repository currently contains the design baseline. GEN-7 introduces
-the workspace. Follow the first section now and use the remaining sections
+the workspace [after owner authorization](../roadmap.md#first-development-milestone).
+Follow the first section now and use the remaining sections
 as acceptance checks when the corresponding build exists.
 
 ## Work on documentation today

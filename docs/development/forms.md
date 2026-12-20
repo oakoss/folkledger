@@ -30,8 +30,9 @@ recover without a reload loop. Follow the
 ## Validate through the edit lifecycle
 
 1. **Edit.** Keep verbatim input in the draft. Associate instructions and
-   errors with their fields. Let the researcher finish a partial entry
-   before announcing a formatting problem.
+   errors with their fields. The timing of format announcements during
+   partial input is open. Compare the experience while typing and on
+   leaving the field before proposing a requirement.
 2. **Submit.** Validate the [operation contract](arktype.md) on the server
    even when the browser accepted it. Announce pending state and prevent
    a second submission of the same intent.

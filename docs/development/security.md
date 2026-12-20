@@ -11,8 +11,8 @@ restore. Repeat the family isolation checks before invitations.
 ## Review a private operation
 
 1. Resolve the authenticated account and any delegated actor on the server.
-   Use a database-backed session with Better Auth session cookie caching
-   disabled. Check current tree access independently of session validity.
+   Keep session cookie caching disabled per [S34.1](../specs/platform.md#s34).
+   Check current tree access independently of session validity.
 2. Validate the requested action, resource, version and destination.
    A grant to inspect a page cannot authorize sharing it with an AI service.
 3. Apply permission filters before ranking, pagination, counts and nested

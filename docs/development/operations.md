@@ -12,7 +12,7 @@ is ready for review. O remains “Mary Reed” until explicit acceptance.
 | Adapt the request | In web, validate the server function input and pass the authenticated request context to the service. | Submit directly without the form. The same checks apply. |
 | Load the evidence | In server, resolve the current actor, grant, tree, fragment and source revision. | Use the same local ID in a second tree. No other tree's wording or metadata may appear. |
 | Evaluate the change | In core, compare the supplied facts and reviewed revision. Keep the index reading independent of the correction. | Replace the scan after opening the form. The researcher must review again. |
-| Save one intent | The outer command commits proposal, provenance, receipt, required audit and pending work together. | Fail a dependent insert. No proposal, receipt or dispatch may survive. |
+| Save one intent | The outer command owns the [atomic write](../specs/foundation.md#s45). | Fail a dependent insert. Verify that every write rolled back. |
 | Show the result | Project only permitted fields. Present the pending proposal and return focus to the review action. | A validation error over HTTP 200 must never show a successful save. |
 
 Follow the [operation contracts](../specs/reed.md#operation-contracts)

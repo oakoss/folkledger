@@ -6,6 +6,8 @@ This repo tracks its work in tm. Run `tm guide` for how to work with it.
 
 Run `tm prime` at session start. Inspect the Reed milestone with
 `tm list parent:GEN-6`. Check the selected issue's blockers before starting.
+Wait for [owner authorization](docs/roadmap.md#first-development-milestone)
+before scaffolding, including GEN-7.
 Use fictional data only. Keep design reviews separate from implementation evidence.
 
 Group related code, tests and documentation on one branch per independently

@@ -26,9 +26,6 @@ Confirm the generated tree in GEN-7 before treating filenames as fixed.
 - Use a short page name for a leaf such as `dashboard.tsx`. Group nested
   segments in a directory and keep the layout in `route.tsx`. Keep
   reusable components and service logic in the owning feature.
-- Read route options in data-flow order. Start with `params` and
-  `validateSearch`, derive `loaderDeps`, establish context and
-  `beforeLoad`, then define the `loader` and rendering states.
 - Return only what the page needs. A change to a display-only choice
   should not trigger a new evidence query. A tree or access change must
   invalidate results even when the visible search parameters match.

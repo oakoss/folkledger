@@ -11,6 +11,9 @@ The following questions guide research and implementation sequencing.
 This is the first implementation of
 [demonstration A](research/0075-first-release.md#12-sequence-delivery-by-demonstrated-outcomes).
 The owner approved the [Reed case and review responsibilities](specs/reed.md).
+Scaffolding still needs separate owner authorization. A ready task in tm
+means its dependencies are clear. It does not grant permission to start.
+
 The Reed backlog in tm starts at GEN-6. Use the [specification baseline](specs/README.md)
 and the issue's prerequisites when picking up work. GEN-7 covers the
 workspace and GEN-8 covers independent fictional inputs.
@@ -75,7 +78,6 @@ Use the [approved Folkledger artwork](adrs/0028-design-system.md#folkledger-iden
 Check [recognition, print and installed icons](research/0084-name-screen.md#folkledger-study-06)
 and follow up on [market clearance](research/0084-name-screen.md#folkledger-follow-up).
 Use the [first milestone](#first-development-milestone) to sequence work.
-Scaffolding still needs separate authorization.
 Keep the [public access review](verification/README.md#public-access) separate from
 the first stable self-hosted release.
 

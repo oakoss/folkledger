@@ -20,7 +20,8 @@ out of the repository, build cache, sample files, diagnostics and fixtures.
    another setting when the application can derive it safely.
 2. Identify the consumer, type, required phase and behavior when absent.
    Document a safe example and how each host supplies it.
-3. Validate required settings before serving the affected operation.
+3. Validate required settings at startup on both hosts, before serving
+   requests. See [R56 item 10](../research/0056-developer-workflow.md#twelve-recommendations).
    Reject invalid values without echoing them. For a missing optional
    integration, explain its status and preserve the manual path.
 4. Check local Workers bindings separately from Compose runtime settings.
@@ -33,4 +34,4 @@ Omit a required setting and expect an actionable startup or readiness
 failure. Supply a unique fake secret and search generated assets, SSR
 HTML, loader output, errors and logs. Deliberately leak the marker in
 an isolated test to prove detection. Never use production values for
-this test. See [S39](../specs/foundation.md#s39).
+this test. See [S43.2](../specs/foundation.md#s43).
