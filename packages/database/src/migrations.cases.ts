@@ -1,0 +1,99 @@
+import { expect, test } from 'vitest';
+import { migrate } from './migrations.server.ts';
+
+const initial = {
+  name: '001.sql',
+  statements: [
+    'CREATE TABLE example(id INTEGER PRIMARY KEY)',
+    'INSERT INTO example VALUES (1)',
+  ],
+};
+const upgrade = {
+  name: '002.sql',
+  statements: ['INSERT INTO example VALUES (2)'],
+};
+
+export function verifyMigrations(open: () => Parameters<typeof migrate>[0]) {
+  test('refuses to initialize an unrelated store', async () => {
+    const store = open();
+    await store.commit([{ sql: 'CREATE TABLE unrelated(id INTEGER)' }]);
+    await expect(migrate(store, [initial])).rejects.toThrow(
+      'Unrecognized database',
+    );
+    expect(
+      await store.read(
+        "SELECT name FROM sqlite_schema WHERE name IN ('example','folkledger_migrations')",
+      ),
+    ).toEqual([]);
+  });
+
+  test('retries an interrupted upgrade after losing the commit acknowledgement', async () => {
+    const store = open();
+    await migrate(store, [initial]);
+    const interrupted = {
+      ...store,
+      async commit(commands: Parameters<typeof store.commit>[0]) {
+        await store.commit(commands);
+        throw new Error('Connection lost');
+      },
+    };
+    await expect(migrate(interrupted, [initial, upgrade])).rejects.toThrow(
+      'Connection lost',
+    );
+    await migrate(store, [initial, upgrade]);
+    expect(await store.read('SELECT id FROM example ORDER BY id')).toEqual([
+      { id: 1 },
+      { id: 2 },
+    ]);
+  });
+
+  test('rolls back the failed step and resumes without repeating committed effects', async () => {
+    const store = open();
+    const broken = {
+      ...upgrade,
+      statements: [...upgrade.statements, 'INSERT INTO example VALUES (1)'],
+    };
+    await expect(migrate(store, [initial, broken])).rejects.toThrow(
+      /UNIQUE constraint failed/,
+    );
+    const rows = () => store.read('SELECT id FROM example ORDER BY id');
+    const history = () =>
+      store.read('SELECT name FROM folkledger_migrations ORDER BY position');
+    expect(await rows()).toEqual([{ id: 1 }]);
+    expect(await history()).toEqual([{ name: initial.name }]);
+    await migrate(store, [initial, upgrade]);
+    await migrate(store, [initial, upgrade]);
+    expect(await rows()).toEqual([{ id: 1 }, { id: 2 }]);
+    expect(await history()).toEqual([
+      { name: initial.name },
+      { name: upgrade.name },
+    ]);
+  });
+
+  test('rejects changed SQL, reorder and downgrade before applying later steps', async () => {
+    const store = open();
+    await migrate(store, [initial, upgrade]);
+    const changed = {
+      ...upgrade,
+      statements: ['INSERT INTO example VALUES (3)'],
+    };
+    const later = {
+      name: '003.sql',
+      statements: ['INSERT INTO example VALUES (4)'],
+    };
+    for (const plan of [
+      [initial, changed, later],
+      [initial, { ...upgrade, name: 'renamed.sql' }],
+      [upgrade, initial],
+      [initial],
+    ]) {
+      await expect(migrate(store, plan)).rejects.toThrow(
+        'Incompatible migration history',
+      );
+    }
+    expect(await store.read('SELECT id FROM example ORDER BY id')).toEqual([
+      { id: 1 },
+      { id: 2 },
+    ]);
+  });
+}
