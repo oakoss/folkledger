@@ -1,16 +1,18 @@
+import { spawn, spawnSync } from 'node:child_process';
+import { once } from 'node:events';
 import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { initialize } from '../../apps/web/scripts/initialize-sqlite.ts';
 import { dirname, join } from 'node:path';
-import { expect, test, vi } from 'vitest';
+import { expect, test } from 'vitest';
 
-const nodeEntry = 'apps/web/dist/node/server/server.js';
+const nodeEntry = 'apps/web/.output/server/index.mjs';
 const worker = 'apps/web/.cloudflare/output/v1/workers/default';
 const privateContent =
   /FOLKLEDGER_MODE|FOLKLEDGER_SQLITE_PATH|reed_host|@folkledger\/server|docs\/verification\/replays|FOLKLEDGER_PRIVATE_PROBE/;
 
 test.each([
-  { host: 'Node', client: 'apps/web/dist/node/client', entry: nodeEntry },
+  { host: 'Node', client: 'apps/web/.output/public', entry: nodeEntry },
   {
     host: 'Worker',
     client: worker + '/assets',
@@ -41,13 +43,34 @@ test.each([
   },
 );
 
-const entry = new URL('../../' + nodeEntry, import.meta.url).href;
-test('built Node handler rejects missing configuration', async () => {
-  vi.stubEnv('FOLKLEDGER_MODE', undefined);
-  await expect(import(entry + '?missing')).rejects.toThrow(
-    /Set FOLKLEDGER_MODE/,
-  );
-});
+const loopback = { HOST: '127.0.0.1', PORT: '0', NODE_ENV: 'production' };
+const probe = 'FOLKLEDGER_PRIVATE_PROBE';
+
+test.each([
+  [{}, 'Set FOLKLEDGER_MODE'],
+  [{ FOLKLEDGER_MODE: probe }, 'Set FOLKLEDGER_MODE'],
+  [
+    {
+      FOLKLEDGER_MODE: 'fictional',
+      FOLKLEDGER_SQLITE_PATH: join(tmpdir(), probe, 'missing.sqlite'),
+    },
+    'SQLite store not ready',
+  ],
+] as const)(
+  'Nitro rejects invalid startup settings without logging values (%#)',
+  (settings, message) => {
+    const result = spawnSync(process.execPath, [nodeEntry], {
+      env: { ...loopback, ...settings },
+      encoding: 'utf8',
+      timeout: 3000,
+    });
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain(message);
+    expect(result.stdout + result.stderr).not.toMatch(
+      /Listening|FOLKLEDGER_PRIVATE_PROBE/,
+    );
+  },
+);
 
 test('the public page renders without private markers or cross-origin access', async ({
   onTestFinished,
@@ -56,18 +79,37 @@ test('the public page renders without private markers or cross-origin access', a
   onTestFinished(() => rmSync(dir, { recursive: true }));
   const path = join(dir, 'reed.sqlite');
   initialize(path);
-  vi.stubEnv('FOLKLEDGER_SQLITE_PATH', path);
-  vi.stubEnv('FOLKLEDGER_MODE', 'fictional');
-  const { default: server } = await import(entry);
-  onTestFinished(() => server.close());
-  const response: Response = await server.fetch(
-    new Request('http://localhost/', {
-      headers: { origin: 'https://untrusted.invalid' },
-    }),
+  const server = spawn(process.execPath, [nodeEntry], {
+    env: {
+      ...loopback,
+      FOLKLEDGER_MODE: 'fictional',
+      FOLKLEDGER_SQLITE_PATH: path,
+    },
+  });
+  const closed = once(server, 'close');
+  onTestFinished(() => {
+    if (server.exitCode === null) server.kill('SIGKILL');
+  });
+  let log = '';
+  const ready = Promise.withResolvers<string>();
+  server.stderr.on('data', (chunk) => {
+    log += chunk;
+  });
+  server.stdout.on('data', (chunk) => {
+    log += chunk;
+    const url = log.match(/http:\/\/127\.0\.0\.1:\d+\//)?.[0];
+    if (url) ready.resolve(url);
+  });
+  server.once('close', () =>
+    ready.reject(new Error('Nitro exited before listening')),
   );
+  const response = await fetch((await ready.promise) + '?test=' + probe, {
+    headers: { origin: 'https://untrusted.invalid', cookie: 'test=' + probe },
+  });
   expect(response.status).toBe(200);
   expect(response.headers.get('content-type')).toMatch(/^text\/html/);
   expect(response.headers.get('access-control-allow-origin')).toBeNull();
+  expect(response.headers.get('cache-control')).toBe('private, no-store');
   expect(response.headers.get('x-content-type-options')).toBe('nosniff');
   expect(response.headers.get('referrer-policy')).toBe('no-referrer');
   expect(response.headers.get('content-security-policy')).toBe(
@@ -76,4 +118,7 @@ test('the public page renders without private markers or cross-origin access', a
   const html = await response.text();
   expect(privateContent.test(html)).toBe(false);
   expect(html.includes('Fictional records only')).toBe(true);
+  server.kill('SIGTERM');
+  expect(await closed).toEqual([0, null]);
+  expect(log).not.toContain(probe);
 });

@@ -17,13 +17,16 @@ CMD ["pnpm", "--filter", "@folkledger/web", "exec", "vite", "dev", "--host", "0.
 
 FROM development AS build
 RUN pnpm build:node
+RUN mkdir -p runtime/node_modules/@folkledger && ln -s ../../packages/server runtime/node_modules/@folkledger/server
 
-FROM base AS production
-ENV NODE_ENV=production
-COPY --from=build /app/apps/web/dist/node ./apps/web/dist/node
-COPY --from=build /app/apps/web/runtime/node.ts ./apps/web/runtime/
+FROM gcr.io/distroless/nodejs26-debian13:nonroot@sha256:1999add58ac3e8267655ac284abb7a518edd4bc39c2d41fa77beb50844421661 AS production
+WORKDIR /app
+ENV NODE_ENV=production FOLKLEDGER_MODE=fictional FOLKLEDGER_SQLITE_PATH=/data/reed.sqlite
+USER 1000:1000
+COPY --from=build --chown=1000:1000 /data /data
+COPY --from=build /app/apps/web/.output ./.output
+COPY --from=build /app/runtime/node_modules ./node_modules
 COPY --from=build /app/apps/web/scripts/initialize-sqlite.ts ./apps/web/scripts/
 COPY --from=build /app/packages/server/package.json ./packages/server/
 COPY --from=build /app/packages/server/src/reed-marker.server.ts ./packages/server/src/
-RUN mkdir -p node_modules/@folkledger && ln -s ../../packages/server node_modules/@folkledger/server
-CMD ["node", "apps/web/runtime/node.ts"]
+CMD [".output/server/index.mjs"]

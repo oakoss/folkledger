@@ -6,8 +6,9 @@ import { drizzle } from 'drizzle-orm/node-sqlite';
 export function openStore(path: string | undefined) {
   if (!path || !isAbsolute(path))
     throw new Error('Set an absolute FOLKLEDGER_SQLITE_PATH.');
-  const client = new DatabaseSync(path, { readOnly: true });
+  let client: DatabaseSync | undefined;
   try {
+    client = new DatabaseSync(path, { readOnly: true });
     const db = drizzle({ client });
     if (
       db.$client !== client ||
@@ -17,7 +18,7 @@ export function openStore(path: string | undefined) {
       throw new Error('Unexpected store');
     return client;
   } catch {
-    client.close();
+    client?.close();
     throw new Error('SQLite store not ready.');
   }
 }

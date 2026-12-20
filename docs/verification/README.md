@@ -186,9 +186,24 @@ before treating the navigation as validated.
 
 ### Scaffold
 
-The [GEN-9 comparison](../development/performance.md#gen-9-host-comparison)
-used separate trial builds. Verify the [selected hosts](../specs/operations.md#s41)
-on the branch before carrying forward the original scaffold results.
+**GEN-9, 20 December 2026.** After the [comparison](../development/performance.md#gen-9-host-comparison),
+the integrated [host builds](../development/dev-environment.md#exercise-each-host-in-gen-9)
+passed in both build orders. A planted
+private marker in each public directory failed both output tests. Rebuilding
+removed both markers.
+
+The nonroot production container kept marker 77 across restart and
+rejected missing and incorrect stores before listening. A separate run
+delayed the HTTP response end by 300 ms and sent SIGTERM during the delay.
+The response finished with 200 before the instrumented SQLite close ran
+once. An empty D1 store returned 503 with no-store. Synthetic cookie and
+query values were absent from the inspected host logs. Rendered HTML on
+both targets used private, no-store.
+
+Trivy 0.77.0 found 35 medium and 13 low OS findings and no high or critical
+findings in the Linux arm64 production image. It detected no language
+package files. The separate workspace audit reported no known advisories.
+Hosted deployment, authentication and full recovery remain unverified.
 
 Follow the [approved Reed investigation and responsibilities](../specs/reed.md).
 GEN-7 passed a clean frozen install, Git hook checks and `pnpm check`
@@ -221,7 +236,7 @@ Six concurrent Node and Worker trials passed the build tests, including
 three with new routes. They do not establish safe concurrent writes
 to the shared generated route tree.
 
-For development, the Node response test checks HTML type, sniffing protection
+The Nitro production response test checks HTML type, sniffing protection
 and absence of cross-origin permission for an untrusted origin (ASVS 5.0.0
 3.2.1 and 3.4.2). Both output trees are checked for configuration and
 repository metadata (partial 13.4.1). These checks cover one public route.

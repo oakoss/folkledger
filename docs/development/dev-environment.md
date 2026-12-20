@@ -54,15 +54,14 @@ The local Worker configuration supplies that value.
 For a focused dependency check, run `pnpm check:workspace`. See the
 [testing guide](testing.md#run-the-tests) for watch mode and coverage.
 
-The commands below describe the minimal GEN-9 launcher. The accepted
-[Nitro target](../adrs/0041-deployment-and-recovery.md#gen-9-host-decision)
-still needs integration and a fresh Compose run before merge.
-
 For a single target use `pnpm build:node`
-(Fetch handler in `apps/web/dist/node/server/server.js`) or `pnpm build:worker`
+([Nitro](../adrs/0041-deployment-and-recovery.md#gen-9-host-decision)
+entry in `apps/web/.output/server/index.mjs`) or `pnpm build:worker`
 (bundle and assets under `apps/web/.cloudflare/output/v1/workers/default`).
 Neither command deploys. Review generated changes to `apps/web/src/routeTree.gen.ts`
 with the routes that produce them.
+Serve only `.output/public` as static files. Restart development after
+editing the SQLite plugin or driver to release old connections.
 
 ## Exercise each host in GEN-9
 
@@ -96,13 +95,19 @@ to discard the verified disposable project volume.
 export FOLKLEDGER_TARGET=development
 export COMPOSE_PROJECT_NAME="reed-$FOLKLEDGER_TARGET-$(date +%s)"
 docker compose build
-docker compose run --rm --no-deps web node apps/web/scripts/initialize-sqlite.ts
+if [ "$FOLKLEDGER_TARGET" = development ]; then
+  docker compose run --rm --no-deps web node apps/web/scripts/initialize-sqlite.ts
+else
+  docker compose run --rm --no-deps web apps/web/scripts/initialize-sqlite.ts
+fi
 docker compose up -d --no-build
 docker compose restart web
 ```
 
-The Node production preview serves GET and HEAD only. Extend and test
-request headers, bodies and cookie handling before adding authentication.
+Distroless starts Node directly, so pass only the script path in production.
+Both images use UID 1000 for the private volume. Initialize once on a new
+volume. Confirm the store identity before reusing an existing one. Exercise
+real cookie, session and revocation behavior when authentication lands.
 
 Keep private credentials, family files and real volumes out of the trial.
 Apply schema changes through the [deployment step](data-changes.md#change-the-database).

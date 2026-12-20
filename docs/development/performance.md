@@ -64,24 +64,27 @@ reload cleanup is verified.
 Two scheduler processes attempted eight claims for four slots. Database
 uniqueness admitted four. Unstorage 1.17.6 and 2.0.0-beta.0 each listed
 1,000 of 1,005 local R2 keys. Native cursor iteration returned all 1,005.
-These were isolated probes. Repeat the [host checks](testing.md#scaffold-smoke-tests)
-on the integrated branch. Hosted Workers and Linux amd64 remain unverified.
+These were isolated probes. The integrated results follow.
+Hosted Workers and Linux amd64 remain unverified.
 
 ## GEN-9 local baseline
 
 [Production builds](dev-environment.md#exercise-each-host-in-gen-9) on
-Apple Silicon with lockfile Git blob `d311350b`, no family records and
+Apple Silicon with lockfile Git blob `4bb28812`, no family records and
 optional services off. Sizes sum individual files before and after Node
 `gzipSync` with defaults. They exclude protocol overhead.
 
 | Sample | Raw bytes | Gzip bytes |
 | --- | ---: | ---: |
-| Worker bundle directory, excluding source maps and static assets | 1,190,295 | 260,762 |
+| Worker bundle directory, excluding source maps and static assets | 1,190,374 | 260,779 |
 | Five initial subresources on either host, cold Chromium desktop over loopback, excluding HTML | 354,460 | 114,141 |
 
 Actual upload size and phone performance remain unverified. The Linux
-arm64 Node process used 94,964 KiB RSS in one post-smoke sample from
-`/proc`. This gives no peak memory estimate.
+arm64 Nitro process used 79,872 KiB RSS in one post-smoke sample from
+`/proc`. The earlier launcher sample was 94,964 KiB. These single
+readings establish neither peak memory nor a consistent reduction.
+Compared with `d311350b`, Worker gzip grew by 17 bytes and browser
+subresource bytes were unchanged.
 
 [Node 26.15.1 SQLite](https://github.com/nodejs/node/blob/v26.15.1/doc/api/sqlite.md)
 is a release candidate. In Compose, marker 77 survived a restart and
@@ -89,5 +92,5 @@ an online backup restored to a separate file with integrity check
 `ok`. On the copy a second connection saw the committed value during
 an immediate transaction. Its write failed with SQLite code 5 and
 succeeded on retry after commit. A prepared marker lookup after 100
-warmups took 2.208 µs p50 and 3.583 µs p95 over 1,000 reads. These
+warmups took 2.500 µs p50 and 3.167 µs p95 over 1,000 reads. These
 driver checks leave workload latency and full recovery unverified.
