@@ -27,6 +27,11 @@ jobs:
         run: |
           test "$(node -p 'process.versions.node')" = "$(cat .nvmrc)"
           test "pnpm@$(pnpm --version)" = "$(node -p 'require("./package.json").packageManager')"
+      - name: Check pull request branch
+        if: github.event_name == 'pull_request' && github.event.pull_request.user.type != 'Bot'
+        env:
+          PR_BRANCH: ${{ github.head_ref }}
+        run: node scripts/check-branch.ts "$PR_BRANCH"
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm check
 

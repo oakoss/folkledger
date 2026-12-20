@@ -3,6 +3,8 @@
 Link the issue, specification and acceptance case. Describe the observable
 change and any migration, configuration or recovery implications.
 
+<!-- For each completed tm issue, add a standalone line in the form Closes GEN-123. -->
+
 ## Evidence
 
 List the checks run and their results. For an unrun or inapplicable check,
