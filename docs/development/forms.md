@@ -10,9 +10,22 @@ Hide decorative SVGs from assistive technology and give icon-only
 actions localized names. Hide the icon in a test and check the action
 still makes sense.
 
-Give action rows and status messages an explicit gap in their parent
-layout. Check that the last wrapped button and its focus ring stay clear
-of the message with optional content absent and text enlarged.
+## Space related controls
+
+Use relative spacing so gaps grow with the reader's text size. The pixel
+values below assume a 16 px root font.
+
+| Relationship | Default gap | Tailwind |
+| --- | --- | --- |
+| Icon and label | 8 px (0.5rem) | `gap-2` |
+| Related buttons | 12 px (0.75rem) | `gap-3` |
+| Actions and status message | 16 px (1rem) | `gap-4` |
+| Distinct form sections | 24 px (1.5rem) | `gap-6` |
+| Major page sections | 32 px (2rem) | `gap-8` |
+
+Set the gap on the parent layout. Check that the last wrapped button
+and its focus ring stay clear of the message with optional content absent
+and text enlarged. Size touch targets independently of these gaps.
 
 ## Let the researcher know when editing is safe
 

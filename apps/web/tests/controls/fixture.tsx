@@ -40,15 +40,19 @@ export function Fixture({ query }: { query: string }) {
         <p style={{ marginBlock: '1rem' }}>
           <bdi lang="es">Empleado de tienda</bdi> · <bdi lang="ar">مريم</bdi>
         </p>
-        <p>{labels.sourceDate({ date: '1904-01-01' })}</p>
-        <p>{labels.sourceCount({ count: 2 })}</p>
+        <p>
+          <bdi>{labels.sourceDate({ date: '1904-01-01' })}</bdi>
+        </p>
+        <p>
+          <bdi>{labels.sourceCount({ count: 2 })}</bdi>
+        </p>
         <form
           style={{ marginBlock: '1rem' }}
           onSubmit={(event) => event.preventDefault()}
         >
           <ReadingField labels={labels} initialValue="Mary Reed" />
         </form>
-        <div style={{ display: 'grid', rowGap: '2rem' }}>
+        <div style={{ display: 'grid', rowGap: '1rem' }}>
           <ResearchActions
             labels={{ ...labels, tree: name }}
             onTree={() => setAction('tree')}

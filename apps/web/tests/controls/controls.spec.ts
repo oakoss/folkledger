@@ -10,10 +10,15 @@ async function expectStatusGap(page: Page) {
         ...buttons.map((button) => button.getBoundingClientRect().bottom),
       ),
     );
-  const top = await page
+  const gap = await page
     .locator('[data-slot="alert"]')
-    .evaluate((alert) => alert.getBoundingClientRect().top);
-  expect(top - bottom).toBeGreaterThanOrEqual(24);
+    .evaluate((alert, bottom) => {
+      const rem = parseFloat(
+        getComputedStyle(document.documentElement).fontSize,
+      );
+      return (alert.getBoundingClientRect().top - bottom) / rem;
+    }, bottom);
+  expect(gap).toBeCloseTo(1);
 }
 
 test('typed dates and plurals preserve calendar days and reject invalid inputs', () => {
@@ -138,6 +143,7 @@ test.describe('narrow screens', () => {
     await expect(page.locator('bdi[lang=es]')).toHaveCSS('direction', 'ltr');
     await expect(page.locator('bdi[lang=ar]')).toHaveCSS('direction', 'rtl');
     await expect(page.getByText('Source date · 1 Jan 1904')).toBeVisible();
+    await expect(page.getByText('2 sources')).toHaveCSS('direction', 'ltr');
     const tree = page.getByRole('button', { name: /Consultar/ });
     await tree.tap();
     await expect(page.locator('output')).toHaveText('tree');

@@ -20,14 +20,20 @@ export function ResearchActions({
   const ready = useHydrated();
   return (
     <div className="research-controls flex flex-wrap items-center gap-3">
-      <Button size="sm" variant="ghost" isDisabled={!ready} onPress={onBack}>
+      <Button
+        size="sm"
+        variant="ghost"
+        className="gap-2"
+        isDisabled={!ready}
+        onPress={onBack}
+      >
         <IconArrowLeft aria-hidden="true" className="rtl:rotate-180" />
         {labels.back}
       </Button>
       <Button
         size="sm"
         variant="outline"
-        className="h-auto min-h-10 max-w-full whitespace-normal py-2 wrap-anywhere"
+        className="h-auto min-h-10 max-w-full gap-2 whitespace-normal py-2 wrap-anywhere"
         isDisabled={!ready}
         onPress={onTree}
       >
@@ -36,7 +42,7 @@ export function ResearchActions({
       </Button>
       <Button
         size="sm"
-        className="h-auto min-h-10 max-w-full whitespace-normal py-2 wrap-anywhere"
+        className="h-auto min-h-10 max-w-full gap-2 whitespace-normal py-2 wrap-anywhere"
         isDisabled={!ready}
         onPress={onCite}
       >
