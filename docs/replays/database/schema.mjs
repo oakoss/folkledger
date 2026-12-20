@@ -1,0 +1,15 @@
+export const ddl = [
+  "CREATE TABLE `account` (\n\t`id` text PRIMARY KEY,\n\t`account_id` text NOT NULL,\n\t`provider_id` text NOT NULL,\n\t`user_id` text NOT NULL,\n\t`access_token` text,\n\t`refresh_token` text,\n\t`id_token` text,\n\t`access_token_expires_at` integer,\n\t`refresh_token_expires_at` integer,\n\t`scope` text,\n\t`password` text,\n\t`created_at` integer DEFAULT (cast(unixepoch('subsecond') * 1000 as integer)) NOT NULL,\n\t`updated_at` integer NOT NULL,\n\tCONSTRAINT `fk_account_user_id_user_id_fk` FOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON DELETE CASCADE\n);",
+  'CREATE TABLE `passkey` (\n\t`id` text PRIMARY KEY,\n\t`name` text,\n\t`public_key` text NOT NULL,\n\t`user_id` text NOT NULL,\n\t`credential_id` text NOT NULL,\n\t`counter` integer NOT NULL,\n\t`device_type` text NOT NULL,\n\t`backed_up` integer NOT NULL,\n\t`transports` text,\n\t`created_at` integer,\n\t`aaguid` text,\n\tCONSTRAINT `fk_passkey_user_id_user_id_fk` FOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON DELETE CASCADE\n);',
+  "CREATE TABLE `session` (\n\t`id` text PRIMARY KEY,\n\t`expires_at` integer NOT NULL,\n\t`token` text NOT NULL UNIQUE,\n\t`created_at` integer DEFAULT (cast(unixepoch('subsecond') * 1000 as integer)) NOT NULL,\n\t`updated_at` integer NOT NULL,\n\t`ip_address` text,\n\t`user_agent` text,\n\t`user_id` text NOT NULL,\n\tCONSTRAINT `fk_session_user_id_user_id_fk` FOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON DELETE CASCADE\n);",
+  'CREATE TABLE `two_factor` (\n\t`id` text PRIMARY KEY,\n\t`secret` text NOT NULL,\n\t`backup_codes` text NOT NULL,\n\t`user_id` text NOT NULL,\n\t`verified` integer DEFAULT true,\n\t`failed_verification_count` integer DEFAULT 0,\n\t`locked_until` integer,\n\tCONSTRAINT `fk_two_factor_user_id_user_id_fk` FOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON DELETE CASCADE\n);',
+  "CREATE TABLE `user` (\n\t`id` text PRIMARY KEY,\n\t`name` text NOT NULL,\n\t`email` text NOT NULL UNIQUE,\n\t`email_verified` integer DEFAULT false NOT NULL,\n\t`image` text,\n\t`created_at` integer DEFAULT (cast(unixepoch('subsecond') * 1000 as integer)) NOT NULL,\n\t`updated_at` integer DEFAULT (cast(unixepoch('subsecond') * 1000 as integer)) NOT NULL,\n\t`two_factor_enabled` integer DEFAULT false\n);",
+  "CREATE TABLE `verification` (\n\t`id` text PRIMARY KEY,\n\t`identifier` text NOT NULL,\n\t`value` text NOT NULL,\n\t`expires_at` integer NOT NULL,\n\t`created_at` integer DEFAULT (cast(unixepoch('subsecond') * 1000 as integer)) NOT NULL,\n\t`updated_at` integer DEFAULT (cast(unixepoch('subsecond') * 1000 as integer)) NOT NULL\n);",
+  'CREATE INDEX `account_userId_idx` ON `account` (`user_id`);',
+  'CREATE INDEX `passkey_userId_idx` ON `passkey` (`user_id`);',
+  'CREATE INDEX `passkey_credentialID_idx` ON `passkey` (`credential_id`);',
+  'CREATE INDEX `session_userId_idx` ON `session` (`user_id`);',
+  'CREATE INDEX `twoFactor_secret_idx` ON `two_factor` (`secret`);',
+  'CREATE INDEX `twoFactor_userId_idx` ON `two_factor` (`user_id`);',
+  'CREATE INDEX `verification_identifier_idx` ON `verification` (`identifier`);',
+];

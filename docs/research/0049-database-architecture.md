@@ -80,6 +80,8 @@ not repository tests.
 
 ### Relational queries on RC.6
 
+[Repeat the local trials](../replays.md#reed-database-replay) with the checked-in fixtures.
+
 20 December 2026 UTC · Follow-up to [A35](../adrs/0035-drizzle.md).
 Use the [Relations v2 builder](https://orm.drizzle.team/docs/rqb).
 Pass tables into [defineRelations](https://orm.drizzle.team/docs/relations),

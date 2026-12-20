@@ -25,6 +25,64 @@ runtime and locked dependencies, command, synthetic inputs, expected result,
 actual output and a deliberately broken control. Keep only sanitized material.
 A reconstruction earns its own result. It cannot replace a historical failure.
 
+## Reed database replay
+
+The [database fixtures](replays/database/) cover the follow-up work in
+[R49](research/0049-database-architecture.md#relational-queries-on-rc6),
+[R48](research/0048-authentication-integration.md#session-revocation-with-joins)
+and [R51](research/0051-database-performance-and-privacy.md#reed-performance-follow-up).
+They are isolated research material. Do not import them into the application.
+
+Copy that directory into an empty temporary directory outside the
+checkout. In that copy, create a private ESM package with the
+[46 exact versions](dependencies.md#reed-versions-and-ownership).
+Use Node 26.15.1, pnpm 12.30.1, strict peers and minimumReleaseAge 1440.
+Regenerate the table definitions inside the copy. The shared
+[schema fixture](replays/database/schema.mjs) contains the original
+six-table SQL and indexes. Compare two generated outputs before running.
+
+```sh
+pnpm install --ignore-scripts
+pnpm exec auth generate --config ./auth.ts --output ./generated.ts -y
+pnpm exec auth generate --config ./auth.ts --output ./generated-again.ts -y
+cmp generated.ts generated-again.ts
+node queries-node.mjs
+node graph-node.mjs
+node enroll-node.mjs
+node session-node.mjs
+pnpm exec vitest run --maxWorkers=1
+node family.mjs
+node lookup.mjs
+```
+
+For the type controls, copy negative.ts.txt to negative.ts in the temporary
+directory. Run each check separately. The second must fail on the invalid
+schema option, unavailable query keys, nonexistent edge and omitted token.
+A missing module or config error does not count.
+
+```sh
+pnpm exec tsc --ignoreConfig --noEmit --strict --skipLibCheck --allowImportingTsExtensions --module nodenext --target esnext --types node positive.ts
+pnpm exec tsc --ignoreConfig --noEmit --strict --skipLibCheck --allowImportingTsExtensions --module nodenext --target esnext --types node negative.ts
+```
+
+**Review run.** The generated files matched. The positive type check
+passed and the negative one rejected the intended cases. These probes
+use the driver's binding type. The earlier standalone workers-types
+probe is separate. Six local Worker tests passed. The Node and Worker
+cases retained eight query keys with the complete map, exposed both
+trees in the deliberately unscoped join and counted two session queries
+without joins versus one with joins. Only the cache-enabled control
+reused a revoked session. A fresh database check denied it.
+
+The family trial compares per-person, bulk and nested reads in that
+order. On local D1, rows read went from 200060, 10241 and 200060 to
+260, 280 and 260 after indexing. The SQLite zero in the row-count
+column means unmeasured. Compare statement counts and result equality
+before timings. The benchmark uses Miniflare from the selected Vite
+plugin. Recheck that import on upgrades. Neither test covers deployed
+D1 or Linux Compose. Dependency resolution can vary without the original
+transitive lockfile.
+
 ## Oakoss consumer replay
 
 The [form readiness trial](oakoss-ui.md#consumer-trial) uses the external

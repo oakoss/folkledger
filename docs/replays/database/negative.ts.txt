@@ -1,0 +1,21 @@
+import { drizzle as node } from "drizzle-orm/node-sqlite";
+import { drizzle as d1 } from "drizzle-orm/d1";
+import { DatabaseSync } from "node:sqlite";
+import { relations, schema, tables, authRelations } from "./relations.ts";
+import { drizzleAdapter } from "@better-auth/drizzle-adapter/relations-v2";
+declare const client: DatabaseSync;
+declare const binding: Parameters<typeof d1>[0];
+node({ client, schema }).query.user.findMany();
+d1(binding, { schema }).query.user.findMany();
+node({ client, schema, relations });
+d1(binding, { schema, relations });
+node({ client, relations: authRelations }).query.verification.findMany();
+d1(binding, { relations: authRelations }).query.verification.findMany();
+const nn = node({ client, relations });
+const dd = d1(binding, { relations });
+nn.query.tree.findMany({ with: { nonexistent: true } });
+dd.query.tree.findMany({ with: { nonexistent: true } });
+async function bad() {
+  const u = await dd.query.user.findFirst({ with: { sessions: { columns: { id: true } } } });
+  return u?.sessions[0]?.token;
+}

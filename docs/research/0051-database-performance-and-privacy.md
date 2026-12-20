@@ -19,6 +19,8 @@ ran against a deployed Worker or real family data.
 
 ## Reed performance follow-up
 
+[Repeat the local trials](../replays.md#reed-database-replay) with the checked-in fixtures.
+
 20 December 2026 UTC · The owner prefers starting with Better Auth's
 generated schema and tuning it when evidence warrants a change. Use
 the [Relations v2 setup](0049-database-architecture.md#relational-queries-on-rc6).
