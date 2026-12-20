@@ -5,8 +5,9 @@
 The [optical-size follow-up](pierre-trials.md#1-icon-candidates) compares
 Pierre's redesigned icons with three finalists using eight shared roles.
 
-The [six-screen comparison](#six-screen-doop-comparison) now favors
-Tabler. The initial symbol review favored Phosphor. Its open book,
+The [wider comparison](#wider-comparison) adds twelve alternatives.
+Tabler led the [six-screen comparison](#six-screen-doop-comparison).
+The initial symbol review favored Phosphor. Its open book,
 square quotation marks and sideways tree suit the desk. Tabler has a
 stronger history arrow and a compact vertical tree. Its smaller sample
 also makes it attractive for an offline shell. Hugeicons deserves a look
@@ -142,3 +143,38 @@ SVGs, so judge their silhouettes from the screenshots. The local
 comparison viewer passed 48 screen, device and style selections
 including the combined view. No participant recognition, interaction
 or physical-device test is implied.
+
+## Wider comparison
+
+Keep the choice open. Compare these four with Tabler on the same Bell
+screens next. Each offers a different way to show relationships.
+
+| Family | What to look for | React package | Gzip bytes |
+| --- | --- | --- | ---: |
+| [Nodo Linear](https://github.com/NodoIcons/nodoicons) | The family tree shows people. Can readers still see them at 16 px? | @nodo-icons/react 0.2.0 | 1,750 |
+| [Gravity UI](https://gravity-ui.com/icons) | The 16 px grid gives the branches and lock more weight. Check whether they compete with the names. | @gravity-ui/icons 2.24.1 | 3,794 |
+| [Keyline](https://github.com/keyline-icons/keyline-icons) | Two boxes above one suggest parents and child. Does it read as a workflow? | @keyline-icons/react 3.9.1 | 2,451 |
+| [coolicons](https://github.com/krystonschwarze/coolicons) | A compact hierarchy stays simple. Test whether the blockquote suggests formatting instead of citation. | @coolicons/react 5.5.0 | 2,093 |
+
+The other four plausible 22-role sets were Biskit, Iconaut, ProIcons
+and TDesign. Flowbite mapped 21, Myna UI and Griddy 20 each, and
+Sargam 15. A gap means we found no persuasive match in the sample.
+Keep Nodo to its free Linear set and clarify the
+[Sargam terms](https://github.com/planetabhi/sargam-icons) before reuse.
+
+The local Folkledger-icon-exploration.html viewer pairs the twelve
+[Iconify collections](https://github.com/iconify/icon-sets/blob/master/collections.md)
+with Phosphor Regular and Tabler. Hide names, shuffle rows and compare
+two Bell examples before revealing the libraries. Playwright checked
+296 mapped symbols, the five sizes from 14 to 24 px, dark surface and
+selection controls in Chromium, Firefox and WebKit at 390 and 1360 px.
+These are static samples outside Doop. Recognition remains untested.
+
+Separately, native React server rendering and the same 22-export bundle
+method as above gave the four table results, iconaut-react 2.8.0
+(3,934 bytes) and @proicons/react 4.13.7 (3,616 bytes, with React
+child-key warnings). tdesign-icons-react 0.6.12 lacked the exact List
+or ListIcon export. No Biskit React trial. The viewer uses static
+artwork, so verify native rendering and Oakoss UI integration before
+adoption. None of the twelve has a built-in Oakoss icon mapping at
+057a6ad.
