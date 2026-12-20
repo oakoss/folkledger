@@ -10,6 +10,10 @@ Hide decorative SVGs from assistive technology and give icon-only
 actions localized names. Hide the icon in a test and check the action
 still makes sense.
 
+Give action rows and status messages an explicit gap in their parent
+layout. Check that the last wrapped button and its focus ring stay clear
+of the message with optional content absent and text enlarged.
+
 ## Let the researcher know when editing is safe
 
 Keep server rendering enabled. Resolve language, direction, timezone and

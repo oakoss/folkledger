@@ -48,18 +48,20 @@ export function Fixture({ query }: { query: string }) {
         >
           <ReadingField labels={labels} initialValue="Mary Reed" />
         </form>
-        <ResearchActions
-          labels={{ ...labels, tree: name }}
-          onTree={() => setAction('tree')}
-          onCite={() => setAction('cite')}
-          onBack={() => setAction('back')}
-        />
-        <output style={{ display: 'block', marginBlock: '1rem' }}>
+        <div style={{ display: 'grid', rowGap: '2rem' }}>
+          <ResearchActions
+            labels={{ ...labels, tree: name }}
+            onTree={() => setAction('tree')}
+            onCite={() => setAction('cite')}
+            onBack={() => setAction('back')}
+          />
+          <Alert intent="info">
+            <AlertTitle>{labels.pendingReview}</AlertTitle>
+          </Alert>
+        </div>
+        <output style={{ display: 'block', marginTop: '1rem' }}>
           {action}
         </output>
-        <Alert intent="info">
-          <AlertTitle>{labels.pendingReview}</AlertTitle>
-        </Alert>
       </main>
     </I18nProvider>
   );

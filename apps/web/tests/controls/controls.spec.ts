@@ -1,6 +1,20 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { messages } from '../../src/i18n/messages';
+
+async function expectStatusGap(page: Page) {
+  const bottom = await page
+    .getByRole('button')
+    .evaluateAll((buttons) =>
+      Math.max(
+        ...buttons.map((button) => button.getBoundingClientRect().bottom),
+      ),
+    );
+  const top = await page
+    .locator('[data-slot="alert"]')
+    .evaluate((alert) => alert.getBoundingClientRect().top);
+  expect(top - bottom).toBeGreaterThanOrEqual(24);
+}
 
 test('typed dates and plurals preserve calendar days and reject invalid inputs', () => {
   const en = messages('en-US');
@@ -27,6 +41,7 @@ test('Tree and Cite retain their names, focus and actions without icons', async 
   const tree = page.getByRole('button', { name: 'Tree' });
   const cite = page.getByRole('button', { name: 'Cite' });
   await expect(tree, errors.join('\n')).toBeEnabled({ timeout: 12000 });
+  await expectStatusGap(page);
   await expect(page.locator('svg.tabler-icon-sitemap')).toHaveCount(1);
   await expect(page.locator('svg.tabler-icon-quote')).toHaveCount(1);
   await expect(cite).toHaveCSS('background-color', 'rgb(21, 62, 52)');
@@ -116,6 +131,7 @@ test.describe('narrow screens', () => {
     await page.goto('/?rtl&gb&long');
     const back = page.getByRole('button', { name: 'Back' });
     await expect(back).toBeEnabled();
+    await expectStatusGap(page);
     await expect(page.getByText('Empleado de tienda')).toBeVisible();
     await expect(page.locator('main')).toHaveCSS('direction', 'rtl');
     await expect(back.locator('svg')).toHaveCSS('rotate', '180deg');
@@ -133,6 +149,7 @@ test.describe('narrow screens', () => {
     await page.locator('html').evaluate((el) => {
       el.style.fontSize = '200%';
     });
+    await expectStatusGap(page);
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(320);
