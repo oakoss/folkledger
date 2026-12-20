@@ -19,6 +19,20 @@ Follow the [operation contracts](../specs/reed.md#operation-contracts)
 and [service safeguards](../adrs/0045-application-services.md#final-safeguards).
 The example specifies behavior without reserving a URL or adding a transport.
 
+## Run the contract checks
+
+Run `pnpm exec vitest run apps/web/src/research` from the workspace root.
+The [shared cases](../../apps/web/src/research/research.cases.ts) exercise
+question creation, reading and correction proposals on Node and workerd
+with an in-memory receipt store. They check response bodies even on HTTP
+200. They do not establish database atomicity or test a signed-in route.
+
+The [Start function](../../apps/web/src/research/research.functions.ts)
+uses the server request context. Bind a fresh
+[ResearchStore](../../packages/server/src/research.server.ts) to the
+authenticated request when connecting the private workspace. Without that
+binding valid inputs return `denied`. Never pass a grant from the browser.
+
 ## Complete the review
 
 Use a separate command for the decision. Show the exact diff against the
