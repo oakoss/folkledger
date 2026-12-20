@@ -12,9 +12,7 @@ a build, whichever comes first. The following workflow is for local work.
 
 Use fictional data throughout. Keep family records, credentials, private
 hostnames and identifying screenshots out of issues, commits and review
-materials. Report suspected vulnerabilities privately. Before publishing
-the repository, the maintainer must document and verify a private contact
-route in SECURITY.md.
+materials. [Report suspected vulnerabilities privately](SECURITY.md).
 
 ## Start a change
 

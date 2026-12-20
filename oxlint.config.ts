@@ -28,7 +28,10 @@ export default defineConfig({
   rules: { 'import/no-cycle': 'error' },
   overrides: [
     {
-      files: ['apps/web/src/**/*', 'packages/server/src/**/*'],
+      files: [
+        'apps/web/{src,runtime,scripts}/**/*',
+        'packages/server/src/**/*',
+      ],
       rules: {
         'no-restricted-imports': ['error', restrictImports(privateImports)],
       },

@@ -36,6 +36,12 @@ Run these commands at the workspace root. [Vitest](../../vitest.config.ts)
 has separate source and build projects. Both limit discovery to TypeScript
 tests in application and test directories. Research replays stay separate.
 
+`pnpm check:workspace` checks the resolved dependencies, exports, workflow
+structure and Vitest collection. It also checks [tracked text](fixtures.md#check-for-accidental-disclosure)
+and [documentation layout](../README.md#adding-documentation), local paths
+and Markdown heading fragments. Stage new documents and index links together.
+Run from a Git checkout. External URLs and rendered HTML need separate review.
+
 | Command | Scope |
 | --- | --- |
 | `pnpm test` | Run source tests, including workspace rules and fixtures, without a production build. |
@@ -84,7 +90,9 @@ Use [S39.1](../specs/foundation.md#s39) for the host matrix and expected results
    only in an isolated copy, then restore it and repeat.
 2. GEN-16 adds the authenticated deep link. Delay the old response until
    after the tree switch to expose stale results.
-3. GEN-10 wires available checks into CI Summary. GEN-31 repeats them on
+3. The [CI workflow](../../.github/workflows/ci.yml) initializes independent
+   local D1 stores and Compose volumes for development and production.
+   GEN-31 repeats the checks on
    the reviewed build. Record unimplemented steps as unverified.
 
 Local production builds do not establish a hosted deployment. Keep

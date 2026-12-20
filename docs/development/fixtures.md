@@ -46,7 +46,18 @@ Exercise the application setup path as it lands.
 
 ## Check for accidental disclosure
 
-GEN-10 implements the [S40.1 personal-data scan](../specs/foundation.md#s40).
+Run `pnpm test tests/architecture/privacy.test.ts` for the
+[S40.1 personal-data scan](../specs/foundation.md#s40). It reads current
+working contents for Git-tracked regular files. Stage new files before
+checking. The scan flags email addresses, home directories, formatted
+US identifiers and common North American phone formats. It reports the
+first line per rule and file. Use example.org, example.net, example.com
+or a .invalid domain for fictional email. The container home /home/node/
+is also excluded.
+
+The scan skips symlinks and files containing a zero byte. It does not
+inspect history, untracked files or hosting logs. Review those separately
+before publication. Avoid personal details in filenames and link targets.
 Use synthetic positive and negative examples. Introduce a prohibited
 test marker in a disposable tracked file, require a failure, remove it
 and confirm the approved fictional case passes. Report the rule and

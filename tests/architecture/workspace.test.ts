@@ -55,18 +55,14 @@ test('private workspace packages declare only allowed dependencies', () => {
 });
 
 test('each shared runtime library resolves to one version across consumers', () => {
-  const required = ['react', 'react-dom', '@tanstack/react-router'];
+  const required = [
+    'react',
+    'react-dom',
+    '@tanstack/react-router',
+    'drizzle-orm',
+  ];
   const rows: { name: string; version: string }[] = JSON.parse(
-    pnpm(
-      '-r',
-      'why',
-      '--json',
-      '--depth',
-      '1',
-      ...required,
-      'better-auth',
-      'drizzle-orm',
-    ),
+    pnpm('-r', 'why', '--json', '--depth', '1', ...required, 'better-auth'),
   );
   const libraries = Map.groupBy(rows, (row) => row.name);
   for (const name of required) expect(libraries.has(name), name).toBe(true);

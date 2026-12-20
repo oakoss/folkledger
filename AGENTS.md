@@ -57,7 +57,7 @@ Use `pnpm test` for Vitest source tests and `pnpm check:build` for fresh
 [build tests](docs/development/testing.md#run-the-tests).
 Use `type(scope): summary` for [commit messages](docs/development/workflows.md#review-a-change).
 Run `git hook run pre-commit` to check staged paths without rewriting files.
-Use `pnpm dlx markdownlint-cli2@0.24.2 AGENTS.md CONTRIBUTING.md PRODUCT.md .github/pull_request_template.md .agents/skills/genealogy-ux/SKILL.md 'docs/**/*.md'`
+Use `pnpm dlx markdownlint-cli2@0.24.2 '*.md' .github/pull_request_template.md .agents/skills/genealogy-ux/SKILL.md 'docs/**/*.md'`
 for the full Markdown review.
 
 Use Oxlint for primary linting and Oxfmt for formatting. Keep ESLint

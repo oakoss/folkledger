@@ -3,14 +3,33 @@ on:
   push:
     branches: [main]
   pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
 
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
+  workflows:
+    name: Workflows
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - run: shellcheck --version
+      - uses: jdx/arbitre@e96132ce6c8d7f0053b56b652f86d8b5ae3e8ef5 # v3.1.0
+        with:
+          online: false
+          strict-exit: true
+
   workspace:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     env:
       TURBO_TELEMETRY_DISABLED: '1'
       CLOUDFLARE_CF_FETCH_ENABLED: 'false'
@@ -18,6 +37,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3
         with:
@@ -33,13 +53,79 @@ jobs:
           PR_BRANCH: ${{ github.head_ref }}
         run: node scripts/check-branch.ts "$PR_BRANCH"
       - run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Check incoming commits and squash title
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          TIP: ${{ github.event.pull_request.head.sha || github.sha }}
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            printf '%s\n' "$TITLE" | pnpm exec commitlint
+          fi
+          if [[ "$BASE" =~ ^0+$ ]]; then
+            pnpm exec commitlint --to "$TIP"
+          else
+            pnpm exec commitlint --from "$BASE" --to "$TIP"
+          fi
+      - name: Lint documentation
+        run: pnpm dlx markdownlint-cli2@0.24.2 '*.md' .github/pull_request_template.md .agents/skills/genealogy-ux/SKILL.md 'docs/**/*.md'
       - run: pnpm check
+      - name: Install smoke browser
+        run: pnpm --filter @folkledger/web exec playwright install --with-deps chromium
+      - name: Check local Workers and D1
+        working-directory: apps/web
+        run: |
+          for mode in dev preview; do
+            if [[ "$mode" == dev ]]; then
+              args=(dev --mode worker)
+              export FOLKLEDGER_PORT=5178
+            else
+              args=(preview)
+              export FOLKLEDGER_PORT=4178
+            fi
+            echo "Workers $mode"
+            pnpm run init:d1
+            ./node_modules/.bin/vite "${args[@]}" --host 127.0.0.1 --port "$FOLKLEDGER_PORT" --strictPort &
+            pid=$!
+            trap 'kill "$pid" || true' EXIT
+            curl --retry 12 --retry-all-errors --retry-delay 1 -fsS -o /dev/null "http://127.0.0.1:$FOLKLEDGER_PORT/"
+            pnpm run smoke
+            kill "$pid"
+            wait "$pid" || true
+            trap - EXIT
+            if [[ "$mode" == dev ]]; then
+              mv .cloudflare/state "$(mktemp -d)/state"
+            fi
+          done
+      - name: Check Compose and SQLite
+        run: |
+          export FOLKLEDGER_PORT=3000
+          for target in development production; do
+            export FOLKLEDGER_TARGET="$target"
+            export COMPOSE_PROJECT_NAME="reed-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$target"
+            echo "Compose $target"
+            trap 'docker compose down -v' EXIT
+            docker compose build
+            args=(apps/web/scripts/initialize-sqlite.ts)
+            if [[ "$target" == development ]]; then args=(node "${args[@]}"); fi
+            docker compose run --rm --no-deps web "${args[@]}"
+            docker compose up -d --no-build
+            curl --retry 12 --retry-all-errors --retry-delay 1 -fsS -o /dev/null "http://127.0.0.1:$FOLKLEDGER_PORT/"
+            pnpm --filter @folkledger/web smoke
+            docker compose down -v
+            trap - EXIT
+          done
 
   summary:
     name: CI Summary
     if: always()
-    needs: [workspace]
+    needs: [workflows, workspace]
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Require completed checks
-        run: test "${{ needs.workspace.result }}" = success
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          jq -r 'to_entries[] | "\(.key) \(.value.result)"' <<< "$RESULTS"
+          jq -e 'length > 0 and all(.[]; .result == "success")' <<< "$RESULTS"
