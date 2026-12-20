@@ -20,13 +20,15 @@ export function exportSchema() {
       'sqlite',
       '--schema',
       './src/auth.generated.ts',
+      '--output',
+      'json',
     ],
     { encoding: 'utf8' },
   );
-  return output
-    .split(';')
-    .map((s) => s.trim())
-    .filter(Boolean);
+  const result: { status: string; statements: string[] } = JSON.parse(output);
+  if (result.status !== 'ok' || !result.statements?.length)
+    throw new Error('Drizzle did not export the auth schema.');
+  return result.statements;
 }
 
 export default function setup(project: TestProject) {
