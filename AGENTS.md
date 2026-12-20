@@ -15,6 +15,11 @@ Keep the [roadmap](docs/README.md), research notes, and decision records
 current as findings and decisions emerge. Record proposals as open until
 explicitly accepted.
 
+Use the [specification baseline](docs/specs/README.md#change-control)
+before creating implementation tasks. Resolve missing decisions first.
+Reference the approved behavior, ADR clauses, acceptance cases and
+release boundary in each task.
+
 Before committing, review the staged diff, verify changed claims against
 sources or observed results, and check links and relevant tests. Mark
 unverified behavior explicitly.

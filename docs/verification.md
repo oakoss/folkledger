@@ -171,8 +171,8 @@ before treating the navigation as validated.
 
 ### Scaffold
 
-Review the [proposed Reed investigation and responsibilities](README.md#proposed-first-development-milestone)
-before scaffolding. The following sequence is proposed. The register
+Follow the [approved Reed investigation and responsibilities](specs/reed.md).
+The following sequence is proposed. The register
 records prior experiments. The application still needs its own results.
 
 1. **Reproduce the build.** Match the pnpm pin in mise and packageManager, enforce
@@ -291,7 +291,8 @@ Defer rule 7 until genetic workflows are supported.
 Rehearse independent Workers/D1/R2 and Compose/SQLite/local storage
 installations. Repeat private-family controls on each clean install.
 Record the operator, reviewer, host and evidence for each demonstration.
-The sign-off owner remains unassigned. Limit exclusions to disabled
+The project owner reviews A. Sign-off for B–E remains unassigned.
+Limit exclusions to disabled
 conditional paths and later features. Verify the disabled state itself.
 Use the [migration comparison](replays.md#migration-history-control) as
 a control before testing interruption and recovery on each host.

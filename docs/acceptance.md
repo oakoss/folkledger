@@ -6,6 +6,12 @@ assertion without passing it against the application.
 
 ## Assign a case
 
+Start with the [specification inventory](specs/README.md#inventory).
+Use the matching S number and scenario alongside the clause ID below.
+For example, [S03.2](specs/genealogy.md#s03) and
+[A.3](specs/reed.md#walkthrough-and-acceptance) exercise stale split review.
+Scenario IDs supplement the requirement groups. They do not replace them.
+
 Each row defines a family of tests. Expand each named group into one case
 per numbered requirement, safeguard, bullet or table row. Include binding
 prose in the decision and consequences. Use the adopted sections linked

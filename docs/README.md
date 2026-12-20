@@ -168,13 +168,14 @@ The directory name `genealogy` and tracker key `GEN` are provisional.
 The [first release](adrs/0046-first-release.md) defines scope and milestones.
 The following questions guide research and implementation sequencing.
 
-### Proposed first development milestone
+### First development milestone
 
 **One researcher can correct and resume a fictional investigation.**
 This is the first implementation of
 [demonstration A](research/0075-first-release.md#12-sequence-delivery-by-demonstrated-outcomes).
-Scaffolding awaits approval of the fixture, responsibilities and checks
-below. No application build has passed them. Keep Doop fictional-only.
+The owner approved the [Reed case and review responsibilities](specs/reed.md).
+Use the [specification baseline](specs/README.md) before writing tasks.
+No application build has passed these checks. Keep Doop fictional-only.
 
 1. Ask whether M. Reed owned a Nashville store in 1904. Attach a synthetic
    directory scan (page 118) and its index (entry 17). Record rights,
@@ -194,7 +195,7 @@ below. No application build has passed them. Keep Doop fictional-only.
    reopen the question without chat history and resume the license
    register search by business name and address.
 
-**Proposed responsibilities.** The implementer runs the
+**Review responsibilities.** Codex runs the
 [first build checks](verification.md#scaffold) and records revisions,
 host results, failed controls and a sample report. The project owner
 repeats the correction and resumption, checks the printout against the
@@ -227,8 +228,8 @@ the [Doop decision](adrs/0028-design-system.md#design-editor) and
 Use the [approved Folkledger artwork](adrs/0028-design-system.md#folkledger-identity).
 Check [recognition, print and installed icons](research/0084-name-screen.md#folkledger-study-06)
 and follow up on [market clearance](research/0084-name-screen.md#folkledger-follow-up).
-Review the [proposed first milestone](#proposed-first-development-milestone)
-before authorizing scaffolding.
+Use the [first milestone](#first-development-milestone) to sequence work.
+Scaffolding still needs separate authorization.
 Keep the [public access review](verification.md#public-access) separate from
 the first stable self-hosted release.
 

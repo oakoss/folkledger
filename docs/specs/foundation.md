@@ -1,0 +1,71 @@
+# Workspace, validation and services
+
+A maintainer can build both runtimes from a clean checkout. A researcher gets the same decision through every supported entry point.
+Use the scaffold checks before accepting any dependent feature. No integration needs production credentials to exercise the fictional case.
+
+Apply the [shared contract](README.md#shared-contract) to each operation.
+
+## S39
+
+**Build a clean workspace** · [A39](../adrs/0039-developer-workflow.md) · Demonstration A
+
+Build from matching mise and pnpm pins and the reviewed lockfile. Apply the dependency age policy. Put public, authentication and application layouts in apps/web with one owner for / and a signed-in /dashboard.
+
+Keep rules in packages/core, portable operation types in packages/contracts and trusted integrations in packages/server. Public navigation can preload only public content. Private navigation waits for authorization.
+
+- **S39.1** — Build Workers and Node without secrets. Follow a private deep link signed out, sign in and return to it. Inspect HTML, preload data and chunks.
+- **S39.2** — Introduce a server re-export into a browser module and a mismatched package manager separately. Each must break the appropriate check. Remove each change and rebuild.
+
+Related requirements — No prerequisite feature.
+
+## S43
+
+**Validate and hydrate a form** · [A43](../adrs/0043-validation-and-hydration.md) · Demonstration A
+
+Use strict ArkType inputs and explicit output projections. Compile eligible schemas and verify the consuming package. Translate field issues with owned message keys. Derive persistence types separately.
+
+Render the same initial locale, timezone and values on both sides. Hydrate essential forms normally. Reconcile recoverable drafts before enabling changes. Preserve a usable focus target and explain pending state.
+
+- **S43.1** — Delay scripts and type a correction. The actual saved value matches what was visible, or the field stayed unavailable with a reason. Repeat on each target.
+- **S43.2** — Send an extra private field and a changed tree through a crafted submission. Check the returned outcome and unchanged rows even on HTTP 200. Fail a build containing the seeded secret.
+
+Related requirements — [S39](foundation.md#s39).
+
+## S45
+
+**Apply one research operation** · [A45](../adrs/0045-application-services.md) · Demonstration C
+
+A query returns the permitted reading and revision. A command accepts one reviewed change. A workflow holds checkpoints, waits and delegated limits. Authorize each step against current state.
+
+Commit the revision, audit, receipt and any pending dispatch together. Return the committed result on a permitted identical retry. Reject reuse for different content. Explain a stale review and offer comparison.
+
+- **S45.1** — Interrupt after commit and retry the same correction. Observe one revision and one logical follow-up. Read it from a separate session.
+- **S45.2** — Fail the dependent insert. No partial conclusion, receipt or follow-up survives. Revoke before retry and withhold even an earlier successful result.
+
+Related requirements — [S43](foundation.md#s43), [S36](platform.md#s36), [S08](collaboration.md#s08).
+
+## S38
+
+**Expose equivalent interfaces** · [A38](../adrs/0038-api-architecture.md) · Demonstration D
+
+Map Start functions, HTTP, MCP and eligible WebMCP actions to the same services. Bind credentials to the caller, audience and scope. Advertise only supported inputs. Return independently projected text, structured data, metadata and errors.
+
+Use a visible review for external effects. Disabling an interface removes its operations without disabling manual research. Ship scoped MCP in stable builds with operator control.
+
+- **S38.1** — Compare one allowed reading and one rejected correction across transports. Verify actual credential issuance, cancellation and grant expiry before D.
+- **S38.2** — Seed a private marker in nested data and an exception. Require absence in every output. A forged caller or changed target cannot write. Tool discovery alone fails the check.
+
+Related requirements — [S45](foundation.md#s45), [S34](platform.md#s34).
+
+## S40
+
+**Make checks repeatable** · [A40](../adrs/0040-testing-and-preferences.md) · Demonstration B
+
+Run isolated fixtures with fixed clocks and storage reset. Validate typed Paraglide keys and formatter arguments. Route every required workflow into CI Summary with explicit failure and cancellation handling.
+
+Report the affected case and host without family data. Keep localized output snapshots separate from source values. Record which jobs actually ran.
+
+- **S40.1** — Pass valid plural and date examples and a mixed-grant matrix. Repeat on a fresh database. Verify a green aggregate with every required job complete.
+- **S40.2** — Change AND to OR, retain a prior test row, pass the wrong formatter type and cancel a required job in separate runs. Each must prevent a clean result.
+
+Related requirements — [S39](foundation.md#s39), [S43](foundation.md#s43).
