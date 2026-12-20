@@ -109,14 +109,18 @@ trial used one directory. Run `pnpm check:workspace` after each addition.
 | packages/server | Development | `auth` | 1.7.31 |
 | packages/server | Development | `drizzle-kit` | 1.0.0-rc.6 |
 
-GEN-7 uses 17 of the 46 pins plus `@commitlint/cli` and
+The workspace uses 20 of the 46 pins, including Vitest, its V8 coverage
+provider and Syncpack, plus `@commitlint/cli` and
 `@commitlint/config-conventional` at 21.2.3. The workspace audit reported
 no known vulnerabilities. The separate markdownlint-cli2 0.24.2 hook
 audit reported one low-severity KaTeX advisory (GHSA-238p-pmpm-9mq7).
 Recheck both when upgrading.
 
-Keep Knip
-advisory, Syncpack in detection mode until catalog drift is caught,
+Use `pnpm lint:deps` for Syncpack detection of manifest drift in production
+and development dependencies. The private packages have no release versions.
+The [architecture tests](../../tests/architecture/workspace.test.ts) check
+their dependency directions and use `pnpm why` to detect multiple resolved
+versions, including aliases and transitive dependencies. Keep Knip advisory
 and ESLint limited to demonstrated gaps. Keep the [Drizzle pins](../adrs/0035-drizzle.md).
 Client code must never import the server package at runtime. If the web
 client imports Better Auth directly, declare it there too.

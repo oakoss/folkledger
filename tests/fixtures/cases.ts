@@ -1,4 +1,10 @@
-import { lstatSync, mkdtempSync, readdirSync, writeFileSync } from 'node:fs';
+import {
+  type Stats,
+  lstatSync,
+  mkdtempSync,
+  readdirSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -221,9 +227,22 @@ const recipes = {
   }),
 };
 
-export function validateOrder(recipe) {
-  const seen = new Set();
-  for (const stage of ['initial', 'attach', 'approve', 'afterApproval']) {
+type Row = { label: string; from?: string[] };
+type Stages = {
+  initial: Row[];
+  attach?: Row[];
+  approve?: Row[];
+  afterApproval?: Row[];
+  correction?: { reading: string };
+};
+export function validateOrder(recipe: Stages) {
+  const seen = new Set<string>();
+  for (const stage of [
+    'initial',
+    'attach',
+    'approve',
+    'afterApproval',
+  ] as const) {
     for (const { label, from = [] } of recipe[stage] ?? []) {
       if (seen.has(label)) throw new Error('Duplicate label: ' + label);
       if (
@@ -244,14 +263,20 @@ export function validateOrder(recipe) {
     throw new Error('Unknown correction target');
 }
 
-export function generate(name) {
-  if (!Object.hasOwn(recipes, name)) throw new Error('Unknown fixture');
+type Name = keyof typeof recipes;
+
+export function generate<K extends Name>(
+  name: K,
+): { name: K; clock: string } & ReturnType<(typeof recipes)[K]>;
+export function generate(name: Name) {
+  if (!isFixtureName(name)) throw new Error('Unknown fixture');
   const recipe = recipes[name]();
-  for (const tree of recipe.trees ?? [recipe]) validateOrder(tree);
+  for (const tree of 'trees' in recipe ? recipe.trees : [recipe])
+    validateOrder(tree);
   return { name, clock, ...recipe };
 }
 
-const targets = new Map();
+const targets = new Map<string, Stats>();
 
 export function newTarget() {
   const path = mkdtempSync(join(tmpdir(), 'folkledger-case-'));
@@ -259,7 +284,8 @@ export function newTarget() {
   return path;
 }
 
-export function populate(path, name) {
+export function populate(path: string | undefined, name: Name) {
+  if (!path) throw new Error('Unknown fixture target');
   const original = targets.get(path);
   if (!original) throw new Error('Unknown fixture target');
   const current = lstatSync(path);
@@ -270,8 +296,9 @@ export function populate(path, name) {
   )
     throw new Error('Replaced fixture target');
   if (readdirSync(path).length) throw new Error('Fixture target must be empty');
-  const { expected, ...inputs } = generate(name);
-  const write = (file, data) =>
+  const recipe = generate(name);
+  const { expected, ...inputs } = { expected: undefined, ...recipe };
+  const write = (file: string, data: string) =>
     writeFileSync(join(path, file), data, { flag: 'wx' });
   write('inputs.json', JSON.stringify(inputs, null, 2) + '\n');
   if (expected)
@@ -293,9 +320,13 @@ export function populate(path, name) {
   }
 }
 
+function isFixtureName(value: string | undefined): value is Name {
+  return value !== undefined && Object.hasOwn(recipes, value);
+}
+
 if (import.meta.main) {
   const [name, ...extra] = process.argv.slice(2);
-  if (extra.length || !Object.hasOwn(recipes, name))
+  if (extra.length || !isFixtureName(name))
     throw new Error('Choose one fixture: empty, reed, bell, drafts, isolation');
   const target = newTarget();
   populate(target, name);

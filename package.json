@@ -8,25 +8,32 @@
     "build:node": "pnpm --filter @folkledger/web build:node",
     "build:worker": "pnpm --filter @folkledger/web build:worker",
     "typecheck": "tsc -p tsconfig.tools.json && turbo run typecheck",
-    "lint": "oxlint && eslint --max-warnings 0 scripts tests",
+    "lint": "oxlint && eslint --max-warnings 0 . && pnpm lint:deps",
+    "lint:deps": "syncpack lint --dependency-types prod,dev",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "test": "node --test tests/*.test.mjs",
-    "check": "pnpm check:workspace && pnpm check:source && pnpm check:build",
-    "check:workspace": "node scripts/check-workspace.mjs",
+    "test": "vitest run --project source",
+    "test:watch": "vitest --project source",
+    "test:coverage": "vitest run --project source --coverage",
+    "test:build": "vitest run --project build",
+    "check": "pnpm check:source && pnpm check:build",
+    "check:workspace": "pnpm lint:deps && vitest run --project source tests/architecture",
     "check:source": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test",
-    "check:build": "pnpm build && node scripts/check-output.mjs"
+    "check:build": "pnpm build && pnpm test:build"
   },
   "devDependencies": {
     "@commitlint/cli": "21.2.3",
     "@commitlint/config-conventional": "21.2.3",
     "@types/node": "catalog:",
+    "@vitest/coverage-v8": "5.1.2",
     "eslint": "10.17.0",
     "lefthook": "2.3.3",
     "oxfmt": "0.83.0",
     "oxlint": "1.98.0",
+    "syncpack": "15.6.0",
     "turbo": "2.11.17",
-    "typescript": "7.1.2"
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
   },
   "packageManager": "pnpm@12.30.1"
 }

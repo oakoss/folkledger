@@ -1,5 +1,10 @@
 {
   "extends": "./tsconfig.base.json",
-  "compilerOptions": { "types": ["node"] },
-  "include": ["oxlint.config.ts", "oxfmt.config.ts"]
+  "compilerOptions": { "types": ["node"], "lib": ["ES2024"] },
+  "include": [
+    "oxlint.config.ts",
+    "oxfmt.config.ts",
+    "vitest.config.ts",
+    "tests/**/*.ts"
+  ]
 }

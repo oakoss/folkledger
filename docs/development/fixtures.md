@@ -6,11 +6,11 @@ as the source for labels, wording and expected relationships.
 
 ## Pick a starting state
 
-Run `node tests/fixtures/cases.mjs reed` from the repository root.
+Run `node tests/fixtures/cases.ts reed` from the repository root.
 Choose `empty`, `reed`, `bell`, `drafts` or `isolation`. Each run prints a
 new temporary directory. The generator takes no destination or credentials.
 It uses Node built-ins and never connects to an application or database.
-Run `node --test tests/fixtures.test.mjs` to compare fresh copies and
+Run `pnpm test tests/fixtures.test.ts` to compare fresh copies and
 exercise refusals. Discard only the generated directory after a manual run.
 
 Read `inputs.json` as a recipe. Only `initial` records exist at the start

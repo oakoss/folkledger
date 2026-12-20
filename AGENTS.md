@@ -52,6 +52,8 @@ scope and acceptance criteria.
 Use the Node version in `.nvmrc` and pnpm for project tools. From the root,
 run `pnpm install` to install dependencies and Git hooks.
 Run `pnpm check` for the workspace, source and builds.
+Use `pnpm test` for Vitest source tests and `pnpm check:build` for fresh
+[build tests](docs/development/testing.md#run-the-tests).
 Use `type(scope): summary` for [commit messages](docs/development/workflows.md#review-a-change).
 Run `git hook run pre-commit` to check staged paths without rewriting files.
 Use `pnpm dlx markdownlint-cli2@0.24.2 AGENTS.md CONTRIBUTING.md PRODUCT.md .github/pull_request_template.md .agents/skills/genealogy-ux/SKILL.md 'docs/**/*.md'`

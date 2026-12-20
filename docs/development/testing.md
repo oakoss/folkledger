@@ -30,6 +30,25 @@ for real browser transitions. Use Storybook to reproduce component
 states in isolation. Repeat critical paths in fresh production builds
 outside the harness.
 
+## Run the tests
+
+Run these commands at the workspace root. [Vitest](../../vitest.config.ts)
+has separate source and build projects. Both limit discovery to TypeScript
+tests in application and test directories. Research replays stay separate.
+
+| Command | Scope |
+| --- | --- |
+| `pnpm test` | Run source tests, including workspace rules and fixtures, without a production build. |
+| `pnpm test:watch` | Rerun affected source tests while editing. |
+| `pnpm test:coverage` | Report V8 coverage of application and package sources from source tests. Generated routes and test helpers are excluded. |
+| `pnpm check:workspace` | Check declared dependency consistency, tool pins, package boundaries and resolved runtime versions. |
+| `pnpm check:build` | Rebuild both hosts and run the output and Node response tests. |
+| `pnpm test:build` | Rerun the build tests against existing outputs, including deliberate faults. |
+
+Keep tests that need built files in `tests/integration`. A passing artifact
+scan does not exercise the Worker runtime. Verify the local hosts separately
+in GEN-9. Use Playwright for browser journeys.
+
 ## Place tests and choose substitutes
 
 Keep focused tests with the package that owns the rule. Exercise exported

@@ -193,6 +193,15 @@ a missing Node mode each failed independently. Both builds rejected
 a server re-export and a research fixture import from the browser graph.
 After restoration, both built without credentials.
 
+The [Vitest migration](../development/testing.md#run-the-tests) passed
+local and CI-style installs on macOS. All five GEN-8 fixture sets matched
+their pre-migration files byte for byte. The source tests rejected a
+forbidden optional dependency and duplicate React versions introduced
+directly, through an alias and transitively. Syncpack detected only the
+direct conflict. The build tests rejected a browser marker and a Worker
+bundle containing `.env.sample`. Restoring clean inputs passed both suites.
+Vitest discovery excluded the six database replay test files.
+
 For development, the Node response test checks HTML type, sniffing protection
 and absence of cross-origin permission for an untrusted origin (ASVS 5.0.0
 3.2.1 and 3.4.2). Both output trees are checked for configuration and
