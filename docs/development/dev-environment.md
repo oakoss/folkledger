@@ -1,7 +1,39 @@
 # Development environment
 
-The preview uses the fictional Reed store and empty auth tables.
+The preview starts with a fictional Reed store and empty auth tables.
 Keep real data out.
+
+## Bootstrap the fictional Reed owner
+
+Stop the local host and migrate the selected store through
+`003-reed-access`. Set `FOLKLEDGER_MODE=fictional` and supply a fresh
+synthetic `FOLKLEDGER_OWNER_PASSWORD` (16–128 characters) through the
+command's private environment. Keep it out of shell history and Git.
+For SQLite set `FOLKLEDGER_SQLITE_PATH` to the existing absolute file.
+Run only the command for the selected store.
+
+```sh
+pnpm --filter @folkledger/web run bootstrap:owner sqlite
+pnpm --filter @folkledger/web run bootstrap:owner d1
+```
+
+Remove the password from the environment after setup. If the store is
+not ready, confirm the selected file or binding and migration history
+before retrying. A second attempt on a ready store must fail with
+`Reed owner setup refused`. Other write failures can also cause that
+message. Never reset an existing installation to change credentials.
+The D1 command targets local Miniflare state. Run SQLite setup against
+the intended file with the server stopped, including when using the
+Compose development image and its mounted volume.
+
+The [server service](../../packages/server/src/auth/access.server.ts)
+uses a fixed synthetic identity, a trusted application origin and a
+separate random `FOLKLEDGER_AUTH_SECRET` of at least 32 characters
+shared by the instances. Only the bootstrap command takes the initial
+password from the environment. Keep the signing secret server-side.
+The public shell does not expose sign-up, invitations or a login route.
+GEN-16 connects the private route. GEN-17 must recheck authority in
+the write transaction.
 
 ## Work on documentation today
 

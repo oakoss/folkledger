@@ -65,7 +65,7 @@ test discovery for accidental inclusion and empty runs. Follow the
 | Research check | Implementation owner | Evidence needed before removal |
 | --- | --- | --- |
 | [Relations and enrollment](#reed-database-replay) | GEN-11 · [S35](../../specs/platform.md#s35) | Replaced by [driver type checks](../../../packages/database/src/auth.test.ts) and [shared store tests](../../../packages/server/src/auth/store.cases.ts) on SQLite and local Workers/D1. |
-| [Revoked sessions](#reed-database-replay) | GEN-15 · [S34](../../specs/platform.md#s34) | Compare cached and fresh reads after revocation across instances. Check tree authority separately. |
+| [Revoked sessions](#reed-database-replay) | GEN-15 · [S34](../../specs/platform.md#s34) | Replaced by [cross-instance sessions](../../../packages/server/src/auth/store.cases.ts) and [tree grant cases](../../../packages/server/src/auth/access.cases.ts) on SQLite and local Workers/D1. |
 | [Query and session measurements](#reed-database-replay) | GEN-29 · [S36.3](../../specs/platform.md#s36) | Compare equivalent results and work with and without the index, including joined session reads. Preserve historical timings as observations. |
 | [Migration prefix](#migration-history-control) | GEN-12 · [S36](../../specs/platform.md#s36) | Replaced by [both-store migration cases](../../../packages/database/src/migrations.cases.ts) and built host checks. GEN-4 stays separate. |
 | [Early form input](#oakoss-consumer-replay) | GEN-18 · [S43](../../specs/foundation.md#s43) | Catch silent input loss in an unguarded control and compare the actual submitted value with the visible one. |
@@ -90,11 +90,17 @@ milliseconds or dropping tree scope failed on both hosts. Type checking
 also rejected an untyped D1 binding. The last revision with the SQLite
 graph runner was `8b71062`. The remaining standalone relation, graph and
 type probes last appear in `9b1c402`. Keep enrollment helpers for GEN-29's
-joined query counts and the shared setup for GEN-15's revocation tests.
+joined query counts.
+
+GEN-15 replaced the [R48 session replay](../../research/0048-authentication-integration.md#session-revocation-with-joins)
+last present at `902d1ec`. The shared suites compare cookie caching on
+and off with both join settings. Only the cache-enabled control reused a
+revoked session. A fresh read denied it. Allowing a revoked grant in a
+disposable copy failed both host suites. Keep joins disabled in the
+service pending the full authorization matrix with joins enabled.
 
 The [database fixtures](database/) cover the follow-up work in
-[R49](../../research/0049-database-architecture.md#relational-queries-on-rc6),
-[R48](../../research/0048-authentication-integration.md#session-revocation-with-joins)
+[R49](../../research/0049-database-architecture.md#relational-queries-on-rc6)
 and [R51](../../research/0051-database-performance-and-privacy.md#reed-performance-follow-up).
 They are isolated research material. Do not import them into the application.
 
@@ -125,17 +131,14 @@ pnpm exec auth generate --config ./auth.ts --output ./generated.ts -y
 pnpm exec auth generate --config ./auth.ts --output ./generated-again.ts -y
 cmp generated.ts generated-again.ts
 node enroll-node.mjs
-node session-node.mjs
 pnpm exec vitest run --maxWorkers=1
 node family.mjs
 node lookup.mjs
 ```
 
 **Expected results.** Schema generation succeeds twice and `cmp` is silent.
-The original six Worker cases included the two retired relation and graph
-tests. Four remain. Expect two session queries without joins versus one
-with joins. Only the cache-enabled control reused a revoked session.
-A fresh database check denied it.
+Two Worker cases remain. Expect two session queries without joins versus
+one with joins.
 
 The lookup trial reports query plans and timing pairs.
 The family trial compares per-person, bulk and nested reads in that

@@ -5,6 +5,7 @@ import { expect, test } from 'vitest';
 const entries = [
   { name: '@folkledger/contracts', browser: true },
   { name: '@folkledger/core', browser: true },
+  { name: '@folkledger/server/auth', browser: false },
   { name: '@folkledger/server/config', browser: false },
   { name: '@folkledger/server/research', browser: false },
   { name: '@folkledger/database/auth', browser: false },

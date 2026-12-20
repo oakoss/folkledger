@@ -20,11 +20,28 @@ const upgrade = {
 };
 
 export function verifyMigrations(open: () => Parameters<typeof migrate>[0]) {
+  test('upgrades the auth schema without assigning owner access to existing accounts', async () => {
+    const store = open();
+    await migrate(store, release.slice(0, 2), expectedHistory.slice(0, 2));
+    await store.commit([
+      {
+        sql: "INSERT INTO user (id,name,email) VALUES ('earlier','Existing','old@example.invalid')",
+      },
+    ]);
+    await deploy(store);
+    expect(await store.read('SELECT id FROM user')).toEqual([
+      { id: 'earlier' },
+    ]);
+    expect(await store.read('SELECT * FROM reed_owner')).toEqual([]);
+    expect(await store.read('SELECT * FROM tree_grant')).toEqual([]);
+  });
+
   test('verifies reviewed SQL before first use and recovers the real release after interruption', async () => {
     const store = open();
     const altered = [
       release[0],
       { ...release[1], statements: ['CREATE TABLE wrong(id INTEGER)'] },
+      release[2],
     ];
     await expect(migrate(store, altered, expectedHistory)).rejects.toThrow(
       'Incompatible migration history',
