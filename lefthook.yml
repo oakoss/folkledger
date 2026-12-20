@@ -1,22 +1,22 @@
-lefthook: mise x lefthook@2.3.3 -- lefthook
+lefthook: pnpm dlx lefthook@2.3.3
 
 commit-msg:
   jobs:
     - name: commitlint
-      run: mise x npm:@commitlint/cli@21.2.3 -- commitlint --edit "{1}"
+      run: pnpm dlx @commitlint/cli@21.2.3 --edit "{1}"
 
 pre-commit:
   parallel: true
   jobs:
     - name: markdown
       glob: '*.md'
-      run: mise x npm:markdownlint-cli2@0.24.2 -- markdownlint-cli2 {staged_files}
+      run: pnpm dlx markdownlint-cli2@0.24.2 {staged_files}
     - name: oxlint
       glob: '*.{js,jsx,cjs,mjs,ts,tsx,cts,mts}'
-      run: mise x npm:oxlint@1.98.0 -- oxlint {staged_files}
+      run: pnpm dlx oxlint@1.98.0 {staged_files}
     - name: eslint
       glob: '*.{js,cjs,mjs}'
-      run: mise x npm:eslint@10.17.0 -- eslint --max-warnings 0 {staged_files}
+      run: pnpm dlx eslint@10.17.0 --max-warnings 0 {staged_files}
     - name: oxfmt
       glob: '*.{js,jsx,cjs,mjs,ts,tsx,cts,mts,json,yml,yaml}'
-      run: mise x npm:oxfmt@0.83.0 -- oxfmt --check {staged_files}
+      run: pnpm dlx oxfmt@0.83.0 --check {staged_files}

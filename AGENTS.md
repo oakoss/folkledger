@@ -48,11 +48,14 @@ scope and acceptance criteria.
 
 ## Repository checks
 
+Use mise for Node and pnpm. Manage project tools with pnpm. Until the
+workspace exists, run the pinned tools with `pnpm dlx`.
+
 Install both hooks in a new clone or after a hook is added with
-`mise x lefthook@2.3.3 -- lefthook install pre-commit commit-msg`.
+`pnpm dlx lefthook@2.3.3 install pre-commit commit-msg`.
 Use `type(scope): summary` for [commit messages](docs/development/workflows.md#review-a-change).
 Run `git hook run pre-commit` to check staged paths without rewriting files.
-Use `mise x npm:markdownlint-cli2@0.24.2 -- markdownlint-cli2 AGENTS.md CONTRIBUTING.md PRODUCT.md .github/pull_request_template.md .agents/skills/genealogy-ux/SKILL.md 'docs/**/*.md'`
+Use `pnpm dlx markdownlint-cli2@0.24.2 AGENTS.md CONTRIBUTING.md PRODUCT.md .github/pull_request_template.md .agents/skills/genealogy-ux/SKILL.md 'docs/**/*.md'`
 for the full Markdown review.
 
 Use Oxlint for primary linting and Oxfmt for formatting. Keep ESLint

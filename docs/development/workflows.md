@@ -26,7 +26,7 @@ To check a draft before committing, pipe it to the same linter.
 
 ```sh
 printf '%s\n' 'docs(reed): clarify the correction step' |
-  mise x npm:@commitlint/cli@21.2.3 -- commitlint --verbose
+  pnpm dlx @commitlint/cli@21.2.3 --verbose
 ```
 
 Move work to review when the [completion checks](definition-of-done.md)
