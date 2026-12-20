@@ -33,19 +33,28 @@ These checks need no running database or external service account.
 4. From the repository root, run the following. No login or database is needed.
 
    ```sh
-   pnpm install --frozen-lockfile --ignore-scripts
-   pnpm hooks
+   pnpm install --frozen-lockfile
    pnpm check
    FOLKLEDGER_MODE=fictional pnpm dev
    ```
+
+Local installs allow only Lefthook's dependency build to install the
+pre-commit and commit-msg hooks. CI keeps `--ignore-scripts`. To repair
+missing hooks in an existing checkout, run `pnpm exec lefthook install`.
 
 Open the loopback URL printed by Vite. Expect the Folkledger preview.
 Stop it with Ctrl+C. There is no stored application state to reset.
 The server rejects a missing mode or any value other than `fictional`.
 The local Worker configuration supplies that value.
 
-`pnpm check` verifies workspace boundaries, lint, types and tests, builds
-both targets and checks the outputs. For a single target use `pnpm build:node`
+`pnpm check` runs three checks in order.
+
+- `pnpm check:workspace` verifies tool versions and package boundaries.
+- `pnpm check:source` runs lint, formatting checks, type checks and tests.
+  Use `pnpm format` to apply formatting changes.
+- `pnpm check:build` builds both targets and verifies their outputs.
+
+For a single target use `pnpm build:node`
 (Fetch handler in `apps/web/dist/node/server/server.js`) or `pnpm build:worker`
 (bundle and assets under `apps/web/.cloudflare/output/v1/workers/default`).
 Neither command deploys. Review generated changes to `apps/web/src/routeTree.gen.ts`

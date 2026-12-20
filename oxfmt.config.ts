@@ -6,6 +6,7 @@ export default defineConfig({
   ignorePatterns: [
     'skills-lock.json',
     '**/*.md',
+    'docs/research/**/*.html',
     'pnpm-lock.yaml',
     '**/routeTree.gen.ts',
     '**/.cloudflare/**',
