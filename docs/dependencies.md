@@ -102,7 +102,9 @@ or hosted D1 parity.
    TypeScript with skipLibCheck. The temporary package warned about
    implicit ESM. Declare the module type explicitly. Generation alone
    did not catch the incorrect client. Repeat [S35](specs/platform.md#s35)
-   with enrollment and decoding.
+   with enrollment and decoding. The [RC.6 query follow-up](research/0049-database-architecture.md#relational-queries-on-rc6)
+   checks the full relations map, Better Auth sessions and a cross-tree
+   join control on Node and inside a local Worker.
 3. **Atomicity.** In a Node transaction or local D1 batch, advance one
    row from revision 0 to 1 only at 0. Immediately insert an effect with
    a unique operation key using `INSERT … SELECT … WHERE changes() = 1`.

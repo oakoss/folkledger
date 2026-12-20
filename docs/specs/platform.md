@@ -41,7 +41,7 @@ Pin drizzle-orm and drizzle-kit to 1.0.0-rc.6. Generate and consume Better Auth 
 
 Maintain equivalent logical identifiers, unique constraints and value decoding on D1 and SQLite. Stop the upgrade on an incompatible diff and retain the last known schema.
 
-- **S35.1** — Generate twice from the same source, inspect the diff, enroll a synthetic account and round-trip timestamps, nulls and relations on both adapters.
+- **S35.1** — Generate twice from the same source, inspect the diff, enroll a synthetic account and round-trip timestamps, nulls and relations on both adapters. Repeat the [query controls](../research/0049-database-architecture.md#relational-queries-on-rc6) for missing relations, excluded fields and cross-tree links.
 - **S35.2** — Use the older relations generator as a control. Reject incompatible output before applying a migration. Fail on a decoded value with changed meaning.
 
 Related requirements — [S39](foundation.md#s39).

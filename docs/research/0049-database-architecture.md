@@ -78,6 +78,93 @@ ceremony, enforce MFA, exercise the invitation policy or test a standalone
 PostgreSQL service. PGlite is a dialect check. The scratch scripts are
 not repository tests.
 
+### Relational queries on RC.6
+
+20 December 2026 UTC · Follow-up to [A35](../adrs/0035-drizzle.md).
+Use the [Relations v2 builder](https://orm.drizzle.team/docs/rqb).
+Pass tables into [defineRelations](https://orm.drizzle.team/docs/relations),
+then pass the resulting map to the driver. The
+[Better Auth v2 adapter](https://better-auth.com/docs/adapters/drizzle)
+has a separate schema option. Keep the generator and runtime on the
+same adapter. Drizzle Kit still needs the table definitions for migrations.
+
+The following is a wiring example. Import each driver only in its own
+server entry point. Use the generated table objects directly. In this
+example a tree owns entries through a globally unique tree ID.
+
+```ts
+import { defineRelations } from 'drizzle-orm'
+import { user, session, account, verification, passkey, twoFactor, authRelations } from './auth-schema'
+import { tree, entry } from './research-schema'
+
+export const authTables = { user, session, account, verification, passkey, twoFactor }
+const schema = { ...authTables, tree, entry }
+const appRelations = defineRelations(schema, r => ({
+  tree: { entries: r.many.entry({ from: r.tree.id, to: r.entry.treeId }) },
+  entry: { tree: r.one.tree({ from: r.entry.treeId, to: r.tree.id }) },
+}))
+export const relations = { ...appRelations, ...authRelations }
+```
+
+| Consumer | Configuration |
+| --- | --- |
+| Node SQLite | Import drizzle from `drizzle-orm/node-sqlite` and call `drizzle({ client, relations })`. |
+| Worker D1 | Import drizzle from `drizzle-orm/d1` and call `drizzle(env.DB, { relations })`. |
+| Better Auth | Import drizzleAdapter from `@better-auth/drizzle-adapter/relations-v2`. Use `drizzleAdapter(db, { provider: 'sqlite', schema: authTables })` as the database option. |
+
+The generated authRelations is a partial map. Spread it **last**.
+The spread replaces whole table entries. Avoid assigning new edges
+to a generated key such as user in a separate part. Check names and
+nested paths whenever generation changes. Keep database types inferred
+so wrappers preserve the actual query keys.
+
+| Input to the driver | Result in the eight-table trial |
+| --- | --- |
+| No options or schema alone | Zero query entries. TypeScript rejected schema as a driver option. |
+| Both schema and relations | JavaScript exposed all eight entries. TypeScript rejected the extra schema key on direct object literals. |
+| defineRelations(schema) alone | Eight entries, no user.sessions edge. |
+| Generated authRelations alone | Five entries including user.sessions. No verification table or research entries. |
+| Full map followed by authRelations | Eight entries, verification, nested sessions and tree entries available. |
+| Generated part followed by a full empty-edge map | Eight entries, but user.sessions raised “Unknown relation”. |
+
+**Replay.** Use the [46-entry sample](../dependencies.md#resolution-and-controls)
+with generated SQLite tables and two synthetic research tables. Run
+the same assertions on Node 26.15.1 and in local workerd through
+cloudflareTest, DB binding, nodejs_compat and date 2026-12-16.
+Use a fresh store per test. The following checks passed on both.
+
+- Insert a user and session. Read user with sessions using findFirst,
+  selecting only the session ID and expiresAt. Verify the Date retains
+  1800000000123 milliseconds, the token is absent, a null image and false
+  emailVerified survive, and the reverse session.user path resolves.
+  Read verification with findMany and check the user ID with a plain select.
+  Strict TypeScript with skipLibCheck rejected a missing edge and access
+  to the excluded token. The Worker type probe used workers-types
+  5.20261216.1, separate from the runtime test.
+- Enable synthetic email enrollment alongside passkey and twoFactor.
+  Sign up, retrieve the session by cookie, match the user and session
+  IDs, check the credential provider, sign out and reject the old cookie.
+  Repeat with Better Auth's `advanced.database.joins` false and true.
+  Count SQL statements only during getSession without recording query
+  parameters. Two fell to one with joins. This measures statement count,
+  not latency. Evaluate the option separately with revocation and
+  authorization controls. It is unnecessary for direct db.query calls.
+- In a separate fixture give two trees A and B the same local person
+  IDs p and c. Store one parent-to-child link in each. Pair parent
+  and child edges with matching `alias` values in both directions.
+  Join on both tree and person, for example
+  `from: [r.link.tree, r.link.parent], to: [r.person.tree, r.person.id]`.
+  Reuse a prepared findFirst with a tree placeholder for A, B and A.
+  Each result contained only its own child. Check the reverse parent
+  lookup too. With the root still filtered to A, joining only on person
+  returned links from **both trees**. Enforce the scoped key where IDs
+  are local and check permissions independently on every returned edge.
+
+These disposable tests do not cover deployed Workers, concurrent access,
+permission changes between reads or actual passkey and MFA ceremonies.
+Use projections for nested reads and explicit guarded writes for
+corrections. Relations alone enforce neither authorization nor integrity.
+
 ## GEN-4 migration findings
 
 The handoff's Node SQLite simulation was rerun from its extracted fixture
