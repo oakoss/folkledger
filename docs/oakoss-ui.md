@@ -58,7 +58,9 @@ No genealogy application was scaffolded.
 workflow. Protect draft entry during startup. No upstream fix is needed
 to run the guarded trial. The unguarded failure remains reproducible.
 
-**Installation.** In a disposable TanStack Start project, set the
+**Historical installation.** Use Lucide only to reproduce this trial.
+For Reed, verify the [Tabler mapping](specs/experience.md#s28) in
+generated controls. In a disposable TanStack Start project, set the
 `@oakoss` registry to `https://ui.oakoss.dev/v0.10.0/r/{name}.json`,
 use Lucide and map `@/*` to `./src/*`. With shadcn 4.24.1 run
 `pnpm exec shadcn add` with the eleven [items below](#8-recommended-order),

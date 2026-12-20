@@ -4,7 +4,9 @@
 - Reviewed: 2026-12-18
 - Related: [15 design principles](0036-design-system.md#fifteen-accepted-design-principles), [accepted UX](../adrs/0027-genealogy-ux.md) and [kinship](../adrs/0006-relationships-and-kinship.md)
 
-Compare Stone and teal with system type and Lucide first.
+The original comparison proposed Stone and teal with system type and
+Lucide. Follow [A28](../adrs/0028-design-system.md#interface-icons) for
+the current icon choice.
 The strongest visual cue should be the
 person or record currently being examined. A relative should be able to
 follow a name from a photograph to the tree, compare evidence and return

@@ -7,7 +7,8 @@ No change to Reed, the application scaffold or the Oakoss UI backlog.
 
 **Recommendation for Reed.** Use labeled before and after text with a
 reason, a source link and explicit correction controls. Start with a
-searchable list of sources. Keep Phosphor and Tabler as finalists.
+searchable list of sources. The subsequent [Tabler decision](adrs/0028-design-system.md#interface-icons)
+settled the icon comparison.
 Consider Diffs for long transcripts and Trees for large archival file
 collections only when those workflows need them.
 

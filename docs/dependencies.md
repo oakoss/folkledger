@@ -1,7 +1,9 @@
 # Dependency audit for Folkledger
 
 19 December 2026 · Source review and disposable resolution trials.
-Recommendations are open. Accepted ADRs retain their existing scope.
+Version recommendations remain open except for existing pins. The
+[Tabler repeat](version-review.md#tabler-repeat) records the 20 December
+follow-up to the accepted library choice.
 No application manifest, lockfile, task or dependency was added.
 
 See the [25 version differences](version-review.md) for compatibility,
@@ -16,8 +18,8 @@ Neither issue requires changing the research model.
 
 ## Reading the register
 
-The [dependency register](dependencies.csv) contains 169 package-version
-records for 165 distinct npm names. It includes every entry in the
+The [dependency register](dependencies.csv) contains 170 package-version
+records for 166 distinct npm names. It includes every entry in the
 [original 76](evidence-review.md#versions-checked), every direct name in
 [Freshbos](freshbos.md) and additional comparison candidates. Two
 Better Auth MCP versions distinguish its reference and our trial.
@@ -52,7 +54,7 @@ a choice, not a commitment to ship the package at that stage.
 **Proposed disposition.** Preserve the 38 Keep entries and the two
 Drizzle pins at their relevant milestones. These are not 40 direct
 runtime dependencies. Leave ten entries indirect, 13 for tooling only
-and Wrangler as the fallback. Retain 19 alternatives as comparison
+and Wrangler as the fallback. Retain 20 alternatives as comparison
 evidence. Defer 18, hold 11 and exclude the deprecated email components
 package. The remaining 56 entries are trials. None becomes a prerequisite
 merely by appearing in the register.
@@ -85,7 +87,7 @@ workbox-window as well as holding the build plugin.
 ## Testing tool follow-up
 
 The original 27-package sample left out six testing packages. The nine
-rows with origin review cover these names and a second Storybook version
+testing rows with origin review cover these names and a second Storybook version
 set. Repeat the [resolution setup](#resolution-trials), adding fast-check
 5.0.1, @vitest/coverage-v8 4.1.12 and the indicated Storybook,
 @storybook/react-vite and @storybook/addon-a11y versions as development
@@ -151,7 +153,10 @@ both ways in D. Never send a real record to compare providers.
 Use the [Oakoss component checks](oakoss-ui.md#implementation-checks)
 before adding class utilities, wrappers or a second component library.
 Inspect generated imports, icon labels, CSS, fonts and licenses.
-The [icon shortlist](icon-study.md) remains open.
+Use [Tabler alone](adrs/0028-design-system.md#interface-icons).
+The [tested version](icon-study.md#five-react-trials) is 3.60.0.
+Confirm the version with the Reed dependency set. Lucide remains
+in the register for the Freshbos comparison only.
 The [Pierre trials](pierre-trials.md) compare optical icon sizes,
 transcript review and archival tree navigation before version selection.
 Retain the React Aria fallback. Prefer built-in hooks for component state

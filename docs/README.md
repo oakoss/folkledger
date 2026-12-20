@@ -219,7 +219,8 @@ informs the proposed trials. No package change is implied by a registry check.
 Start with the [verification priorities](verification.md#priority-and-release-boundaries).
 Use the [accepted workspace direction](adrs/0028-design-system.md#everyday-workspace)
 and [six-screen Bell prototype](research/0083-doop-trial.md#interactive-bell-prototype)
-as the design reference. Both [six-screen reviews](research/0083-doop-trial.md#six-screen-review-comparison)
+as the design reference. Use [Tabler alone](adrs/0028-design-system.md#interface-icons)
+for application and Oakoss UI icons. Both [six-screen reviews](research/0083-doop-trial.md#six-screen-review-comparison)
 informed the [revised prototype](research/0083-doop-trial.md#applying-both-reviews).
 The [first visit session](research/0083-doop-trial.md#first-visit-session-pending)
 is ready for an unfamiliar participant.

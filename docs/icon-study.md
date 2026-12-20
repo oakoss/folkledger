@@ -1,12 +1,14 @@
 # Choosing icons for Folkledger
 
-20 December 2026 UTC · Open proposal for the research desk.
+20 December 2026 UTC · [Accepted in A28](adrs/0028-design-system.md#interface-icons).
+The owner selected **Tabler as Folkledger's sole icon library**.
+The earlier trials below explain how the recommendation changed.
 
 The [optical-size follow-up](pierre-trials.md#1-icon-candidates) compares
 Pierre's redesigned icons with three finalists using eight shared roles.
 
-The [final Doop comparison](#tabler-and-nodo-linear) recommends Tabler
-alone. The library decision remains open.
+The [final Doop comparison](#tabler-and-nodo-linear) supports Tabler
+alone. Verify generated controls against [S28.3](specs/experience.md#s28).
 Tabler led the [six-screen comparison](#six-screen-doop-comparison).
 The initial symbol review favored Phosphor. Its open book,
 square quotation marks and sideways tree suit the desk. Tabler has a
@@ -15,7 +17,7 @@ also makes it attractive for an offline shell. Hugeicons deserves a look
 for its person-based hierarchy. At 16 px the details compete, and the
 tested privacy symbol looks like a keyhole without the familiar padlock.
 
-Keep the oak as the identity. Use one action family at a time. Aim for
+Keep the oak as the identity. Use Tabler for interface actions. Aim for
 20 px beside labels, 16 px in dense metadata and 24 px in mobile controls
 with larger hit areas. Pair the tree and citation symbols with words.
 An icon cannot communicate evidence quality or authorize an action.
@@ -90,11 +92,11 @@ only. Verify exact asset licenses before adoption.
 | 25. Streamline open sets | Interesting editorial alternatives. Check the specific credit and link requirements. |
 
 The article discusses SF Symbols separately. Keep it outside the cross-platform
-web shortlist. Preserve Lucide as the comparison baseline until a choice is made.
+web shortlist. Lucide served as the comparison baseline.
 
 ## Six-screen Doop comparison
 
-20 December 2026 UTC · Open recommendation. **Tabler at its default
+20 December 2026 UTC · Initial comparison. **Tabler at its default
 stroke** is the strongest fit for the working desk. The earlier
 preference for Phosphor came from isolated symbols. In context the
 vertical hierarchy matches the actual pedigree, while small metadata
@@ -182,7 +184,7 @@ adoption. None of the twelve has a built-in Oakoss icon mapping at
 
 ## Five-family Doop trial
 
-20 December 2026 UTC · Open recommendation. Tabler is the strongest
+20 December 2026 UTC · Shortlist comparison. Tabler is the strongest
 single set for consistent recognition at small sizes. Nodo Linear is
 the alternative if a more distinctive family tree matters most.
 These are visual judgments. No participant recognition test has run.
@@ -219,9 +221,9 @@ phone-width WebKit. These are static frames without prototype actions.
 
 ## Tabler and Nodo Linear
 
-20 December 2026 UTC · Open recommendation. Use Tabler at its default
-stroke of 2 for the 22 desk roles. Keep a second library as a last
-resort. Both sets cover these roles, and neither needs a borrowed icon.
+20 December 2026 UTC · Accepted. Use Tabler at its default stroke of 2
+for the 22 desk roles. Both sets cover these roles, and neither needs
+a borrowed icon.
 
 Open *Folkledger · Tabler and Nodo Linear* in the Bell design lab or
 the local *Folkledger-Tabler-Nodo.html* viewer. Pages 01–06 show Tabler,

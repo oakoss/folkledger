@@ -57,6 +57,21 @@ source shared so its placement cannot imply a match. At larger text sizes
 let comparisons reflow with repeated labels. Keep uncertainty explicit
 and show what a save will change before anyone commits to it.
 
+### Interface icons
+
+On 20 December 2026 the owner adopted **Tabler as Folkledger's sole
+icon library**. Use named imports from `@tabler/icons-react` and the
+Tabler mapping for Oakoss UI controls. Keep the custom Heritage mark
+and favicon separate. The [final comparison](../icon-study.md#tabler-and-nodo-linear)
+found that the default stroke of 2 kept the tree and citation marks
+distinct in small controls across both layouts.
+
+Pair unfamiliar actions with words. Hide decorative SVGs from assistive
+technology and give icon-only controls localized accessible names.
+Check directional actions in right-to-left layouts. If a symbol is
+ambiguous, use a text label. Adding another library requires revisiting
+this decision.
+
 ### Eight clarifications
 
 1. **Real records.** Design and test with missing names, dates and photographs, historical spellings, multiple names, long text, incomplete families, conflicting relationships and different languages and writing directions. Distinguish unknown information from an unresolved interpretation without revealing restricted data.
@@ -78,8 +93,8 @@ and include a shared-screen preview and a printed multi-page pedigree.
 
 The Bell trial uses Inter for controls, Source Serif 4 for records and
 IBM Plex Mono for short references and values. Use those roles for design
-comparisons. The interface typefaces, broader theme palette, control
-icons, density and motion remain open. The [trial results](../research/0083-doop-trial.md#accessibility-and-responsive-design-follow-up)
+comparisons. The interface typefaces, broader theme palette, density
+and motion remain open. The [trial results](../research/0083-doop-trial.md#accessibility-and-responsive-design-follow-up)
 leave usability and accessibility checks outstanding.
 
 ## Design editor

@@ -29,6 +29,7 @@ Specify visible focus, readable hierarchy, non-color cues, reduced motion and re
 
 - **S28.1** — Check both cousins and the citation dialog at desktop and mobile widths, zoomed and by keyboard. Confirm focus returns and the multi-page print preserves citations.
 - **S28.2** — Use a restricted note and a long translated name. Shared preview and print must omit the note without clipping the name or obscuring controls.
+- **S28.3** — Check application and generated Oakoss controls against the [Tabler decision](../adrs/0028-design-system.md#interface-icons). Verify small Tree and Cite controls, localized names, decorative SVGs and RTL navigation. Fail on a second icon family in rendered controls or an unnamed icon button. Keep the action understandable when its decorative icon is hidden.
 
 Related requirements — [S27](experience.md#s27), [S31](experience.md#s31).
 

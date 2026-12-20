@@ -45,7 +45,7 @@ is unmeasured except for the specific process comparisons below.
 | 13 | [vite-plus](https://github.com/voidzero-dev/vite-plus/releases/tag/v1.11.1) | 1.11.0 → [1.11.1](https://registry.npmjs.org/vite-plus/1.11.1) | +295 | Keep standard Vite. For a separate trial use the patched 1.11.1. Check configuration side effects under static extraction before comparing cold builds. |
 | 14 | [better-call](https://github.com/better-auth/better-call/releases) | 1.4.6 → [1.4.9](https://registry.npmjs.org/better-call/1.4.9) | +32 | Leave indirect. The combined fixture resolves 1.4.6. Before taking 1.4.9 through Better Auth, test cookie serialization and Node error hooks on both hosts. |
 | 15 | [@better-auth/core](https://github.com/better-auth/better-auth/releases/tag/v1.7.31) | 1.7.30 → [1.7.31](https://registry.npmjs.org/@better-auth/core/1.7.31) | 0 | Keep indirect with Better Auth 1.7.31. The patch touches API-key session cookies and SQLite diagnostics. Exercise session separation, passkeys and migrations on both hosts. |
-| 16 | [lucide-react](https://github.com/lucide-icons/lucide/releases/tag/1.94.0) | 1.17.0 → [1.94.0](https://registry.npmjs.org/lucide-react/1.94.0) | +7041 | Prefer 1.94 with named imports. All prior export names survived. Check changed shapes at small sizes and accessible labels. Sample grew 758 gzip bytes. |
+| 16 | [lucide-react](https://github.com/lucide-icons/lucide/releases/tag/1.94.0) | 1.17.0 → [1.94.0](https://registry.npmjs.org/lucide-react/1.94.0) | +7041 | Historical comparison only. All prior export names survived. Sample grew 758 gzip bytes. [Tabler](adrs/0028-design-system.md#interface-icons) supersedes this upgrade. |
 | 17 | [tailwind-merge](https://github.com/dcastil/tailwind-merge/releases/tag/tailwind-merge%403.7.3) | 3.6.0 → [3.7.3](https://registry.npmjs.org/tailwind-merge/3.7.3) | +95 | Follow the UI component dependency. Check 3.7.3 class conflicts and screenshots at responsive widths. Auto-column behavior changed and the sample grew 558 gzip bytes. |
 
 ### Types and test infrastructure
@@ -63,6 +63,9 @@ is unmeasured except for the specific process comparisons below.
 
 ## Combined resolution
 
+The original sample included Lucide. The [Tabler repeat](#tabler-repeat)
+uses the accepted library.
+
 Repeat the [testing sample](dependencies.md#testing-tool-follow-up) with
 Storybook 11 and no Stryker. Use the proposed versions in rows 7, 10 and
 25. Add rows 16–17 as dependencies and 18–21 as development dependencies
@@ -79,6 +82,23 @@ In the earlier paired comparison without Stryker, Storybook 10 → 11
 reduced the count from 559 to 470 and moderate findings from four to zero.
 With Stryker, six remained on 11. Keep the mutation trial separate.
 The smaller graph gives no measurement of build time.
+
+### Tabler repeat
+
+20 December 2026 UTC · Repeated the 38-entry trial in a fresh directory
+with [@tabler/icons-react 3.60.0](https://registry.npmjs.org/@tabler/icons-react/3.60.0)
+in place of row 16. Kept the 19 runtime and 19 development entries
+separate. With pnpm 12.30.1 and the same policies, the lockfile contained
+466 application package records, including both Tabler packages and no
+Lucide. The frozen lockfile-only install printed “Lockfile passes
+supply-chain policies” and `pnpm audit --json` returned zero advisories.
+`pnpm outdated --format json` listed only drizzle-orm and drizzle-kit.
+Their default tags pointed to 1.0.0-rc.5-5935859. Keep the accepted
+1.0.0-rc.6 pair.
+
+This disposable resolution excludes generated registry code. Verify
+[S28.3](specs/experience.md#s28) on the actual build. The earlier
+Phosphor stories do not establish Tabler behavior there.
 
 ## Paired trials
 
