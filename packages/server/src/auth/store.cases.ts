@@ -42,10 +42,11 @@ type Store =
   | NodeSQLiteDatabase<typeof storeRelations>
   | DrizzleD1Database<typeof storeRelations>;
 
-function testAuth(db: Store, secret: string, cached = false) {
+function testAuth(db: Store, secret: string, cached = false, joins = false) {
   const options = authOptions();
   return betterAuth({
     ...options,
+    advanced: joins ? { database: { joins: true } } : options.advanced,
     session: cached
       ? { cookieCache: { enabled: true, maxAge: 300 } }
       : options.session,
@@ -66,14 +67,19 @@ function requestHeaders(response: Headers) {
 }
 
 export function verifyStore(open: () => Store, ddl: () => string[]) {
-  test.each([false, true])(
-    'revocation across auth instances with cookie cache enabled=%s',
-    async (cached) => {
+  test.each([
+    [false, false],
+    [false, true],
+    [true, false],
+    [true, true],
+  ] as const)(
+    'revocation across auth instances with cookie cache=%s and joins=%s',
+    async (cached, joins) => {
       const db = open();
       for (const statement of ddl()) await db.run(sql.raw(statement));
       const secret = crypto.randomUUID() + crypto.randomUUID();
-      const first = testAuth(db, secret, cached);
-      const second = testAuth(db, secret, cached);
+      const first = testAuth(db, secret, cached, joins);
+      const second = testAuth(db, secret, cached, joins);
       const credentials = {
         email: 'example@example.org',
         password: crypto.randomUUID(),

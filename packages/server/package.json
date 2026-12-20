@@ -3,6 +3,10 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./auth": {
+      "browser": null,
+      "default": "./src/auth/access.server.ts"
+    },
     "./research": {
       "browser": null,
       "default": "./src/research.server.ts"

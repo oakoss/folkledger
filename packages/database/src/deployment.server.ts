@@ -33,6 +33,13 @@ export const release = [
       'CREATE INDEX `verification_identifier_idx` ON `verification` (`identifier`);',
     ],
   },
+  {
+    name: '003-reed-access',
+    statements: [
+      'CREATE TABLE reed_owner (singleton INTEGER PRIMARY KEY CHECK(singleton = 1), user_id TEXT NOT NULL UNIQUE REFERENCES user(id))',
+      "CREATE TABLE tree_grant (user_id TEXT NOT NULL REFERENCES user(id), tree_id TEXT NOT NULL, actor_id TEXT NOT NULL, revision INTEGER NOT NULL CHECK(revision > 0), permission TEXT NOT NULL CHECK(permission IN ('read','write','revoked')), PRIMARY KEY(user_id, tree_id))",
+    ],
+  },
 ] as const;
 
 export async function deploy(store: Store) {
