@@ -42,7 +42,75 @@ type Store =
   | NodeSQLiteDatabase<typeof storeRelations>
   | DrizzleD1Database<typeof storeRelations>;
 
+function testAuth(db: Store, secret: string, cached = false) {
+  const options = authOptions();
+  return betterAuth({
+    ...options,
+    session: cached
+      ? { cookieCache: { enabled: true, maxAge: 300 } }
+      : options.session,
+    baseURL: 'http://localhost:3000',
+    secret,
+    emailAndPassword: { enabled: true },
+    database: drizzleAdapter(db, { provider: 'sqlite', schema: authTables }),
+  });
+}
+
+function requestHeaders(response: Headers) {
+  return new Headers({
+    cookie: response
+      .getSetCookie()
+      .map((value) => value.split(';')[0])
+      .join('; '),
+  });
+}
+
 export function verifyStore(open: () => Store, ddl: () => string[]) {
+  test.each([false, true])(
+    'revocation across auth instances with cookie cache enabled=%s',
+    async (cached) => {
+      const db = open();
+      for (const statement of ddl()) await db.run(sql.raw(statement));
+      const secret = crypto.randomUUID() + crypto.randomUUID();
+      const first = testAuth(db, secret, cached);
+      const second = testAuth(db, secret, cached);
+      const credentials = {
+        email: 'example@example.org',
+        password: crypto.randomUUID(),
+      };
+      const owner = await first.api.signUpEmail({
+        body: { ...credentials, name: 'Example' },
+        returnHeaders: true,
+      });
+      const device = await second.api.signInEmail({
+        body: credentials,
+        returnHeaders: true,
+      });
+      const headers = requestHeaders(device.headers);
+      const other = await second.api.getSession({ headers });
+      if (!other) throw new Error('Expected an active second session');
+      expect(other.user.id).toBe(owner.response.user.id);
+      const primary = requestHeaders(owner.headers);
+      await first.api.revokeSession({
+        headers: primary,
+        body: { token: other.session.token },
+      });
+      const remaining = await first.api.getSession({ headers: primary });
+      expect(remaining?.user.id).toBe(owner.response.user.id);
+      expect(
+        await db.query.session.findMany({ columns: { id: true } }),
+      ).toEqual([{ id: remaining?.session.id }]);
+      const reused = await second.api.getSession({ headers });
+      expect(reused?.session.id ?? null).toBe(cached ? other.session.id : null);
+      expect(
+        await second.api.getSession({
+          headers,
+          query: { disableCookieCache: true },
+        }),
+      ).toBeNull();
+    },
+  );
+
   test('enrolls, decodes projected relations and signs out', async () => {
     const db = open();
     expect(Object.keys(db.query).sort()).toEqual([
@@ -56,13 +124,7 @@ export function verifyStore(open: () => Store, ddl: () => string[]) {
       'verification',
     ]);
     for (const statement of ddl()) await db.run(sql.raw(statement));
-    const auth = betterAuth({
-      ...authOptions(),
-      baseURL: 'http://localhost:3000',
-      secret: crypto.randomUUID() + crypto.randomUUID(),
-      emailAndPassword: { enabled: true },
-      database: drizzleAdapter(db, { provider: 'sqlite', schema: authTables }),
-    });
+    const auth = testAuth(db, crypto.randomUUID() + crypto.randomUUID());
     const result = await auth.api.signUpEmail({
       body: {
         name: 'Example',
@@ -71,9 +133,7 @@ export function verifyStore(open: () => Store, ddl: () => string[]) {
       },
       returnHeaders: true,
     });
-    const headers = new Headers({
-      cookie: result.headers.get('set-cookie')?.split(';')[0] ?? '',
-    });
+    const headers = requestHeaders(result.headers);
     const active = await auth.api.getSession({ headers });
     const id = result.response.user.id;
     expect(active?.user.id).toBe(id);

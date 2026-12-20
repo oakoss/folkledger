@@ -1,7 +1,10 @@
+import { reset } from 'cloudflare:test';
 import { env } from 'cloudflare:workers';
 import { drizzle } from 'drizzle-orm/d1';
-import { expect, expectTypeOf, inject } from 'vitest';
+import { beforeEach, expect, expectTypeOf, inject } from 'vitest';
 import { storeRelations, verifyStore } from './store.cases.ts';
+
+beforeEach(() => reset());
 
 verifyStore(
   () => {
