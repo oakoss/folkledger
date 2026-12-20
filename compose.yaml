@@ -7,6 +7,8 @@ services:
       - '127.0.0.1:${FOLKLEDGER_PORT:-3000}:3000'
     volumes:
       - database:/data
+    environment:
+      - FOLKLEDGER_AUTH_SECRET
     init: true
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]

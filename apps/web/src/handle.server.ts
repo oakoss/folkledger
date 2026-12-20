@@ -1,3 +1,4 @@
+import { reedAccess } from '@folkledger/server/auth';
 import type {} from '@tanstack/react-start';
 import {
   createStartHandler,
@@ -7,14 +8,79 @@ import type { ResearchStore } from '@folkledger/server/research';
 
 declare module '@tanstack/react-start' {
   interface Register {
-    server: { requestContext: { research?: ResearchStore } };
+    server: {
+      requestContext: {
+        research?: ResearchStore;
+        previewTrees?: () => Promise<string[] | null>;
+      };
+    };
   }
 }
 
 const handleRequest = createStartHandler(defaultStreamHandler);
 
-export async function render(request: Request) {
-  const response = await handleRequest(request, { context: {} });
+async function dispatch(
+  request: Request,
+  db: Parameters<typeof reedAccess>[0],
+  settings: Parameters<typeof reedAccess>[1],
+) {
+  const { origin, hostname, pathname } = new URL(request.url);
+  const local = ['127.0.0.1', 'localhost', '[::1]'].includes(hostname);
+  const access =
+    local && settings.FOLKLEDGER_AUTH_SECRET
+      ? reedAccess(db, settings, origin)
+      : undefined;
+  if (pathname === '/session/start' || pathname === '/session/end') {
+    if (
+      request.method !== 'POST' ||
+      request.headers.get('origin') !== origin ||
+      request.headers.get('x-folkledger') !== 'session'
+    )
+      return new Response(null, { status: 403 });
+    if (!access) return new Response(null, { status: 503 });
+    const length = Number(request.headers.get('content-length'));
+    if (
+      pathname === '/session/start' &&
+      (!Number.isSafeInteger(length) || length < 1 || length > 512)
+    )
+      return new Response(null, { status: 400 });
+    const headers = new Headers();
+    try {
+      const password =
+        pathname === '/session/start' ? await request.text() : undefined;
+      if (
+        password !== undefined &&
+        (password.length < 16 || password.length > 128)
+      )
+        return new Response(null, { status: 401 });
+      const cookies =
+        password === undefined
+          ? await access.signOut(request.headers)
+          : await access.signIn(password);
+      for (const cookie of cookies) headers.append('Set-Cookie', cookie);
+      return new Response(null, { status: 204, headers });
+    } catch {
+      return new Response(null, { status: 401 });
+    }
+  }
+  return handleRequest(request, {
+    context: access
+      ? {
+          research: access.forRequest(request.headers),
+          previewTrees: () => access.previewTrees(request.headers),
+        }
+      : {},
+  });
+}
+
+export async function render(
+  request: Request,
+  db: Parameters<typeof reedAccess>[0],
+  settings: Parameters<typeof reedAccess>[1],
+) {
+  const response = await dispatch(request, db, settings).catch(
+    () => new Response('Unavailable', { status: 503 }),
+  );
   response.headers.set('Cache-Control', 'private, no-store');
   response.headers.set('X-Content-Type-Options', 'nosniff');
   response.headers.set('Referrer-Policy', 'no-referrer');

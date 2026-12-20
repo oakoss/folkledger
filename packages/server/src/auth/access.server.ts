@@ -2,6 +2,8 @@ import { drizzleAdapter } from '@better-auth/drizzle-adapter/relations-v2';
 import {
   authTables,
   currentGrant,
+  previewQuestion,
+  previewTreeIds,
   insertReedOwner,
   verifyOwnerStore,
   type AuthDatabase,
@@ -18,6 +20,7 @@ export async function bootstrapReedOwner(
   store: Parameters<typeof insertReedOwner>[0],
   settings: Readonly<Record<string, unknown>>,
   password: string,
+  preview = false,
 ) {
   validateRuntime(settings);
   if (
@@ -34,7 +37,7 @@ export async function bootstrapReedOwner(
     );
   }
   try {
-    await insertReedOwner(store, email, await hashPassword(password));
+    await insertReedOwner(store, email, await hashPassword(password), preview);
   } catch {
     throw new Error('Reed owner setup refused. Check installation state.');
   }
@@ -61,6 +64,14 @@ export function reedAccess(
   });
 
   return {
+    async previewTrees(headers: Headers) {
+      const session = await auth.api.getSession({
+        headers,
+        query: { disableCookieCache: true },
+      });
+      if (!session) return null;
+      return previewTreeIds(db, session.user.id);
+    },
     async signIn(password: string) {
       const result = await auth.api.signInEmail({
         body: { email, password },
@@ -74,7 +85,12 @@ export function reedAccess(
     },
     forRequest(
       headers: Headers,
-      resources: Omit<ResearchStore, 'authorize'>,
+      resources: Omit<ResearchStore, 'authorize'> = {
+        question: (grant, id) => previewQuestion(db, grant.treeId, id),
+        reading: async () => undefined,
+        receipt: async () => undefined,
+        commit: async () => ({ status: 'denied' }),
+      },
     ): ResearchStore {
       return {
         ...resources,

@@ -41,7 +41,7 @@ export function verifyMigrations(open: () => Parameters<typeof migrate>[0]) {
     const altered = [
       release[0],
       { ...release[1], statements: ['CREATE TABLE wrong(id INTEGER)'] },
-      release[2],
+      ...release.slice(2),
     ];
     await expect(migrate(store, altered, expectedHistory)).rejects.toThrow(
       'Incompatible migration history',

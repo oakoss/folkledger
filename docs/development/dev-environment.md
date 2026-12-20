@@ -6,7 +6,7 @@ Keep real data out.
 ## Bootstrap the fictional Reed owner
 
 Stop the local host and migrate the selected store through
-`003-reed-access`. Set `FOLKLEDGER_MODE=fictional` and supply a fresh
+`004-reed-preview`. Set `FOLKLEDGER_MODE=fictional` and supply a fresh
 synthetic `FOLKLEDGER_OWNER_PASSWORD` (16–128 characters) through the
 command's private environment. Keep it out of shell history and Git.
 For SQLite set `FOLKLEDGER_SQLITE_PATH` to the existing absolute file.
@@ -17,7 +17,14 @@ pnpm --filter @folkledger/web run bootstrap:owner sqlite
 pnpm --filter @folkledger/web run bootstrap:owner d1
 ```
 
-Remove the password from the environment after setup. If the store is
+For the [private link smoke test](testing.md#scaffold-smoke-tests) only,
+append `preview` to the chosen command on a **fresh disposable store**.
+This creates the owner, a Reed question and an unrelated mill question
+in a single transaction. Both use the local ID `ownership`. The preview
+refuses existing data. Ordinary bootstrap leaves the questions empty.
+Keep the walkthrough separate so the researcher creates its question.
+
+Remove the password from the server environment after setup. If the store is
 not ready, confirm the selected file or binding and migration history
 before retrying. A second attempt on a ready store must fail with
 `Reed owner setup refused`. Other write failures can also cause that
@@ -31,9 +38,12 @@ uses a fixed synthetic identity, a trusted application origin and a
 separate random `FOLKLEDGER_AUTH_SECRET` of at least 32 characters
 shared by the instances. Only the bootstrap command takes the initial
 password from the environment. Keep the signing secret server-side.
-The public shell does not expose sign-up, invitations or a login route.
-GEN-16 connects the private route. GEN-17 must recheck authority in
-the write transaction.
+Supply the secret to the local server process before launch. Use the same
+loopback hostname throughout the session. Open
+`/dashboard?treeId=reed&questionId=ownership` and enter the synthetic
+password when prompted. Without a secret the public page remains available
+and sign-in is disabled. The preview has no registration, invitations or
+research writes. GEN-17 must recheck authority in the write transaction.
 
 ## Work on documentation today
 
@@ -71,7 +81,8 @@ install scripts. To repair missing hooks in an existing checkout, run
 Open the loopback URL printed by Vite. Expect the Folkledger preview.
 Stop it with Ctrl+C. Migrate with the server stopped. Retrying the same
 release checks history and resumes at the first unapplied step.
-The server opens the configured absolute path read-only.
+Nitro checks the configured absolute path read-only at startup.
+The request handler needs write access for sessions.
 The server rejects a missing mode or any value other than `fictional`.
 The local Worker configuration supplies that value.
 
@@ -102,7 +113,10 @@ editing the SQLite plugin or driver to release old connections.
 Install Chromium if needed with
 `pnpm --filter @folkledger/web exec playwright install chromium`.
 Run the [smoke tests](testing.md#scaffold-smoke-tests) from a second
-terminal for each server, substituting its port.
+terminal for each server, substituting its port. Supply the preview
+password privately to the test process as `FOLKLEDGER_OWNER_PASSWORD`.
+For a public-only setup, run `pnpm --filter @folkledger/web exec playwright test tests/smoke/host.spec.ts`
+with the same port instead.
 
 ```sh
 FOLKLEDGER_PORT=5178 pnpm --filter @folkledger/web smoke
@@ -111,6 +125,7 @@ FOLKLEDGER_PORT=5178 pnpm --filter @folkledger/web smoke
 For local D1, use a clean checkout per trial. Migrate with the server
 stopped. Miniflare uses the local Vite state in
 `apps/web/.cloudflare/state/v3`. The command never connects to hosted D1.
+Insert the optional preview bootstrap after migration and before serving.
 Stop development with Ctrl+C before building the preview.
 
 ```sh
@@ -140,8 +155,9 @@ docker compose restart web
 
 Distroless starts Node directly, so pass only the script path in production.
 Both images use UID 1000 for the private volume. Migrate before starting
-each release. Confirm the store identity before reuse. Exercise
-real cookie, session and revocation behavior when authentication lands.
+each release. Confirm the store identity before reuse. For preview tests,
+use the development image for bootstrap on the migrated volume before
+starting either image, as in [CI](../../.github/workflows/ci.yml).
 
 Keep private credentials, family files and real volumes out of the trial.
 Apply schema changes through the [deployment step](data-changes.md#change-the-database).

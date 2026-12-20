@@ -88,8 +88,11 @@ Use [S39.1](../specs/foundation.md#s39) for the host matrix and expected results
    Apply deployment migrations before serving. Assert visible content
    and asset loads even when the root returns HTTP 200. Break an asset
    only in an isolated copy, then restore it and repeat.
-2. GEN-16 adds the authenticated deep link. Delay the old response until
-   after the tree switch to expose stale results.
+2. [Private route smoke](../../apps/web/tests/smoke/private.spec.ts) uses
+   the [opt-in preview](dev-environment.md#bootstrap-the-fictional-reed-owner).
+   Check redirects, wrong credentials, cross-origin refusal, authorized
+   references, HTML, hydration and denial. Hold the Reed response until
+   the mill tree opens. Replay the old cookie after signing out.
 3. The [CI workflow](../../.github/workflows/ci.yml) initializes independent
    local D1 stores and Compose volumes for development and production.
    GEN-31 repeats the checks on
