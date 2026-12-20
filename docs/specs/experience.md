@@ -16,6 +16,7 @@ Support keyboard and touch, preserve position, offer neither and leave pending. 
 - **S27.1** — Start from a direct link, inspect the address, return and leave the comparison unresolved. Repeat from tree and list without losing context.
 - **S27.2** — Hide one profile. No placeholder count, branch label, shortcut or focus target may identify it. A pending comparison cannot imply a winner.
 - **S27.3** — Reach Home, Tree, Research, Sources and Family by keyboard, screen reader and touch. Keep current tree and workspace visible, with global account, help and activity access. Return from a cited region without losing the draft. Verify WCAG 2.2 AA paths with zoom and RTL content.
+- **S27.4** — Customize a TanStack Hotkeys shortcut. With focus in a text field or dialog, require the focused control to handle its own keys. Remount the view and verify one invocation per shortcut, with no duplicate listeners. The old binding must stay inactive.
 
 Related requirements — [S06](genealogy.md#s06), [S44](platform.md#s44).
 

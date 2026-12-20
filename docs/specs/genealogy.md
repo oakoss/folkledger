@@ -42,6 +42,7 @@ Show the path, role labels and alternatives in a tree and equivalent list. Mark 
 
 - **S06.1** — Compare an adoption path and a biological path with a repeated ancestor. Confirm traversal terminates and the explanation names the selected model.
 - **S06.2** — Hide one intermediate person. No edge, count, tooltip or kinship result may disclose the hidden path. A visible independent path survives.
+- **S06.3** — Connect two profiles only through a sealing-only link. Genealogical traversal and kinship must find no path. Add an independently evidenced genealogical edge and verify that only this edge contributes.
 
 Related requirements — [S03](genealogy.md#s03), [S08](collaboration.md#s08).
 
@@ -55,6 +56,7 @@ Offer a research checklist and an explicit handoff when permitted. Without acces
 
 - **S05.1** — Compare the same disputed branch as a permitted member and as a relative without that permission. Confirm each sees only their allowed research.
 - **S05.2** — Disconnect the provider or insert a disputed link. Verify no inferred eligibility, automatic reservation, submission or disclosure in exports.
+- **S05.3** — Repeat the same permitted research checklist for an ancestor, a descendant and a collateral branch. Require equivalent research tools. Show sealing-only relationships separately from genealogical connections without inferring parentage.
 
 Related requirements — [S06](genealogy.md#s06), [S02](collaboration.md#s02).
 

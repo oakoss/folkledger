@@ -57,6 +57,7 @@ Return the winning revision to permitted readers. Let the losing editor compare 
 - **S36.1** — Race two edits based on revision 6. One advances to 7 and exactly its evidence rows survive. Interrupt an upgrade and retry without duplication.
 - **S36.2** — Change SQL under the same name. Deployment stops. Load a normal page against an unready store and confirm no migration or hidden write occurs.
 - **S36.3** — Compare a bounded page of family records with the [performance controls](../research/0051-database-performance-and-privacy.md#reed-performance-follow-up). Inspect queries, rows read and written, and returned fields. Remove the lookup index in a fixture and verify the comparison detects extra work. Reuse a prepared query across tree changes without leaking data.
+- **S36.4** — Before enabling PostgreSQL, maintain a separate dialect and repeat the same behavioral checks for scoped reads, decoding, concurrent writes, retry and migration recovery. Reject parity if a stale write commits on any adapter. PostgreSQL remains conditional.
 
 Related requirements — [S35](platform.md#s35).
 

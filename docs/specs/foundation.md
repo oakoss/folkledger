@@ -71,5 +71,6 @@ Report the affected case and host without family data. Keep localized output sna
 
 - **S40.1** — Pass valid plural and date examples and a mixed-grant matrix. Repeat on a fresh database. Run the [personal-data check](../development/fixtures.md#check-for-accidental-disclosure) from scaffold onward. Reject a synthetic prohibited marker without echoing the value and accept the approved fixtures. Verify a green aggregate with every required job complete.
 - **S40.2** — Change AND to OR, retain a prior test row, pass the wrong formatter type and cancel a required job in separate runs. Each must prevent a clean result.
+- **S40.3** — Resolve each display preference independently. Remove one conflicting value at a time and verify document or report override within scope, device, account, installation default, browser or OS, then application fallback. Follow-device uses the present device. Label UTC if zone detection fails. Closing the document removes only its override.
 
 Related requirements — [S39](foundation.md#s39), [S43](foundation.md#s43).

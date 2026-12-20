@@ -57,6 +57,7 @@ Show active recording, skip, stop, off-record and withdrawal controls where enab
 
 - **S21.1** — Import a permitted interview and withdraw one excerpt. Rebuild the family handoff without it while retaining independent notes.
 - **S21.2** — Deny transcription and interrupt capture. No unauthorized transcript, partial publication or hidden restart occurs. Manual testimony remains possible.
+- **S21.3** — Where capture is enabled, record two fictional takes. Offer Delete take for the selected recording. Delete one and check it cannot be replayed, transcribed or included in the draft. Preserve the other take. Verify off-record pauses both capture and processing.
 
 Related requirements — [S08](collaboration.md#s08), [S24](collaboration.md#s24).
 

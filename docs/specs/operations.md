@@ -55,6 +55,7 @@ Restore with dispatch and access closed. Reconcile sessions, erasures, grants an
 
 - **S41.1** — Before beta restore D1 data and compare results. Before stable rehearse both clean hosts, interrupted upgrade and rollback. Measure the personal targets of at most 24 hours of loss and core access within a day.
 - **S41.2** — Reject tampered updates and same-name SQL drift. Miss a backup with the home network offline. Require an independent alert and no premature reopening.
+- **S41.3** — Check monthly samples and rehearse cross-host recovery quarterly and before risky upgrades. Record the restore point, time to private access and separate media recovery. Omit a sample or fail a permission comparison and require an explicit gap before claiming recovery readiness.
 
 Related requirements — [S36](platform.md#s36), [S09](collaboration.md#s09), [S12](operations.md#s12).
 

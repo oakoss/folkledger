@@ -16,6 +16,7 @@ Present uncertainty and the option to defer. A human may accept a local conclusi
 - **S01.1** — Accept the clerk reading, close the session and resume at the missing license register. Verify ownership and full identity remain unresolved.
 - **S01.2** — Present the index as independent corroboration or accept an agent draft automatically. Both fail. Verify zero provider writes after local acceptance.
 - **S01.3** — Reuse one reading in two arguments with different evidence roles. Change the reading while refresh is paused. Both arguments show stale support at read and approval time. Preserve independent support and reject the old approval. Refresh in bounded batches and terminate on circular references.
+- **S01.4** — Show source independence, informant knowledge, identity, conflicts and coverage separately. Add a contrary reading. Require an explanation of the conflict and no single numerical genealogical confidence score.
 
 Related requirements — [S45](foundation.md#s45), [S04](genealogy.md#s04).
 

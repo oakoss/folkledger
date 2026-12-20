@@ -60,7 +60,7 @@ version. Keep packages/core free of runtime dependencies. The standalone
 trial used one directory. Verify the four-package graph at scaffold.
 
 | Owner | Use | Package | Pin |
-| --- | --- | --- |
+| --- | --- | --- | --- |
 | apps/web | Runtime | `@inlang/paraglide-js` | 3.5.1 |
 | apps/web | Runtime | `@tabler/icons-react` | 3.60.0 |
 | apps/web | Runtime | `@tanstack/react-form` | 1.33.6 |
@@ -113,6 +113,24 @@ advisory, Syncpack in detection mode until catalog drift is caught,
 and ESLint limited to demonstrated gaps. Keep the [Drizzle pins](adrs/0035-drizzle.md).
 Client code must never import the server package at runtime. If the web
 client imports Better Auth directly, declare it there too.
+
+### Oakoss consumer dependencies
+
+The [v0.10.0 consumer trial](oakoss-ui.md#tabler-consumer-check) identified
+four additional packages. These are GEN-14 candidates outside the 46 approved
+pins. Review generated imports and lockfile changes before selecting versions.
+
+| Consumer | Package | Tested version | Use |
+| --- | --- | --- | --- |
+| apps/web | cn | 0.5.2 | Runtime |
+| apps/web | react-aria | 3.54.0 | Runtime |
+| apps/web | tailwind-variants | 4.1.0 | Runtime |
+| apps/web | tailwindcss-react-aria-components | 2.2.0 | Development |
+
+Adding all four exact versions to the approved 46 in a separate directory
+passed pnpm 12.30.1 install with scripts disabled, strict peers and
+minimumReleaseAge 1440. The audit reported no known vulnerabilities.
+The generated workspace remains unverified.
 
 ### Resolution and controls
 
@@ -219,7 +237,7 @@ or hosted D1 parity.
 The [specifications](specs/README.md), [acceptance map](acceptance.md)
 and [release matrix](research/0076-release-review.md#7-verify-decisions-by-milestone)
 cover the same 48 decisions. All stage labels matched. The check failed
-with a missing row and with A01 moved to E in memory. All 130 named
+with a missing row and with A01 moved to E in memory. All 138 named
 specification cases had distinct IDs. All seven [walkthrough cases](specs/reed.md#walkthrough-and-acceptance)
 have a pass condition and failure control. Coverage does not establish
 that an implementation passes.
@@ -248,8 +266,8 @@ a review point, evidence link and purpose. A–E indicate when to revisit
 a choice, not a commitment to ship the package at that stage.
 
 - Use the [Reed table](#reed-versions-and-ownership) for installation.
-  The CSV preserves the original versions and dispositions so that
-  older trials can be reproduced. **Pin** recorded the accepted Drizzle
+  The CSV freezes the comparison at `5f65600`, after several revisions.
+  It predates final selection. **Pin** recorded the accepted Drizzle
   pair. **Keep** recorded a direction or existing tool.
 - **Trial** calls for a discriminating test. **Alternative** compares
   approaches. **Hold** identifies a blocker. **Defer** needs a concrete
@@ -271,7 +289,15 @@ a choice, not a commitment to ship the package at that stage.
 
 ## Review before planning
 
-**Original audit.** The register recorded 38 Keep entries, two Drizzle
+**Reconciliation.** The original CSV at `b56e585` had 160 rows, including
+31 Keep and 61 Trial. Eight pinned versions supersede the snapshot for
+React Query, tailwind-merge, Node, React and React DOM types, Vitest,
+V8 coverage and Syncpack. Seven selected packages were still Trial there
+(Better Auth passkey, axe for Playwright, three Storybook packages,
+Vite's React plugin and Tailwind's Vite plugin). Use the 46-row table
+for current pins and the separate table for UI candidates.
+
+**Snapshot at 5f65600.** The register recorded 38 Keep entries, two Drizzle
 pins, ten indirect entries, 14 tools, Wrangler as fallback, 20 alternatives,
 18 deferrals, 11 holds, one exclusion and 57 trials. The review points
 below describe the original comparisons. The accepted Reed decisions

@@ -23,6 +23,11 @@ Adopt all 36 requirements in the following sections.
 | [Acceptance checks](../research/0051-database-performance-and-privacy.md#acceptance-checks) | 3 | Check evidence preservation, isolation on reused connections and privacy after restore. |
 
 Start with D1 on Workers and built-in node:sqlite on a single Node host.
+[Node 26.15.1](https://github.com/nodejs/node/blob/v26.15.1/doc/api/sqlite.md)
+classifies node:sqlite as stability 1.2 (release candidate). The macOS
+trial cannot establish Linux deployment support. Verify client identity,
+persistence, concurrency, backup and latency on Linux before relying
+on this driver in deployment. Repeat on runtime upgrades.
 Keep better-sqlite3 as a fallback. Apply the [Reed performance decisions](../dependencies.md#accepted-decisions)
 and compare [query plans and costs](../research/0051-database-performance-and-privacy.md#reed-performance-follow-up)
 before adding indexes beyond the generated schema. Maintain a

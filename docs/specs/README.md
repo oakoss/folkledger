@@ -9,6 +9,22 @@ accepted ADRs define scope. The specifications below describe how to
 observe that scope. Examples and test values do not settle open choices.
 No implementation, task creation or release is authorized by this record.
 
+## Approval and revision history
+
+The owner chose [Folkledger and Heritage](../adrs/0028-design-system.md#folkledger-identity),
+[Tabler only](../adrs/0028-design-system.md#interface-icons), the fictional
+[Reed case and reviewer split](reed.md#evidence-for-review), then approved
+the [24 dependency decisions](../dependencies.md#accepted-decisions)
+including the native fallback and 46 pins. Design-frame status is
+independent of these conversation decisions.
+
+Baseline 1.1 (`33b7398`) records specification review fixes. Baseline
+1.2 (`c347a7b`) incorporates the accepted decisions into the specifications
+and ADRs 34–37, 39–41 and 48 item 26. The version labels identify editorial
+revisions. Neither label records a separate owner vote on the full text.
+The eight follow-up cases in the linked specifications clarify existing ADR requirements within
+their assigned stages. They do not expand Reed to later features.
+
 ## Inventory
 
 | Area | Requirements |

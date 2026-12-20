@@ -52,6 +52,26 @@ These runs exercised library sources and stories. The separate
 [consumer trial](#consumer-trial) found an early editing failure.
 No genealogy application was scaffolded.
 
+### Tabler consumer check
+
+For GEN-14 set `"iconLibrary": "tabler"` in components.json **before**
+adding the [eleven items](#8-recommended-order). Use the
+[versioned registry](https://ui.oakoss.dev/v0.10.0/r/base.json).
+Review generated imports, dependencies and rendered controls on upgrades.
+
+In a disposable npm consumer, shadcn 4.24.1 added the eleven Oakoss v0.10.0
+items to an existing Tabler configuration. It wrote 35 files and generated
+Tabler imports but also installed lucide-react 1.94.0 through base.
+After checking for remaining imports, I removed that dependency and built
+a Vite 8.4.4 preview with the [four additional packages](dependencies.md#oakoss-consumer-dependencies).
+Chromium rendered an Oakoss Alert with `intent="info"` and the SVG class
+`tabler-icon-info-circle`.
+
+Resolve any remaining Lucide imports before removing the dependency.
+Repeat in the pnpm workspace and check Tree, Cite, focus, RTL and
+accessible names under [S28](specs/experience.md#s28). The single control
+does not verify styling, SSR or the full registry.
+
 ### Consumer trial
 
 **Recommendation.** Continue with the pinned source for the fictional
