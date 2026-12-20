@@ -7,6 +7,12 @@ its commands are still to be created. Paths below describe the target layout.
 
 | If you're working on | Read first | First example |
 | --- | --- | --- |
+| A clean checkout or host setup | [Development environment](dev-environment.md) and [configuration](env.md) | GEN-7 and GEN-9 |
+| A new module or package export | [Architecture](architecture.md) and [code standards](code-standards.md) | GEN-7 and GEN-13 |
+| Evidence or identity rules | [Invariants](invariants.md) | GEN-20 and GEN-24 |
+| A request or response schema | [ArkType](arktype.md) | GEN-13 |
+| Permissions or diagnostics | [Security](security.md) and [logging](logging.md) | GEN-15 and GEN-16 |
+| CI, dependencies or a handoff | [Workflows](workflows.md) | GEN-10 |
 | Workspace or feature boundaries | [Development practices](best-practices.md) | GEN-7 and GEN-13 |
 | Navigation, loaders or search | [Routing](routing.md) | GEN-16 |
 | An edit, service or migration | [Data changes](data-changes.md) | GEN-11, GEN-12 and GEN-17 |

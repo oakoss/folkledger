@@ -27,6 +27,23 @@ hydration path. For a blocked script or stale page, explain how to
 recover without a reload loop. Follow the
 [six readiness decisions](../adrs/0043-validation-and-hydration.md#form-readiness).
 
+## Validate through the edit lifecycle
+
+1. **Edit.** Keep verbatim input in the draft. Associate instructions and
+   errors with their fields. Let the researcher finish a partial entry
+   before announcing a formatting problem.
+2. **Submit.** Validate the [operation contract](arktype.md) on the server
+   even when the browser accepted it. Announce pending state and prevent
+   a second submission of the same intent.
+3. **Resolve.** Distinguish an invalid field from stale evidence. For a
+   field error, preserve the draft and focus the error or its summary.
+   For a stale scan, offer a fresh comparison before another approval.
+4. **Confirm.** Announce what actually changed. A saved proposal still
+   needs review. If the response is lost, reconcile before offering retry.
+
+Exercise these states with keyboard and screen reader. Verify labels,
+error associations, focus order and status announcements without color.
+
 ## Submit and recover
 
 Translate field issues using application-owned message keys. Move focus

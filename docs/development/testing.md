@@ -30,6 +30,25 @@ for real browser transitions. Use Storybook to reproduce component
 states in isolation. Repeat critical paths in fresh production builds
 outside the harness.
 
+## Place tests and choose substitutes
+
+Keep focused tests with the package that owns the rule. Exercise exported
+contracts from a consumer. Test persistence through the server adapter and
+navigation through the web application. Keep end-to-end cases tied to the
+researcher's action so a component refactor does not invalidate the case.
+
+Use a fixture factory for the smallest valid starting state. Give each
+test independent storage and override only the fact under review. Supply
+a controlled clock and deterministic identifiers. Stub an unavailable
+external service at its boundary. Keep the permission check, transaction,
+serializer or browser interaction under test real.
+
+For a regression, reproduce the original failure first. Keep the smallest
+test that distinguishes it from the corrected behavior. Track coverage by
+case, host and outcome, including denial, stale review and interrupted
+writes. A line percentage cannot demonstrate these outcomes. Record
+untested paths beside the result.
+
 ## Build trustworthy fixtures
 
 - Use the [fictional inputs](../specs/reed.md#question-and-fixture).

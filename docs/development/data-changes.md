@@ -39,19 +39,34 @@ Classify each operation by what it does under
 | Access was revoked | Withhold the prior result, even if it succeeded. |
 | Indexing failed after commit | Show the saved revision and pending refresh. Retry only the failed follow-up. |
 
+## Organize a Drizzle query
+
+Keep feature tables and relations in the server package. Assemble the
+typed relations for the selected adapter at one boundary. Keep generated
+auth relations last. Check both the inferred query keys and an actual
+nested read from the consuming service after regeneration.
+
+For a page of readings, bind the authorized tree on every execution,
+including prepared queries. Apply scope before ordering and pagination.
+Select the locator and permitted reading fields at each level. Use
+matching local IDs in two trees to catch incomplete joins. Compare a
+bounded nested query with a bulk read and check how query count grows
+as the page fills.
+
 ## Change the database
 
 Start with the generated Better Auth schema. Review generated SQL,
-constraints and decoded values. Assemble the full relation map centrally
-with generated auth relations last. Join tree-local records on both tree
-and local ID. Select permitted fields explicitly at every depth.
+constraints and decoded values. Join tree-local records on both tree
+and local ID. Preserve required uniqueness independently of tuning.
 
 Run generation twice and compare output. Confirm the application and
 migration use the intended store with the
 [connection control](../dependencies.md#host-and-database-checks).
 Apply migrations at deployment. Reject changed SQL under an existing
-name and stop writes on uncertain schema state. Test interruption and
-retry. An ordinary page request must never migrate the store.
+name by comparing the applied digest with the candidate migration.
+Stop writes on uncertain schema state. Interrupt an upgrade, retry and
+inspect history for duplicate effects. An ordinary page request must
+never migrate the store.
 
 Before adding an index, compare query plans and rows read and written for
 a bounded page. Check repeated queries with a different tree bound on

@@ -18,6 +18,25 @@ For a new page, start with the smallest route module that coordinates
 validated parameters, loading, rendering and recovery. Put reusable
 research behavior in the feature. Keep route generation owned by web.
 
+## Organize a route
+
+Use the following as a starting convention for the first route review.
+Confirm the generated tree in GEN-7 before treating filenames as fixed.
+
+- Use a short page name for a leaf such as `dashboard.tsx`. Group nested
+  segments in a directory and keep the layout in `route.tsx`. Keep
+  reusable components and service logic in the owning feature.
+- Read route options in data-flow order. Start with `params` and
+  `validateSearch`, derive `loaderDeps`, establish context and
+  `beforeLoad`, then define the `loader` and rendering states.
+- Return only what the page needs. A change to a display-only choice
+  should not trigger a new evidence query. A tree or access change must
+  invalidate results even when the visible search parameters match.
+- Keep a recoverable loader error near the affected page. Offer retry
+  for temporary failures, fresh review for stale data and a safe return
+  destination for unavailable records. The outer boundary must handle
+  unexpected errors without exposing server messages or private titles.
+
 ## Follow a private link
 
 1. Parse route references and validate search input with ArkType. Keep

@@ -4,6 +4,17 @@ Use the applicable checks for each change. Record the reason for a
 skipped check and leave its result unverified. A missing required result
 blocks the milestone it protects.
 
+## Who verifies what
+
+| Responsibility | Evidence to bring to review |
+| --- | --- |
+| Developer | Map the change to the issue and accepted clauses. Reproduce the failure, inspect persisted effects and document remaining limits. |
+| Automated checks | Report actual job results, host, case and failed assertion. Cover types, package boundaries, tests and affected builds. Keep skipped work visible. |
+| Reviewer | Trace one input to its stored and displayed result. Challenge the denial or stale path, inspect the diff and confirm that the test would catch a regression. |
+
+The author can record a self-review. Identify it as such. Keep the
+owner's milestone verdict separate from implementation checks.
+
 ## Before review
 
 - [ ] Identify the tm issue, specification, case and ADR clauses. Resolve

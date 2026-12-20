@@ -4,12 +4,12 @@
 This repo tracks its work in tm. Run `tm guide` for how to work with it.
 <!-- tm:end -->
 
-Run `tm prime` at session start. Hold off on expanding the tm backlog until
-the architecture and scope are laid out.
+Run `tm prime` at session start. Inspect the Reed milestone with
+`tm list parent:GEN-6`. Check the selected issue's blockers before starting.
+Use fictional data only. Keep design reviews separate from implementation evidence.
 
-Reuse `docs/research` for ongoing research and architecture work. When
-implementation begins, create a branch for each independently reviewable
-and releasable change.
+Group related code, tests and documentation on one branch per independently
+reviewable and releasable change.
 
 Keep the [roadmap](docs/README.md), research notes, and decision records
 current as findings and decisions emerge. Record proposals as open until
@@ -23,6 +23,24 @@ release boundary in each task.
 Before committing, review the staged diff, verify changed claims against
 sources or observed results, and check links and relevant tests. Mark
 unverified behavior explicitly.
+
+## Guides by task
+
+Start with the [development index](docs/development/README.md). Read the
+relevant guides before changing an area. Use the linked ADR and spec for
+scope and acceptance criteria.
+
+| Task | Read |
+| --- | --- |
+| Set up or troubleshoot a host | [Development environment](docs/development/dev-environment.md) and [configuration](docs/development/env.md) |
+| Place a feature or change package exports | [Architecture](docs/development/architecture.md) and [code standards](docs/development/code-standards.md) |
+| Change evidence, identity or research history | [Invariants](docs/development/invariants.md) and [development practices](docs/development/best-practices.md) |
+| Add routes, loaders or search state | [Routing](docs/development/routing.md) and [security](docs/development/security.md) |
+| Build a form or validate a request | [Forms](docs/development/forms.md) and [ArkType](docs/development/arktype.md) |
+| Change a command, database or migration | [Data changes](docs/development/data-changes.md) and [architecture](docs/development/architecture.md) |
+| Handle permissions, errors or diagnostics | [Security](docs/development/security.md) and [logging](docs/development/logging.md) |
+| Add tests or reproduce a bug | [Testing](docs/development/testing.md) and [Reed cases](docs/specs/reed.md#walkthrough-and-acceptance) |
+| Change dependencies, CI or prepare review | [Workflows](docs/development/workflows.md) and [definition of done](docs/development/definition-of-done.md) |
 
 ## Repository checks
 
