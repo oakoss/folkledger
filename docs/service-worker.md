@@ -44,13 +44,23 @@ independent of this choice.
 Node 26.15.1 on macOS arm64 with Playwright Core 1.64.1 and its installed
 browsers. This was a separate runner from the dependency resolution
 fixture. Chromium 156.0.8078.4, Firefox 157.0 and WebKit 27.2 each printed
-`PASS` for the same assertions.
+`PASS` for the same original assertions. Fable subsequently reported one
+unexplained WebKit failure in seven 1.64.1 runs. Treat repeatability on
+that version as unresolved.
+
+**Revised replay.** With Playwright Core 1.66.1 the block below passed
+once in Chromium 161.0.8219.4, Firefox 162.0.1 and WebKit 27.2.
+Each server received two POSTs and handled one before the simulated outage.
+Five isolated predicate checks vary method, mode, origin, path and query
+one at a time. Removing each corresponding guard failed its assertion.
+These unit checks supplement the browser cases. They do not demonstrate
+that browsers dispatch every such request to the worker.
 
 | Input | Observation |
 | --- | --- |
 | Synthetic cookie and private response markers | Shell fetch carried no cookie. Only the expected offline page appeared in the worker caches. |
 | Clear cookies and return 401, 403 or 503 | The browser received each server status. |
-| Drop loopback connections | A plain desk navigation showed the public fallback. A query-bearing navigation, media, API and approval requests received no successful fallback. Only one POST reached the test server. |
+| Drop loopback connections | Only a plain desk navigation received the fallback. The offline POST reached the server, which dropped the socket before handling it. |
 | Change the expected page during installation | The second worker became redundant. Version 1 survived. |
 | Install version 3 with two tabs | Closing one tab left the update waiting. After both closed, version 3 served the fallback. The unrelated cache survived. |
 | Delete the active cache | Offline reload failed closed. A later online navigation still succeeded. |
@@ -74,7 +84,7 @@ without worker support. No claim of mobile reliability follows.
 
 ## Repeat the trial
 
-Use a disposable directory with Playwright Core 1.64.1 and matching
+Use a disposable directory with Playwright Core 1.66.1 and matching
 Chromium, Firefox and WebKit binaries. Save this block as trial.cjs and
 run `node trial.cjs`. PW can point to the installed module by absolute
 path. The server binds only to loopback. The fixture uses one public
@@ -87,7 +97,22 @@ const { createHash } = require('node:crypto')
 const { once } = require('node:events')
 const pw = require(process.env.PW || 'playwright-core')
 
-function worker(version, expected) {
+function eligible(r, origin) {
+  const u = new URL(r.url)
+  return r.method === 'GET' && r.mode === 'navigate' &&
+    u.origin === origin && u.pathname === '/desk' && !u.search
+}
+
+const site = 'https://fixture.invalid'
+const good = { method: 'GET', mode: 'navigate', url: site + '/desk' }
+assert(eligible(good, site))
+for (const change of [{ method: 'POST' }, { mode: 'cors' },
+  { url: 'https://other.invalid/desk' }, { url: site + '/media' },
+  { url: site + '/desk?tree=1' }]) {
+  assert.equal(eligible({ ...good, ...change }, site), false, JSON.stringify(change))
+}
+
+function worker(version, expected, eligible) {
   const key = 'reed-public-' + version
   const shell = new URL('/offline.html', self.location).href
   self.oninstall = event => event.waitUntil((async () => {
@@ -106,9 +131,7 @@ function worker(version, expected) {
   })())
   self.onfetch = event => {
     const r = event.request
-    const u = new URL(r.url)
-    if (r.method !== 'GET' || r.mode !== 'navigate' ||
-        u.origin !== location.origin || u.pathname !== '/desk' || u.search) return
+    if (!eligible(r, location.origin)) return
     event.respondWith(fetch(r).catch(async () =>
       (await caches.match(shell, { cacheName: key })) || Response.error()))
   }
@@ -116,8 +139,9 @@ function worker(version, expected) {
 
 async function run(engine) {
   const browser = await pw[engine].launch()
-  let version = 1, offline = false, status = 200, writes = 0, cookie = false
+  let version = 1, offline = false, status = 200, received = 0, handled = 0, cookie = false
   const server = createServer((req, res) => {
+    if (req.method === 'POST') received++
     if (offline) return req.socket.destroy()
     const send = (code, type, body) => {
       res.writeHead(code, { 'Content-Type': type, 'Cache-Control': req.url === '/offline.html' && version !== 2
@@ -127,13 +151,13 @@ async function run(engine) {
     const page = 'Public offline ' + version
     if (req.url === '/sw.js') {
       const hash = createHash('sha256').update(page).digest('hex')
-      return send(200, 'text/javascript', '(' + worker + ')(' + version + ',"' + hash + '")')
+      return send(200, 'text/javascript', '(' + worker + ')(' + version + ',"' + hash + '",' + eligible + ')')
     }
     if (req.url === '/offline.html') {
       cookie ||= Boolean(req.headers.cookie)
       return send(200, 'text/html', version === 2 ? 'PRIVATE mismatch' : page)
     }
-    if (req.method === 'POST') writes++
+    if (req.method === 'POST') handled++
     send(status, 'text/html', status === 200 ? 'PRIVATE ' + req.url : 'Denied')
   })
   try {
@@ -154,7 +178,13 @@ async function run(engine) {
     }
     await a.evaluate(async () => {
       await navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' })
-      await navigator.serviceWorker.ready
+      const reg = await navigator.serviceWorker.ready
+      const active = reg.active
+      if (active.state !== 'activated') await new Promise(resolve => {
+        active.addEventListener('statechange', () => {
+          if (active.state === 'activated') resolve()
+        })
+      })
       await caches.open('unrelated')
     })
     await a.reload()
@@ -226,7 +256,10 @@ async function run(engine) {
     await inspect(b,[1,3])
     await b.close()
     const c = await open()
-    await c.waitForFunction(async () => !(await caches.keys()).includes('reed-public-1'))
+    await c.waitForFunction(async () => {
+      const names = await caches.keys()
+      return names.includes('reed-public-3') && !names.includes('reed-public-1')
+    })
     await inspect(c,[3])
     offline = true
     await c.reload()
@@ -238,7 +271,9 @@ async function run(engine) {
     const d = await open()
     await originCheck(d)
     assert.equal(cookie,false)
-    assert.equal(writes,1)
+    assert.equal(received,2)
+    assert.equal(handled,1)
+    console.log(engine, { received, handled })
     console.log(engine, browser.version(), 'PASS')
   } finally {
     server.close()
