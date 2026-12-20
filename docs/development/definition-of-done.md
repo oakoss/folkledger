@@ -26,7 +26,7 @@ owner's milestone verdict separate from implementation checks.
   triggers the intended assertion.
 - [ ] Check the original source, uncertainty, provenance and independent
   evidence after a change. Test stale approval and retry where applicable.
-- [ ] If this change replaces a [research replay](../replays.md#replay-retirement),
+- [ ] If this change replaces a [research replay](../verification/replays/README.md#replay-retirement),
   record the permanent test and fault results in tm. Remove the covered
   replay, repair references and rerun without it. For partial coverage,
   identify what remains and when it will be checked.
@@ -46,7 +46,7 @@ the workspace provides them and a clean checkout verifies them.
 | Codex · GEN-31 | Rehearse A.1–A.6 in sequence and A.7 separately on both local hosts. Provide a reproducible fixture, build, histories, negative results and printed sample. |
 | Project owner · GEN-32 | Repeat A.2–A.6. Compare D and I with the printout, inspect reversal and resumption, and record acceptance or discrepancies. |
 
-GEN-31 checks the [replacement map](../replays.md#replacement-map)
+GEN-31 checks the [replacement map](../verification/replays/README.md#replacement-map)
 against the actual tests and recorded controls. A research run cannot
 satisfy a missing Reed result.
 

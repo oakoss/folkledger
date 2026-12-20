@@ -68,7 +68,7 @@ views and exclude derived snippets, counts, paths and export metadata.
 A different authorized viewer keeps access under their own grant.
 Revocation changes visibility. Erasure follows its own retention rules.
 
-**Disposable check.** The [21-node fixture](../replays.md#four-runnable-checks)
+**Disposable check.** The [21-node fixture](../verification/replays/README.md#four-runnable-checks)
 reconstructs the scenario. The original check reported one root for D
 and I, the affected set J, K, L, S, T, X, surviving support U for T,
 and Q alone from the restricted branch. Four deliberately incorrect
@@ -284,8 +284,8 @@ and recovery work before handling real family data or issuing invitations.
 
 ### Verification still required
 
-The [verification audit](../verification.md) links the evidence and gaps
-for these rows and the [acceptance map](../acceptance.md) expands the requirements.
+The [verification audit](../verification/README.md) links the evidence and gaps
+for these rows and the [acceptance map](../specs/acceptance.md) expands the requirements.
 Use its stage priorities alongside this matrix. The stage of a demonstration
 does not delay safeguards required before an earlier exposure.
 

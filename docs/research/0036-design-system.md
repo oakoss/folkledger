@@ -12,7 +12,7 @@ or a source comparison. Change the amount of detail with the task.
 
 ## Evidence from oakoss/ui
 
-The [release audit](../oakoss-ui.md) compares the published v0.10.0
+The [release audit](../design/oakoss-ui.md) compares the published v0.10.0
 files with the checkout, maps all 64 UI entries to genealogy tasks
 and records the browser tests. Consumer integration remains open.
 

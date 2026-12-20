@@ -13,7 +13,7 @@ draft before the server receives a request.
 
 ## Decision
 
-Use a [native service worker](../service-worker.md) for the public
+Use a [native service worker](../verification/replays/service-worker.md) for the public
 offline fallback. Keep private responses out of its cache. Offline
 research packs and queued edits retain their own access and storage rules.
 

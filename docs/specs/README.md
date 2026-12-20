@@ -2,7 +2,7 @@
 
 **Baseline 1.2.** The owner requires specifications before tasks.
 This revision incorporates the [24 accepted dependency and performance
-decisions](../dependencies.md#accepted-decisions) and
+decisions](../dependencies/README.md#accepted-decisions) and
 the [duplicate-version check](foundation.md#s39). The
 [Reed milestone](reed.md) and its sign-off split are approved. The
 accepted ADRs define scope. The specifications below describe how to
@@ -14,7 +14,7 @@ No implementation, task creation or release is authorized by this record.
 The owner chose [Folkledger and Heritage](../adrs/0028-design-system.md#folkledger-identity),
 [Tabler only](../adrs/0028-design-system.md#interface-icons), the fictional
 [Reed case and reviewer split](reed.md#evidence-for-review), then approved
-the [24 dependency decisions](../dependencies.md#accepted-decisions)
+the [24 dependency decisions](../dependencies/README.md#accepted-decisions)
 including the native fallback and 46 pins. Design-frame status is
 independent of these conversation decisions.
 
@@ -39,7 +39,7 @@ their assigned stages. They do not expand Reed to later features.
 | [Execution, recovery and release](operations.md) | [S11](operations.md#s11) · [S12](operations.md#s12) · [S13](operations.md#s13) · [S41](operations.md#s41) · [S46](operations.md#s46) · [S48](operations.md#s48) |
 
 Each S number implements the matching A number in the
-[acceptance map](../acceptance.md). Include its binding prose and
+[acceptance map](acceptance.md). Include its binding prose and
 incorporated requirements even when a scenario exercises only one part.
 All named scenarios in each specification are minimum checks. Expand
 their inputs using the clause identifiers in that map. Related requirements
@@ -114,8 +114,8 @@ keep accepted commitments separate from unfinished evaluations.
 
 | Boundary | Rule for planning | Evidence or decision still needed |
 | --- | --- | --- |
-| Scaffold | Use the four packages, [Reed pins](../dependencies.md#reed-versions-and-ownership) and server validation without Varlock. | Reproduce the lockfile, check for duplicate core libraries and prove secret isolation on both builds. |
-| First build | Use the accepted pins, typed contracts and form rules. | Reproduce the [scaffold failures](../verification.md#scaffold) as controls on both targets. Check the [component integration](../oakoss-ui.md#implementation-checks). |
+| Scaffold | Use the four packages, [Reed pins](../dependencies/README.md#reed-versions-and-ownership) and server validation without Varlock. | Reproduce the lockfile, check for duplicate core libraries and prove secret isolation on both builds. |
+| First build | Use the accepted pins, typed contracts and form rules. | Reproduce the [scaffold failures](../verification/README.md#scaffold) as controls on both targets. Check the [component integration](../design/oakoss-ui.md#implementation-checks). |
 | Personal research | Stay fictional until personal controls pass. | Verify passkeys, MFA, recovery, encryption, restore and applicable security controls. Record operator visibility. |
 | Family invitations | Require the private-family checks on top of personal controls. | Resolve identity and privacy reviews, verify disabled genetic intake and repeat recovery, isolation and grant tests. |
 | Optional processing | Keep unverified provider, recognition, recording and extension paths disabled. | Record authorization, provider-specific rights, consent, costs and host evidence for each path. No inference from the editor choice. |

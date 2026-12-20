@@ -37,8 +37,8 @@ remain open.
 | 37–40 | [Build and onboarding safeguards](#four-safeguards) |
 
 **Reed baseline, accepted 20 December 2026.** Apply the
-[24 decisions](../dependencies.md#accepted-decisions) and the
-[version and ownership table](../dependencies.md#reed-versions-and-ownership).
+[24 decisions](../dependencies/README.md#accepted-decisions) and the
+[version and ownership table](../dependencies/README.md#reed-versions-and-ownership).
 Check the resolved workspace graph for duplicated runtime libraries in CI.
 The single-directory trial cannot catch differences across package boundaries.
 

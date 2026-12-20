@@ -27,13 +27,13 @@ identity, forest green (`#153E34`), custom serif lettering and the
 simplified oak favicon. Use the same name on invitations, in the
 installed app and on reports.
 
-- The [open oak](../identity/open-oak.svg) joins the branching tree to the
+- The [open oak](../design/identity/open-oak.svg) joins the branching tree to the
   gutter of an open book. It suggests both family ties and the records
   behind them without repeating the initial beside the name.
-- Use the [wordmark](../identity/folkledger.svg) with its redrawn F and
+- Use the [wordmark](../design/identity/folkledger.svg) with its redrawn F and
   adjusted spacing. Keep the custom lettering for the name. Use ordinary
   text for headings, records and controls.
-- Use the [simplified oak](../identity/oak-small.svg) for the favicon.
+- Use the [simplified oak](../design/identity/oak-small.svg) for the favicon.
   [Study 06](../research/0084-name-screen.md#folkledger-study-06) shows
   the reduced branches at 16, 20 and 24 px and the full drawing at 32 px
   and above. Verify these sizes on installed devices and check the full
@@ -62,7 +62,7 @@ and show what a save will change before anyone commits to it.
 On 20 December 2026 the owner adopted **Tabler as Folkledger's sole
 icon library**. Use named imports from `@tabler/icons-react` and the
 Tabler mapping for Oakoss UI controls. Keep the custom Heritage mark
-and favicon separate. The [final comparison](../icon-study.md#tabler-and-nodo-linear)
+and favicon separate. The [final comparison](../design/icon-study.md#tabler-and-nodo-linear)
 found that the default stroke of 2 kept the tree and citation marks
 distinct in small controls across both layouts.
 

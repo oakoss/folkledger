@@ -1,6 +1,6 @@
 # Choosing icons for Folkledger
 
-20 December 2026 UTC · [Accepted in A28](adrs/0028-design-system.md#interface-icons).
+20 December 2026 UTC · [Accepted in A28](../adrs/0028-design-system.md#interface-icons).
 The owner selected **Tabler as Folkledger's sole icon library**.
 The earlier trials below explain how the recommendation changed.
 
@@ -8,7 +8,7 @@ The [optical-size follow-up](pierre-trials.md#1-icon-candidates) compares
 Pierre's redesigned icons with three finalists using eight shared roles.
 
 The [final Doop comparison](#tabler-and-nodo-linear) supports Tabler
-alone. Verify generated controls against [S28.3](specs/experience.md#s28).
+alone. Verify generated controls against [S28.3](../specs/experience.md#s28).
 Tabler led the [six-screen comparison](#six-screen-doop-comparison).
 The initial symbol review favored Phosphor. Its open book,
 square quotation marks and sideways tree suit the desk. Tabler has a
@@ -31,7 +31,7 @@ Oakoss UI's local mappings at 057a6ad in `packages/ui/src/components/icons.tsx`
 made these the lowest-effort candidates. Each package exported all 25
 mapped names in an ESM check. Separately, ten actions per family rendered
 to static SVG through React DOM 19.3.1. Only Phosphor went through the
-[Storybook and Doop trial](version-review.md#browser-and-component-trial).
+[Storybook and Doop trial](../dependencies/version-review.md#browser-and-component-trial).
 The comparison uses default weights. No family has user-test results.
 
 | React package | Version | Ten exports, gzip bytes | Notice or condition |
@@ -116,7 +116,7 @@ as Phosphor Regular, Phosphor Bold and Tabler. Inspect at 100% zoom.
 | 05 Sources | Tabler's photo outline reads well beside View original. All variants leave the print as the focus. |
 | 06 Family review | Bold makes the privacy lock conspicuous. Tabler keeps it clear without making the unchanged-access row dominate. Retain the words. |
 
-The static study used the fictional [Bell desk](research/0083-doop-trial.md#bell-research-desk).
+The static study used the fictional [Bell desk](../research/0083-doop-trial.md#bell-research-desk).
 Copy the 15 tokens, preserve the wordmark, census and illustration and
 isolate the three icon-bearing shared controls by family. Replace only
 the action glyphs, retaining each box, color and text. Omit prototype

@@ -1,13 +1,13 @@
 # Folkledger dependency version review
 
-20 December 2026 UTC · The owner approved the [Reed versions](dependencies.md#reed-versions-and-ownership).
+20 December 2026 UTC · The owner approved the [Reed versions](README.md#reed-versions-and-ownership).
 The comparisons below preserve the original trials and recommendations.
-Keep the isolated Markdown lint hook and the [native service worker](service-worker.md).
+Keep the isolated Markdown lint hook and the [native service worker](../verification/replays/service-worker.md).
 Repeat the component checks with Tabler in the actual workspace.
 
 ## All 25 differences
 
-The [register](dependencies.csv) includes reference projects and alternatives.
+The [register](register.csv) includes reference projects and alternatives.
 These are the rows where the recorded version differs from the npm latest
 tag, rechecked against both manifests. The two Drizzle tags would move
 backwards. The [RC release](https://github.com/drizzle-team/drizzle-orm/releases/tag/v1.0.0-rc.6)
@@ -43,7 +43,7 @@ is unmeasured except for the specific process comparisons below.
 | 13 | [vite-plus](https://github.com/voidzero-dev/vite-plus/releases/tag/v1.11.1) | 1.11.0 → [1.11.1](https://registry.npmjs.org/vite-plus/1.11.1) | +295 | Keep standard Vite. For a separate trial use the patched 1.11.1. Check configuration side effects under static extraction before comparing cold builds. |
 | 14 | [better-call](https://github.com/better-auth/better-call/releases) | 1.4.6 → [1.4.9](https://registry.npmjs.org/better-call/1.4.9) | +32 | Leave indirect. The combined fixture resolves 1.4.6. Before taking 1.4.9 through Better Auth, test cookie serialization and Node error hooks on both hosts. |
 | 15 | [@better-auth/core](https://github.com/better-auth/better-auth/releases/tag/v1.7.31) | 1.7.30 → [1.7.31](https://registry.npmjs.org/@better-auth/core/1.7.31) | 0 | Keep indirect with Better Auth 1.7.31. The patch touches API-key session cookies and SQLite diagnostics. Exercise session separation, passkeys and migrations on both hosts. |
-| 16 | [lucide-react](https://github.com/lucide-icons/lucide/releases/tag/1.94.0) | 1.17.0 → [1.94.0](https://registry.npmjs.org/lucide-react/1.94.0) | +7041 | Historical comparison only. All prior export names survived. Sample grew 758 gzip bytes. [Tabler](adrs/0028-design-system.md#interface-icons) supersedes this upgrade. |
+| 16 | [lucide-react](https://github.com/lucide-icons/lucide/releases/tag/1.94.0) | 1.17.0 → [1.94.0](https://registry.npmjs.org/lucide-react/1.94.0) | +7041 | Historical comparison only. All prior export names survived. Sample grew 758 gzip bytes. [Tabler](../adrs/0028-design-system.md#interface-icons) supersedes this upgrade. |
 | 17 | [tailwind-merge](https://github.com/dcastil/tailwind-merge/releases/tag/tailwind-merge%403.7.3) | 3.6.0 → [3.7.3](https://registry.npmjs.org/tailwind-merge/3.7.3) | +95 | Follow the UI component dependency. Check 3.7.3 class conflicts and screenshots at responsive widths. Auto-column behavior changed and the sample grew 558 gzip bytes. |
 
 ### Types and test infrastructure
@@ -64,7 +64,7 @@ is unmeasured except for the specific process comparisons below.
 The original sample included Lucide. The [Tabler repeat](#tabler-repeat)
 uses the accepted library.
 
-Repeat the [testing sample](dependencies.md#testing-tool-follow-up) with
+Repeat the [testing sample](README.md#testing-tool-follow-up) with
 Storybook 11 and no Stryker. Use the proposed versions in rows 7, 10 and
 25. Add rows 16–17 as dependencies and 18–21 as development dependencies
 for this comparison. Retain both Drizzle pins. Use strict peers, a
@@ -97,7 +97,7 @@ checks returned 0.31.11 and 0.45.4 respectively. Keep the accepted
 1.0.0-rc.6 pair. Neither comparison justifies a downgrade.
 
 This disposable resolution excludes generated registry code. Verify
-[S28.3](specs/experience.md#s28) on the actual build. The earlier
+[S28.3](../specs/experience.md#s28) on the actual build. The earlier
 Phosphor stories do not establish Tabler behavior there.
 
 ## Paired trials
@@ -163,7 +163,7 @@ independently. These are sample transfer costs.
 | Combined | 20,253 | 21,507 | +1,254 |
 
 Measure route bytes and hydration in the production build when available.
-Keep real host and native checks in the [existing audit](dependencies.md#what-still-needs-the-actual-build).
+Keep real host and native checks in the [existing audit](README.md#what-still-needs-the-actual-build).
 
 ## Browser and component trial
 
@@ -175,7 +175,7 @@ markup changes.
 
 In a disposable copy of the combined sample, install with frozen lockfile
 and scripts disabled. Run `pnpm exec playwright install chromium firefox webkit`.
-Point PW at playwright-core 1.66.1 for the [worker replay](service-worker.md).
+Point PW at playwright-core 1.66.1 for the [worker replay](../verification/replays/service-worker.md).
 Node 26.15.1 on macOS arm64 printed PASS for Chromium 161.0.8219.4,
 Firefox 162.0.1 and WebKit 27.2. Repeat the two documented mutations in
 each engine. Removing digest verification accepted the bad update
@@ -191,7 +191,7 @@ Use Vite 8.4.4, React 19.3.1, the 11.0.7 core, React Vite framework and
 The temporary stories imported Oakoss UI Button and Badge at 057a6ad
 using the UI checkout's Tailwind plugin and CSS. Deduplicate React,
 React DOM and React Aria Components. Supply Phosphor Search, Plus and
-Check equivalents through IconResolverContext. See the [icon study](icon-study.md).
+Check equivalents through IconResolverContext. See the [icon study](../design/icon-study.md).
 This exercised source imports. Registry installation and the entire
 upstream Storybook were outside the sample.
 
@@ -222,7 +222,7 @@ upstream Storybook were outside the sample.
 
 ### Local Doop bridge
 
-Repeat the seven [capture cases](research/0083-doop-trial.md#hosted-verification)
+Repeat the seven [capture cases](../research/0083-doop-trial.md#hosted-verification)
 in the network-isolated Doop container with Chromium 156.0.8078.149.
 Use the static build, font directory and import stylesheet read-only.
 Call acquireComponent then buildKit. This checks the capture and conversion

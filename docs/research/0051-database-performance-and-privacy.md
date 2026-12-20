@@ -19,7 +19,7 @@ ran against a deployed Worker or real family data.
 
 ## Reed performance follow-up
 
-[Repeat the local trials](../replays.md#reed-database-replay) with the checked-in fixtures.
+[Repeat the local trials](../verification/replays/README.md#reed-database-replay) with the checked-in fixtures.
 
 20 December 2026 UTC · The owner prefers starting with Better Auth's
 generated schema and tuning it when evidence warrants a change. Use
@@ -32,7 +32,7 @@ Do not rely on hand edits to replaceable output.
 
 ### Loading family records
 
-In the [46-entry trial](../dependencies.md#resolution-and-controls),
+In the [46-entry trial](../dependencies/README.md#resolution-and-controls),
 compare a page of 20 people with ten events per person. Seed trees 1
 and 2 with the same local IDs. In each, use person IDs 1–1,000 and
 event IDs 1–10,000. Assign event i to person 1 + ((i − 1) modulo 1,000).

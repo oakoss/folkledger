@@ -61,5 +61,5 @@ width, with zoom, long names, RTL content, reduced motion and high
 contrast. Check the list alternative and the printed citation.
 
 Use [S27](../specs/experience.md#s27), [S28](../specs/experience.md#s28)
-and the [component checks](../oakoss-ui.md#implementation-checks).
+and the [component checks](../design/oakoss-ui.md#implementation-checks).
 Record which devices and assistive technologies were actually exercised.

@@ -28,7 +28,7 @@ Optional integrations and verification trials retain their stated scope.
 
 Run one writable installation. For the project owner's invitation-only
 site, prefer Workers, D1 and private R2. Use the [pinned Cloudflare
-CLI and Vite plugin](../dependencies.md#reed-versions-and-ownership)
+CLI and Vite plugin](../dependencies/README.md#reed-versions-and-ownership)
 with typed cloudflare.config.ts. Retain
 Wrangler for verified fallback procedures. Keep Alchemy v2 optional for
 future infrastructure automation. Require no shared Oakoss service.

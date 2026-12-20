@@ -418,7 +418,7 @@ This does not establish recognition or accessibility.
 
 ### Favicon contrast follow-up
 
-The [small oak](../identity/oak-small.svg) keeps the forest silhouette
+The [small oak](../design/identity/oak-small.svg) keeps the forest silhouette
 on a rounded white background. A transparent version using a dark-mode
 media query retained green in the Firefox image test. The fixed
 background preserved solid green and white pixels at 16, 20 and 24 px

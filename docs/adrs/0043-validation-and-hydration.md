@@ -61,14 +61,14 @@ found separate risks in imports, serialized responses and initial rendering.
 
 ## Form readiness
 
-The [consumer trial](../oakoss-ui.md#consumer-trial) found that a field
+The [consumer trial](../design/oakoss-ui.md#consumer-trial) found that a field
 can lose text during startup even when React retains the input node.
 The owner accepted the following six decisions for the web application.
 Rule 17 was reworded in `f383f4d` to reflect item 4. The earlier phrase
 “immediately interactive” implied a guarantee before JavaScript starts
 that the trial did not establish. Normal hydration rules out intentional
 deferral. For immediate entry and submission, use item 6 and verify the
-[native submission path](../oakoss-ui.md#immediate-entry-and-submission).
+[native submission path](../design/oakoss-ui.md#immediate-entry-and-submission).
 
 1. Keep server rendering enabled for forms and their surrounding pages.
 2. Use `useHydrated()` from `@tanstack/react-router` for controls that

@@ -42,7 +42,7 @@ See [historical observations](../specs/genealogy.md#s04) and
 
 Keep the baseline build usable without Docker, private Oakoss packages,
 external credentials or a paid service. Exercise Compose separately.
-Use the [Reed pins](../dependencies.md#reed-versions-and-ownership)
+Use the [Reed pins](../dependencies/README.md#reed-versions-and-ownership)
 when each package first needs a dependency. Review the manifest,
 lockfile and resolved versions together. Check duplicate runtimes across
 the workspace. Keep server configuration validated at startup on both hosts.

@@ -2,7 +2,7 @@
 
 20 December 2026 UTC · The owner accepted all 24 decisions below and
 the [exact versions](#reed-versions-and-ownership) for the fictional
-[Reed milestone](specs/reed.md). These pins govern the first implementation.
+[Reed milestone](../specs/reed.md). These pins govern the first implementation.
 The [register](#reading-the-register) and [version comparisons](version-review.md)
 preserve the earlier research, including versions we did not choose.
 The application and its workspace lockfile have yet to be created.
@@ -14,18 +14,18 @@ Keep the following decisions distinct from the [unverified build checks](#build-
 
 ### Accepted decisions
 
-**Eight dependency decisions** under [A39](adrs/0039-developer-workflow.md).
+**Eight dependency decisions** under [A39](../adrs/0039-developer-workflow.md).
 
 1. Use the 46 direct package pins below. Add each at first use.
 2. Keep Drizzle ORM and Kit together at 1.0.0-rc.6.
 3. Start with node:sqlite on Node and D1 on Workers. Keep better-sqlite3 as a fallback.
 4. Start Knip at 6.56.2. Keep the 24-hour age policy for updates.
 5. Defer Varlock. Validate configuration on the server without its integration.
-6. Use a [native service worker](service-worker.md) for the public offline fallback. Exclude private data.
+6. Use a [native service worker](../verification/replays/service-worker.md) for the public offline fallback. Exclude private data.
 7. Hold Stryker. Retain targeted manual mutations and check that each test detects the fault.
 8. Keep the isolated Markdown lint hook and track its [KaTeX advisory](#resolution-and-controls).
 
-**Six [Drizzle refinements](research/0049-database-architecture.md#relational-queries-on-rc6)** under [A35](adrs/0035-drizzle.md).
+**Six [Drizzle refinements](../research/0049-database-architecture.md#relational-queries-on-rc6)** under [A35](../adrs/0035-drizzle.md).
 
 9. Register the full relations map centrally in packages/server. Spread generated auth relations last.
 10. Preserve inferred database and projection types across wrappers.
@@ -36,12 +36,12 @@ Keep the following decisions distinct from the [unverified build checks](#build-
 
 **Four safeguards** for access and deployment.
 
-15. Disable Better Auth session cookie caching. Verify [revoked cookies](research/0048-authentication-integration.md#session-revocation-with-joins) against the database.
+15. Disable Better Auth session cookie caching. Verify [revoked cookies](../research/0048-authentication-integration.md#session-revocation-with-joins) against the database.
 16. Check current tree permissions independently of session validity.
 17. Keep Nitro conditional on the Node hosting comparison. Its separate resolution trial does not select it.
 18. Check the resolved dependency graph in CI for duplicate React, React DOM, Drizzle ORM, Better Auth and TanStack Router versions.
 
-**Six [performance decisions](research/0051-database-performance-and-privacy.md#reed-performance-follow-up)** under [A36](adrs/0036-database-architecture.md).
+**Six [performance decisions](../research/0051-database-performance-and-privacy.md#reed-performance-follow-up)** under [A36](../adrs/0036-database-architecture.md).
 
 19. Generate the Better Auth schema first. Review its SQL and verify later tuning survives regeneration.
 20. Add performance indexes based on query plans and measured read and write costs. Preserve required constraints from the start.
@@ -52,7 +52,7 @@ Keep the following decisions distinct from the [unverified build checks](#build-
 
 ### Reed versions and ownership
 
-Pin Node 26.15.1 in [`.nvmrc`](../.nvmrc). Set `packageManager` to
+Pin Node 26.15.1 in [`.nvmrc`](../../.nvmrc). Set `packageManager` to
 `pnpm@12.30.1` in the root package.json and `pmOnFail: error` in
 pnpm-workspace.yaml. Retain strict peers and minimumReleaseAge 1440.
 The table lists 18 runtime and 28 development packages once each.
@@ -109,15 +109,21 @@ trial used one directory. Verify the four-package graph at scaffold.
 | packages/server | Development | `auth` | 1.7.31 |
 | packages/server | Development | `drizzle-kit` | 1.0.0-rc.6 |
 
-Use the existing isolated markdownlint-cli2 0.24.2 hook. Keep Knip
+GEN-7 moves workspace tools from temporary `pnpm dlx` calls to `pnpm exec`.
+Review `@commitlint/cli` and `@commitlint/config-conventional` as additional
+development dependencies when generating the lockfile. The resolution
+trial for the 46 pins did not include them. Keep markdownlint-cli2 0.24.2
+in its isolated hook and audit its dependencies separately.
+
+Keep Knip
 advisory, Syncpack in detection mode until catalog drift is caught,
-and ESLint limited to demonstrated gaps. Keep the [Drizzle pins](adrs/0035-drizzle.md).
+and ESLint limited to demonstrated gaps. Keep the [Drizzle pins](../adrs/0035-drizzle.md).
 Client code must never import the server package at runtime. If the web
 client imports Better Auth directly, declare it there too.
 
 ### Oakoss consumer dependencies
 
-The [v0.10.0 consumer trial](oakoss-ui.md#tabler-consumer-check) identified
+The [v0.10.0 consumer trial](../design/oakoss-ui.md#tabler-consumer-check) identified
 four additional packages. These are GEN-14 candidates outside the 46 approved
 pins. Review generated imports and lockfile changes before selecting versions.
 
@@ -188,15 +194,15 @@ or hosted D1 parity.
    The corrected configuration and generated schema passed strict
    TypeScript with skipLibCheck. The temporary package warned about
    implicit ESM. Declare the module type explicitly. Generation alone
-   did not catch the incorrect client. Repeat [S35](specs/platform.md#s35)
-   with enrollment and decoding. The [RC.6 query follow-up](research/0049-database-architecture.md#relational-queries-on-rc6)
+   did not catch the incorrect client. Repeat [S35](../specs/platform.md#s35)
+   with enrollment and decoding. The [RC.6 query follow-up](../research/0049-database-architecture.md#relational-queries-on-rc6)
    checks the full relations map, Better Auth sessions and a cross-tree
    join control on Node and inside a local Worker.
-   The [session revocation control](research/0048-authentication-integration.md#session-revocation-with-joins)
+   The [session revocation control](../research/0048-authentication-integration.md#session-revocation-with-joins)
    distinguishes joined queries from cookie caching. Repeat it with
    actual tree permissions before relying on joined reads.
    Start with the generated Better Auth schema. Use the
-   [read and session measurements](research/0051-database-performance-and-privacy.md#reed-performance-follow-up)
+   [read and session measurements](../research/0051-database-performance-and-privacy.md#reed-performance-follow-up)
    to guide later tuning and verify changes survive regeneration.
 3. **Atomicity.** In a Node transaction or local D1 batch, advance one
    row from revision 0 to 1 only at 0. Immediately insert an effect with
@@ -210,7 +216,7 @@ or hosted D1 parity.
 
 ### Build and test boundaries
 
-- **Hosts.** Keep [A41](adrs/0041-deployment-and-recovery.md). Test cf,
+- **Hosts.** Keep [A41](../adrs/0041-deployment-and-recovery.md). Test cf,
   typed Cloudflare configuration and the Vite plugin on Workers.
   Compare a minimal Start Node host with the proposed Nitro adapter. Do not
   infer a runnable Node server from Vite resolution. Require a clean
@@ -218,8 +224,8 @@ or hosted D1 parity.
   migrations and same-name drift controls. GEN-4 stays isolated.
 - **Configuration.** [Varlock PR 1351](https://github.com/dmno-dev/varlock/pull/1351)
   was open at review. Use server-validated configuration without the
-  integration. Reconsider a compatible release under [A39](adrs/0039-developer-workflow.md).
-- **Offline.** Use the [native public fallback](service-worker.md).
+  integration. Reconsider a compatible release under [A39](../adrs/0039-developer-workflow.md).
+- **Offline.** Use the [native public fallback](../verification/replays/service-worker.md).
   The unchanged replay passed Chromium 161.0.8219.4, Firefox 162.0.1
   and WebKit 27.2 with Playwright 1.66.1. Keep private research out
   of the cache. Repeat in production builds before enabling it.
@@ -235,11 +241,11 @@ or hosted D1 parity.
 
 ### Backlog readiness
 
-The [specifications](specs/README.md), [acceptance map](acceptance.md)
-and [release matrix](research/0076-release-review.md#7-verify-decisions-by-milestone)
+The [specifications](../specs/README.md), [acceptance map](../specs/acceptance.md)
+and [release matrix](../research/0076-release-review.md#7-verify-decisions-by-milestone)
 cover the same 48 decisions. All stage labels matched. The check failed
 with a missing row and with A01 moved to E in memory. All 138 named
-specification cases had distinct IDs. All seven [walkthrough cases](specs/reed.md#walkthrough-and-acceptance)
+specification cases had distinct IDs. All seven [walkthrough cases](../specs/reed.md#walkthrough-and-acceptance)
 have a pass condition and failure control. Coverage does not establish
 that an implementation passes.
 
@@ -250,19 +256,19 @@ Run the separate Bell regression A.7 once link withdrawal and comparison
 exist. Preserve the approved sign-off split. Every task needs its
 case, binding clauses, prerequisites, host, positive and negative
 evidence and reviewer. Keep conditional packages out of unrelated tasks.
-The [later gates](specs/README.md#decision-audit) still apply before
+The [later gates](../specs/README.md#decision-audit) still apply before
 personal data, invitations, assistance, outside contributions or distribution.
 
 ## Reading the register
 
-The [historical dependency register](dependencies.csv) contains 172 package-version
+The [historical dependency register](register.csv) contains 172 package-version
 records for 168 distinct npm names. It includes every entry in the
-[original 76](evidence-review.md#versions-checked), every direct name in
-[Freshbos](freshbos.md) and additional comparison candidates. Two
+[original 76](../verification/evidence-review.md#versions-checked), every direct name in
+[Freshbos](../research/comparisons/freshbos.md) and additional comparison candidates. Two
 Better Auth MCP versions distinguish its reference and our trial.
 Three Storybook packages each have a prior version and a candidate.
 Origin indicates the first inventory used. A package can appear in both
-projects. Each row identifies one primary [specification](specs/README.md),
+projects. Each row identifies one primary [specification](../specs/README.md),
 a review point, evidence link and purpose. A–E indicate when to revisit
 a choice, not a commitment to ship the package at that stage.
 
@@ -305,8 +311,8 @@ below describe the original comparisons. The accepted Reed decisions
 above take precedence for milestone A.
 
 The original register understated the accepted
-[testing direction](adrs/0040-testing-and-preferences.md) and
-[workspace checks](research/0057-workspace-boundaries.md). Keep Vitest
+[testing direction](../adrs/0040-testing-and-preferences.md) and
+[workspace checks](../research/0057-workspace-boundaries.md). Keep Vitest
 projects, local Worker tests, Playwright journeys, Knip in report mode
 and the preference for Syncpack. Keep Storybook, property testing, V8
 coverage and targeted mutation checks. Review their actual versions and
@@ -326,7 +332,7 @@ accessibility checks even when a tool is on hold.
 The [seven Freshbos comparisons](#seven-freshbos-candidates) still stand.
 Treat Better Auth's OAuth provider as indirect unless a supported
 integration requires its own import. Do not register a second issuer.
-The [native worker trial](service-worker.md) supports deferring
+The [native worker trial](../verification/replays/service-worker.md) supports deferring
 workbox-window as well as holding the build plugin.
 
 ## Testing tool follow-up
@@ -388,20 +394,20 @@ Trial Table for sorting and column controls and
 rendering pressure. Require preserved focus and a usable full printout.
 Devtools belongs only in synthetic development builds.
 
-Keep [TanStack AI and Harness](adrs/0042-ai-execution.md) outside the
+Keep [TanStack AI and Harness](../adrs/0042-ai-execution.md) outside the
 manual path. Compare one approved adapter at a time against the same
 bounded reading, cancellation, abstention and cost checks. Exercise BYOK
 both ways in D. Never send a real record to compare providers.
 
 ### 2. React and UI
 
-Use the [Oakoss component checks](oakoss-ui.md#implementation-checks)
+Use the [Oakoss component checks](../design/oakoss-ui.md#implementation-checks)
 before adding class utilities, wrappers or a second component library.
 Inspect generated imports, icon labels, CSS, fonts and licenses.
-Use [Tabler alone](adrs/0028-design-system.md#interface-icons).
-The [tested version](icon-study.md#five-react-trials) is pinned at 3.60.0. Lucide remains
+Use [Tabler alone](../adrs/0028-design-system.md#interface-icons).
+The [tested version](../design/icon-study.md#five-react-trials) is pinned at 3.60.0. Lucide remains
 in the register for the Freshbos comparison only.
-The [Pierre trials](pierre-trials.md) compare optical icon sizes,
+The [Pierre trials](../design/pierre-trials.md) compare optical icon sizes,
 transcript review and archival tree navigation before version selection.
 Retain the React Aria fallback. Prefer built-in hooks for component state
 and Intl for presentation. Use Paraglide with typed arguments and test
@@ -426,7 +432,7 @@ ranking when a hidden record is added.
 
 Compare read-gedcom and gedcom with a small version-specific reader against
 [GEDCOM 7](https://gedcom.io/specifications/FamilySearchGEDCOMv7.html)
-and [S10](specs/collaboration.md#s10). Require 7 import and export,
+and [S10](../specs/collaboration.md#s10). Require 7 import and export,
 5.5.1 import, unknown tags, forward references, malformed input, source
 locations and an honest loss report. A successful parse cannot certify a
 writer. Keep GEDCOM X separate. Compare fflate and zip.js for bounded
@@ -460,7 +466,7 @@ output. Verify text selection, font embedding and independent reopening.
 Keep original source data independent of rendering. Compare Citation.js
 for interchange and citeproc for formatting. Review the processor,
 templates, locales and styles separately under
-[the citation safeguards](research/0033-citation-template-licensing.md).
+[the citation safeguards](../research/0033-citation-template-licensing.md).
 Start with structured plain text. Trial Tiptap and ProseMirror only for
 a demonstrated authoring gap. Sanitize any rich import and preserve the
 literal reading. Gate [Tesseract](https://tesseract.projectnaptha.com/)
@@ -498,7 +504,7 @@ integration passes secret isolation and cold-start checks.
 Start with allowlisted structured events. Compare evlog on Workers and
 Pino on Node only for missing operational context. Inject private text
 in nested errors. Keep audit events separate. Retain the database receipt
-and job lifecycle under [S13](specs/operations.md#s13). Compare polling
+and job lifecycle under [S13](../specs/operations.md#s13). Compare polling
 and [Cloudflare Queues](https://developers.cloudflare.com/queues/) with a
 lost notification and a duplicate delivery. No mandatory Redis or external
 queue. Keep in-app notices and recovery independent of email. Compare
@@ -516,7 +522,7 @@ direct WebAuthn integration. Scope every evidence read at the application
 service, including exports, attachments and offline replays.
 
 Compare established [Web Crypto implementations](https://developers.cloudflare.com/workers/runtime-apis/web-crypto/)
-on both hosts against the [recovery requirements](adrs/0009-recovery-and-succession.md).
+on both hosts against the [recovery requirements](../adrs/0009-recovery-and-succession.md).
 Check authorized operations, interoperable recovery, key separation,
 rotation, erasure and restore after device loss. Hold additional cipher
 libraries until a reviewed requirement justifies one. Keep BYOK disabled
@@ -528,14 +534,14 @@ when reviewing that design.
 ### 9. Offline and PWA
 
 Keep the responsive PWA and manual online path. Prefer the
-[native worker pilot](service-worker.md) for public assets. Check that private
+[native worker pilot](../verification/replays/service-worker.md) for public assets. Check that private
 HTML, API responses, media and approval data never enter a general
 cache. Verify an interrupted upgrade, stale tabs and sign-out before
 enabling offline access. Delaying a plugin leaves this requirement intact.
 
 Compare [IndexedDB](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API)
 alone, idb, Dexie and TanStack browser SQLite persistence using the
-[S37 workload](specs/platform.md#s37). Measure quota failure, encrypted
+[S37 workload](../specs/platform.md#s37). Measure quota failure, encrypted
 draft recovery, handoff between two writers, grant expiry, interrupted
 reload and replay after restore. Evaluate [Web Locks](https://developer.mozilla.org/en-US/docs/Web/API/Web_Locks_API)
 for coordination, retaining server revision checks. The SQLite candidate
@@ -545,8 +551,8 @@ contains an MIT license. Verify the actual shipped WASM and notices separately.
 
 ### 10. Dependency governance
 
-Follow [A39](adrs/0039-developer-workflow.md) and the
-[workspace policy](research/0056-developer-workflow.md). Keep Node and pnpm
+Follow [A39](../adrs/0039-developer-workflow.md) and the
+[workspace policy](../research/0056-developer-workflow.md). Keep Node and pnpm
 pins aligned, one root lockfile, a one-day delay for new resolutions and
 reviewed exceptions. Treat build scripts and packaged agent skills as
 separate trust decisions. Reject cycles, duplicate ownership, unwanted
@@ -562,11 +568,11 @@ Generate separate inventories for the browser, Worker, Node image and
 build tools from the actual artifacts. Include fonts, WASM, native
 binaries and base images. Measure compressed output, cold starts and
 memory on representative hosts. Keep distribution terms open under the
-[licensing deadline](research/0012-licensing-and-costs.md#before-accepting-contributions-or-distributing-builds).
+[licensing deadline](../research/0012-licensing-and-costs.md#before-accepting-contributions-or-distributing-builds).
 
 ## Seven Freshbos candidates
 
-These are follow-ups to the [pinned source comparison](freshbos.md).
+These are follow-ups to the [pinned source comparison](../research/comparisons/freshbos.md).
 The suggestions below do not authorize a service, expenditure or install.
 
 | Candidate | Recommendation and discriminating check |
@@ -662,6 +668,6 @@ The critical unresolved checks are the actual registry-generated Oakoss
 component imports, localized forms and server-only marker on both builds,
 the Node driver and deploy-time migration failure cases, independent
 backup recovery, and permission-safe storage and offline behavior.
-Compare the [first-build checks](verification.md#scaffold) and
-[open decisions](specs/README.md#decision-audit) before assigning related
+Compare the [first-build checks](../verification/README.md#scaffold) and
+[open decisions](../specs/README.md#decision-audit) before assigning related
 work. Resolve later options only when their prerequisites apply.

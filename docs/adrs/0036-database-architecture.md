@@ -28,7 +28,7 @@ classifies node:sqlite as stability 1.2 (release candidate). The macOS
 trial cannot establish Linux deployment support. Verify client identity,
 persistence, concurrency, backup and latency on Linux before relying
 on this driver in deployment. Repeat on runtime upgrades.
-Keep better-sqlite3 as a fallback. Apply the [Reed performance decisions](../dependencies.md#accepted-decisions)
+Keep better-sqlite3 as a fallback. Apply the [Reed performance decisions](../dependencies/README.md#accepted-decisions)
 and compare [query plans and costs](../research/0051-database-performance-and-privacy.md#reed-performance-follow-up)
 before adding indexes beyond the generated schema. Maintain a
 separate PostgreSQL dialect with the same behavioral requirements.

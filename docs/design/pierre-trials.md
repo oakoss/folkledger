@@ -1,13 +1,13 @@
 # Pierre trials for Folkledger
 
 20 December 2026 UTC · Recommendations open. Companion to the
-[version review](version-review.md) and [icon study](icon-study.md).
+[version review](../dependencies/version-review.md) and [icon study](icon-study.md).
 These disposable comparison packages are outside the dependency register.
 No change to Reed, the application scaffold or the Oakoss UI backlog.
 
 **Recommendation for Reed.** Use labeled before and after text with a
 reason, a source link and explicit correction controls. Start with a
-searchable list of sources. The subsequent [Tabler decision](adrs/0028-design-system.md#interface-icons)
+searchable list of sources. The subsequent [Tabler decision](../adrs/0028-design-system.md#interface-icons)
 settled the icon comparison.
 Consider Diffs for long transcripts and Trees for large archival file
 collections only when those workflows need them.
@@ -189,7 +189,7 @@ multiple entries detected in Start's manifest plugin. Building the
 preview without the Start plugin succeeded. Keep Storybook and app
 build configuration separate. No change requested to Oakoss UI.
 
-Using the [isolated capture process](version-review.md#local-doop-bridge),
+Using the [isolated capture process](../dependencies/version-review.md#local-doop-bridge),
 the Oakoss Button with a 16 px Pierre book matched at 127 × 36 px with
 zero differing pixels above the existing threshold. The transcript
 and repository imports warned that only light DOM was captured.
