@@ -5,7 +5,8 @@
 The [optical-size follow-up](pierre-trials.md#1-icon-candidates) compares
 Pierre's redesigned icons with three finalists using eight shared roles.
 
-**Try Phosphor Regular first and Tabler second.** Phosphor's open book,
+The [six-screen comparison](#six-screen-doop-comparison) now favors
+Tabler. The initial symbol review favored Phosphor. Its open book,
 square quotation marks and sideways tree suit the desk. Tabler has a
 stronger history arrow and a compact vertical tree. Its smaller sample
 also makes it attractive for an offline shell. Hugeicons deserves a look
@@ -88,3 +89,56 @@ only. Verify exact asset licenses before adoption.
 
 The article discusses SF Symbols separately. Keep it outside the cross-platform
 web shortlist. Preserve Lucide as the comparison baseline until a choice is made.
+
+## Six-screen Doop comparison
+
+20 December 2026 UTC · Open recommendation. **Tabler at its default
+stroke** is the strongest fit for the working desk. The earlier
+preference for Phosphor came from isolated symbols. In context the
+vertical hierarchy matches the actual pedigree, while small metadata
+and navigation marks carry more weight than Phosphor Regular. Bold
+gives clear silhouettes but competes with names and supporting text.
+
+Open *Folkledger · Icon comparison* in the Bell design lab. Pages 01–06
+each have desktop frames above phone frames. Read each row left to right
+as Phosphor Regular, Phosphor Bold and Tabler. Inspect at 100% zoom.
+
+| Page | What changed the assessment |
+| --- | --- |
+| 01 Home | Regular keeps the recent list quiet. Tabler makes the photo and navigation marks clearer on the phone. |
+| 02 Family tree | Tabler's Sitemap echoes Rose above the two branches. Both Phosphor trees run sideways. |
+| 03 Person timeline | Tabler separates the family silhouettes from the names. Bold gives repeated chevrons more emphasis than needed. |
+| 04 Compare cousins | Regular is comfortable beside the census type. Tabler's Quote matches the closing-quote metaphor better than its paired Quotes symbol. |
+| 05 Sources | Tabler's photo outline reads well beside View original. All variants leave the print as the focus. |
+| 06 Family review | Bold makes the privacy lock conspicuous. Tabler keeps it clear without making the unchanged-access row dominate. Retain the words. |
+
+The static study used the fictional [Bell desk](research/0083-doop-trial.md#bell-research-desk).
+Copy the 15 tokens, preserve the wordmark, census and illustration and
+isolate the three icon-bearing shared controls by family. Replace only
+the action glyphs, retaining each box, color and text. Omit prototype
+navigation to keep the three variants independent. Leave the original
+prototype and shared library untouched.
+
+The comparison used 22 roles. Pair Phosphor and Tabler exports in
+this order, omitting Phosphor's Icon suffix and Tabler's Icon prefix.
+
+- House/Home, TreeStructure/Sitemap, MagnifyingGlass/Search, Folder/Folder,
+  Users/Users, Bell/Bell, Question/HelpCircle, Lock/Lock, Plus/Plus
+- ArrowRight/ArrowRight, FileText/FileText, CaretRight/ChevronRight,
+  Image/Photo, Check/Check, ListBullets/List, Eye/Eye, Clock/Clock
+- List/Menu2, MapPin/MapPin, Minus/Minus, CornersOut/Maximize, Quotes/Quote
+
+Using the package versions and esbuild settings above, bundle one exported
+array of React elements per variant with explicit Phosphor weight or
+default Tabler props. Node gzip measured 11,863 bytes for Regular,
+11,865 for Bold and 2,100 for Tabler. These are separate samples.
+Adding two Phosphor estimates would double count shared code.
+
+All 36 hosted screenshots decoded at the original dimensions, 1360 px
+wide on desktop and 390 px on phone. Doop inspection reported zero
+problems. Matched body, main and navigation rectangles were identical
+within each trio. The inspector did not return the requested nested
+SVGs, so judge their silhouettes from the screenshots. The local
+comparison viewer passed 48 screen, device and style selections
+including the combined view. No participant recognition, interaction
+or physical-device test is implied.
