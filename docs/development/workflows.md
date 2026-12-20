@@ -69,6 +69,12 @@ For partial work, mention the key without a closing line. After merging,
 run `git fetch origin`, inspect `tm git scan --dry-run`, then run
 `tm git scan` to apply the expected closures. Keep GEN-32 for the owner's verdict.
 
+Switch to `main`, fast-forward it and clean up the merged branch locally.
+For a squash merge, confirm the local tip matches the reviewed PR head,
+the squash commit is on `main` and both trees match before deleting it.
+Keep branches with additional work or another active worktree. Confirm
+GitHub removed the remote branch and prune stale tracking references.
+
 ## Update a dependency
 
 1. Start with the [approved versions](../dependencies/README.md#reed-versions-and-ownership).
