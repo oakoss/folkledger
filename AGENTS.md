@@ -32,6 +32,9 @@ scope and acceptance criteria.
 
 | Task | Read |
 | --- | --- |
+| Prepare a contribution or review | [Contributor guide](CONTRIBUTING.md) and [PR template](.github/pull_request_template.md) |
+| Implement a research operation | [Operation walkthrough](docs/development/operations.md) |
+| Seed fictional data or measure a build | [Fixtures](docs/development/fixtures.md) and [performance](docs/development/performance.md) |
 | Set up or troubleshoot a host | [Development environment](docs/development/dev-environment.md) and [configuration](docs/development/env.md) |
 | Place a feature or change package exports | [Architecture](docs/development/architecture.md) and [code standards](docs/development/code-standards.md) |
 | Change evidence, identity or research history | [Invariants](docs/development/invariants.md) and [development practices](docs/development/best-practices.md) |
@@ -47,7 +50,7 @@ scope and acceptance criteria.
 Install the pre-commit hook in a new clone with
 `mise x lefthook@2.3.3 -- lefthook install pre-commit`.
 Run `git hook run pre-commit` to check staged paths without rewriting files.
-Use `mise x npm:markdownlint-cli2@0.24.2 -- markdownlint-cli2 AGENTS.md 'docs/**/*.md'`
+Use `mise x npm:markdownlint-cli2@0.24.2 -- markdownlint-cli2 AGENTS.md CONTRIBUTING.md PRODUCT.md .github/pull_request_template.md .agents/skills/genealogy-ux/SKILL.md 'docs/**/*.md'`
 for the full Markdown review.
 
 Use Oxlint for primary linting and Oxfmt for formatting. Keep ESLint

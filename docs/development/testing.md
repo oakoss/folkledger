@@ -49,6 +49,26 @@ case, host and outcome, including denial, stale review and interrupted
 writes. A line percentage cannot demonstrate these outcomes. Record
 untested paths beside the result.
 
+## Scaffold smoke tests
+
+GEN-9 runs the same small check in four combinations. Start local
+Workers/D1 and Compose/SQLite in development, then repeat with freshly
+built production artifacts served locally. Record each result separately.
+Use a [fresh disposable store](fixtures.md) and no optional integrations.
+
+1. Apply deployment migrations when available. Start from empty application
+   data. Open the public root and verify expected visible content and
+   required assets. A successful HTTP status alone is insufficient.
+2. Verify no private marker appears in public output. Break an asset in
+   an isolated copy and confirm the affected check fails. Restore and rerun.
+3. In GEN-16, add the signed-out deep link, sign-in and authorized read.
+   Repeat after switching trees. Check that the old response is discarded.
+4. GEN-10 wires available checks into CI Summary. GEN-31 repeats them on
+   the reviewed build. Record unimplemented steps as unverified.
+
+Local production builds do not establish a hosted deployment. Keep
+the portable checkout checks independent of Docker and live credentials.
+
 ## Build trustworthy fixtures
 
 - Use the [fictional inputs](../specs/reed.md#question-and-fixture).

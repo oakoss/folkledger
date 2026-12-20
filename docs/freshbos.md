@@ -5,6 +5,24 @@
 This is a source and documentation comparison. No installation, runtime
 test, dependency selection or change to a release commitment took place.
 
+## Adopted contributor practices
+
+The owner accepted nine adaptations after reviewing the
+[contributor workflow](https://github.com/wesbos/freshbos/blob/80f8fb8708a1c57531c58fffc216b6e64b59d199/CONTRIBUTING.md)
+and [operation guide](https://github.com/wesbos/freshbos/blob/80f8fb8708a1c57531c58fffc216b6e64b59d199/docs/api-architecture.md).
+The earlier comparison below retains its original revision. Adoption
+records the work to do. No application checks have run.
+
+| When | Deliverables |
+| --- | --- |
+| Before scaffold | [Contributing](../CONTRIBUTING.md), [PR template](../.github/pull_request_template.md), [operations](development/operations.md), [fixtures](development/fixtures.md) and [performance](development/performance.md) |
+| During scaffold | [Tracked-file personal-data detection](development/fixtures.md#check-for-accidental-disclosure) in GEN-10 and [development and production smoke tests](development/testing.md#scaffold-smoke-tests) in GEN-9 and GEN-10 |
+| Before publishing the repository | GEN-33 writes SECURITY.md and verifies a private reporting path. |
+| Before distributing a build | GEN-34 writes RELEASING.md and rehearses the release and recovery steps. |
+
+The [license deadline](research/0012-licensing-and-costs.md#before-accepting-contributions-or-distributing-builds)
+also applies independently. The two publication tasks are outside Reed.
+
 ## What overlaps
 
 The [manifest](https://github.com/wesbos/freshbos/blob/081fa2cf7a79391f4101c30ead561abfda7b4945/package.json) declares 27 runtime and 18 development

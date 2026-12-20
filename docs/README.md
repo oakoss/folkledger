@@ -11,6 +11,9 @@ has been demonstrated.
 
 For changes to Folkledger, start with the [development guides](development/README.md).
 They walk through the Reed case from route to database to review.
+The [contributor guide](../CONTRIBUTING.md) covers getting started.
+See the [adopted contributor practices](freshbos.md#adopted-contributor-practices)
+for scaffold checks and publication deadlines.
 
 ## Product direction
 

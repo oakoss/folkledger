@@ -1,0 +1,23 @@
+## Change and reason
+
+Link the issue, specification and acceptance case. Describe the observable
+change and any migration, configuration or recovery implications.
+
+## Evidence
+
+List the checks run and their results. For an unrun or inapplicable check,
+explain why. For documentation only, include the source and link checks.
+
+| Check | Result or limitation |
+| --- | --- |
+| Allowed path and deliberate failure | |
+| Clean start without imported data or optional services | |
+| Local Workers/D1, development and production build | |
+| Compose/SQLite, development and production build | |
+| Accessibility and performance changes | |
+
+## Review
+
+- [ ] I checked the diff and artifacts for personal data and secrets.
+- [ ] I documented changes to permissions, stored evidence and retry behavior.
+- [ ] I recorded remaining risks and any required follow-up.

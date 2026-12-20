@@ -13,7 +13,7 @@ Build from the [approved versions](../dependencies.md#reed-versions-and-ownershi
 
 Keep rules in packages/core, portable operation types in packages/contracts and trusted integrations in packages/server. Public navigation can preload only public content. Private navigation waits for authorization.
 
-- **S39.1** — Build Workers and Node without secrets. Follow a private deep link signed out, sign in and return to it. Inspect HTML, preload data and chunks.
+- **S39.1** — Build Workers and Node without secrets. Run [empty-store smoke checks](../development/testing.md#scaffold-smoke-tests) in development and against each local production build. Break an asset to prove detection. Follow a private deep link signed out, sign in and return to it. Inspect HTML, preload data and chunks.
 - **S39.2** — Introduce a server re-export into a browser module and a mismatched package manager separately. Each must break the appropriate check. Remove each change and rebuild.
 - **S39.3** — Check resolved versions of React, React DOM, Drizzle ORM, Better Auth and TanStack Router in CI. Introduce a second version in one test package and require the check to identify the package and version. Restore alignment and verify a clean result.
 
@@ -69,7 +69,7 @@ Run isolated fixtures with fixed clocks and storage reset. Validate typed Paragl
 
 Report the affected case and host without family data. Keep localized output snapshots separate from source values. Record which jobs actually ran.
 
-- **S40.1** — Pass valid plural and date examples and a mixed-grant matrix. Repeat on a fresh database. Verify a green aggregate with every required job complete.
+- **S40.1** — Pass valid plural and date examples and a mixed-grant matrix. Repeat on a fresh database. Run the [personal-data check](../development/fixtures.md#check-for-accidental-disclosure) from scaffold onward. Reject a synthetic prohibited marker without echoing the value and accept the approved fixtures. Verify a green aggregate with every required job complete.
 - **S40.2** — Change AND to OR, retain a prior test row, pass the wrong formatter type and cancel a required job in separate runs. Each must prevent a clean result.
 
 Related requirements — [S39](foundation.md#s39), [S43](foundation.md#s43).

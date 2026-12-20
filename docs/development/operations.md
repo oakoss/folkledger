@@ -1,0 +1,35 @@
+# Implement a research operation
+
+Work through the proposal in [Reed A.2](../specs/reed.md#walkthrough-and-acceptance).
+The researcher proposes “M. Reed” for reading O. Success means the proposal
+is ready for review. O remains “Mary Reed” until explicit acceptance.
+
+## Trace the proposal
+
+| Step | Responsibility | Check |
+| --- | --- | --- |
+| Define the intent | In contracts, require an operation ID, fragment, base reading revision, locator, proposed text and reason. Define a safe result for each outcome. | Reject an injected actor, grant or approval flag. |
+| Adapt the request | In web, validate the server function input and pass the authenticated request context to the service. | Submit directly without the form. The same checks apply. |
+| Load the evidence | In server, resolve the current actor, grant, tree, fragment and source revision. | Use the same local ID in a second tree. No other tree's wording or metadata may appear. |
+| Evaluate the change | In core, compare the supplied facts and reviewed revision. Keep the index reading independent of the correction. | Replace the scan after opening the form. The researcher must review again. |
+| Save one intent | The outer command commits proposal, provenance, receipt, required audit and pending work together. | Fail a dependent insert. No proposal, receipt or dispatch may survive. |
+| Show the result | Project only permitted fields. Present the pending proposal and return focus to the review action. | A validation error over HTTP 200 must never show a successful save. |
+
+Follow the [operation contracts](../specs/reed.md#operation-contracts)
+and [service safeguards](../adrs/0045-application-services.md#final-safeguards).
+The example specifies behavior without reserving a URL or adding a transport.
+
+## Complete the review
+
+Use a separate command for the decision. Show the exact diff against the
+scan. On decline, leave O current. On acceptance, recheck authority and
+all reviewed versions, retain both readings and mark dependent arguments
+stale immediately. I still says Mary. No provider write follows.
+
+Lose the response after commit. Retry the same intent and verify one
+revision and one logical follow-up from a second authorized session.
+Revoke access and repeat. The receipt must not reveal the earlier result.
+See [recovery outcomes](data-changes.md#handle-an-uncertain-result).
+
+GEN-13 covers the contract, GEN-17 the transaction and GEN-22 the complete
+interaction. Record independent results on both local hosts.

@@ -7,6 +7,10 @@ its commands are still to be created. Paths below describe the target layout.
 
 | If you're working on | Read first | First example |
 | --- | --- | --- |
+| First contribution or review | [Contributor guide](../../CONTRIBUTING.md) and [PR template](../../.github/pull_request_template.md) | GEN-7 |
+| A complete application operation | [Operation walkthrough](operations.md) | GEN-13, GEN-17 and GEN-22 |
+| Synthetic data and clean starts | [Fixtures](fixtures.md) | GEN-8 and GEN-10 |
+| Build size or query costs | [Performance](performance.md) | GEN-9 and GEN-29 |
 | A clean checkout or host setup | [Development environment](dev-environment.md) and [configuration](env.md) | GEN-7 and GEN-9 |
 | A new module or package export | [Architecture](architecture.md) and [code standards](code-standards.md) | GEN-7 and GEN-13 |
 | Evidence or identity rules | [Invariants](invariants.md) | GEN-20 and GEN-24 |
