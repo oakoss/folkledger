@@ -1,5 +1,5 @@
 import { Miniflare } from 'miniflare';
-import { reedMarkerSchema } from '@folkledger/server/reed-marker';
+import { reedMarkerSchema } from '@folkledger/database/reed-marker';
 
 const mf = new Miniflare({
   cf: false,

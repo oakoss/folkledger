@@ -1,7 +1,7 @@
 import { closeSync, openSync } from 'node:fs';
 import { isAbsolute } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { reedMarkerSchema } from '@folkledger/server/reed-marker';
+import { reedMarkerSchema } from '@folkledger/database/reed-marker';
 
 export function initialize(path: string | undefined) {
   if (!path || !isAbsolute(path))

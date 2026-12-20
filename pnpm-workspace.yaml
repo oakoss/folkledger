@@ -2,6 +2,7 @@ packages:
   - apps/web
   - packages/core
   - packages/contracts
+  - packages/database
   - packages/server
 
 catalog:

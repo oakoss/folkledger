@@ -5,7 +5,7 @@ import { expect, test } from 'vitest';
 function applicationOnly(files: string[]) {
   return (
     files.includes('tests/runtime.test.ts') &&
-    files.includes('packages/server/src/store.test.ts') &&
+    files.includes('packages/database/src/store.test.ts') &&
     files.includes('tests/integration/build-output.test.ts') &&
     files.every((file) => /^(apps|packages|tests)\//.test(file))
   );

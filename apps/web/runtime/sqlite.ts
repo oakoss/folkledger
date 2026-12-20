@@ -1,6 +1,6 @@
 import { env } from 'node:process';
 import { validateRuntime } from '@folkledger/server/config';
-import { openStore } from '@folkledger/server/sqlite';
+import { openStore } from '@folkledger/database/sqlite';
 import { definePlugin } from 'nitro';
 
 export default definePlugin((app) => {

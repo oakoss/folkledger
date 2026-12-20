@@ -19,6 +19,7 @@
   "dependencies": {
     "@folkledger/contracts": "workspace:*",
     "@folkledger/core": "workspace:*",
+    "@folkledger/database": "workspace:*",
     "@folkledger/server": "workspace:*",
     "@tanstack/react-router": "1.171.0",
     "@tanstack/react-start": "1.170.1",

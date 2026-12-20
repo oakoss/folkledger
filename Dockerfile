@@ -11,13 +11,14 @@ COPY --chown=node:node apps/web/package.json apps/web/
 COPY --chown=node:node packages/core/package.json packages/core/
 COPY --chown=node:node packages/contracts/package.json packages/contracts/
 COPY --chown=node:node packages/server/package.json packages/server/
+COPY --chown=node:node packages/database/package.json packages/database/
 RUN npm install --prefix /home/node/.local --global "$(node -p 'require("./package.json").packageManager')" && pnpm install --frozen-lockfile --ignore-scripts
 COPY --chown=node:node . .
 CMD ["pnpm", "--filter", "@folkledger/web", "exec", "vite", "dev", "--host", "0.0.0.0", "--port", "3000", "--strictPort"]
 
 FROM development AS build
 RUN pnpm build:node
-RUN mkdir -p runtime/node_modules/@folkledger && ln -s ../../packages/server runtime/node_modules/@folkledger/server
+RUN mkdir -p runtime/node_modules/@folkledger && ln -s ../../packages/database runtime/node_modules/@folkledger/database
 
 FROM gcr.io/distroless/nodejs26-debian13:nonroot@sha256:1999add58ac3e8267655ac284abb7a518edd4bc39c2d41fa77beb50844421661 AS production
 WORKDIR /app
@@ -27,6 +28,6 @@ COPY --from=build --chown=1000:1000 /data /data
 COPY --from=build /app/apps/web/.output ./.output
 COPY --from=build /app/runtime/node_modules ./node_modules
 COPY --from=build /app/apps/web/scripts/initialize-sqlite.ts ./apps/web/scripts/
-COPY --from=build /app/packages/server/package.json ./packages/server/
-COPY --from=build /app/packages/server/src/reed-marker.server.ts ./packages/server/src/
+COPY --from=build /app/packages/database/package.json ./packages/database/
+COPY --from=build /app/packages/database/src/reed-marker.server.ts ./packages/database/src/
 CMD [".output/server/index.mjs"]
