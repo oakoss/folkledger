@@ -2,6 +2,9 @@
 
 20 December 2026 UTC · Open proposal for the research desk.
 
+The [optical-size follow-up](pierre-trials.md#1-icon-candidates) compares
+Pierre's redesigned icons with three finalists using eight shared roles.
+
 **Try Phosphor Regular first and Tabler second.** Phosphor's open book,
 square quotation marks and sideways tree suit the desk. Tabler has a
 stronger history arrow and a compact vertical tree. Its smaller sample

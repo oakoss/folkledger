@@ -152,6 +152,8 @@ Use the [Oakoss component checks](oakoss-ui.md#implementation-checks)
 before adding class utilities, wrappers or a second component library.
 Inspect generated imports, icon labels, CSS, fonts and licenses.
 The [icon shortlist](icon-study.md) remains open.
+The [Pierre trials](pierre-trials.md) compare optical icon sizes,
+transcript review and archival tree navigation before version selection.
 Retain the React Aria fallback. Prefer built-in hooks for component state
 and Intl for presentation. Use Paraglide with typed arguments and test
 separate locale requests for server-rendered forms.
