@@ -38,8 +38,10 @@ uses a fixed synthetic identity, a trusted application origin and a
 separate random `FOLKLEDGER_AUTH_SECRET` of at least 32 characters
 shared by the instances. Only the bootstrap command takes the initial
 password from the environment. Keep the signing secret server-side.
-Supply the secret to the local server process before launch. Use the same
-loopback hostname throughout the session. Open
+Supply the secret to the local server process before launch. The root
+`pnpm dev` task passes `FOLKLEDGER_AUTH_SECRET` through to the server.
+Keep `FOLKLEDGER_OWNER_PASSWORD` confined to bootstrap and smoke tests.
+Use the same loopback hostname throughout the session. Open
 `/dashboard?treeId=reed&questionId=ownership` and enter the synthetic
 password when prompted. Without a secret the public page remains available
 and sign-in is disabled. The preview has no registration, invitations or
