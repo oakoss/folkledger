@@ -33,7 +33,7 @@ outside the harness.
 ## Run the tests
 
 Run these commands at the workspace root. [Vitest](../../vitest.config.ts)
-has separate source and build projects. Both limit discovery to TypeScript
+has separate source, worker and build projects. They limit discovery to TypeScript
 tests in application and test directories. Research replays stay separate.
 
 `pnpm check:workspace` checks the resolved dependencies, exports, workflow
@@ -44,7 +44,7 @@ Run from a Git checkout. External URLs and rendered HTML need separate review.
 
 | Command | Scope |
 | --- | --- |
-| `pnpm test` | Run source tests, including workspace rules and fixtures, without a production build. |
+| `pnpm test` | Run Node source tests and local workerd tests with a disposable D1 binding, without a production build. |
 | `pnpm test:watch` | Rerun affected source tests while editing. |
 | `pnpm test:coverage` | Report V8 coverage of application and package sources from source tests. Generated routes and test helpers are excluded. |
 | `pnpm check:workspace` | Check declared dependency consistency, tool pins, package boundaries, public exports and resolved runtime versions. |

@@ -80,7 +80,7 @@ not repository tests.
 
 ### Relational queries on RC.6
 
-[Repeat the local trials](../verification/replays/README.md#reed-database-replay) with the checked-in fixtures.
+[Repeat the workspace checks and remaining trials](../verification/replays/README.md#reed-database-replay).
 
 20 December 2026 UTC · Follow-up to [A35](../adrs/0035-drizzle.md).
 Use the [Relations v2 builder](https://orm.drizzle.team/docs/rqb).
@@ -141,9 +141,9 @@ Use a fresh store per test. The following checks passed on both.
   emailVerified survive, and the reverse session.user path resolves.
   Read verification with findMany and check the user ID with a plain select.
   Strict TypeScript with skipLibCheck rejected a missing edge and access
-  to the excluded token. The [revised replay](../verification/replays/README.md#reed-database-replay)
-  uses an explicit D1Database from workers-types 5.20261216.1 and
-  checks each expected diagnostic. It now inserts and asserts the null
+  to the excluded token. The [retired replay](../verification/replays/README.md#reed-database-replay)
+  used an explicit D1Database from workers-types 5.20261216.1 and
+  checked each expected diagnostic. It inserted and asserted the null
   image. The earlier fixture omitted that assertion and used looser
   equality on Workers.
 - Enable synthetic email enrollment alongside passkey and twoFactor.

@@ -19,9 +19,9 @@
     "better-auth": "1.7.31"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "5.20261216.1",
     "@types/node": "catalog:",
     "auth": "1.7.31",
-    "drizzle-orm": "1.0.0-rc.6",
-    "miniflare": "5.20261216.0"
+    "drizzle-orm": "1.0.0-rc.6"
   }
 }

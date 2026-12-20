@@ -16,5 +16,6 @@ pmOnFail: error
 saveExact: true
 
 allowBuilds:
+  esbuild: false
   lefthook: true
   workerd: false

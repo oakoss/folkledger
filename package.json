@@ -13,8 +13,8 @@
     "lint:deps": "syncpack lint --dependency-types prod,dev",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "test": "vitest run --project source",
-    "test:watch": "vitest --project source",
+    "test": "vitest run --project source --project worker",
+    "test:watch": "vitest --project source --project worker",
     "test:coverage": "vitest run --project source --coverage",
     "test:build": "vitest run --project build",
     "check": "pnpm check:source && pnpm check:build",
@@ -23,6 +23,7 @@
     "check:build": "turbo run test:build"
   },
   "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.13.0",
     "@commitlint/cli": "21.2.3",
     "@commitlint/config-conventional": "21.2.3",
     "@types/markdown-it": "14.2.0",

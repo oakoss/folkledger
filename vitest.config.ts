@@ -1,3 +1,4 @@
+import { cloudflareTest } from '@cloudflare/vitest-plugin';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
@@ -10,7 +11,24 @@ export default defineConfig({
             '{apps,packages}/*/src/**/*.test.{ts,tsx}',
             'tests/**/*.test.ts',
           ],
-          exclude: ['tests/integration/**'],
+          exclude: ['tests/integration/**', '**/*.worker.test.ts'],
+        },
+      },
+      {
+        plugins: [
+          cloudflareTest({
+            miniflare: {
+              cf: false,
+              compatibilityDate: '2026-12-16',
+              compatibilityFlags: ['nodejs_compat'],
+              d1Databases: ['DB'],
+            },
+          }),
+        ],
+        test: {
+          name: 'worker',
+          include: ['packages/*/src/**/*.worker.test.ts'],
+          globalSetup: ['./packages/server/src/auth/store.setup.ts'],
         },
       },
       {
@@ -24,7 +42,12 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       include: ['{apps,packages}/*/src/**/*.{ts,tsx}'],
-      exclude: ['**/*.test.*', '**/routeTree.gen.ts'],
+      exclude: [
+        '**/*.test.*',
+        '**/*.cases.ts',
+        '**/*.setup.ts',
+        '**/routeTree.gen.ts',
+      ],
     },
   },
 });

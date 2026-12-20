@@ -12,7 +12,7 @@ function applicationOnly(files: string[]) {
 }
 
 test('Vitest collects application suites without research replays', () => {
-  const rows: { file: string }[] = JSON.parse(
+  const rows: { file: string; projectName: string }[] = JSON.parse(
     execFileSync('pnpm', ['exec', 'vitest', 'list', '--filesOnly', '--json'], {
       encoding: 'utf8',
     }),
@@ -21,6 +21,13 @@ test('Vitest collects application suites without research replays', () => {
     relative(process.cwd(), file).replaceAll('\\', '/'),
   );
   expect(applicationOnly(files), files.join('\n')).toBe(true);
+  expect(
+    rows
+      .filter(
+        (_, i) => files[i] === 'packages/server/src/auth/store.worker.test.ts',
+      )
+      .map((row) => row.projectName),
+  ).toEqual(['worker']);
   expect(applicationOnly([])).toBe(false);
   expect(
     applicationOnly([...files, 'docs/verification/replays/example.test.mjs']),
