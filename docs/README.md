@@ -174,7 +174,9 @@ The following questions guide research and implementation sequencing.
 This is the first implementation of
 [demonstration A](research/0075-first-release.md#12-sequence-delivery-by-demonstrated-outcomes).
 The owner approved the [Reed case and review responsibilities](specs/reed.md).
-Use the [specification baseline](specs/README.md) before writing tasks.
+The Reed backlog in tm starts at GEN-6. Use the [specification baseline](specs/README.md)
+and the issue's prerequisites when picking up work. GEN-7 covers the
+workspace and GEN-8 covers independent fictional inputs.
 No application build has passed these checks. Keep Doop fictional-only.
 
 1. Ask whether M. Reed owned a Nashville store in 1904. Attach a synthetic
@@ -258,8 +260,9 @@ replay. Check what each caller can see and do after access changes.
    Use the [product brief](../PRODUCT.md) and [comparison brief](research/0079-user-journeys.md#direction-for-the-next-trial).
    Trace a mistaken identity and revoked access through records, citations
    and reports. Compare MCP at demonstration D. Exercise an unattended
-   job only after its host and provider checks. Finish the
-   identity (GEN-2) and privacy (GEN-3) reviews before family invitations.
+   job only after its host and provider checks. Before family invitations,
+   repeat the identity and privacy cases from GEN-2 and GEN-3 against
+   demonstration B. The design reviews alone cannot establish readiness.
 2. **Set provider and distribution boundaries.** Resolve the
    [license](research/0012-licensing-and-costs.md#before-accepting-contributions-or-distributing-builds)
    before distributing a build or accepting an outside contribution,

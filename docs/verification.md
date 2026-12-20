@@ -93,10 +93,12 @@ are tests, not five additional releases. [A48](adrs/0048-product-defaults.md) de
    affected stories. Revoke F and deny N, A and W while retaining Q.
    Repeat through search order, counts, citations, reports, exports,
    offline replay and recovery. A blank screen that also hides Q fails.
-4. **Keep the work tracker scoped.** GEN-2 covers identity and GEN-3
-   covers privacy before invitations. GEN-1 tests signed-in Codex CLI
-   execution. GEN-4 is an isolated spike. GEN-5 tracks this documentation.
-   No new implementation backlog is implied.
+4. **Keep the work tracker scoped.** GEN-2 and GEN-3 record the identity
+   and privacy design reviews. Repeat their cases before invitations.
+   GEN-1 tests signed-in Codex CLI execution. GEN-4 is an isolated spike.
+   GEN-5 records the documentation review. GEN-6 tracks the fictional
+   [Reed walkthrough](specs/reed.md), including separate implementation
+   evidence (GEN-31) and owner review (GEN-32).
 
 ## Checks repeated
 
