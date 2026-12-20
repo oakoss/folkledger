@@ -77,3 +77,15 @@ At scaffold, include the [documentation layout](../README.md#adding-documentatio
 directory index coverage and local link and heading checks in CI Summary.
 Test each failure with a misplaced page, an omitted entry, a missing file
 and a stale fragment. Confirm the repaired documents pass.
+
+## Review code scanning
+
+The [CodeQL workflow](../../.github/workflows/codeql.yml) runs
+`security-extended` for GitHub Actions and JavaScript/TypeScript on PRs
+to `main`, pushes to `main`, Mondays at 06:17 UTC and manual runs.
+Keep GitHub's default CodeQL setup disabled so the workflow can upload
+results. Update both CodeQL action pins together.
+
+Review both language jobs and the code scanning alerts for the same
+revision. A successful upload can still contain findings. CodeQL runs
+separately from the required CI Summary.
