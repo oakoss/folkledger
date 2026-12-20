@@ -70,6 +70,9 @@ execution rights or billing behavior for GEN-1.
 
 ## Dependency drift
 
+The [Freshbos comparison](freshbos.md) distinguishes direct dependency
+overlap from verified integration and identifies trials for the first build.
+
 All 76 listed npm versions were present in the [registry](https://registry.npmjs.org/).
 Compare the exact key in each package's versions with its distribution tags.
 For a repeat, use `npm view package@version version peerDependencies` and

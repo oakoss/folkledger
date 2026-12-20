@@ -211,6 +211,9 @@ access controls, independent recovery and encrypted restore under the
 
 ### Current research checklist
 
+Consider the [Freshbos dependency and documentation comparison](freshbos.md)
+when planning first-build and Reed verification. The trials are proposals.
+
 Start with the [verification priorities](verification.md#priority-and-release-boundaries).
 Use the [accepted workspace direction](adrs/0028-design-system.md#everyday-workspace)
 and [six-screen Bell prototype](research/0083-doop-trial.md#interactive-bell-prototype)
