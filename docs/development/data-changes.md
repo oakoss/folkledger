@@ -1,0 +1,59 @@
+# Data changes and recovery
+
+## Choose an operation
+
+Read the [operation contracts](../specs/reed.md#operation-contracts).
+Classify each operation by what it does under
+[A45](../adrs/0045-application-services.md#service-classification).
+
+- A **query** returns a permitted view and its revision. Previewing a
+  withdrawal cannot change the identity decision.
+- A **command** applies one reviewed intent. Proposing and approving a
+  correction are separate commands.
+- A **workflow** tracks durable steps, cancellation and waits for review.
+  Authorize each step against the current state.
+
+## Review a correction
+
+1. Validate only fields allowed for this operation. Resolve actor, tree
+   authority and audit time on the server. Bind the operation ID to the
+   intended change, target and reviewed versions.
+2. Load the exact scan version, locator, base reading and dependencies.
+   Compare the reviewed diff with current state. If the scan changed,
+   return a fresh review path and preserve the old reference.
+3. Let the outer command own the commit. Guard dependent writes on the
+   winning revision. Use a guarded batch on D1. Commit history, actor,
+   reason, stale evidence uses, receipt and required pending work together.
+4. Return a permitted outcome. Keep the original image and index reading.
+   Pause background refresh in a test and confirm the old arguments
+   already show stale support and cannot be approved.
+
+## Handle an uncertain result
+
+| What happened | Expected behavior |
+| --- | --- |
+| A dependent insert failed | Roll back the change, receipt and pending work. |
+| The response was lost after commit | Recheck access and reconcile the same intent against its receipt. Return the permitted result once. |
+| The ID was reused with different content | Reject the conflicting intent. |
+| The receipt expired | Check authoritative history or require review before repeating the effect. |
+| Access was revoked | Withhold the prior result, even if it succeeded. |
+| Indexing failed after commit | Show the saved revision and pending refresh. Retry only the failed follow-up. |
+
+## Change the database
+
+Start with the generated Better Auth schema. Review generated SQL,
+constraints and decoded values. Assemble the full relation map centrally
+with generated auth relations last. Join tree-local records on both tree
+and local ID. Select permitted fields explicitly at every depth.
+
+Run generation twice and compare output. Confirm the application and
+migration use the intended store with the
+[connection control](../dependencies.md#host-and-database-checks).
+Apply migrations at deployment. Reject changed SQL under an existing
+name and stop writes on uncertain schema state. Test interruption and
+retry. An ordinary page request must never migrate the store.
+
+Before adding an index, compare query plans and rows read and written for
+a bounded page. Check repeated queries with a different tree bound on
+each execution. Repeat after regeneration. Follow
+[S35](../specs/platform.md#s35) and [S36](../specs/platform.md#s36).

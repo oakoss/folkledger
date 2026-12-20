@@ -1,0 +1,37 @@
+# Definition of done
+
+Use the applicable checks for each change. Record the reason for a
+skipped check and leave its result unverified. A missing required result
+blocks the milestone it protects.
+
+## Before review
+
+- [ ] Identify the tm issue, specification, case and ADR clauses. Resolve
+  changes to behavior or authority through [change control](../specs/README.md#change-control).
+- [ ] Check package boundaries, generated output and dependency changes.
+  Compare the production client graph with the intended public surface.
+- [ ] Exercise a permitted and a denied or interrupted path. Inspect
+  stored effects, safe errors and recovery. Verify a deliberate fault
+  triggers the intended assertion.
+- [ ] Check the original source, uncertainty, provenance and independent
+  evidence after a change. Test stale approval and retry where applicable.
+- [ ] For interface changes, test keyboard, touch, assistive technology,
+  narrow layouts, locale, focus and hydration. Inspect print when relevant.
+- [ ] Record results for each affected host. Review the staged diff,
+  update related guidance and verify links and relevant tests.
+
+For documentation changes, follow the repository checks in
+[AGENTS.md](../../AGENTS.md). Add application command examples after
+the workspace provides them and a clean checkout verifies them.
+
+## Before closing Reed
+
+| Reviewer | Evidence |
+| --- | --- |
+| Codex · GEN-31 | Rehearse A.1–A.6 in sequence and A.7 separately on both local hosts. Provide a reproducible fixture, build, histories, negative results and printed sample. |
+| Project owner · GEN-32 | Repeat A.2–A.6. Compare D and I with the printout, inspect reversal and resumption, and record acceptance or discrepancies. |
+
+Return a discrepancy to the affected task and repeat the case. Keep
+the [exposure checks](../adrs/0011-phased-security.md) separate.
+Completing fictional Reed alone grants no permission to handle real
+family data, invite relatives, distribute a build or publish externally.

@@ -1,0 +1,48 @@
+# Forms and components
+
+## Choose a control
+
+Start with the existing Oakoss UI control when it fits. Use the approved
+React Aria fallback for gaps. Review generated controls as part of the
+application, including their labels, icons and server-rendered output.
+Use [Tabler](../adrs/0028-design-system.md#interface-icons) throughout.
+Hide decorative SVGs from assistive technology and give icon-only
+actions localized names. Hide the icon in a test and check the action
+still makes sense.
+
+## Let the researcher know when editing is safe
+
+Keep server rendering enabled. Resolve language, direction, timezone and
+initial labels per request. Use typed Paraglide messages for interface
+copy and Intl for display. Preserve source wording across locale changes.
+
+| Interaction | Before scripts are ready | After startup |
+| --- | --- | --- |
+| Immediate native input | Keep the native field usable. | Compare the visible value before hydration, after hydration and at submission. |
+| JavaScript-dependent control | Keep fields read-only, dependent actions disabled and the delay explained. | Use `useHydrated()` and verify the current draft before enabling edits. |
+| Interrupted correction | Show a safe pending state. | Check account, tree, grant and base revision before restoring eligible text. Never submit on restoration. |
+
+Keep forms, approvals, navigation, search and recovery on the normal
+hydration path. For a blocked script or stale page, explain how to
+recover without a reload loop. Follow the
+[six readiness decisions](../adrs/0043-validation-and-hydration.md#form-readiness).
+
+## Submit and recover
+
+Translate field issues using application-owned message keys. Move focus
+to actionable feedback. Keep permitted input after validation fails.
+Read the operation outcome even on HTTP 200. After offline submission,
+the operation queue owns retries. Treat further typing as a new revision.
+Distinguish a local draft, a pending change and a confirmed save.
+
+## Review the Bell comparison
+
+Show both cousins with neutral labels and the census one action away.
+Offer neither and leave the issue pending. Open the citation by keyboard,
+inspect the address, close it and verify focus returns. Repeat at phone
+width, with zoom, long names, RTL content, reduced motion and high
+contrast. Check the list alternative and the printed citation.
+
+Use [S27](../specs/experience.md#s27), [S28](../specs/experience.md#s28)
+and the [component checks](../oakoss-ui.md#implementation-checks).
+Record which devices and assistive technologies were actually exercised.

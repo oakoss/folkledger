@@ -9,6 +9,9 @@ across all research notes and accepted decisions. See the
 and [acceptance tests by requirement](acceptance.md). No release milestone
 has been demonstrated.
 
+For changes to Folkledger, start with the [development guides](development/README.md).
+They walk through the Reed case from route to database to review.
+
 ## Product direction
 
 **Folkledger** uses the [Heritage visual identity](adrs/0028-design-system.md#folkledger-identity).
