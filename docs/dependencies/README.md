@@ -162,8 +162,8 @@ consumer without packing or assigning release versions.
 ### Oakoss consumer dependencies
 
 The [v0.10.0 consumer trial](../design/oakoss-ui.md#tabler-consumer-check) identified
-four additional packages. These are GEN-14 candidates outside the original 46 approved
-pins. Review generated imports and lockfile changes before selecting versions.
+four additional packages outside the original 46 pins. The web workspace
+pins these versions for the generated controls and their styles.
 
 | Consumer | Package | Tested version | Use |
 | --- | --- | --- | --- |
@@ -175,7 +175,8 @@ pins. Review generated imports and lockfile changes before selecting versions.
 Adding all four exact versions to the approved 46 in a separate directory
 passed pnpm 12.30.1 install with scripts disabled, strict peers and
 minimumReleaseAge 1440. The audit reported no known vulnerabilities.
-The generated workspace remains unverified.
+The [isolated controls](../development/testing.md#isolated-controls) exercise
+the workspace installation. Review generated imports and the lockfile on upgrades.
 
 ### Resolution and controls
 

@@ -1,0 +1,21 @@
+{
+  "tree": "Tree",
+  "cite": "Cite",
+  "back": "Back",
+  "reading": "Proposed reading",
+  "reason": "Reason for the correction",
+  "requiredReading": "Enter the wording shown in the source.",
+  "pendingReview": "Awaiting review",
+  "sourceDate": "Source date · {date}",
+  "loading": "The form will be available shortly.",
+  "sourceCount": [
+    {
+      "declarations": ["input count", "local category = count: plural"],
+      "selectors": ["category"],
+      "match": {
+        "category=one": "{count} source",
+        "category=*": "{count} sources"
+      }
+    }
+  ]
+}

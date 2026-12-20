@@ -29,8 +29,25 @@ export default defineConfig({
   rules: { 'import/no-cycle': 'error' },
   overrides: [
     {
+      files: ['apps/web/src/**/*'],
+      excludeFiles: ['apps/web/src/i18n/messages.ts'],
+      rules: {
+        'no-restricted-imports': [
+          'error',
+          restrictImports([
+            ...privateImports,
+            '**/paraglide/**',
+            'lucide-react',
+            '@phosphor-icons/**',
+            'react-icons/**',
+          ]),
+        ],
+      },
+    },
+    {
       files: [
-        'apps/web/{src,runtime,scripts}/**/*',
+        'apps/web/{runtime,scripts}/**/*',
+        'apps/web/src/i18n/messages.ts',
         'packages/server/src/**/*',
       ],
       rules: {

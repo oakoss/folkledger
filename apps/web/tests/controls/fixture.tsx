@@ -1,0 +1,66 @@
+import { useState } from 'react';
+import { I18nProvider } from 'react-aria-components';
+import { ResearchActions, ReadingField } from '../../src/controls/research';
+import { messages } from '../../src/i18n/messages';
+import {
+  Alert,
+  AlertTitle,
+} from '../../src/oakoss/components/ui/feedback/alert';
+
+export function Fixture({ query }: { query: string }) {
+  const params = new URLSearchParams(query);
+  const region = params.has('gb') ? 'en-GB' : 'en-US';
+  const labels = messages(region);
+  const [action, setAction] = useState('');
+  const rtl = params.has('rtl');
+  const name = params.has('long')
+    ? 'Consultar el árbol genealógico de esta familia'
+    : labels.tree;
+  return (
+    <I18nProvider locale={rtl ? 'ar' : region}>
+      <main
+        className="research-controls"
+        dir={rtl ? 'rtl' : 'ltr'}
+        style={{
+          maxWidth: '32rem',
+          width: '100vw',
+          textAlign: 'start',
+          padding: '1.5rem',
+        }}
+      >
+        <h1
+          style={{
+            fontFamily: 'Georgia,serif',
+            fontSize: '1.7rem',
+            lineHeight: 1.2,
+          }}
+        >
+          Directory entry
+        </h1>
+        <p style={{ marginBlock: '1rem' }}>
+          <bdi lang="es">Empleado de tienda</bdi> · <bdi lang="ar">مريم</bdi>
+        </p>
+        <p>{labels.sourceDate({ date: '1904-01-01' })}</p>
+        <p>{labels.sourceCount({ count: 2 })}</p>
+        <form
+          style={{ marginBlock: '1rem' }}
+          onSubmit={(event) => event.preventDefault()}
+        >
+          <ReadingField labels={labels} initialValue="Mary Reed" />
+        </form>
+        <ResearchActions
+          labels={{ ...labels, tree: name }}
+          onTree={() => setAction('tree')}
+          onCite={() => setAction('cite')}
+          onBack={() => setAction('back')}
+        />
+        <output style={{ display: 'block', marginBlock: '1rem' }}>
+          {action}
+        </output>
+        <Alert intent="info">
+          <AlertTitle>{labels.pendingReview}</AlertTitle>
+        </Alert>
+      </main>
+    </I18nProvider>
+  );
+}

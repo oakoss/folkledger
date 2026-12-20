@@ -67,6 +67,8 @@ jobs:
       - run: pnpm check
       - name: Install smoke browser
         run: pnpm --filter @folkledger/web exec playwright install --with-deps chromium
+      - name: Check isolated controls and hydration
+        run: pnpm --filter @folkledger/web run test:controls
       - name: Check local Workers and D1
         working-directory: apps/web
         run: |

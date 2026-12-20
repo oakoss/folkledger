@@ -1,6 +1,7 @@
 export default [
   {
     ignores: [
+      'apps/web/src/paraglide/**',
       '**/dist/**',
       '**/.output/**',
       '**/.nitro/**',

@@ -1,0 +1,57 @@
+import { type } from 'arktype';
+import { m } from '../paraglide/messages.js';
+
+const countInput = type({ '+': 'reject', count: 'number.integer >= 0' }).narrow(
+  ({ count }) => Number.isSafeInteger(count),
+);
+const dateInput = type({ '+': 'reject', date: /^\d{4}-\d{2}-\d{2}$/ }).narrow(
+  ({ date }) => {
+    const instant = new Date(date + 'T00:00:00Z');
+    return (
+      Number.isFinite(instant.valueOf()) &&
+      instant.toISOString().slice(0, 10) === date
+    );
+  },
+);
+type Count = typeof countInput.infer;
+type SourceDate = typeof dateInput.infer;
+type Inputs = { sourceDate: SourceDate; sourceCount: Count };
+type Message = keyof typeof m;
+type Keys<K extends Message> = keyof NonNullable<Parameters<(typeof m)[K]>[0]>;
+type Checked<K extends Message> = K extends keyof Inputs
+  ? [Keys<K>, keyof Inputs[K]] extends [keyof Inputs[K], Keys<K>]
+    ? (input: Inputs[K]) => string
+    : never
+  : Keys<K> extends never
+    ? string
+    : never;
+
+export function messages(region: string) {
+  const dateFormat = new Intl.DateTimeFormat(region, {
+    dateStyle: 'medium',
+    calendar: 'gregory',
+    timeZone: 'UTC',
+  });
+  return {
+    tree: m.tree(),
+    cite: m.cite(),
+    back: m.back(),
+    loading: m.loading(),
+    reading: m.reading(),
+    reason: m.reason(),
+    requiredReading: m.requiredReading(),
+    pendingReview: m.pendingReview(),
+    sourceDate(input: SourceDate) {
+      if (!dateInput.allows(input))
+        throw new RangeError('Invalid calendar date');
+      return m.sourceDate({
+        date: dateFormat.format(new Date(input.date + 'T00:00:00Z')),
+      });
+    },
+    sourceCount(input: Count) {
+      if (!countInput.allows(input))
+        throw new RangeError('Invalid source count');
+      return m.sourceCount(input);
+    },
+  } satisfies { [K in Message]: Checked<K> };
+}

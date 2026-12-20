@@ -1,0 +1,25 @@
+import { createServer } from 'vite';
+import tailwindcss from '@tailwindcss/vite';
+
+process.chdir('../..');
+const server = await createServer({
+  configFile: false,
+  plugins: [tailwindcss()],
+  appType: 'custom',
+  resolve: { tsconfigPaths: true },
+  server: { host: '127.0.0.1', port: 4197, strictPort: true, hmr: false },
+});
+server.middlewares.use(async (req, res, next) => {
+  const url = new URL(req.url ?? '/', 'http://localhost');
+  if (url.pathname !== '/') return next();
+  try {
+    const { render } = await server.ssrLoadModule('/tests/controls/server.tsx');
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.end(
+      `<!doctype html><html lang="en"><head><title>Reed controls</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/src/style.css?direct"></head><body><div id="root">${render(url.search)}</div><script type="module" src="/tests/controls/client.tsx"></script></body></html>`,
+    );
+  } catch (error) {
+    next(error);
+  }
+});
+await server.listen();

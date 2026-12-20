@@ -3,6 +3,10 @@
   "remoteCache": { "enabled": false },
   "globalDependencies": ["tsconfig.base.json", ".nvmrc"],
   "tasks": {
+    "@folkledger/web#typecheck": {
+      "dependsOn": ["^typecheck"],
+      "outputs": ["dist/oakoss/**", "src/paraglide/**"]
+    },
     "typecheck": {
       "dependsOn": ["^typecheck"]
     },

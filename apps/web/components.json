@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "new-york",
+  "rsc": false,
+  "tsx": true,
+  "tailwind": {
+    "config": "",
+    "css": "src/style.css",
+    "baseColor": "neutral",
+    "cssVariables": true
+  },
+  "iconLibrary": "tabler",
+  "aliases": {
+    "components": "#/oakoss/components",
+    "ui": "#/oakoss/components/ui",
+    "hooks": "#/oakoss/hooks",
+    "lib": "#/oakoss/lib",
+    "utils": "#/oakoss/lib/utils"
+  },
+  "registries": { "@oakoss": "https://ui.oakoss.dev/v0.10.0/r/{name}.json" }
+}
