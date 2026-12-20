@@ -29,6 +29,11 @@ printf '%s\n' 'docs(reed): clarify the correction step' |
   pnpm exec commitlint --verbose
 ```
 
+CI checks the incoming commit range and the proposed squash title.
+Editing a pull request title reruns the check. The first push to an
+empty repository checks the full incoming history. Use
+`pnpm exec commitlint --from main --to HEAD` to review a local branch.
+
 Move work to review when the [completion checks](definition-of-done.md)
 are ready. Use a closing reference such as `Closes GEN-7` only when that
 change completes the issue. After integration, refresh the tracked main
@@ -46,6 +51,20 @@ applying the scan. Keep GEN-32 for the owner's verdict.
 3. Run the [S39.3 duplicate-version check](../specs/foundation.md#s39).
    Inject one conflicting version, then restore the approved graph.
 
+## Check GitHub Actions
+
+Run [Arbitre 3.1.0](https://github.com/jdx/arbitre/releases/tag/v3.1.0)
+with ShellCheck on your path when changing workflows. From the repository
+root, run `shellcheck --version` and `arbitre --no-online --strict-exit`.
+If you use mise locally, the equivalent pinned invocation is
+`mise x packslip:github.com/jdx/arbitre@3.1.0 -- arbitre --no-online --strict-exit`.
+
+The [Workflows job](../../.github/workflows/ci.yml) requires ShellCheck
+and runs the default Arbitre rules. Findings block CI Summary. The action
+downloads the release binary. Online GitHub API checks are disabled.
+Use `arbitre run ci --list` to inspect job dependencies. Listing jobs
+does not execute them.
+
 ## Keep local checks and CI aligned
 
 Use `pnpm install` locally. In CI, use [pnpm/setup v3](https://github.com/pnpm/setup/tree/731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1)
@@ -55,7 +74,8 @@ for both tools. Pin the action to a reviewed full commit SHA. Set
 versions before running `pnpm install --frozen-lockfile --ignore-scripts` once.
 When testing version drift, invoke the mismatched executable directly
 so a version manager cannot mask the error.
-Verify this on a clean hosted runner in GEN-10.
+The [local setup trial](../verification/README.md#gen-10-verification)
+uses a clean Linux container. Record the first hosted run separately.
 
 Use pnpm scripts for the shared interface. [Turbo](../../turbo.json)
 caches only package typechecks locally. Changes to upstream packages

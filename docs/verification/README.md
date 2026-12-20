@@ -251,6 +251,38 @@ connection and failed with a missing table on macOS and Linux.
 See the [measurements](../development/performance.md#gen-9-local-baseline).
 Remote execution, transport security and hosted CI (GEN-10) remain unverified.
 
+#### GEN-10 verification
+
+On 20 December 2026 the pinned pnpm/setup action ran locally in a clean
+Linux container starting with Node 24. With installation disabled it
+provided Node 26.15.1 and pnpm 12.30.1 before a single frozen workspace
+install. `pnpm check` passed there and on macOS. No hosted runner, branch
+protection or remote deployment was exercised.
+
+| Local workflow command | Store | Chromium results |
+| --- | --- | --- |
+| Worker development | Fresh local D1 | Page passed, blocked wordmark detected, recovery passed |
+| Worker preview | Separate local D1 | Page passed, blocked wordmark detected, recovery passed |
+| Compose development | New SQLite volume | Page passed, blocked wordmark detected, recovery passed |
+| Compose production | Separate SQLite volume | Page passed, blocked wordmark detected, recovery passed |
+
+The [workflow](../../.github/workflows/ci.yml) summary command accepted
+success and rejected simulated failure, cancellation and skip. Commitlint
+accepted scoped input and rejected an invalid title and a commit made
+with hooks bypassed. A second React version, a research replay in test
+discovery and a tracked synthetic identifier each failed the intended
+check. The identifier stayed out of the captured report. Misplaced and
+unindexed pages, a broken path and a stale fragment failed separately.
+
+The [verification fixture](../../tests/verification.test.ts) exercises
+fixed-clock English plurals and dates, a grant matrix, rollback and
+revoked retries in isolated SQLite databases. OR in place of AND, a
+retained row and a string in the numeric argument each failed. Restoring
+clean inputs passed. Verify generated Paraglide messages with GEN-14
+and repeat the application controls on both hosts in GEN-31.
+
+#### Remaining scaffold checks
+
 1. **Reproduce the build.** Match the [Reed pins](../dependencies/README.md#reed-versions-and-ownership)
    in `.nvmrc` and the root package.json. Enforce dependency age, install without
    credentials and check the resolved graph under [S39](../specs/foundation.md#s39).
@@ -258,8 +290,9 @@ Remote execution, transport security and hosted CI (GEN-10) remain unverified.
    with the [development security baseline](../adrs/0011-phased-security.md).
 2. **Prove the boundary with one read.** Combine public and private
    routes in apps/web. Put evidence rules in packages/core, strict
-   operation schemas in packages/contracts and authorization, persistence
-   and file access in packages/server. Return only permitted display
+   operation schemas in packages/contracts and authorization and file
+   access in packages/server. Move persistence into packages/database
+   before GEN-11. Return only permitted display
    fields, revision identifiers and authorized fragment references.
    Reject tree changes and extra private fields. Seed a private marker
    and check public HTML, scripts, preloads, errors and serialized data.

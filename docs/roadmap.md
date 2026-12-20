@@ -18,7 +18,8 @@ and the issue's prerequisites when picking up work. GEN-7 covers the
 workspace and GEN-8 covers independent fictional inputs.
 The [scaffold checks](verification/README.md#scaffold) cover the public entry only. Keep Doop fictional-only.
 GEN-9 verifies [Nitro on Node and native Workers](adrs/0041-deployment-and-recovery.md#gen-9-host-decision)
-on the integrated builds. Extract the [database package](development/architecture.md#package-boundaries)
+on the integrated builds. GEN-10 checks [the workspace and CI](verification/README.md#gen-10-verification).
+Extract the [database package](development/architecture.md#package-boundaries)
 before GEN-11 generates the authentication schema.
 
 1. Ask whether M. Reed owned a Nashville store in 1904. Attach a synthetic
