@@ -125,6 +125,12 @@ and ESLint limited to demonstrated gaps. Keep the [Drizzle pins](../adrs/0035-dr
 Client code must never import the server package at runtime. If the web
 client imports Better Auth directly, declare it there too.
 
+Defer Sherif until a manifest rule catches a problem our current checks
+miss. Defer Are the Types Wrong (ATTW) until we distribute a package.
+The private packages expose TypeScript source directly. Verify those
+[entry points](../../tests/architecture/exports.test.ts) from the web
+consumer without packing or assigning release versions.
+
 ### Oakoss consumer dependencies
 
 The [v0.10.0 consumer trial](../design/oakoss-ui.md#tabler-consumer-check) identified

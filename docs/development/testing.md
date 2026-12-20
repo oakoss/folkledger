@@ -41,7 +41,7 @@ tests in application and test directories. Research replays stay separate.
 | `pnpm test` | Run source tests, including workspace rules and fixtures, without a production build. |
 | `pnpm test:watch` | Rerun affected source tests while editing. |
 | `pnpm test:coverage` | Report V8 coverage of application and package sources from source tests. Generated routes and test helpers are excluded. |
-| `pnpm check:workspace` | Check declared dependency consistency, tool pins, package boundaries and resolved runtime versions. |
+| `pnpm check:workspace` | Check declared dependency consistency, tool pins, package boundaries, public exports and resolved runtime versions. |
 | `pnpm check:build` | Rebuild both hosts and run the output and Node response tests. |
 | `pnpm test:build` | Rerun the build tests against existing outputs, including deliberate faults. |
 
@@ -50,6 +50,12 @@ scan does not exercise the Worker runtime. Verify the local hosts separately
 in GEN-9. Use Playwright for browser journeys.
 
 ## Place tests and choose substitutes
+
+For every new package entry point, add its public name and browser policy
+to the [consumer test](../../tests/architecture/exports.test.ts).
+Run `pnpm test tests/architecture/exports.test.ts` to import the packages
+from `apps/web`. Node's `browser` condition checks the export map. Keep
+the separate client build checks for what actually reaches the browser.
 
 Keep focused tests with the package that owns the rule. Exercise exported
 contracts from a consumer. Test persistence through the server adapter and

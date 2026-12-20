@@ -202,6 +202,12 @@ direct conflict. The build tests rejected a browser marker and a Worker
 bundle containing `.env.sample`. Restoring clean inputs passed both suites.
 Vitest discovery excluded the six database replay test files.
 
+The [consumer test](../../tests/architecture/exports.test.ts) caught a
+missing contracts target, a server export exposed under the browser
+condition and an unlisted core entry point in separate trials. Restoring
+the manifests cleared the failures. The missing target had passed the
+earlier suite because the web application did not import it yet.
+
 With Turbo 2.11.17, a warm run reused four package typechecks after
 a documentation edit, two after a core edit, three after a web edit
 and none after a shared TypeScript config edit. The source stage stopped
