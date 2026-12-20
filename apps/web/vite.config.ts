@@ -26,10 +26,18 @@ function verifyGraph(): Plugin {
 }
 
 export default defineConfig(({ mode }) => ({
+  ssr: mode === 'node' ? { noExternal: true } : {},
   build: { outDir: mode === 'production' ? 'dist/worker' : 'dist/node' },
   plugins: [
-    mode === 'production' && cloudflare({ viteEnvironment: { name: 'ssr' } }),
+    (mode === 'production' || mode === 'worker') &&
+      cloudflare({ viteEnvironment: { name: 'ssr' } }),
     tanstackStart({
+      server: {
+        entry:
+          mode === 'production' || mode === 'worker'
+            ? 'worker.ts'
+            : 'server.ts',
+      },
       importProtection: {
         behavior: 'error',
         include: ['**/apps/web/src/**', '**/packages/*/src/**'],

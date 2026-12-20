@@ -6,6 +6,8 @@ const entries = [
   { name: '@folkledger/contracts', browser: true },
   { name: '@folkledger/core', browser: true },
   { name: '@folkledger/server/config', browser: false },
+  { name: '@folkledger/server/d1', browser: false },
+  { name: '@folkledger/server/sqlite', browser: false },
 ];
 
 test('every package export has a consumer and a browser policy', () => {

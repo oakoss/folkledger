@@ -35,3 +35,28 @@ GEN-9 captures initial build measurements. GEN-29 compares representative
 workloads when the views exist. Record baseline, candidate, difference,
 host and explanation in the review. Leave unavailable paths unverified.
 See [S36.3](../specs/platform.md#s36) and [S46.3](../specs/operations.md#s46).
+
+## GEN-9 local baseline
+
+[Production builds](dev-environment.md#exercise-each-host-in-gen-9) on
+Apple Silicon with lockfile Git blob `d311350b`, no family records and
+optional services off. Sizes sum individual files before and after Node
+`gzipSync` with defaults. They exclude protocol overhead.
+
+| Sample | Raw bytes | Gzip bytes |
+| --- | ---: | ---: |
+| Worker bundle directory, excluding source maps and static assets | 1,190,295 | 260,762 |
+| Five initial subresources on either host, cold Chromium desktop over loopback, excluding HTML | 354,460 | 114,141 |
+
+Actual upload size and phone performance remain unverified. The Linux
+arm64 Node process used 94,964 KiB RSS in one post-smoke sample from
+`/proc`. This gives no peak memory estimate.
+
+[Node 26.15.1 SQLite](https://github.com/nodejs/node/blob/v26.15.1/doc/api/sqlite.md)
+is a release candidate. In Compose, marker 77 survived a restart and
+an online backup restored to a separate file with integrity check
+`ok`. On the copy a second connection saw the committed value during
+an immediate transaction. Its write failed with SQLite code 5 and
+succeeded on retry after commit. A prepared marker lookup after 100
+warmups took 2.208 µs p50 and 3.583 µs p95 over 1,000 reads. These
+driver checks leave workload latency and full recovery unverified.

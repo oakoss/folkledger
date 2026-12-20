@@ -6,5 +6,5 @@
     "jsx": "react-jsx"
   },
   "include": ["src"],
-  "exclude": ["src/server.ts"]
+  "exclude": ["src/server.ts", "src/worker.ts"]
 }

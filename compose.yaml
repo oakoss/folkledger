@@ -1,0 +1,15 @@
+services:
+  web:
+    build:
+      context: .
+      target: ${FOLKLEDGER_TARGET:-production}
+    ports:
+      - '127.0.0.1:${FOLKLEDGER_PORT:-3000}:3000'
+    volumes:
+      - database:/data
+    init: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+
+volumes:
+  database:

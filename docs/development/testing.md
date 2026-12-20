@@ -46,8 +46,8 @@ tests in application and test directories. Research replays stay separate.
 | `pnpm test:build` | Rerun the build tests against existing outputs, including deliberate faults. |
 
 Keep tests that need built files in `tests/integration`. A passing artifact
-scan does not exercise the Worker runtime. Verify the local hosts separately
-in GEN-9. Use Playwright for browser journeys.
+scan does not exercise the Worker runtime. Run the
+[local host checks](dev-environment.md#exercise-each-host-in-gen-9) separately.
 
 ## Place tests and choose substitutes
 

@@ -3,6 +3,6 @@
   "compilerOptions": {
     "types": ["node", "vite/client"]
   },
-  "include": ["vite.config.ts", "cloudflare.config.ts", "src/server.ts"],
+  "include": ["*.ts", "src/server.ts", "src/worker.ts", "smoke/**/*.ts"],
   "exclude": []
 }

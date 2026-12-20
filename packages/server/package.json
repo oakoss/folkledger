@@ -3,6 +3,14 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./sqlite": {
+      "browser": null,
+      "default": "./src/sqlite.server.ts"
+    },
+    "./d1": {
+      "browser": null,
+      "default": "./src/d1.server.ts"
+    },
     "./config": {
       "browser": null,
       "default": "./src/config.server.ts"
@@ -10,5 +18,13 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "drizzle-orm": "1.0.0-rc.6"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261216.1",
+    "@types/node": "catalog:",
+    "drizzle-kit": "1.0.0-rc.6"
   }
 }

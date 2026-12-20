@@ -1,11 +1,13 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { initialize } from '../../apps/web/initialize.ts';
 import { dirname, join } from 'node:path';
 import { expect, test, vi } from 'vitest';
 
 const nodeEntry = 'apps/web/dist/node/server/server.js';
 const worker = 'apps/web/.cloudflare/output/v1/workers/default';
 const privateContent =
-  /FOLKLEDGER_MODE|@folkledger\/server|docs\/verification\/replays|FOLKLEDGER_PRIVATE_PROBE/;
+  /FOLKLEDGER_MODE|FOLKLEDGER_SQLITE_PATH|reed_host|@folkledger\/server|docs\/verification\/replays|FOLKLEDGER_PRIVATE_PROBE/;
 
 test.each([
   { host: 'Node', client: 'apps/web/dist/node/client', entry: nodeEntry },
@@ -47,9 +49,17 @@ test('built Node handler rejects missing configuration', async () => {
   );
 });
 
-test('the public page renders without private markers or cross-origin access', async () => {
+test('the public page renders without private markers or cross-origin access', async ({
+  onTestFinished,
+}) => {
+  const dir = mkdtempSync(join(tmpdir(), 'reed-build-'));
+  onTestFinished(() => rmSync(dir, { recursive: true }));
+  const path = join(dir, 'reed.sqlite');
+  initialize(path);
+  vi.stubEnv('FOLKLEDGER_SQLITE_PATH', path);
   vi.stubEnv('FOLKLEDGER_MODE', 'fictional');
   const { default: server } = await import(entry);
+  onTestFinished(() => server.close());
   const response: Response = await server.fetch(
     new Request('http://localhost/', {
       headers: { origin: 'https://untrusted.invalid' },

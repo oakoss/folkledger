@@ -221,8 +221,16 @@ For development, the Node response test checks HTML type, sniffing protection
 and absence of cross-origin permission for an untrusted origin (ASVS 5.0.0
 3.2.1 and 3.4.2). Both output trees are checked for configuration and
 repository metadata (partial 13.4.1). These checks cover one public route.
-Worker execution, transport security and hosted CI remain unverified.
-Continue with GEN-9 for host checks and GEN-10 for hosted CI.
+In GEN-9, both [Playwright checks](../../apps/web/smoke/host.spec.ts)
+passed in development and fresh production previews on local Workers/D1
+and Linux Compose/SQLite. Blocking the wordmark broke the page check and
+restoring it passed. Missing D1 bindings and an uninitialized database
+returned 503. Reinitialization refused existing stores on both hosts.
+Outside Vitest, Drizzle's SQLite `drizzle({ client })` preserved identity
+and read marker 77. Passing the client positionally opened another
+connection and failed with a missing table on macOS and Linux.
+See the [measurements](../development/performance.md#gen-9-local-baseline).
+Remote execution, transport security and hosted CI (GEN-10) remain unverified.
 
 1. **Reproduce the build.** Match the [Reed pins](../dependencies/README.md#reed-versions-and-ownership)
    in `.nvmrc` and the root package.json. Enforce dependency age, install without

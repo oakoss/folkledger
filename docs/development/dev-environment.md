@@ -1,7 +1,6 @@
 # Development environment
 
-The GEN-7 workspace serves a public preview with fictional data only.
-Local host integration and data reset checks belong to GEN-9.
+The public preview uses only a fictional store marker. Keep real data out.
 
 ## Work on documentation today
 
@@ -21,11 +20,13 @@ These checks need no running database or external service account.
    changes the global Node version. Use it only if you want that global change.
 2. Use the [pinned pnpm release](../dependencies/README.md#reed-versions-and-ownership)
    locally and in CI. Check `pnpm --version` against the root `packageManager`.
-3. From the repository root, run the following. No login or database is needed.
+3. From the repository root, create a disposable local SQLite file.
 
    ```sh
    pnpm install
    pnpm check
+   export FOLKLEDGER_SQLITE_PATH="$(mktemp -d)/reed.sqlite"
+   node apps/web/initialize.ts
    FOLKLEDGER_MODE=fictional pnpm dev
    ```
 
@@ -35,7 +36,8 @@ install scripts. To repair missing hooks in an existing checkout, run
 `pnpm exec lefthook install`.
 
 Open the loopback URL printed by Vite. Expect the Folkledger preview.
-Stop it with Ctrl+C. There is no stored application state to reset.
+Stop it with Ctrl+C. Use a fresh directory to reset. Setup refuses an
+existing file. The server opens the configured absolute path read-only.
 The server rejects a missing mode or any value other than `fictional`.
 The local Worker configuration supplies that value.
 
@@ -60,12 +62,44 @@ with the routes that produce them.
 
 ## Exercise each host in GEN-9
 
-| Target | Verify independently |
-| --- | --- |
-| Local Workers and D1 | Bind only local resources. Verify the Worker can read the expected synthetic marker without reaching a hosted database. |
-| Node and SQLite in Compose | Verify the database path and client identity. Restart and check the same marker through the application. |
+Install Chromium if needed with
+`pnpm --filter @folkledger/web exec playwright install chromium`.
+Run the [smoke tests](testing.md#scaffold-smoke-tests) from a second
+terminal for each server, substituting its port.
 
-Use separate disposable stores. Confirm the target before resetting one.
+```sh
+FOLKLEDGER_PORT=5178 pnpm --filter @folkledger/web smoke
+```
+
+For local D1, use a clean checkout per trial. Run setup once with the
+server stopped. Miniflare uses the local Vite state in
+`apps/web/.cloudflare/state/v3` and refuses a nonempty database.
+Stop development with Ctrl+C before building the preview.
+
+```sh
+pnpm --filter @folkledger/web run init:d1
+pnpm --filter @folkledger/web dev:worker --port 5178 --strictPort
+pnpm build:worker
+pnpm --filter @folkledger/web preview:worker --port 4178 --strictPort
+```
+
+For Linux SQLite, run the sequence separately for `development` and
+`production` with a new Compose project each time. Test port 3000 before
+and after restart. Run `docker compose down` when finished. Add `-v` only
+to discard the verified disposable project volume.
+
+```sh
+export FOLKLEDGER_TARGET=development
+export COMPOSE_PROJECT_NAME="reed-$FOLKLEDGER_TARGET-$(date +%s)"
+docker compose build
+docker compose run --rm --no-deps web node apps/web/initialize.ts
+docker compose up -d --no-build
+docker compose restart web
+```
+
+The Node production preview serves GET and HEAD only. Extend and test
+request headers, bodies and cookie handling before adding authentication.
+
 Keep private credentials, family files and real volumes out of the trial.
 Apply schema changes through the [deployment step](data-changes.md#change-the-database).
 

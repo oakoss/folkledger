@@ -109,9 +109,11 @@ trial used one directory. Run `pnpm check:workspace` after each addition.
 | packages/server | Development | `auth` | 1.7.31 |
 | packages/server | Development | `drizzle-kit` | 1.0.0-rc.6 |
 
-The workspace uses 20 of the 46 pins, including Vitest, its V8 coverage
-provider and Syncpack, plus `@commitlint/cli` and
-`@commitlint/config-conventional` at 21.2.3. The workspace audit reported
+The workspace uses 23 of the 46 pins, including Playwright and the Drizzle
+pair. Additional development tools include `@commitlint/cli` and
+`@commitlint/config-conventional` at 21.2.3, `miniflare` 5.20261216.0
+for local D1 setup and `@cloudflare/workers-types` 5.20261216.1 for the
+binding contract. The workspace audit reported
 no known vulnerabilities. The separate markdownlint-cli2 0.24.2 hook
 audit reported one low-severity KaTeX advisory (GHSA-238p-pmpm-9mq7).
 Recheck both when upgrading.

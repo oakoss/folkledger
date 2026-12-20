@@ -1,20 +1,10 @@
 import { env } from 'node:process';
 import { validateRuntime } from '@folkledger/server/config';
-import {
-  createStartHandler,
-  defaultStreamHandler,
-} from '@tanstack/react-start/server';
+import { openStore } from '@folkledger/server/sqlite';
+import { render } from './handle.server';
 
 validateRuntime(env);
+const client = openStore(env.FOLKLEDGER_SQLITE_PATH);
+if (import.meta.hot) import.meta.hot.dispose(() => client.close());
 
-const handleRequest = createStartHandler(defaultStreamHandler);
-
-export default {
-  async fetch(request: Request) {
-    const response = await handleRequest(request);
-    response.headers.set('X-Content-Type-Options', 'nosniff');
-    response.headers.set('Referrer-Policy', 'no-referrer');
-    response.headers.set('Content-Security-Policy', "frame-ancestors 'none'");
-    return response;
-  },
-};
+export default { fetch: render, close: () => client.close() };

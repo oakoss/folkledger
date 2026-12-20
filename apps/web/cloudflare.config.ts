@@ -5,7 +5,13 @@ export default defineConfig({
     name: 'folkledger',
     compatibilityDate: '2026-12-16',
     compatibilityFlags: ['nodejs_compat'],
-    entrypoint: './src/server.ts',
-    env: { FOLKLEDGER_MODE: bindings.text('fictional') },
+    entrypoint: './src/worker.ts',
+    env: {
+      FOLKLEDGER_MODE: bindings.text('fictional'),
+      DB: bindings.d1({
+        id: '00000000-0000-4000-8000-000000000077',
+        name: 'folkledger-reed-local',
+      }),
+    },
   },
 });
