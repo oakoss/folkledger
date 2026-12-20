@@ -170,7 +170,8 @@ behind it.
 
 ## Research roadmap
 
-The directory name `genealogy` and tracker key `GEN` are provisional.
+The local project directory is `folkledger`. Use the existing `GEN`
+tracker key for issues and commit references.
 The [first release](adrs/0046-first-release.md) defines scope and milestones.
 The following questions guide research and implementation sequencing.
 
