@@ -186,6 +186,10 @@ before treating the navigation as validated.
 
 ### Scaffold
 
+The [GEN-9 comparison](../development/performance.md#gen-9-host-comparison)
+used separate trial builds. Verify the [selected hosts](../specs/operations.md#s41)
+on the branch before carrying forward the original scaffold results.
+
 Follow the [approved Reed investigation and responsibilities](../specs/reed.md).
 GEN-7 passed a clean frozen install, Git hook checks and `pnpm check`
 on macOS. A mismatched pnpm executable, a second React version and

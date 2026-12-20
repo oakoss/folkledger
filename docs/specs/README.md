@@ -11,6 +11,11 @@ The owner separately authorized GEN-7 scaffolding. Release remains unapproved.
 
 ## Approval and revision history
 
+On 20 December 2026 the owner accepted the [GEN-9 host and package
+decisions](../dependencies/README.md#gen-9-host-and-package-decisions).
+They update [S39](foundation.md#s39) and [S41](operations.md#s41).
+The original 46-pin trial predates the Nitro selection.
+
 The owner separately approved creating tasks in tm. GEN-6 through GEN-32
 cover the [Reed milestone](../roadmap.md#first-development-milestone).
 GEN-33 and GEN-34 cover publication and release preparation.

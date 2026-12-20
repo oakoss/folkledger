@@ -33,12 +33,25 @@ with typed cloudflare.config.ts. Retain
 Wrangler for verified fallback procedures. Keep Alchemy v2 optional for
 future infrastructure automation. Require no shared Oakoss service.
 
-Support Docker Compose independently with Node and local SQLite. Select
-Nitro only if the comparison with a minimal Node host warrants it. Keep
+Support Docker Compose independently with Node, Nitro and local SQLite. Keep
 Coolify optional and PostgreSQL subject to parity tests. In the personal
 recovery setup, use the Proxmox VM for local database storage and Unraid
 for independent backup copies. Normal Cloudflare operation must continue
 when the home network is down.
+
+### GEN-9 host decision
+
+On 20 December 2026 the owner accepted the [ten recommendations and five
+refinements](../dependencies/README.md#gen-9-host-and-package-decisions).
+Use [Nitro for Node](https://tanstack.com/start/latest/docs/framework/react/guide/hosting)
+and Docker. Keep the native Cloudflare build for Workers. Nitro owns the
+Node listener, static assets and shutdown hooks. Folkledger owns startup
+validation, database lifetime and request policy. The [comparison](../development/performance.md#gen-9-host-comparison)
+favored Nitro for fewer custom hosting responsibilities and connection
+reuse during route edits. Its release candidate and generated output
+require verification on upgrade.
+
+### Installation safeguards
 
 Prove guided installation before offering a self-contained Deploy to
 Cloudflare template. Check released metadata for account identifiers.

@@ -18,7 +18,8 @@ Relations v2 adapter for the tested integration. Keep schema generation
 and runtime on the same relations API.
 
 Apply the [six Reed refinements](../dependencies/README.md#accepted-decisions)
-in packages/server. Generate the auth schema first, assemble typed
+in packages/database per [A39](0039-developer-workflow.md#five-clarifications).
+Generate the auth schema from the server configuration first, assemble typed
 relations centrally and verify [query coverage](../research/0049-database-architecture.md#relational-queries-on-rc6)
 after regeneration. Keep generated auth relations last, include tree
 scope in local keys and select only permitted fields at every level.

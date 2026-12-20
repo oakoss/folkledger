@@ -11,7 +11,7 @@ Apply the [shared contract](README.md#shared-contract) to each operation.
 
 Build from the [approved versions](../dependencies/README.md#reed-versions-and-ownership), the root `.nvmrc` and `packageManager` pins and the reviewed pnpm lockfile. Apply the dependency age policy. Put public, authentication and application layouts in apps/web with one owner for / and a signed-in /dashboard.
 
-Keep rules in packages/core, portable operation types in packages/contracts and trusted integrations in packages/server. Public navigation can preload only public content. Private navigation waits for authorization.
+Keep rules in packages/core, portable operation types in packages/contracts and trusted integrations in packages/server. Before GEN-11 move schema, migrations and drivers into server-only packages/database. Reject browser imports and database imports of server services. Public navigation can preload only public content. Private navigation waits for authorization.
 
 - **S39.1** — Build Workers and Node without secrets. Start Workers/D1 and Compose/SQLite with empty application data and optional integrations off. Record separate results for development and local production on each host. The public root must show the expected content and load required assets. Inspect HTML, preloads and chunks for private markers. Break a required asset, observe failure, restore it and pass again. Once sign-in is available, follow a private deep link signed out, sign in and return to the authorized read. Switch trees and discard the previous response.
 - **S39.2** — Introduce a server re-export into a browser module and a mismatched package manager separately. Each must break the appropriate check. Remove each change and rebuild.

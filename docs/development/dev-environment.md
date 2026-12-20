@@ -54,6 +54,10 @@ The local Worker configuration supplies that value.
 For a focused dependency check, run `pnpm check:workspace`. See the
 [testing guide](testing.md#run-the-tests) for watch mode and coverage.
 
+The commands below describe the minimal GEN-9 launcher. The accepted
+[Nitro target](../adrs/0041-deployment-and-recovery.md#gen-9-host-decision)
+still needs integration and a fresh Compose run before merge.
+
 For a single target use `pnpm build:node`
 (Fetch handler in `apps/web/dist/node/server/server.js`) or `pnpm build:worker`
 (bundle and assets under `apps/web/.cloudflare/output/v1/workers/default`).

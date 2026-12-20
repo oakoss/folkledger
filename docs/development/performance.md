@@ -36,6 +36,37 @@ workloads when the views exist. Record baseline, candidate, difference,
 host and explanation in the review. Leave unavailable paths unverified.
 See [S36.3](../specs/platform.md#s36) and [S46.3](../specs/operations.md#s46).
 
+## GEN-9 host comparison
+
+Disposable builds from `261a2d3`, Node 26.15.1, Distroless Linux arm64,
+two CPUs and 768 MiB including the loopback client. Four alternating
+five-second runs with eight clients measured the fictional page.
+
+| Node host | Median requests/s | p95 |
+| --- | ---: | ---: |
+| srvx 1.0.11 with a custom launcher | 6,160 | 2.35 ms |
+| Nitro 3.0.261211-rc | 5,946 | 2.50 ms |
+
+Both passed stream drain, cookie, 32 MiB upload sink and SQLite close
+checks. These short runs do not predict authenticated throughput.
+The [decision](../adrs/0041-deployment-and-recovery.md#gen-9-host-decision)
+prioritizes simpler lifecycle management. The standalone srvx CLI logged
+the synthetic query and skipped explicit database cleanup.
+
+In a separate macOS trial, ten concurrent requests per production host
+shared one SQLite handle and read marker 77 twice. A delayed read completed
+before shutdown closed the handle once. Missing SQLite files stopped both
+before listening but exposed raw errors in logs. Two route edits and one
+database edit left four handles in plain Vite and two with Nitro. Restart
+restored one each. Restart development after changing database code until
+reload cleanup is verified.
+
+Two scheduler processes attempted eight claims for four slots. Database
+uniqueness admitted four. Unstorage 1.17.6 and 2.0.0-beta.0 each listed
+1,000 of 1,005 local R2 keys. Native cursor iteration returned all 1,005.
+These were isolated probes. Repeat the [host checks](testing.md#scaffold-smoke-tests)
+on the integrated branch. Hosted Workers and Linux amd64 remain unverified.
+
 ## GEN-9 local baseline
 
 [Production builds](dev-environment.md#exercise-each-host-in-gen-9) on

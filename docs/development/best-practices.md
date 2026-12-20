@@ -11,7 +11,8 @@ in [A39](../adrs/0039-developer-workflow.md#five-clarifications) and
 | `apps/web` | Routes, components and thin server function adapters | Can the researcher inspect the scan and the exact diff before acting? |
 | `packages/contracts` | Portable ArkType schemas for each operation and its permitted results | Can a caller inject an actor, approval or extra private field? |
 | `packages/core` | Pure rules for readings, identity and dependent evidence | Which arguments need review when the reading changes? |
-| `packages/server` | Current permissions, transactions, file access and host adapters | Is the researcher still authorized for this version of the scan? |
+| `packages/server` | Current permissions, transaction scope, file access and host adapters | Is the researcher still authorized for this version of the scan? |
+| `packages/database` (before GEN-11) | Drivers, schema, migrations and persistence | Which constraints preserve the revision? |
 
 Keep related behavior together by feature. Create a matching feature in
 another package only when it owns some of that behavior. Import through
@@ -48,7 +49,7 @@ lockfile and resolved versions together. Check duplicate runtimes across
 the workspace. Keep server configuration validated at startup on both hosts.
 
 Change the input to a generator and inspect the regenerated diff. Web
-owns routes and messages, server owns database generation and contracts
+owns routes and messages, database owns schema generation and contracts
 owns published schemas. Verify the consuming package. A type check inside
 the producer alone can miss a broken export.
 

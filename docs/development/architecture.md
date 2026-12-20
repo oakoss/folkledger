@@ -14,7 +14,13 @@ when deciding who owns an effect.
 | Web server adapters | Contracts, core and the appropriate server entry point | Independent copies of authorization or evidence rules |
 | Contracts | Portable dependencies such as ArkType | Generated database imports and ambient host globals |
 | Core | Pure domain code, with no runtime package dependencies | I/O, React, validators tied to a transport and system clocks |
-| Server | Core, contracts and runtime-specific integrations | UI and routing dependencies |
+| Server | Core, contracts, database and runtime-specific integrations | UI and routing dependencies |
+| Database (before GEN-11) | Schema, relations, migrations and host-specific drivers | Server services, authentication policy and browser imports |
+
+Keep Better Auth configuration in server. Generate its tables into database
+without importing server back into database. Pass scoped operations through
+[Start request context](https://tanstack.com/start/latest/docs/framework/react/guide/server-entry-point#request-context).
+Keep identity and permissions local to each request.
 
 ## Trace one operation
 

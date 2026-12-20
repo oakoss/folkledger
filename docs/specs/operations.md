@@ -49,7 +49,9 @@ Related requirements — [S45](foundation.md#s45), [S36](platform.md#s36).
 
 **Deploy and recover independently** · [A41](../adrs/0041-deployment-and-recovery.md) · Demonstration E
 
-Build Workers/D1/R2 and Compose/SQLite/local storage from reviewed releases. Verify integrity, schema history and private defaults. Preserve an independent authoritative export and media references.
+Build native Cloudflare Workers/D1/R2 and Nitro on Node with Compose/SQLite/local storage from reviewed releases. Verify integrity, schema history and private defaults. Preserve an independent authoritative export and media references.
+
+For GEN-9 exercise both build orders and inspect public files for server output. In nonroot Compose, reject an unidentified store before listening, preserve the marker across restart and finish an active request before closing SQLite once. Check startup and request logs for synthetic secrets. Keep the [local smoke tests](foundation.md#s39) independent of hosted deployment.
 
 Restore with dispatch and access closed. Reconcile sessions, erasures, grants and pending effects. Rebuild indexes and fence the old writer before cutover. Track media recovery separately.
 

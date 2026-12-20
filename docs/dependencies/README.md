@@ -16,7 +16,7 @@ Keep the following decisions distinct from the [unverified build checks](#build-
 
 **Eight dependency decisions** under [A39](../adrs/0039-developer-workflow.md).
 
-1. Use the 46 direct package pins below. Add each at first use.
+1. Use the original 46 pins plus the [GEN-9 Node adapter](#gen-9-host-and-package-decisions). Add each at first use.
 2. Keep Drizzle ORM and Kit together at 1.0.0-rc.6.
 3. Start with node:sqlite on Node and D1 on Workers. Keep better-sqlite3 as a fallback.
 4. Start Knip at 6.56.2. Keep the 24-hour age policy for updates.
@@ -27,7 +27,7 @@ Keep the following decisions distinct from the [unverified build checks](#build-
 
 **Six [Drizzle refinements](../research/0049-database-architecture.md#relational-queries-on-rc6)** under [A35](../adrs/0035-drizzle.md).
 
-9. Register the full relations map centrally in packages/server. Spread generated auth relations last.
+9. Register the full relations map centrally in packages/database before GEN-11. Spread generated auth relations last.
 10. Preserve inferred database and projection types across wrappers.
 11. Join on tree and local identifier together wherever identifiers are tree-local.
 12. Select permitted columns explicitly at every level of a nested query.
@@ -38,7 +38,7 @@ Keep the following decisions distinct from the [unverified build checks](#build-
 
 15. Disable Better Auth session cookie caching. Verify [revoked cookies](../research/0048-authentication-integration.md#session-revocation-with-joins) against the database.
 16. Check current tree permissions independently of session validity.
-17. Keep Nitro conditional on the Node hosting comparison. Its separate resolution trial does not select it.
+17. Use Nitro for Node and Docker following the [GEN-9 comparison](../development/performance.md#gen-9-host-comparison). Keep Workers on the native Cloudflare path.
 18. Check the resolved dependency graph in CI for duplicate React, React DOM, Drizzle ORM, Better Auth and TanStack Router versions.
 
 **Six [performance decisions](../research/0051-database-performance-and-privacy.md#reed-performance-follow-up)** under [A36](../adrs/0036-database-architecture.md).
@@ -50,12 +50,37 @@ Keep the following decisions distinct from the [unverified build checks](#build-
 23. Keep write transactions short and paginate large collections.
 24. Preserve authorization, privacy and revocation checks when optimizing. Keep sensitive values out of diagnostics.
 
+### GEN-9 host and package decisions
+
+The owner accepted these ten recommendations and five refinements on
+20 December 2026. They update items 1, 9 and 17 above. The register and
+original resolution counts describe their trial dates.
+
+1. Extract packages/database before GEN-11. Own drivers, schema, relations, migrations and persistence there. Keep its exports server-only.
+2. Keep Better Auth configuration, sessions and identity integration in a server feature. Generate auth tables into database without a reverse import.
+3. Keep authorization separate from authentication. Recheck permissions in the application service for every entry point.
+4. Share TypeScript, lint and formatting configuration through tooling packages when consumers need them. Keep host type environments separate.
+5. Use Nitro for Node and Docker. Let Nitro start the server and serve public assets. Keep a small Start entry for request context and response policy.
+6. Target a digest-pinned nonroot Distroless Node 26 production image. Keep build tools in earlier stages. Verify volume ownership on first boot and restart.
+7. Use native Cloudflare tooling and bindings for Workers. Keep D1 initialization separate from serving requests.
+8. Select build targets explicitly. Isolate outputs and cache keys. Check for stale server code in public assets after alternating builds.
+9. Use Nitro lifecycle hooks to validate configuration and store identity before listening, drain requests and close SQLite. Keep the database handle private to the host.
+10. Require a concrete consumer or isolation need before extracting more packages. Share application behavior across hosts.
+
+The five refinements limit what the hosting choice enables.
+
+1. Consider Croner only for Node wakeups. Claim scheduled work durably across processes. Test skipped and repeated local times.
+2. Prefer native R2 pagination for media. Evaluate Unstorage per driver before relying on listing or expiration.
+3. Allow shared caching only for explicitly public, anonymous content. Bypass requests with credentials and mark private responses no-store.
+4. Map startup, request and job errors to safe diagnostics before either runtime logs them. Test synthetic secrets in URLs and exceptions.
+5. Keep Nitro tasks, storage and caching optional. Adopt each separately after parity checks on Workers and Node.
+
 ### Reed versions and ownership
 
 Pin Node 26.15.1 in [`.nvmrc`](../../.nvmrc). Set `packageManager` to
 `pnpm@12.30.1` in the root package.json and `pmOnFail: error` in
 pnpm-workspace.yaml. Retain strict peers and minimumReleaseAge 1440.
-The table lists 18 runtime and 28 development packages once each.
+The table lists 18 runtime and 29 development packages once each.
 Declare shared dependencies in every importing package at the same
 version. Keep packages/core free of runtime dependencies. The standalone
 trial used one directory. Run `pnpm check:workspace` after each addition.
@@ -79,7 +104,7 @@ trial used one directory. Run `pnpm check:workspace` after each addition.
 | packages/server | Runtime | `@better-auth/drizzle-adapter` | 1.7.31 |
 | packages/server | Runtime | `@better-auth/passkey` | 1.7.31 |
 | packages/server | Runtime | `better-auth` | 1.7.31 |
-| packages/server | Runtime | `drizzle-orm` | 1.0.0-rc.6 |
+| packages/database | Runtime | `drizzle-orm` | 1.0.0-rc.6 |
 | Workspace | Development | `@cloudflare/vitest-plugin` | 1.13.0 |
 | Workspace | Development | `@types/node` | 26.6.12 |
 | Workspace | Development | `@vitest/coverage-v8` | 5.1.2 |
@@ -105,11 +130,12 @@ trial used one directory. Run `pnpm check:workspace` after each addition.
 | apps/web | Development | `cf` | 1.2.0 |
 | apps/web | Development | `storybook` | 11.0.7 |
 | apps/web | Development | `tailwindcss` | 4.3.5 |
+| apps/web | Development | `nitro` | 3.0.261211-rc |
 | apps/web | Development | `vite` | 8.4.4 |
 | packages/server | Development | `auth` | 1.7.31 |
-| packages/server | Development | `drizzle-kit` | 1.0.0-rc.6 |
+| packages/database | Development | `drizzle-kit` | 1.0.0-rc.6 |
 
-The workspace uses 23 of the 46 pins, including Playwright and the Drizzle
+The scaffold used 23 of the original 46 pins, including Playwright and the Drizzle
 pair. Additional development tools include `@commitlint/cli` and
 `@commitlint/config-conventional` at 21.2.3, `miniflare` 5.20261216.0
 for local D1 setup and `@cloudflare/workers-types` 5.20261216.1 for the
@@ -136,7 +162,7 @@ consumer without packing or assigning release versions.
 ### Oakoss consumer dependencies
 
 The [v0.10.0 consumer trial](../design/oakoss-ui.md#tabler-consumer-check) identified
-four additional packages. These are GEN-14 candidates outside the 46 approved
+four additional packages. These are GEN-14 candidates outside the original 46 approved
 pins. Review generated imports and lockfile changes before selecting versions.
 
 | Consumer | Package | Tested version | Use |
@@ -180,8 +206,8 @@ Compare `pnpm audit --json` and `pnpm outdated --format json`.
 - **47 entries, separate Node option.** Add only nitro 3.0.261211-rc
   as a development dependency to the 46. The same lockfile-only
   resolution reported 746 packages and the full audit reported zero
-  advisories. This checks compatibility at resolution only. Keep it
-  outside the baseline until the [Node hosting comparison](https://tanstack.com/start/latest/docs/framework/react/guide/hosting).
+  advisories. This checked resolution only. The later
+  [GEN-9 decision](#gen-9-host-and-package-decisions) selected this adapter.
 
 ### Host and database checks
 
@@ -230,7 +256,7 @@ or hosted D1 parity.
 
 - **Hosts.** Keep [A41](../adrs/0041-deployment-and-recovery.md). Test cf,
   typed Cloudflare configuration and the Vite plugin on Workers.
-  Compare a minimal Start Node host with the proposed Nitro adapter. Do not
+  Verify the Nitro production image against the minimal host controls. Do not
   infer a runnable Node server from Vite resolution. Require a clean
   Compose start, real cookies, revocation, shutdown, interrupted
   migrations and same-name drift controls. GEN-4 stays isolated.
@@ -313,7 +339,8 @@ a choice, not a commitment to ship the package at that stage.
 React Query, tailwind-merge, Node, React and React DOM types, Vitest,
 V8 coverage and Syncpack. Seven selected packages were still Trial there
 (Better Auth passkey, axe for Playwright, three Storybook packages,
-Vite's React plugin and Tailwind's Vite plugin). Use the 46-row table
+Vite's React plugin and Tailwind's Vite plugin). Nitro also moved from
+Trial to selected in GEN-9. Use the [ownership table](#reed-versions-and-ownership)
 for current pins and the separate table for UI candidates.
 
 **Snapshot at 5f65600.** The register recorded 38 Keep entries, two Drizzle
@@ -505,8 +532,8 @@ cost, authorization and rollback checks.
 ### 7. Infrastructure and services
 
 Keep cf and the Cloudflare Vite plugin, with Wrangler for verified
-fallbacks. Compare Nitro against the simplest supported Start Node
-entry on Compose. Test cookies, streamed responses, cold starts and
+fallbacks. Verify the selected Nitro entry on Compose.
+Test cookies, streamed responses, cold starts and
 shutdown. Compare built-in Node SQLite and better-sqlite3 with the
 accepted Drizzle pair. The standalone Node probe below covers neither
 Drizzle nor D1. [Varlock PR 1351](https://github.com/dmno-dev/varlock/pull/1351)
