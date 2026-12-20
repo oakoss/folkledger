@@ -2,7 +2,9 @@ import { type } from 'arktype';
 
 const id = type('0 < string <= 128').and(/^[a-zA-Z0-9_-]+$/);
 const text = type('0 < string <= 4096').and(/\S/);
-const revision = type('number.integer > 0').narrow(Number.isSafeInteger);
+const revision = type('number.integer > 0').narrow((value) =>
+  Number.isSafeInteger(value),
+);
 const target = { '+': 'reject', treeId: id } as const;
 
 const create = type({

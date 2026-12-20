@@ -16,7 +16,7 @@ Keep the following decisions distinct from the [unverified build checks](#build-
 
 **Eight dependency decisions** under [A39](../adrs/0039-developer-workflow.md).
 
-1. Use the original 46 pins plus the [GEN-9 Node adapter](#gen-9-host-and-package-decisions), the GEN-14 message plugin and the [Oakoss consumer dependencies](#oakoss-consumer-dependencies). Add each at first use.
+1. Use the original 46 pins plus the [GEN-9 Node adapter](#gen-9-host-and-package-decisions), the GEN-14 message plugin, the [GEN-16 ArkType compiler](../development/performance.md#gen-16-browser-bundles) and the [Oakoss consumer dependencies](#oakoss-consumer-dependencies). Add each at first use.
 2. Keep Drizzle ORM and Kit together at 1.0.0-rc.6.
 3. Start with node:sqlite on Node and D1 on Workers. Keep better-sqlite3 as a fallback.
 4. Start Knip at 6.56.2. Keep the 24-hour age policy for updates.
@@ -80,7 +80,7 @@ The five refinements limit what the hosting choice enables.
 Pin Node 26.15.1 in [`.nvmrc`](../../.nvmrc). Set `packageManager` to
 `pnpm@12.30.1` in the root package.json and `pmOnFail: error` in
 pnpm-workspace.yaml. Retain strict peers and minimumReleaseAge 1440.
-The table lists 18 runtime and 30 development packages once each.
+The table lists 18 runtime and 31 development packages once each.
 Declare shared dependencies in every importing package at the same
 version. Keep packages/core free of runtime dependencies. The standalone
 trial used one directory. Run `pnpm check:workspace` after each addition.
@@ -118,6 +118,7 @@ trial used one directory. Run `pnpm check:workspace` after each addition.
 | Workspace | Development | `turbo` | 2.11.17 |
 | Workspace | Development | `typescript` | 7.1.2 |
 | Workspace | Development | `vitest` | 5.1.2 |
+| apps/web | Development | `@ark/aot` | 3.0.11 |
 | apps/web | Development | `@axe-core/playwright` | 4.14.1 |
 | apps/web | Development | `@cloudflare/vite-plugin` | 2.2.0 |
 | apps/web | Development | `@inlang/plugin-message-format` | 4.6.4 |
@@ -135,6 +136,9 @@ trial used one directory. Run `pnpm check:workspace` after each addition.
 | apps/web | Development | `vite` | 8.4.4 |
 | packages/server | Development | `auth` | 1.7.31 |
 | packages/database | Development | `drizzle-kit` | 1.0.0-rc.6 |
+
+Upgrade `@ark/aot` and `arktype` together. The contracts package opts in
+with `ark.aot` so the web build can precompile its linked schemas.
 
 The scaffold used 23 of the original 46 pins, including Playwright and the Drizzle
 pair. Additional development tools include `@commitlint/cli` and
@@ -368,7 +372,7 @@ accessibility checks even when a tool is on hold.
 | Review point | Trial set | Decision test |
 | --- | --- | --- |
 | A · Build and runtime | Vite React plugin, Nitro, better-sqlite3 and its types, passkey integration | Prove rendering, cookies, migrations, revocation and decoding on the applicable hosts. Keep native SQLite as the comparison. Passkeys gate protected use. |
-| A · Contracts and formatting | Inlang CLI and message-format plugin, ArkType AOT, internationalized date and number, Temporal polyfill, Citation.js | Inspect actual generated imports. Add only necessary companions or a measured advantage over Intl, built-ins and printable canonical citations. |
+| A · Contracts and formatting | Inlang CLI and message-format plugin, internationalized date and number, Temporal polyfill, Citation.js | Inspect actual generated imports. Add only necessary companions or a measured advantage over Intl, built-ins and printable canonical citations. |
 | A · Checks and diagnostics | dependency-cruiser, Cloudflare lint rules, Storybook 11 trio, axe, evlog and Pino | Require a caught regression, usable component workflow or operational signal without disclosing the synthetic private marker. |
 | B · Family workflow | Table, Virtual, React Compiler, React Flow, D3 hierarchy, Dagre, Leaflet, MapLibre, React Email and Resend | Compare to an accessible list, SVG, text geography and the inbox. Measure interactions, rights, recipient checks and host cost before adding each. |
 | C · Continuity | Offline Transactions, Query Collection, idb, Dexie, browser SQLite, read-gedcom, gedcom, fflate, zip.js, Sharp, exifr, tus, browser-image-compression and jpeg-js | Select storage and transport from recovery evidence. Test exchange, privacy and media independently. Do not install competing implementations together by default. |

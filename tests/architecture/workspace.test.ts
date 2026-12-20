@@ -65,6 +65,7 @@ test('each shared runtime library resolves to one version across consumers', () 
     'react',
     'react-dom',
     '@tanstack/react-router',
+    'arktype',
     'drizzle-orm',
   ];
   const rows: { name: string; version: string }[] = JSON.parse(
