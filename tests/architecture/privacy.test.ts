@@ -6,7 +6,7 @@ const rules = {
   email:
     /[\w.+-]+@(?!(?:example\.(?:org|net|com)|[\w.-]+\.invalid)(?![\w.-]))[\w.-]+\.[a-z]{2,}\b/i,
   'home directory':
-    /(?:^|[\s"'(=])(?:\/Users\/|\/home\/(?!node\/)|[A-Z]:\\Users\\)[^/\\\s]+[/\\]/i,
+    /(?:^|[\s"'(=`]|file:\/\/)(?:\/Users\/|\/home\/(?!node\/)|[A-Z]:\\Users\\)[^/\\\s]+[/\\]/i,
   'US identifier': /\b\d{3}-\d{2}-\d{4}\b/,
   'phone number':
     /(?:^|[^\d])(?:\+?1[ .-]?)?\(?[2-9]\d{2}\)?[ .-]\d{3}[ .-]\d{4}\b/,
@@ -30,6 +30,18 @@ test('tracked text excludes personal identifiers', () => {
     if (!data.includes(0)) issues.push(...findings(path, data.toString()));
   }
   expect(issues).toEqual([]);
+});
+
+test('Markdown and file URLs expose home directories except the container account', () => {
+  const user = 'fictional';
+  for (const path of [
+    '`/Users/' + user + '/notes`',
+    '`/home/' + user + '/notes`',
+    'file:///home/' + user + '/notes',
+  ]) {
+    expect(findings('sample.md', path)).toEqual(['sample.md:1 home directory']);
+  }
+  expect(findings('sample.md', '`/home/node/app`')).toEqual([]);
 });
 
 test('disclosure reports contain a rule and location only', () => {
