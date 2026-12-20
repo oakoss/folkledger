@@ -5,7 +5,8 @@
 The [optical-size follow-up](pierre-trials.md#1-icon-candidates) compares
 Pierre's redesigned icons with three finalists using eight shared roles.
 
-The [wider comparison](#wider-comparison) adds twelve alternatives.
+The [five-family Doop trial](#five-family-doop-trial) keeps the choice
+open after the [wider comparison](#wider-comparison).
 Tabler led the [six-screen comparison](#six-screen-doop-comparison).
 The initial symbol review favored Phosphor. Its open book,
 square quotation marks and sideways tree suit the desk. Tabler has a
@@ -146,8 +147,8 @@ or physical-device test is implied.
 
 ## Wider comparison
 
-Keep the choice open. Compare these four with Tabler on the same Bell
-screens next. Each offers a different way to show relationships.
+These four advanced to the Bell screens alongside Tabler. Each offers
+a different way to show relationships.
 
 | Family | What to look for | React package | Gzip bytes |
 | --- | --- | --- | ---: |
@@ -178,3 +179,40 @@ or ListIcon export. No Biskit React trial. The viewer uses static
 artwork, so verify native rendering and Oakoss UI integration before
 adoption. None of the twelve has a built-in Oakoss icon mapping at
 057a6ad.
+
+## Five-family Doop trial
+
+20 December 2026 UTC · Open recommendation. Tabler is the strongest
+single set for consistent recognition at small sizes. Nodo Linear is
+the alternative if a more distinctive family tree matters most.
+These are visual judgments. No participant recognition test has run.
+
+Open *Folkledger · Five icon families* in the Bell design lab. Read
+each page left to right as Nodo Linear, Gravity UI, Keyline, coolicons
+and Tabler, desktop above phone. The local viewer
+*Folkledger-five-icon-families.html* opens on the citation comparison.
+Switch families in place and use the detail strip at 100% browser zoom.
+
+| Screen | Reading the desktop and phone samples |
+| --- | --- |
+| Home | Nodo gives the recent person row character. In phone navigation the people inside its tree become difficult to separate. Gravity has the heaviest outlines. |
+| Family tree | Tabler and coolicons show one node above two, matching Rose and her branches. Keyline shows the reverse. Nodo works better beside the Tree label than alone. |
+| Person timeline | Gravity's repeated people draw attention away from Ruth's name. Nodo and Keyline leave the name prominent. Tabler and coolicons keep the two profiles distinct. |
+| Compare cousins | Gravity's closing quotes almost touch on the green button. Nodo's narrow outlines lose definition. Keyline uses opening quotes. The coolicons blockquote suggests formatting. Tabler's two compact closing marks stay separate. |
+| Sources | The framed photo beside View original works in all five. Gravity gives it more emphasis than Nodo, especially on the phone. |
+| Family review | All five locks read clearly beside Keep access unchanged. Gravity gives the lock the most weight. Retain the label to explain what access stays unchanged. |
+
+The owner flagged Gravity's Cite symbol before this trial. Keep the
+visible wording **Cite address only**. If Gravity advances, compare a
+text-only button before adding an exception from another library.
+
+Copied the prior Tabler layouts to a separate canvas, preserving the
+22 roles, 15 tokens, type and icon boxes. Shared the wordmark and census
+and made three component variants per family. Corrected a missing inner
+rectangle in the imported Nodo photo and repeated the affected Home
+and Sources checks. All 60 hosted screenshots decoded at the original
+dimensions. Doop reported zero problems and matching rectangles for
+returned body, main, navigation and primary controls within each group.
+The inspector missed nested SVGs, so compare the rendered pixels.
+The local viewer passed 72 selections each in desktop Chromium and
+phone-width WebKit. These are static frames without prototype actions.
