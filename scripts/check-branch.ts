@@ -1,14 +1,13 @@
 import { readFileSync } from 'node:fs';
 
-const tracked =
-  /^(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)\/gen-[1-9]\d*-[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const maintenance = /^chore\/(?!gen-)[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const branchName =
+  /^(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)\/(?:gen-[1-9]\d*-|(?!gen-))[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 function check(branch: string) {
-  if (tracked.test(branch) || maintenance.test(branch)) return;
+  if (branchName.test(branch)) return;
 
   console.error(
-    `Invalid branch "${branch}". Use type/gen-123-short-name or chore/short-name for untracked maintenance.`,
+    `Invalid branch "${branch}". Use type/gen-123-short-name for tracked work or type/short-name otherwise.`,
   );
   process.exitCode = 1;
 }

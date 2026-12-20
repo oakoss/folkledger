@@ -16,8 +16,10 @@ materials. [Report suspected vulnerabilities privately](SECURITY.md).
 
 ## Start a change
 
-1. Read the [project instructions](AGENTS.md). Inspect the issue, blockers
-   and linked acceptance case. Start with the [Reed walkthrough](docs/specs/reed.md)
+1. Read the [project instructions](AGENTS.md). Follow the
+   [branch convention](docs/development/workflows.md#name-a-branch).
+   If you have a local issue, inspect its blockers and acceptance case.
+   Start with the [Reed walkthrough](docs/specs/reed.md)
    for a concrete example of the expected behavior.
 2. Follow the [environment guide](docs/development/dev-environment.md).
    Use a clean checkout and [isolated fixtures](docs/development/fixtures.md).

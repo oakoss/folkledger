@@ -12,6 +12,10 @@ test.each([
   'feat/gen-11-database',
   'docs/gen-33-publication',
   'chore/update-deps',
+  'docs/update-installation',
+  'fix/no-task',
+  'feat/search',
+  'revert/restore-checks',
 ])('accepts %s as a PR head', (name) => {
   expect(check([name]).status).toBe(0);
 });
@@ -19,7 +23,14 @@ test.each([
 test.each([
   '',
   'main',
-  'fix/no-task',
+  'docs/gen-missing-key',
+  'fix/gen-12',
+  'fix/gen-01-invalid',
+  'feat/gen-11a-search',
+  'docs/update--guide',
+  'other/update-guide',
+  'author-patch-1',
+  'revert-1-ci/gen-10-verification',
   'feat/GEN-11-data',
   'ci/gen-10-',
   'chore/gen-0-id',
@@ -35,6 +46,7 @@ test('checks every push destination, skipping deletions, tags and main', () => {
   const updates = [
     'HEAD a refs/heads/main b',
     'refs/heads/legacy a refs/heads/ci/gen-10-verification b',
+    'HEAD a refs/heads/docs/update-installation b',
     'refs/tags/v1 a refs/tags/v1 b',
     '(delete) 0 refs/heads/old-name b',
   ].join('\n');

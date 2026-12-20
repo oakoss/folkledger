@@ -1,6 +1,6 @@
 ## Change and reason
 
-Link the issue, specification and acceptance case. Describe the observable
+Link applicable public issues, specifications and acceptance cases. Describe the observable
 change and any migration, configuration or recovery implications.
 
 <!-- For each completed tm issue, add a standalone line in the form Closes GEN-123. -->
