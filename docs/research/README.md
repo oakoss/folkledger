@@ -38,7 +38,7 @@ explains the contributor practices selected for Folkledger. The
 | [0059 · Feature modules](0059-feature-modules.md) | How can the web app and core share evidence rules, and which Finance Tracker libraries fit? |
 | [0058 · Finance Tracker](0058-finance-tracker.md) | Which existing layout, import, access and testing patterns fit the genealogy workspace? |
 | [0057 · Workspace boundaries](0057-workspace-boundaries.md) | Which package boundaries protect portable genealogy rules, and which tools catch violations? |
-| [0056 · Developer workflow](0056-developer-workflow.md) | How can pnpm reproduce the same checks while keeping private server code out of browser bundles? |
+| [0056 · Developer workflow](0056-developer-workflow.md) | How can pnpm and mise reproduce the same checks while keeping private server code out of browser bundles? |
 | [0055 · API contracts](0055-api-contracts.md) | Which Drizzle and ArkType schemas can Start, OpenAPI and MCP safely share? |
 | [0054 · API architecture](0054-api-architecture.md) | How can Start, offline clients, MCP and WebMCP share operations while respecting different grants? |
 | [0053 · Offline trials](0053-offline-trials.md) | What survives closing two offline tabs, and which sync options fit private family hosting? |

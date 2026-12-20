@@ -18,6 +18,12 @@ the [24 dependency decisions](../dependencies/README.md#accepted-decisions)
 including the native fallback and 46 pins. Design-frame status is
 independent of these conversation decisions.
 
+On 2026-12-19 (local date), the owner chose pnpm for project dependencies
+and left the choice of Node installer to contributors. The
+[toolchain decision](../adrs/0039-developer-workflow.md#decision) supersedes
+the mise requirement. Commit `b87b93e` updated [S39](foundation.md#s39)
+to use `.nvmrc` for Node and the root `packageManager` field for pnpm.
+
 Baseline 1.1 (`33b7398`) records specification review fixes. Baseline
 1.2 (`c347a7b`) incorporates the accepted decisions into the specifications
 and ADRs 34–37, 39–41 and 48 item 26. The version labels identify editorial

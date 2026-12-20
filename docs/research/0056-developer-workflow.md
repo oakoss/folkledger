@@ -20,12 +20,16 @@ of configuration, not evidence that every workflow ran successfully.
 
 ## Original project direction
 
+This section records the initial toolchain choice. The
+[later owner decision](../adrs/0039-developer-workflow.md#decision)
+supersedes the mise requirement.
+
 The shared conversation “Choosing Genealogy Tools” and GENEALOGY-HANDOFF.md
 set a baseline of pnpm workspaces with Turborepo, native ESM and TypeScript.
 The handoff is external to Git and its relevant findings are recorded here
 and in the database notes.
 It proposed Varlock for environment schemas, ArkType for domain validation
-and Oakum for releases. Folkledger leaves the Node installer to each contributor.
+and Oakum for releases. The accepted mise setup adds runtime provisioning.
 [Defer Varlock for Reed](../adrs/0039-developer-workflow.md#decision)
 and validate configuration on the server.
 
