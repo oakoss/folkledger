@@ -16,7 +16,7 @@ Keep the following decisions distinct from the [unverified build checks](#build-
 
 **Eight dependency decisions** under [A39](../adrs/0039-developer-workflow.md).
 
-1. Use the original 46 pins plus the [GEN-9 Node adapter](#gen-9-host-and-package-decisions). Add each at first use.
+1. Use the original 46 pins plus the [GEN-9 Node adapter](#gen-9-host-and-package-decisions), the GEN-14 message plugin and the [Oakoss consumer dependencies](#oakoss-consumer-dependencies). Add each at first use.
 2. Keep Drizzle ORM and Kit together at 1.0.0-rc.6.
 3. Start with node:sqlite on Node and D1 on Workers. Keep better-sqlite3 as a fallback.
 4. Start Knip at 6.56.2. Keep the 24-hour age policy for updates.
@@ -80,7 +80,7 @@ The five refinements limit what the hosting choice enables.
 Pin Node 26.15.1 in [`.nvmrc`](../../.nvmrc). Set `packageManager` to
 `pnpm@12.30.1` in the root package.json and `pmOnFail: error` in
 pnpm-workspace.yaml. Retain strict peers and minimumReleaseAge 1440.
-The table lists 18 runtime and 29 development packages once each.
+The table lists 18 runtime and 30 development packages once each.
 Declare shared dependencies in every importing package at the same
 version. Keep packages/core free of runtime dependencies. The standalone
 trial used one directory. Run `pnpm check:workspace` after each addition.
@@ -120,6 +120,7 @@ trial used one directory. Run `pnpm check:workspace` after each addition.
 | Workspace | Development | `vitest` | 5.1.2 |
 | apps/web | Development | `@axe-core/playwright` | 4.14.1 |
 | apps/web | Development | `@cloudflare/vite-plugin` | 2.2.0 |
+| apps/web | Development | `@inlang/plugin-message-format` | 4.6.4 |
 | apps/web | Development | `@playwright/test` | 1.66.1 |
 | apps/web | Development | `@storybook/addon-a11y` | 11.0.7 |
 | apps/web | Development | `@storybook/react-vite` | 11.0.7 |
@@ -341,8 +342,13 @@ React Query, tailwind-merge, Node, React and React DOM types, Vitest,
 V8 coverage and Syncpack. Seven selected packages were still Trial there
 (Better Auth passkey, axe for Playwright, three Storybook packages,
 Vite's React plugin and Tailwind's Vite plugin). Nitro also moved from
-Trial to selected in GEN-9. Use the [ownership table](#reed-versions-and-ownership)
-for current pins and the separate table for UI candidates.
+Trial to selected in GEN-9. GEN-14 selected `@inlang/plugin-message-format`
+to compile the English JSON catalog and plural rules. The
+[Inlang project](../../apps/web/project.inlang/settings.json) loads the
+installed plugin locally for both CLI and Vite builds. Its historical
+Trial entry remains part of the frozen comparison. Use the
+[ownership table](#reed-versions-and-ownership) and the four
+[Oakoss consumer pins](#oakoss-consumer-dependencies) for current versions.
 
 **Snapshot at 5f65600.** The register recorded 38 Keep entries, two Drizzle
 pins, ten indirect entries, 14 tools, Wrangler as fallback, 20 alternatives,
