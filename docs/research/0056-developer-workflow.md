@@ -25,7 +25,7 @@ set a baseline of pnpm workspaces with Turborepo, native ESM and TypeScript.
 The handoff is external to Git and its relevant findings are recorded here
 and in the database notes.
 It proposed Varlock for environment schemas, ArkType for domain validation
-and Oakum for releases. The accepted mise setup adds runtime provisioning.
+and Oakum for releases. Folkledger leaves the Node installer to each contributor.
 [Defer Varlock for Reed](../adrs/0039-developer-workflow.md#decision)
 and validate configuration on the server.
 
@@ -45,7 +45,7 @@ check for cycles and imports that bypass package exports.
 
 ## Twelve recommendations
 
-1. **Toolchain.** Use [mise](https://mise.jdx.dev/dev-tools/) to provision exact Node and pnpm versions. Match the packageManager declaration and use [pmOnFail: error](https://pnpm.io/settings/cli) to surface drift. Change both pins together. Keep project tasks in pnpm scripts so contributors with matching tools can run them without a second task interface.
+1. **Toolchain.** Pin pnpm in `packageManager` and Node in `.nvmrc`. Use [pmOnFail: error](https://pnpm.io/settings/cli) to surface pnpm drift and pnpm scripts for project tasks.
 2. **Repository.** Choose a [pnpm workspace](https://pnpm.io/workspaces) with one root lockfile. A single package would have less setup but would leave browser and server boundaries to directory conventions. Multiple repositories would require coordinated releases for each shared contract change.
 3. **Boundaries.** Start with the four units below. Use workspace:* for internal dependencies and explicit package exports. Check forbidden imports and inspect the actual client bundle. Keep features such as people, sources and citations as modules until extraction serves a concrete consumer.
 4. **TypeScript.** Share strict checks, noUncheckedIndexedAccess and exactOptionalPropertyTypes. Give browser, Worker and Node entry points separate environment types. Keep portable contracts free of ambient host globals. Start with direct source imports through public exports for bundled consumers. Add [composite project references](https://www.typescriptlang.org/docs/handbook/project-references.html) when declaration builds or measured incremental checks justify them. Verify unbundled Node consumers separately.
@@ -80,6 +80,8 @@ The versions below describe this trial only.
 
 | Check | Observation |
 | --- | --- |
+| Shared Node pin, isolated macOS trial | With Node version files enabled, mise listed `.nvmrc` as the source of 26.15.1. Passing the file value to `pnpm runtime set node` with `-g` in a disposable home installed that version. `node -v` returned v26.15.1. |
+| Alternative devEngines.runtime follow-up, disposable macOS project | pnpm 12.30.1 downloaded Node 26.15.1. A frozen install passed and a script reported the Node executable in the pnpm store. Invoking 12.30.1 directly against a 12.29.0 declaration failed with ERR_PNPM_BAD_PM_VERSION. The machine’s shim selected 12.29.0 automatically. |
 | mise x node@26.15.1 pnpm@12.30.1 -- pnpm --version | Reported 12.29.0 with a mismatched packageManager. Adding pmOnFail: error produced ERR_PNPM_BAD_PM_VERSION. Matching the pins returned 12.30.1. |
 | pnpm install with minimumReleaseAge set to 1440 | ArkType 3.0.11 was too new at trial time. The install reported ERR_PNPM_NO_MATURE_MATCHING_VERSION. Using 3.0.10 succeeded and left its skills awaiting approval. This was a fixture change only. |
 | pnpm install --frozen-lockfile --offline | Passed with a warm store. Changing only the catalog to 3.0.9 produced ERR_PNPM_LOCKFILE_CONFIG_MISMATCH. Restoring the catalog passed. |

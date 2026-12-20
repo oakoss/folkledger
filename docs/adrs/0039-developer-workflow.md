@@ -19,13 +19,17 @@ and separate API routes. Give / a single owner and use /dashboard for
 the signed-in home. Keep the shared root public-safe. Enforce permissions
 on the server for every operation, including direct links and preloads.
 
+Keep the Node version in the root `.nvmrc` and pin pnpm in the root
+`package.json` via `packageManager`. Contributors choose how to install
+Node. Use the same pins in CI and run project commands through pnpm.
+
 Adopt all 40 items in the following groups. Acceptance of an evaluation
 commits us to the comparison. Library choices identified as candidates
 remain open.
 
 | Items | Scope |
 | --- | --- |
-| 1–12 | [Developer workflow](../research/0056-developer-workflow.md#twelve-recommendations) including mise, pnpm, strict TypeScript, local Turbo caching and independent host development |
+| 1–12 | [Developer workflow](../research/0056-developer-workflow.md#twelve-recommendations) including pnpm, strict TypeScript, local Turbo caching and independent host development |
 | 13–19 | [Workspace refinements](../research/0057-workspace-boundaries.md#seven-refinements-to-the-developer-workflow) including dependency checks, updates and Oakoss conventions |
 | 20–23 | [Web release checks](../research/0057-workspace-boundaries.md#four-release-checks) for homepage routing, speculative loads, device changes and public output |
 | 24–31 | [Finance Tracker patterns](../research/0058-finance-tracker.md#patterns-worth-adapting) covering access, commands, imports, providers and verification |

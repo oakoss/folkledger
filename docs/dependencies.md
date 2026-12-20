@@ -52,8 +52,9 @@ Keep the following decisions distinct from the [unverified build checks](#build-
 
 ### Reed versions and ownership
 
-Pin Node 26.15.1 and pnpm 12.30.1 in mise. Match the packageManager
-field to pnpm. Retain strict peers and minimumReleaseAge 1440.
+Pin Node 26.15.1 in [`.nvmrc`](../.nvmrc). Set `packageManager` to
+`pnpm@12.30.1` in the root package.json and `pmOnFail: error` in
+pnpm-workspace.yaml. Retain strict peers and minimumReleaseAge 1440.
 The table lists 18 runtime and 28 development packages once each.
 Declare shared dependencies in every importing package at the same
 version. Keep packages/core free of runtime dependencies. The standalone

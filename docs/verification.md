@@ -179,7 +179,7 @@ The following sequence is proposed. The register
 records prior experiments. The application still needs its own results.
 
 1. **Reproduce the build.** Match the [Reed pins](dependencies.md#reed-versions-and-ownership)
-   in mise and package manifests. Enforce dependency age, install without
+   in `.nvmrc` and the root package.json. Enforce dependency age, install without
    credentials and check the resolved graph under [S39](specs/foundation.md#s39).
    Use validated server configuration without Varlock. Start
    with the [development security baseline](adrs/0011-phased-security.md).

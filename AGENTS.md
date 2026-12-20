@@ -48,7 +48,7 @@ scope and acceptance criteria.
 
 ## Repository checks
 
-Use mise for Node and pnpm. Manage project tools with pnpm. Until the
+Use the Node version in `.nvmrc` and pnpm for project tools. Until the
 workspace exists, run the pinned tools with `pnpm dlx`.
 
 Install both hooks in a new clone or after a hook is added with

@@ -13,12 +13,20 @@ These checks need no running database or external service account.
 
 ## Bootstrap the workspace in GEN-7
 
-1. Provision the [approved Node and pnpm versions](../dependencies.md#reed-versions-and-ownership)
-   through mise. Compare the active tools with the root package manager
-   declaration. Exercise a mismatch and require it to fail.
-2. Use one pnpm workspace and one root lockfile. Review initial resolution
-   and dependency builds. Verify a frozen install in a second clean checkout
-   without credentials, private registry access or Docker.
+1. Install the Node version in [`.nvmrc`](../../.nvmrc) using your preferred
+   manager. [nvm](https://github.com/nvm-sh/nvm#nvmrc) and
+   [fnm](https://github.com/Schniz/fnm/blob/master/docs/commands.md) accept
+   `nvm install` and `fnm install` from the root. [mise](https://mise.jdx.dev/lang/node.html)
+   reads the file when Node version files are enabled. With standalone
+   [pnpm](https://pnpm.io/cli/runtime), `pnpm runtime set node "$(cat .nvmrc)" -g`
+   changes the global Node version. Use it only if you want that global change.
+2. Use the [pinned pnpm release](../dependencies.md#reed-versions-and-ownership)
+   locally and in CI. Check `pnpm --version` against the root `packageManager`.
+   Test a mismatched executable directly so a version manager cannot mask
+   the error. Review the root lockfile and dependency builds. Verify a frozen
+   install in a second clean checkout without credentials, private registry
+   access or Docker. Check the Node version in the shell and a workspace
+   script against `.nvmrc` before running the suite.
 3. Run the portable checks before starting services. Verify the four
    [package boundaries](architecture.md#package-boundaries) and compare
    resolved versions across consumers.

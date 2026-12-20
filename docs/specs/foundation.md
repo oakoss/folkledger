@@ -9,7 +9,7 @@ Apply the [shared contract](README.md#shared-contract) to each operation.
 
 **Build a clean workspace** · [A39](../adrs/0039-developer-workflow.md) · Demonstration A
 
-Build from the [approved versions](../dependencies.md#reed-versions-and-ownership), matching mise and pnpm pins and the reviewed lockfile. Apply the dependency age policy. Put public, authentication and application layouts in apps/web with one owner for / and a signed-in /dashboard.
+Build from the [approved versions](../dependencies.md#reed-versions-and-ownership), the root .nvmrc and packageManager pins and the reviewed pnpm lockfile. Apply the dependency age policy. Put public, authentication and application layouts in apps/web with one owner for / and a signed-in /dashboard.
 
 Keep rules in packages/core, portable operation types in packages/contracts and trusted integrations in packages/server. Public navigation can preload only public content. Private navigation waits for authorization.
 
