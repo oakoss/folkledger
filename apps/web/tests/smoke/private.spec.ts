@@ -47,18 +47,22 @@ test('a private link resumes only authorized evidence and drops late results', a
     /Mary Reed|Nashville|FOLKLEDGER_PRIVATE_PROBE|2 sources/,
   );
   const input = page.getByLabel('Fictional owner password');
-  await input.fill('deliberately-wrong-preview-password');
-  await page.getByRole('button', { name: 'Sign in' }).click();
+  const submit = async (value: string) => {
+    await input.fill(value);
+    const response = page.waitForResponse(url + '/session/start');
+    await page.getByRole('button', { name: 'Sign in' }).click();
+    return (await response).status();
+  };
+  expect(await submit('deliberately-wrong-preview-password')).toBe(401);
   await expect(page.getByRole('alert')).toContainText('Sign-in failed');
   await expect(page.locator('body')).not.toContainText(title);
-  await input.fill(password);
   const navigation = page.waitForResponse(
     (r) => r.request().isNavigationRequest() && r.url() === url + target,
   );
   const read = page.waitForResponse(
     (r) => r.request().method() === 'POST' && r.url().includes('_serverFn'),
   );
-  await page.getByRole('button', { name: 'Sign in' }).click();
+  expect(await submit(password)).toBe(204);
   const html = await (await navigation).text();
   expect(html).not.toMatch(/Mary Reed|Nashville|FOLKLEDGER_PRIVATE_PROBE/);
   const result = await read;
