@@ -67,7 +67,7 @@ test discovery for accidental inclusion and empty runs. Follow the
 | [Relations and enrollment](#reed-database-replay) | GEN-11 · [S35](../../specs/platform.md#s35) | Replaced by [driver type checks](../../../packages/database/src/auth.test.ts) and [shared store tests](../../../packages/server/src/auth/store.cases.ts) on SQLite and local Workers/D1. |
 | [Revoked sessions](#reed-database-replay) | GEN-15 · [S34](../../specs/platform.md#s34) | Compare cached and fresh reads after revocation across instances. Check tree authority separately. |
 | [Query and session measurements](#reed-database-replay) | GEN-29 · [S36.3](../../specs/platform.md#s36) | Compare equivalent results and work with and without the index, including joined session reads. Preserve historical timings as observations. |
-| [Migration prefix](#migration-history-control) | GEN-12 · [S36](../../specs/platform.md#s36) | Reject changed SQL, reorder and downgrade on both hosts. Detect the missing digest. Keep the GEN-4 first-request experiment separate. |
+| [Migration prefix](#migration-history-control) | GEN-12 · [S36](../../specs/platform.md#s36) | Replaced by [both-store migration cases](../../../packages/database/src/migrations.cases.ts) and built host checks. GEN-4 stays separate. |
 | [Early form input](#oakoss-consumer-replay) | GEN-18 · [S43](../../specs/foundation.md#s43) | Catch silent input loss in an unguarded control and compare the actual submitted value with the visible one. |
 | [Affected records](#four-runnable-checks) | GEN-24 · [S03](../../specs/genealogy.md#s03) | Detect a one-hop traversal and preserve independent support. Keep the Brooks revocation case until [S08](../../specs/collaboration.md#s08) covers it in B. |
 | [Search isolation](#four-runnable-checks) | GEN-29 · [S48](../../specs/operations.md#s48) | Hidden inserts must not change permitted ordering. Keep a control that detects ranking on the shared corpus. |
@@ -293,29 +293,17 @@ only one change per run and restore the reference block between runs.
 
 ## Migration history control
 
-This separate design check models the [R49 failure](../../research/0049-database-architecture.md).
-Keep the applied manifest independent of the candidate build. Accept an
-unchanged prefix and reject same-name edits, reordering and downgrade.
+The [R49](../../research/0049-database-architecture.md) Python comparison
+last appears in `3e1cc82`. Its same-name control failed when the digest
+was omitted. Run `pnpm check` for its replacement.
 
-```python
-from hashlib import sha256
+The [shared cases](../../../packages/database/src/migrations.cases.ts)
+exercise SQLite transactions and local D1 batches. They reject SQL drift,
+rename, reorder and downgrade, then check rollback and retry after a lost
+acknowledgement. Removing digest comparison accepted altered SQL on both.
+The built [Worker](../../../apps/web/tests/integration/migrations.test.ts)
+returns 503 without repairing D1. [Nitro](../../../tests/integration/build-output.test.ts)
+rejects altered history before listening and leaves the file unchanged.
 
-def manifest(files):
-    return [(name, sha256(sql).hexdigest()) for name, sql in files]
-
-def compatible(applied, build):
-    return applied == manifest(build)[:len(applied)]
-
-first = ("001.sql", b"CREATE TABLE source(id INTEGER);")
-second = ("002.sql", b"CREATE TABLE claim(id INTEGER);")
-applied = manifest([first])
-assert compatible(applied, [first, second])
-assert not compatible(applied, [(first[0], second[1])])
-assert not compatible(applied, [second, first])
-assert not compatible(manifest([first, second]), [first])
-print("R49 prefix checks passed")
-```
-
-The reference run printed `R49 prefix checks passed`. Replacing the digest
-with `None` failed the same-name assertion. This models a comparison only.
-Still test trusted manifest storage, interruption and retry on both hosts.
+These checks use disposable stores. They do not establish release
+authenticity, hosted D1 recovery or physical backup restoration.

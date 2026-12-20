@@ -1,5 +1,5 @@
 import { Miniflare } from 'miniflare';
-import { reedMarkerSchema } from '@folkledger/database/reed-marker';
+import { deploy, d1Deployment } from '@folkledger/database/deployment';
 
 const mf = new Miniflare({
   cf: false,
@@ -22,16 +22,7 @@ const mf = new Miniflare({
 });
 try {
   const db = await mf.getD1Database('DB');
-  if (
-    await db
-      .prepare(
-        "SELECT name FROM sqlite_schema WHERE name NOT GLOB 'sqlite_*' AND name NOT GLOB '_cf_*'",
-      )
-      .first()
-  )
-    throw new Error('Refusing nonempty local D1.');
-  await db.exec(reedMarkerSchema);
-  console.log(await db.prepare('SELECT marker FROM reed_host').first());
+  await deploy(d1Deployment(db));
 } finally {
   await mf.dispose();
 }

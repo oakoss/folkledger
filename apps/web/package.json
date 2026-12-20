@@ -9,7 +9,7 @@
     "dev": "vite dev --host 127.0.0.1",
     "dev:worker": "vite dev --mode worker --host 127.0.0.1",
     "preview:worker": "vite preview --host 127.0.0.1",
-    "init:d1": "node scripts/initialize-d1.ts",
+    "migrate:d1": "node scripts/migrate-d1.ts",
     "smoke": "playwright test tests/smoke --workers=1",
     "build": "pnpm build:node && pnpm build:worker",
     "build:node": "vite build --mode node",

@@ -2,6 +2,7 @@ import { isAbsolute } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { sql } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/node-sqlite';
+import { readinessQuery, requireReady } from './readiness.server.ts';
 
 export function openStore(path: string | undefined) {
   if (!path || !isAbsolute(path))
@@ -10,12 +11,8 @@ export function openStore(path: string | undefined) {
   try {
     client = new DatabaseSync(path, { readOnly: true });
     const db = drizzle({ client });
-    if (
-      db.$client !== client ||
-      db.get<{ marker: number }>(sql`select marker from reed_host`)?.marker !==
-        77
-    )
-      throw new Error('Unexpected store');
+    if (db.$client !== client) throw new Error('Unexpected store');
+    requireReady(db.all<Record<string, unknown>>(sql.raw(readinessQuery)));
     return client;
   } catch {
     client?.close();

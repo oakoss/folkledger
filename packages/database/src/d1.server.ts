@@ -1,13 +1,11 @@
 import type { D1Database } from '@cloudflare/workers-types';
 import { sql } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/d1';
+import { readinessQuery, requireReady } from './readiness.server.ts';
 
 export async function verifyD1(client: D1Database | undefined) {
   if (!client) throw new Error('Missing DB binding.');
   const db = drizzle(client);
-  const row = await db.get<{ marker: number }>(
-    sql`select marker from reed_host`,
-  );
-  if (db.$client !== client || row?.marker !== 77)
-    throw new Error('D1 store not ready.');
+  if (db.$client !== client) throw new Error('D1 store not ready.');
+  requireReady(await db.all<Record<string, unknown>>(sql.raw(readinessQuery)));
 }

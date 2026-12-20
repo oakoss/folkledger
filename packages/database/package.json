@@ -7,9 +7,9 @@
       "browser": null,
       "default": "./src/auth.server.ts"
     },
-    "./reed-marker": {
+    "./deployment": {
       "browser": null,
-      "default": "./src/reed-marker.server.ts"
+      "default": "./src/deployment.server.ts"
     },
     "./sqlite": {
       "browser": null,

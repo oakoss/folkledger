@@ -79,7 +79,7 @@ jobs:
               export FOLKLEDGER_PORT=4178
             fi
             echo "Workers $mode"
-            pnpm run init:d1
+            pnpm run migrate:d1
             ./node_modules/.bin/vite "${args[@]}" --host 127.0.0.1 --port "$FOLKLEDGER_PORT" --strictPort &
             pid=$!
             trap 'kill "$pid" || true' EXIT
@@ -101,7 +101,7 @@ jobs:
             echo "Compose $target"
             trap 'docker compose down -v' EXIT
             docker compose build
-            args=(apps/web/scripts/initialize-sqlite.ts)
+            args=(apps/web/scripts/migrate-sqlite.ts)
             if [[ "$target" == development ]]; then args=(node "${args[@]}"); fi
             docker compose run --rm --no-deps web "${args[@]}"
             docker compose up -d --no-build
