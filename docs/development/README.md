@@ -1,10 +1,9 @@
 # Developing Folkledger
 
-Wait for [owner authorization](../roadmap.md#first-development-milestone)
-before scaffolding. To review planned work, match a GEN-6 task to the
+To review planned work, match a GEN-6 task to the
 [Reed walkthrough](../specs/reed.md#walkthrough-and-acceptance).
-The first milestone uses fictional data. The application workspace and
-its commands are still to be created. Paths below describe the target layout.
+The first milestone uses fictional data. Start with the [workspace setup](dev-environment.md).
+Later feature paths describe the target layout.
 
 | If you're working on | Read first | First example |
 | --- | --- | --- |

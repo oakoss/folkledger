@@ -9,3 +9,13 @@
 .env
 .env.*
 !.env.example
+
+node_modules/
+dist/
+.turbo/
+.tanstack/
+.wrangler/
+.dev.vars
+.dev.vars.*
+*.tsbuildinfo
+.cloudflare/

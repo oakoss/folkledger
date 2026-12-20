@@ -21,7 +21,7 @@ research behavior in the feature. Keep route generation owned by web.
 ## Organize a route
 
 Use the following as a starting convention for the first route review.
-Confirm the generated tree in GEN-7 before treating filenames as fixed.
+The generated tree maps `_public/index.tsx` to `/`. Check private routes in GEN-16.
 
 - Use a short page name for a leaf such as `dashboard.tsx`. Group nested
   segments in a directory and keep the layout in `route.tsx`. Keep

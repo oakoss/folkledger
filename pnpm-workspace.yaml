@@ -1,0 +1,15 @@
+packages:
+  - apps/web
+  - packages/core
+  - packages/contracts
+  - packages/server
+
+catalog:
+  react: '19.3.1'
+  react-dom: '19.3.1'
+  '@types/node': '26.6.12'
+
+strictPeerDependencies: true
+minimumReleaseAge: 1440
+pmOnFail: error
+saveExact: true

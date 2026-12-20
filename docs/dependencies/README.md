@@ -5,7 +5,7 @@ the [exact versions](#reed-versions-and-ownership) for the fictional
 [Reed milestone](../specs/reed.md). These pins govern the first implementation.
 The [register](#reading-the-register) and [version comparisons](version-review.md)
 preserve the earlier research, including versions we did not choose.
-The application and its workspace lockfile have yet to be created.
+The [workspace lockfile](../../pnpm-lock.yaml) covers the packages used by GEN-7.
 
 ## Reed readiness review
 
@@ -58,7 +58,7 @@ pnpm-workspace.yaml. Retain strict peers and minimumReleaseAge 1440.
 The table lists 18 runtime and 28 development packages once each.
 Declare shared dependencies in every importing package at the same
 version. Keep packages/core free of runtime dependencies. The standalone
-trial used one directory. Verify the four-package graph at scaffold.
+trial used one directory. Run `pnpm check:workspace` after each addition.
 
 | Owner | Use | Package | Pin |
 | --- | --- | --- | --- |
@@ -109,11 +109,11 @@ trial used one directory. Verify the four-package graph at scaffold.
 | packages/server | Development | `auth` | 1.7.31 |
 | packages/server | Development | `drizzle-kit` | 1.0.0-rc.6 |
 
-GEN-7 moves workspace tools from temporary `pnpm dlx` calls to `pnpm exec`.
-Review `@commitlint/cli` and `@commitlint/config-conventional` as additional
-development dependencies when generating the lockfile. The resolution
-trial for the 46 pins did not include them. Keep markdownlint-cli2 0.24.2
-in its isolated hook and audit its dependencies separately.
+GEN-7 uses 17 of the 46 pins plus `@commitlint/cli` and
+`@commitlint/config-conventional` at 21.2.3. The workspace audit reported
+no known vulnerabilities. The separate markdownlint-cli2 0.24.2 hook
+audit reported one low-severity KaTeX advisory (GHSA-238p-pmpm-9mq7).
+Recheck both when upgrading.
 
 Keep Knip
 advisory, Syncpack in detection mode until catalog drift is caught,

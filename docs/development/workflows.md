@@ -26,7 +26,7 @@ To check a draft before committing, pipe it to the same linter.
 
 ```sh
 printf '%s\n' 'docs(reed): clarify the correction step' |
-  pnpm dlx @commitlint/cli@21.2.3 --verbose
+  pnpm exec commitlint --verbose
 ```
 
 Move work to review when the [completion checks](definition-of-done.md)
@@ -53,7 +53,7 @@ for both tools. Pin the action to a reviewed full commit SHA. Set
 `node-version-file: .nvmrc` and omit `version` so the root
 `packageManager` selects pnpm. Set `install: false` to check both
 versions before running `pnpm install --frozen-lockfile` once.
-Verify this on a clean hosted runner during scaffolding.
+Verify this on a clean hosted runner in GEN-10.
 
 Use pnpm scripts for the shared interface and Turbo for ordering and
 local caching. Keep secrets and private fixtures out of cacheable output.

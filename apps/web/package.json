@@ -1,0 +1,33 @@
+{
+  "name": "@folkledger/web",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "scripts": {
+    "dev": "vite dev --host 127.0.0.1",
+    "build": "pnpm build:node && pnpm build:worker",
+    "build:node": "vite build --mode node",
+    "build:worker": "cf build",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.tools.json --noEmit"
+  },
+  "dependencies": {
+    "@folkledger/contracts": "workspace:*",
+    "@folkledger/core": "workspace:*",
+    "@folkledger/server": "workspace:*",
+    "@tanstack/react-router": "1.171.0",
+    "@tanstack/react-start": "1.170.1",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "2.2.0",
+    "@types/node": "catalog:",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "cf": "1.2.0",
+    "vite": "8.4.4"
+  }
+}

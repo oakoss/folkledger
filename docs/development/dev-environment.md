@@ -1,9 +1,7 @@
 # Development environment
 
-The repository currently contains the design baseline. GEN-7 introduces
-the workspace [after owner authorization](../roadmap.md#first-development-milestone).
-Follow the first section now and use the remaining sections
-as acceptance checks when the corresponding build exists.
+The GEN-7 workspace serves a public preview with fictional data only.
+Local host integration and data reset checks belong to GEN-9.
 
 ## Work on documentation today
 
@@ -32,8 +30,26 @@ These checks need no running database or external service account.
 3. Run the portable checks before starting services. Verify the four
    [package boundaries](architecture.md#package-boundaries) and compare
    resolved versions across consumers.
-4. Document the commands that passed, their working directory, the expected
-   result and how to reset synthetic state. Keep one task interface in pnpm.
+4. From the repository root, run the following. No login or database is needed.
+
+   ```sh
+   pnpm install --frozen-lockfile --ignore-scripts
+   pnpm hooks
+   pnpm check
+   FOLKLEDGER_MODE=fictional pnpm dev
+   ```
+
+Open the loopback URL printed by Vite. Expect the Folkledger preview.
+Stop it with Ctrl+C. There is no stored application state to reset.
+The server rejects a missing mode or any value other than `fictional`.
+The local Worker configuration supplies that value.
+
+`pnpm check` verifies workspace boundaries, lint, types and tests, builds
+both targets and checks the outputs. For a single target use `pnpm build:node`
+(Fetch handler in `apps/web/dist/node/server/server.js`) or `pnpm build:worker`
+(bundle and assets under `apps/web/.cloudflare/output/v1/workers/default`).
+Neither command deploys. Review generated changes to `apps/web/src/routeTree.gen.ts`
+with the routes that produce them.
 
 ## Exercise each host in GEN-9
 

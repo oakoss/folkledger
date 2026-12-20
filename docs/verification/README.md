@@ -69,7 +69,7 @@ are tests, not five additional releases. [A48](../adrs/0048-product-defaults.md)
 | Priority | When | Evidence needed to proceed |
 | --- | --- | --- |
 | Now | Outstanding from editor selection | Obtain independent review of a nested Bell component, overrides and rendered tokens after refresh before relying on shared updates. Use synthetic data only. [Frame access now requires authorization](../research/0083-doop-trial.md#frame-image-access). |
-| Next | Before authorizing scaffolding | Agree on the smallest synthetic case, allowed data, package ownership and negative tests. Resolve design assumptions that would change the boundaries. Run build and CI checks on the first implementation. |
+| Next | At scaffold review | Agree on the smallest synthetic case, allowed data, package ownership and negative tests. Resolve design assumptions that would change the boundaries. Run build and CI checks on the first implementation. |
 | Required | Before personal data | Demonstration A with fiction first. Verify passkeys, MFA, applicable personal controls, account recovery and encrypted restore before moving protected data into alpha. |
 | Required | Before family invitations | Repeat passkey and MFA checks. Verify isolation, delegation, denial, revocation, recovery and resource limits with independent test accounts. During beta finish B and C, including contribution, conflict and handoff. |
 | Required | Before stable self-hosted distribution | Demonstrate A–E as applicable on both hosts. Exercise included options on and off. Confirm naming, upgrade, exit and owner instructions. Apply the [license deadline](../research/0012-licensing-and-costs.md#before-accepting-contributions-or-distributing-builds) independently. |
@@ -135,7 +135,7 @@ cover only the numbered notes.
 | [Native service worker](replays/service-worker.md#observed-results) | Three desktop browser engines exercised the public fallback, updates and private-response controls on loopback. | Repeat on both production builds in GEN-30. The earlier WebKit failure on Playwright Core 1.64.1 remains unexplained. |
 | [Icon study](../design/icon-study.md#tabler-and-nodo-linear) | The six-screen comparison informed the choice of Tabler as the sole library. | Check generated Oakoss controls in GEN-14 against [S28.3](../specs/experience.md#s28). |
 | [Pierre trials](../design/pierre-trials.md) | Isolated trials compared icons, transcript differences and large lists. Diffs and Trees remain proposals. | Before adopting either component, verify keyboard use, privacy and rendering in the application. |
-| [Dependency version review](../dependencies/version-review.md) | The review compared 25 version differences and exercised selected combinations in disposable projects. | Verify the four-package graph and frozen install in GEN-7 using the [approved pins](../dependencies/README.md#reed-versions-and-ownership). |
+| [Dependency version review](../dependencies/version-review.md) | The review compared 25 version differences and exercised selected combinations in disposable projects. | GEN-7 verified the first-use subset of the [approved pins](../dependencies/README.md#reed-versions-and-ownership). |
 
 ### Design
 
@@ -187,8 +187,18 @@ before treating the navigation as validated.
 ### Scaffold
 
 Follow the [approved Reed investigation and responsibilities](../specs/reed.md).
-The following sequence is proposed. The register
-records prior experiments. The application still needs its own results.
+GEN-7 passed a clean frozen install, Git hook checks and `pnpm check`
+on macOS. A mismatched pnpm executable, a second React version and
+a missing Node mode each failed independently. Both builds rejected
+a server re-export and a research fixture import from the browser graph.
+After restoration, both built without credentials.
+
+For development, the Node response test checks HTML type, sniffing protection
+and absence of cross-origin permission for an untrusted origin (ASVS 5.0.0
+3.2.1 and 3.4.2). Both output trees are checked for configuration and
+repository metadata (partial 13.4.1). These checks cover one public route.
+Worker execution, transport security and hosted CI remain unverified.
+Continue with GEN-9 for host checks and GEN-10 for hosted CI.
 
 1. **Reproduce the build.** Match the [Reed pins](../dependencies/README.md#reed-versions-and-ownership)
    in `.nvmrc` and the root package.json. Enforce dependency age, install without

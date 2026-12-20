@@ -1,6 +1,6 @@
 # Folkledger
 
-This project is in research and architecture. The aim is a free, self-hosted application where a researcher can ask an assistant to investigate a family history question, inspect the evidence, and decide what belongs in their tree. The [distribution license](research/0012-licensing-and-costs.md) remains open, including how to reconcile the open-source goal with the proposed restriction on monetization.
+Development has started on the fictional Reed walkthrough. The aim is a free, self-hosted application where a researcher can ask an assistant to investigate a family history question, inspect the evidence, and decide what belongs in their tree. The [distribution license](research/0012-licensing-and-costs.md) remains open, including how to reconcile the open-source goal with the proposed restriction on monetization.
 
 ## Current milestone
 

@@ -1,10 +1,8 @@
 # Contributing to Folkledger
 
-Folkledger is preparing its first fictional research walkthrough. The
-owner must [authorize scaffolding](docs/roadmap.md#first-development-milestone)
-before GEN-7 begins. The [documentation index](docs/README.md)
+Folkledger is preparing its first fictional research walkthrough. The [documentation index](docs/README.md)
 links the roadmap, specifications and decisions. The [development guides](docs/development/README.md)
-describe the intended workspace and the checks that will establish it.
+cover workspace setup and verification.
 
 ## Before contributing
 

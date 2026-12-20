@@ -11,13 +11,12 @@ The following questions guide research and implementation sequencing.
 This is the first implementation of
 [demonstration A](research/0075-first-release.md#12-sequence-delivery-by-demonstrated-outcomes).
 The owner approved the [Reed case and review responsibilities](specs/reed.md).
-Scaffolding still needs separate owner authorization. A ready task in tm
-means its dependencies are clear. It does not grant permission to start.
+The owner authorized scaffolding under GEN-7. Release remains a separate decision.
 
 The Reed backlog in tm starts at GEN-6. Use the [specification baseline](specs/README.md)
 and the issue's prerequisites when picking up work. GEN-7 covers the
 workspace and GEN-8 covers independent fictional inputs.
-No application build has passed these checks. Keep Doop fictional-only.
+The [scaffold checks](verification/README.md#scaffold) cover the public entry only. Keep Doop fictional-only.
 
 1. Ask whether M. Reed owned a Nashville store in 1904. Attach a synthetic
    directory scan (page 118) and its index (entry 17). Record rights,

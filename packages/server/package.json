@@ -1,0 +1,14 @@
+{
+  "name": "@folkledger/server",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./config": {
+      "browser": null,
+      "default": "./src/config.server.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
+}

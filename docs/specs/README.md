@@ -7,7 +7,7 @@ the [duplicate-version check](foundation.md#s39). The
 [Reed milestone](reed.md) and its sign-off split are approved. The
 accepted ADRs define scope. The specifications below describe how to
 observe that scope. Examples and test values do not settle open choices.
-Scaffolding and release still require separate owner approval.
+The owner separately authorized GEN-7 scaffolding. Release remains unapproved.
 
 ## Approval and revision history
 
