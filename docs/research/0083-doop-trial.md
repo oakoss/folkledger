@@ -721,7 +721,7 @@ remain unverified.
 ### Hosted layout checks
 
 Checked Home, Tree, Timeline, Research, Sources and Family review on
-desktop and phone against the [standalone findings](../design-skill-screen.md#paired-trial).
+desktop and phone against the [standalone findings](../design/skill-screening.md#paired-trial).
 Read the 38 hosted frames with components expanded, then used the hosted
 fonts and fictional stress data in isolated Chrome copies. Only styles
 changed in Doop, across 24 frames including related states and overlays.
@@ -785,8 +785,8 @@ and [device checks](#accessibility-and-responsive-design-follow-up) remain open.
 
 ### Additional skill search
 
-The [design, UI and UX screening](../design-skill-screen.md) covers 251
-listings. The [paired trial](../design-skill-screen.md#paired-trial)
+The [design, UI and UX screening](../design/skill-screening.md) covers 251
+listings. The [paired trial](../design/skill-screening.md#paired-trial)
 found overflow in the earlier standalone desk and produced an optional
 first visit debrief. Neither candidate is installed.
 

@@ -24,7 +24,7 @@ applying the scan. Keep GEN-32 for the owner's verdict.
 
 ## Update a dependency
 
-1. Start with the [approved versions](../dependencies.md#reed-versions-and-ownership).
+1. Start with the [approved versions](../dependencies/README.md#reed-versions-and-ownership).
    Keep shared and coupled pins in the catalog and declare each importer's
    dependencies. Use `workspace:*` for internal packages.
 2. Review the one-day age rule, peer ranges, lifecycle builds, advisories
@@ -42,3 +42,8 @@ Record which jobs ran. Route every required job into one CI Summary
 with `needs` and `if: always()`. Check failure and cancellation explicitly.
 Investigate unexpected skips before treating a result as evidence.
 Verify hosted behavior once that environment exists.
+
+At scaffold, include the [documentation layout](../README.md#adding-documentation),
+directory index coverage and local link and heading checks in CI Summary.
+Test each failure with a misplaced page, an omitted entry, a missing file
+and a stale fragment. Confirm the repaired documents pass.

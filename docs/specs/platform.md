@@ -69,7 +69,7 @@ Track account, tree, permitted scope, base revision, operation identity and expi
 
 Show pending, conflicted, synchronized and locked states. Reauthenticate and reauthorize before revealing or replaying a locked draft. Offer online use when local protection is unavailable.
 
-- **S37.1** — Verify the [native public fallback](../service-worker.md) separately from private storage. Reject modified offline content and confirm private responses stay out of the cache. Before beta, trial seven days of authorization, 30 days of receipts and a 250 MB pack under pressure. Interrupt and resume. Reconcile expired receipts before retry.
+- **S37.1** — Verify the [native public fallback](../verification/replays/service-worker.md) separately from private storage. Reject modified offline content and confirm private responses stay out of the cache. Before beta, trial seven days of authorization, 30 days of receipts and a 250 MB pack under pressure. Interrupt and resume. Reconcile expired receipts before retry.
 - **S37.2** — Replay revision 6 against 7 and revoke while offline. Require no overwrite or automatic renewal. Another account sees no draft. Explain disconnected revocation delay.
 - **S37.3** — Open two tabs in one workspace. Only one may write offline. Transfer ownership, preserve unsent input and reject a late commit by the old writer. Retry an unchanged operation and confirm one effect.
 - **S37.4** — Interrupt local persistence. Show “Saved on this device” only after the specific operation is durable. Distinguish host acknowledgement from verified backup. On authorized reconnect compare base, draft and current revision. Changed content requires a new reviewed intent.

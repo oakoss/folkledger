@@ -80,7 +80,7 @@ not repository tests.
 
 ### Relational queries on RC.6
 
-[Repeat the local trials](../replays.md#reed-database-replay) with the checked-in fixtures.
+[Repeat the local trials](../verification/replays/README.md#reed-database-replay) with the checked-in fixtures.
 
 20 December 2026 UTC · Follow-up to [A35](../adrs/0035-drizzle.md).
 Use the [Relations v2 builder](https://orm.drizzle.team/docs/rqb).
@@ -129,7 +129,7 @@ so wrappers preserve the actual query keys.
 | Full map followed by authRelations | Eight entries, verification, nested sessions and tree entries available. |
 | Generated part followed by a full empty-edge map | Eight entries, but user.sessions raised “Unknown relation”. |
 
-**Replay.** Use the [46-entry sample](../dependencies.md#resolution-and-controls)
+**Replay.** Use the [46-entry sample](../dependencies/README.md#resolution-and-controls)
 with generated SQLite tables and two synthetic research tables. Run
 the same assertions on Node 26.15.1 and in local workerd through
 cloudflareTest, DB binding, nodejs_compat and date 2026-12-16.

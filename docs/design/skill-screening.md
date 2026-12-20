@@ -1,10 +1,10 @@
 # Design, UI and UX skill screening
 
-Open recommendations for the [Bell prototype](research/0083-doop-trial.md#applying-both-reviews).
+Open recommendations for the [Bell prototype](../research/0083-doop-trial.md#applying-both-reviews).
 At the time of this screen the owner chose to keep the five existing project skills. Neither
 candidate was added. The [paired trial](#paired-trial) informed the
-[hosted layout checks](research/0083-doop-trial.md#hosted-layout-checks).
-The later [Logo Design Lite installation](research/0084-name-screen.md#logo-design)
+[hosted layout checks](../research/0083-doop-trial.md#hosted-layout-checks).
+The later [Logo Design Lite installation](../research/0084-name-screen.md#logo-design)
 was a separate decision.
 
 ## Where another skill could help
@@ -19,7 +19,7 @@ was a separate decision.
    hardening review. Keep only if it finds a new reproducible failure
    or makes the same check easier to repeat. Keep the switch out of the app.
 2. **User Interview Guide** (Apache-2.0). Use only to review the
-   [first visit](research/0083-doop-trial.md#first-visit-session-pending)
+   [first visit](../research/0083-doop-trial.md#first-visit-session-pending)
    debrief. Observe the task first. Replace “Did you notice neither
    profile changed?” with “What changed when you saved that?” Ask
    “Where would you look for it now?” before revealing the answer.
@@ -80,7 +80,7 @@ data-bound story before making it a project dependency.
 
 ### First visit debrief
 
-The existing [first visit](research/0083-doop-trial.md#first-visit-session-pending)
+The existing [first visit](../research/0083-doop-trial.md#first-visit-session-pending)
 already separates facilitator answers and prioritizes mistaken identity
 and access. UX Writing and Genealogy UX favor short prompts about the
 consequences. User Interview Guide adds a stronger link to a specific

@@ -1,26 +1,26 @@
 # Reproducing the research checks
 
-19 December 2026 · [Register](verification.md#verification-register)
+19 December 2026 · [Register](../README.md#verification-register)
 
 The register has 51 findings marked Experiment, Partial or Failed.
 The notes preserve outcomes. For the original register, the repository
 contains the wireframe HTML but lacks the original trial harnesses.
 The later [native worker comparison](service-worker.md#repeat-the-trial)
 includes its complete loopback fixture. The
-[dependency review](dependencies.md#testing-tool-follow-up) lists the
+[dependency review](../../dependencies/README.md#testing-tool-follow-up) lists the
 inputs for separate disposable resolution trials.
 
 | Notes | What can be repeated from Git | Evidence still needed |
 | --- | --- | --- |
 | R06, R17, R76 | The four reconstructions below use only fictional inputs and in-memory state. | Original JavaScript run, production search, durable edits, permissions and measured usage remain separate questions. |
 | R09–11, R13–16, R18–25 | Rebuild scenarios from the notes. | Capture the media commands, runtime versions and geographic dataset digest. Retain exact graphs, grants, clocks, import bytes and expected disclosures. Compare before and after a mistaken link, retry or withdrawal. |
-| R38, R43–44, R79 | Open the [wireframes](research/0079-wireframes.html) and repeat the [width check](verification.md#checks-repeated). | Preserve browser automation, locale and zone data, fonts and keyboard or assistive technology observations. The HTML only covers R79. |
-| R49–57, R59, R61–62 | Use the recorded commands and [version inventory](evidence-review.md#dependency-drift) as reconstruction inputs. | The external handoff’s SQLite fixture and first-request initializer used by R49 and R50 are missing from Git. Recover or rebuild lockfiles, migrations, schema fixtures, multi-package imports and failing builds. Keep local simulation separate from deployed results. |
+| R38, R43–44, R79 | Open the [wireframes](../../research/0079-wireframes.html) and repeat the [width check](../README.md#checks-repeated). | Preserve browser automation, locale and zone data, fonts and keyboard or assistive technology observations. The HTML only covers R79. |
+| R49–57, R59, R61–62 | Use the recorded commands and [version inventory](../evidence-review.md#dependency-drift) as reconstruction inputs. | The external handoff’s SQLite fixture and first-request initializer used by R49 and R50 are missing from Git. Recover or rebuild lockfiles, migrations, schema fixtures, multi-package imports and failing builds. Keep local simulation separate from deployed results. |
 | R05, R63–65, R68 | Review the recorded environment and permissions. | Rerun with disposable resources and explicit authorization where required. Record tool identity, account class, redacted outputs and cleanup. A login cannot prove execution rights. |
 | R67, R69–75 | Recreate comparisons from their described conditions. | Preserve seeded payloads, compiler settings, client bundles, SSR responses, transaction failures and benchmark repetitions before relying on timings or compatibility. |
 | R80–83 | Follow the same Bell tasks in a fresh document. | Retain editable exports, token definitions, version and role, then reopen independently and compare overrides. Existing local editor state is insufficient. |
 
-For each repeat, record the [case ID](acceptance.md), source revision,
+For each repeat, record the [case ID](../../specs/acceptance.md), source revision,
 runtime and locked dependencies, command, synthetic inputs, expected result,
 actual output and a deliberately broken control. Keep only sanitized material.
 A reconstruction earns its own result. It cannot replace a historical failure.
@@ -60,20 +60,20 @@ history under their own rules.
 
 GEN-7 keeps research code out of the build. GEN-10 checks application
 test discovery for accidental inclusion and empty runs. Follow the
-[test discovery checks](development/testing.md#replace-a-research-replay).
+[test discovery checks](../../development/testing.md#replace-a-research-replay).
 
 | Research check | Implementation owner | Evidence needed before removal |
 | --- | --- | --- |
-| [Relations and enrollment](#reed-database-replay) | GEN-11 · [S35](specs/platform.md#s35) | Verify generated types, permitted projections, nested reads and enrollment. Missing edges, excluded fields and an unscoped join must be detectable. |
-| [Revoked sessions](#reed-database-replay) | GEN-15 · [S34](specs/platform.md#s34) | Compare cached and fresh reads after revocation across instances. Check tree authority separately. |
-| [Query and session measurements](#reed-database-replay) | GEN-29 · [S36.3](specs/platform.md#s36) | Compare equivalent results and work with and without the index, including joined session reads. Preserve historical timings as observations. |
-| [Migration prefix](#migration-history-control) | GEN-12 · [S36](specs/platform.md#s36) | Reject changed SQL, reorder and downgrade on both hosts. Detect the missing digest. Keep the GEN-4 first-request experiment separate. |
-| [Early form input](#oakoss-consumer-replay) | GEN-18 · [S43](specs/foundation.md#s43) | Catch silent input loss in an unguarded control and compare the actual submitted value with the visible one. |
-| [Affected records](#four-runnable-checks) | GEN-24 · [S03](specs/genealogy.md#s03) | Detect a one-hop traversal and preserve independent support. Keep the Brooks revocation case until [S08](specs/collaboration.md#s08) covers it in B. |
-| [Search isolation](#four-runnable-checks) | GEN-29 · [S48](specs/operations.md#s48) | Hidden inserts must not change permitted ordering. Keep a control that detects ranking on the shared corpus. |
-| [Native fallback](service-worker.md#repeat-the-trial) | GEN-30 · [S37](specs/platform.md#s37) | Check request selection, cache contents, update lifecycle, offline behavior and both digest and private-response faults against the built worker. |
-| [Cost model](#four-runnable-checks) | GEN-30 · [S46.4](specs/operations.md#s46) | Preserve the rate assumptions. Check allowance boundaries separately from the manual path's usage report. |
-| [Candidate matching](#four-runnable-checks) | Demonstration B · [S03](specs/genealogy.md#s03) | Recheck namesake candidate sets with a missing or conflicting parent. Reversing a seeded link alone cannot replace matching tests. |
+| [Relations and enrollment](#reed-database-replay) | GEN-11 · [S35](../../specs/platform.md#s35) | Verify generated types, permitted projections, nested reads and enrollment. Missing edges, excluded fields and an unscoped join must be detectable. |
+| [Revoked sessions](#reed-database-replay) | GEN-15 · [S34](../../specs/platform.md#s34) | Compare cached and fresh reads after revocation across instances. Check tree authority separately. |
+| [Query and session measurements](#reed-database-replay) | GEN-29 · [S36.3](../../specs/platform.md#s36) | Compare equivalent results and work with and without the index, including joined session reads. Preserve historical timings as observations. |
+| [Migration prefix](#migration-history-control) | GEN-12 · [S36](../../specs/platform.md#s36) | Reject changed SQL, reorder and downgrade on both hosts. Detect the missing digest. Keep the GEN-4 first-request experiment separate. |
+| [Early form input](#oakoss-consumer-replay) | GEN-18 · [S43](../../specs/foundation.md#s43) | Catch silent input loss in an unguarded control and compare the actual submitted value with the visible one. |
+| [Affected records](#four-runnable-checks) | GEN-24 · [S03](../../specs/genealogy.md#s03) | Detect a one-hop traversal and preserve independent support. Keep the Brooks revocation case until [S08](../../specs/collaboration.md#s08) covers it in B. |
+| [Search isolation](#four-runnable-checks) | GEN-29 · [S48](../../specs/operations.md#s48) | Hidden inserts must not change permitted ordering. Keep a control that detects ranking on the shared corpus. |
+| [Native fallback](service-worker.md#repeat-the-trial) | GEN-30 · [S37](../../specs/platform.md#s37) | Check request selection, cache contents, update lifecycle, offline behavior and both digest and private-response faults against the built worker. |
+| [Cost model](#four-runnable-checks) | GEN-30 · [S46.4](../../specs/operations.md#s46) | Preserve the rate assumptions. Check allowance boundaries separately from the manual path's usage report. |
+| [Candidate matching](#four-runnable-checks) | Demonstration B · [S03](../../specs/genealogy.md#s03) | Recheck namesake candidate sets with a missing or conflicting parent. Reversing a seeded link alone cannot replace matching tests. |
 
 GEN-31 reviews the handoffs for Reed. Record remaining research-only
 checks and later-stage obligations separately. Do not count a replay
@@ -81,18 +81,18 @@ as a passing application case or require B coverage to complete A.
 
 ## Reed database replay
 
-The [database fixtures](replays/database/) cover the follow-up work in
-[R49](research/0049-database-architecture.md#relational-queries-on-rc6),
-[R48](research/0048-authentication-integration.md#session-revocation-with-joins)
-and [R51](research/0051-database-performance-and-privacy.md#reed-performance-follow-up).
+The [database fixtures](database/) cover the follow-up work in
+[R49](../../research/0049-database-architecture.md#relational-queries-on-rc6),
+[R48](../../research/0048-authentication-integration.md#session-revocation-with-joins)
+and [R51](../../research/0051-database-performance-and-privacy.md#reed-performance-follow-up).
 They are isolated research material. Do not import them into the application.
 
 Copy that directory into an empty temporary directory outside the
 checkout. In that copy, create a private ESM package with the
-[46 exact versions](dependencies.md#reed-versions-and-ownership).
+[46 exact versions](../../dependencies/README.md#reed-versions-and-ownership).
 Use Node 26.15.1, pnpm 12.30.1, strict peers and minimumReleaseAge 1440.
 Regenerate the table definitions inside the copy. The shared
-[schema fixture](replays/database/schema.mjs) contains the original
+[schema fixture](database/schema.mjs) contains the original
 six-table SQL and indexes. Compare two generated outputs before running.
 
 ```sh
@@ -139,7 +139,7 @@ transitive lockfile.
 
 ## Oakoss consumer replay
 
-The [form readiness trial](oakoss-ui.md#consumer-trial) uses the external
+The [form readiness trial](../../design/oakoss-ui.md#consumer-trial) uses the external
 `Bell-immediate.zip` fixture. A Git checkout alone cannot run it. Check
 the archive with `shasum -a 256 Bell-immediate.zip` before extraction.
 The copy tested on 19 December 2026 had SHA-256
@@ -169,12 +169,12 @@ Run the whole block as Python 3 with SQLite FTS5, without network access.
 The reference run used Python 3.15.3 and SQLite 3.55.0. A missing FTS5
 module blocks the ranking check. A changed ranking deserves investigation.
 
-- [R06](research/0006-identity-resolution.md) compares every candidate set
+- [R06](../../research/0006-identity-resolution.md) compares every candidate set
   in record order. A missing mother withholds contextual suggestions.
-- [R17](research/0017-search-and-retrieval.md) detects a privacy failure.
+- [R17](../../research/0017-search-and-retrieval.md) detects a privacy failure.
   A filtered index changes visible order after hidden inserts. The permitted
   corpus remains stable.
-- [R76](research/0076-release-review.md) computes affected identifiers,
+- [R76](../../research/0076-release-review.md) computes affected identifiers,
   including the starting item. Review is different from deleting descendants.
   This checks reachability only. It does not exercise independent source
   counting, actual revocation or offline clients.
@@ -259,7 +259,7 @@ only one change per run and restore the reference block between runs.
 
 ## Migration history control
 
-This separate design check models the [R49 failure](research/0049-database-architecture.md).
+This separate design check models the [R49 failure](../../research/0049-database-architecture.md).
 Keep the applied manifest independent of the candidate build. Accept an
 unchanged prefix and reject same-name edits, reordering and downgrade.
 

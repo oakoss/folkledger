@@ -1,13 +1,13 @@
 # Oakoss UI readiness for genealogy
 
-Reviewed 19 December 2026. [ADR 0028](adrs/0028-design-system.md) accepts
+Reviewed 19 December 2026. [ADR 0028](../adrs/0028-design-system.md) accepts
 Oakoss as the starting point and shadcn React Aria as the fallback.
 Version, component choices and upstream priorities below are proposals.
 
 **Proceed without waiting for a finished library.** All six Bell screens
 have the basic controls they need. The main gaps are how people, evidence
 and permissions behave together. No missing shared control currently
-blocks the fictional investigation. Keep the [release gates](adrs/0046-first-release.md#three-release-milestones)
+blocks the fictional investigation. Keep the [release gates](../adrs/0046-first-release.md#three-release-milestones)
 for real accounts, sharing and recovery.
 
 ## 1. Implementation and release evidence
@@ -63,13 +63,13 @@ In a disposable npm consumer, shadcn 4.24.1 added the eleven Oakoss v0.10.0
 items to an existing Tabler configuration. It wrote 35 files and generated
 Tabler imports but also installed lucide-react 1.94.0 through base.
 After checking for remaining imports, I removed that dependency and built
-a Vite 8.4.4 preview with the [four additional packages](dependencies.md#oakoss-consumer-dependencies).
+a Vite 8.4.4 preview with the [four additional packages](../dependencies/README.md#oakoss-consumer-dependencies).
 Chromium rendered an Oakoss Alert with `intent="info"` and the SVG class
 `tabler-icon-info-circle`.
 
 Resolve any remaining Lucide imports before removing the dependency.
 Repeat in the pnpm workspace and check Tree, Cite, focus, RTL and
-accessible names under [S28](specs/experience.md#s28). The single control
+accessible names under [S28](../specs/experience.md#s28). The single control
 does not verify styling, SSR or the full registry.
 
 ### Consumer trial
@@ -79,7 +79,7 @@ workflow. Protect draft entry during startup. No upstream fix is needed
 to run the guarded trial. The unguarded failure remains reproducible.
 
 **Historical installation.** Use Lucide only to reproduce this trial.
-For Reed, verify the [Tabler mapping](specs/experience.md#s28) in
+For Reed, verify the [Tabler mapping](../specs/experience.md#s28) in
 generated controls. In a disposable TanStack Start project, set the
 `@oakoss` registry to `https://ui.oakoss.dev/v0.10.0/r/{name}.json`,
 use Lucide and map `@/*` to `./src/*`. With shadcn 4.24.1 run
@@ -102,7 +102,7 @@ pnpm 12.30.1, Start 1.170.1, Router 1.171.0, Vite 8.4.4, Tailwind 4.3.5,
 React and React DOM 19.3.1 and React Aria Components 1.23.0.
 The trial used Start's `validator` after TypeScript rejected
 `inputValidator`. Serve the production build with `pnpm exec vite preview`
-on loopback port 45812. See the [archive digest and replay](replays.md#oakoss-consumer-replay)
+on loopback port 45812. See the [archive digest and replay](../verification/replays/README.md#oakoss-consumer-replay)
 for both browser checks. The trial uses 1871 and 1874 as input values,
 independent of the Bell desk's 1891 and 1893 birth years.
 
@@ -119,7 +119,7 @@ a native input. A React controlled input lost it on the next render.
 React Aria reset it during startup. Text entered after hydration survived
 the next render in all three controls.
 
-**[Accepted integration](adrs/0043-validation-and-hydration.md#form-readiness).**
+**[Accepted integration](../adrs/0043-validation-and-hydration.md#form-readiness).**
 Keep primary forms on Start's
 [normal hydration path](https://tanstack.com/start/latest/docs/framework/react/guide/deferred-hydration).
 Use [`useHydrated()`](https://github.com/TanStack/router/blob/main/packages/react-router/src/ClientOnly.tsx#L40-L71)
@@ -189,7 +189,7 @@ Keep the guarded path for draft-dependent fields.
 
 ## 2. Coverage by workflow
 
-These examples map the [first stable inventory](research/0076-release-review.md#3-bound-the-first-release-by-capability)
+These examples map the [first stable inventory](../research/0076-release-review.md#3-bound-the-first-release-by-capability)
 to work the application must still perform. Earlier deadlines still apply.
 
 | Surface | Oakoss starting point | Genealogy acceptance test |
@@ -255,7 +255,7 @@ The release's `theme-stone` item supplies a family palette. The separate
 runtime family and primary selectors. Stone alone does not enable teal.
 Use the Bell trial roles for comparison. The trial used Inter for controls,
 Source Serif 4 for documents and IBM Plex Mono for identifiers. Compare the generated
-tokens with a rendered sample. The [Folkledger identity](adrs/0028-design-system.md#folkledger-identity)
+tokens with a rendered sample. The [Folkledger identity](../adrs/0028-design-system.md#folkledger-identity)
 settles the wordmark and brand green. The UI typefaces and theme remain open.
 
 | Role | Measured evidence | Decision to test |
@@ -266,7 +266,7 @@ settles the wordmark and brand green. The UI typefaces and theme remain open.
 
 Ratios use the release Stone values, teal overrides and Bell hex colors
 with Culori's OKLCH gamut mapping and contrast calculation, following
-the [original contrast trial](research/0036-design-system.md#stone-and-teal-contrast-trial).
+the [original contrast trial](../research/0036-design-system.md#stone-and-teal-contrast-trial).
 The base entry still forces transitions and animations to 0.01 ms for
 reduced motion. Test dialog dismissal and determinate progress without
 depending on animation events.
@@ -274,7 +274,7 @@ depending on animation events.
 ## 6. Storybook and Doop
 
 Use Storybook for behavior and Doop for visual composition. The earlier
-[hosted import](research/0083-doop-trial.md#hosted-verification) scored
+[hosted import](../research/0083-doop-trial.md#hosted-verification) scored
 seven light Button and Badge examples at 100%. Individual crops matched
 in dark mode with the right backdrop. A paired wrapper had different
 insets, each variant was separate and static imports did not update
@@ -282,11 +282,11 @@ React Aria state. Those results cover the earlier trial only.
 
 The isolated release resolved Storybook 10.6.10 and React Aria Components
 1.23.0. Do not assume the Storybook 11 skills fit. The
-[controlled Playground comparison](research/0083-doop-trial.md#editor-adoption-trial)
+[controlled Playground comparison](../research/0083-doop-trial.md#editor-adoption-trial)
 preserved translated text across refresh and rollback. Four exposed
 controls failed to update the nested button. Check the open dialog,
 command filtering and disabled semantics in the running stories.
-Keep the five [deferred design checks](verification.md#design) open.
+Keep the five [deferred design checks](../verification/README.md#design) open.
 
 ## 7. Ownership
 
@@ -324,7 +324,7 @@ filter, permission or revision change.
 
 The owner deferred the five checks below to implementation. The isolated
 trial is sufficient to continue design research. The accepted
-[form readiness rules](adrs/0043-validation-and-hydration.md#form-readiness)
+[form readiness rules](../adrs/0043-validation-and-hydration.md#form-readiness)
 and existing release requirements still apply.
 
 1. **Draft persistence and offline recovery.** Edit offline, reload,

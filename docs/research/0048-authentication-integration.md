@@ -33,10 +33,10 @@ latency and concurrent writes separately for each host.
 
 ### Session revocation with joins
 
-[Repeat the local trials](../replays.md#reed-database-replay) with the checked-in fixtures.
+[Repeat the local trials](../verification/replays/README.md#reed-database-replay) with the checked-in fixtures.
 
 20 December 2026 UTC · Partial evidence for [S34.1](../specs/platform.md#s34).
-Use the [Reed pins](../dependencies.md#reed-versions-and-ownership)
+Use the [Reed pins](../dependencies/README.md#reed-versions-and-ownership)
 and the [Relations v2 setup](0049-database-architecture.md#relational-queries-on-rc6).
 Two Better Auth instances shared a secret and one database within each
 test. Run on Node SQLite and in local workerd with D1. Enable

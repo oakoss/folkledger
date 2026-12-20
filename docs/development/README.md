@@ -25,7 +25,7 @@ its commands are still to be created. Paths below describe the target layout.
 | A change ready for review | [Definition of done](definition-of-done.md) | GEN-31 and GEN-32 |
 
 When replacing a research experiment, check the
-[replay retirement policy](../replays.md#replay-retirement) and record
+[replay retirement policy](../verification/replays/README.md#replay-retirement) and record
 the replacement on the implementation issue.
 
 ## Follow a correction
@@ -38,7 +38,7 @@ approval still change the reading?
 
 ## Keep the sources aligned
 
-Use the [decision records](../README.md#architecture-decisions) for
+Use the [decision records](../adrs/README.md) for
 scope and the [specifications](../specs/README.md) for observable behavior.
 These guides explain how to apply them. When a change affects permissions,
 retention or a researcher's choices, resolve the contract first under

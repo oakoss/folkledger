@@ -11,7 +11,7 @@ Use fictional data only. Keep design reviews separate from implementation eviden
 Group related code, tests and documentation on one branch per independently
 reviewable and releasable change.
 
-Keep the [roadmap](docs/README.md), research notes, and decision records
+Keep the [roadmap](docs/roadmap.md), research notes, and decision records
 current as findings and decisions emerge. Record proposals as open until
 explicitly accepted.
 
@@ -43,7 +43,7 @@ scope and acceptance criteria.
 | Change a command, database or migration | [Data changes](docs/development/data-changes.md) and [architecture](docs/development/architecture.md) |
 | Handle permissions, errors or diagnostics | [Security](docs/development/security.md) and [logging](docs/development/logging.md) |
 | Add tests or reproduce a bug | [Testing](docs/development/testing.md) and [Reed cases](docs/specs/reed.md#walkthrough-and-acceptance) |
-| Replace a research experiment | [Replay retirement](docs/replays.md#replay-retirement) and [replacement map](docs/replays.md#replacement-map) |
+| Replace a research experiment | [Replay retirement](docs/verification/replays/README.md#replay-retirement) and [replacement map](docs/verification/replays/README.md#replacement-map) |
 | Change dependencies, CI or prepare review | [Workflows](docs/development/workflows.md) and [definition of done](docs/development/definition-of-done.md) |
 
 ## Repository checks

@@ -12,7 +12,7 @@ before enabling the fallback. This trial ran outside Folkledger.
   navigation, show a neutral page that explains the connection loss.
   A page that opened offline does not prove that the research is available.
 - For a later authorized offline pack, load only after local unlock,
-  grant, account, tree and revision checks. Keep the [draft queue](specs/platform.md#s37)
+  grant, account, tree and revision checks. Keep the [draft queue](../../specs/platform.md#s37)
   responsible for retries. The worker must never enqueue approvals,
   uploads or other mutations independently. Verify reconnect without
   relying on [Background Sync](https://developer.mozilla.org/en-US/docs/Web/API/Background_Synchronization_API).
@@ -28,7 +28,7 @@ before enabling the fallback. This trial ran outside Folkledger.
 | --- | --- | --- |
 | Build | Publish a stable worker URL and generate a short list of public asset URLs and expected digests from reviewed build outputs. | [injectManifest](https://vite-pwa-org.netlify.app/guide/inject-manifest) can inject a build manifest into a custom worker. Review generated entries for the same exclusions. |
 | Updates | Use [registration](https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerContainer/register) with the narrowest practical scope and updateViaCache set to none. Use the normal [waiting phase](https://web.dev/articles/service-worker-lifecycle). | Generated revisions reduce bookkeeping. They cannot adjudicate unsaved edits or permissions. |
-| Storage | Allowlist exact public assets. Omit credentials and reject redirects, unexpected status, type or content. Use a versioned cache and delete only obsolete owned versions. | A caching library still needs the same explicit restrictions. The [plugin dependency path](dependencies.md#resolution-trials) currently adds four advisory findings. |
+| Storage | Allowlist exact public assets. Omit credentials and reject redirects, unexpected status, type or content. Use a versioned cache and delete only obsolete owned versions. | A caching library still needs the same explicit restrictions. The [plugin dependency path](../../dependencies/README.md#resolution-trials) currently adds four advisory findings. |
 | Maintenance | Own manifest generation, cleanup, upgrade recovery and cross-browser tests. | Reconsider only after a clean reviewed dependency graph and a measurable reduction in build or maintenance work. |
 
 The [Cache API](https://developer.mozilla.org/en-US/docs/Web/API/Cache)
@@ -79,7 +79,7 @@ physical phones, installed mode or a complete offline researcher workspace.
 Before enabling, exercise the actual Worker and Compose builds, account
 switches, browser history, eviction, migration from an old registration,
 storage pressure, interrupted multi-file installation, rollback and
-[S37 recovery](specs/platform.md#s37). Confirm first visit and online work
+[S37 recovery](../../specs/platform.md#s37). Confirm first visit and online work
 without worker support. No claim of mobile reliability follows.
 
 ## Repeat the trial

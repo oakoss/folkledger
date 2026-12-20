@@ -61,7 +61,7 @@ and local ID. Preserve required uniqueness independently of tuning.
 
 Run generation twice and compare output. Confirm the application and
 migration use the intended store with the
-[connection control](../dependencies.md#host-and-database-checks).
+[connection control](../dependencies/README.md#host-and-database-checks).
 Apply migrations at deployment. Reject changed SQL under an existing
 name by comparing the applied digest with the candidate migration.
 Stop writes on uncertain schema state. Interrupt an upgrade, retry and

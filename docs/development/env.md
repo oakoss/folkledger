@@ -10,7 +10,7 @@
 | Host resource | D1 binding or local SQLite connection | Resolve in the host adapter and check the selected store before writing. |
 
 These are categories, not environment variable names. The
-[Reed decisions](../dependencies.md#accepted-decisions) defer Varlock.
+[Reed decisions](../dependencies/README.md#accepted-decisions) defer Varlock.
 Use server validation and a small public projection. Keep credentials
 out of the repository, build cache, sample files, diagnostics and fixtures.
 

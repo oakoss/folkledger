@@ -3,7 +3,7 @@
 ## Start with the failure
 
 Pick a [Reed case](../specs/reed.md#walkthrough-and-acceptance) and
-its [requirement group](../acceptance.md#assign-a-case). State what
+its [requirement group](../specs/acceptance.md#assign-a-case). State what
 must change and what must survive. Run each fault on a fresh copy of
 the starting state. Fix clocks and reset storage between cases.
 
@@ -24,7 +24,7 @@ reason and stale dependencies from a separate authorized session.
 | Browser | Return from a citation to the same draft. | Change trees during a pending read. Release the old result last. |
 | Print | Page 118 and entry 17 identify the same source origin. | Withdraw access after preview. Reject issuance and inspect the rebuilt edition for leaked details. |
 
-Use the [selected tools](../dependencies.md#reed-versions-and-ownership)
+Use the [selected tools](../dependencies/README.md#reed-versions-and-ownership)
 as the workspace lands. Prefer Vitest for focused rules and Playwright
 for real browser transitions. Use Storybook to reproduce component
 states in isolation. Repeat critical paths in fresh production builds
@@ -95,16 +95,16 @@ hosted CI evidence. Follow [A40](../adrs/0040-testing-and-preferences.md#eight-s
 
 ## Replace a research replay
 
-Check the [replacement map](../replays.md#replacement-map) before writing
+Check the [replacement map](../verification/replays/README.md#replacement-map) before writing
 a regression test. For example, GEN-12 should alter previously applied SQL
 without changing its filename. Verify deployment stops on both stores.
 Then bypass digest comparison on a disposable copy. The test must fail
 because the altered upgrade was accepted. Restore the guard and confirm
 the test passes. Record the evidence and follow the
-[retirement steps](../replays.md#replay-retirement).
+[retirement steps](../verification/replays/README.md#replay-retirement).
 
 Keep application test discovery scoped to the workspace packages.
-Inspect the collected test list for research files under `docs/replays/`
+Inspect the collected test list for research files under `docs/verification/replays/`
 and confirm a known application test is present. A zero-test run cannot
 pass this check. Keep documentation lint and personal-data scanning active.
 

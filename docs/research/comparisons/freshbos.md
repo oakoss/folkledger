@@ -1,7 +1,7 @@
 # Freshbos compared with Folkledger
 
 **Reference study.** Reviewed [Freshbos at 081fa2c](https://github.com/wesbos/freshbos/blob/081fa2cf7a79391f4101c30ead561abfda7b4945/README.md) against
-[the Reed investigation](specs/reed.md) and our [dependency inventory](evidence-review.md#versions-checked).
+[the Reed investigation](../../specs/reed.md) and our [dependency inventory](../../verification/evidence-review.md#versions-checked).
 This is a source and documentation comparison. No installation, runtime
 test, dependency selection or change to a release commitment took place.
 
@@ -15,12 +15,12 @@ records the work to do. No application checks have run.
 
 | When | Deliverables |
 | --- | --- |
-| Before scaffold | [Contributing](../CONTRIBUTING.md), [PR template](../.github/pull_request_template.md), [operations](development/operations.md), [fixtures](development/fixtures.md) and [performance](development/performance.md) |
-| During scaffold | [Tracked-file personal-data detection](development/fixtures.md#check-for-accidental-disclosure) in GEN-10 and [development and production smoke tests](development/testing.md#scaffold-smoke-tests) in GEN-9 and GEN-10 |
+| Before scaffold | [Contributing](../../../CONTRIBUTING.md), [PR template](../../../.github/pull_request_template.md), [operations](../../development/operations.md), [fixtures](../../development/fixtures.md) and [performance](../../development/performance.md) |
+| During scaffold | [Tracked-file personal-data detection](../../development/fixtures.md#check-for-accidental-disclosure) in GEN-10 and [development and production smoke tests](../../development/testing.md#scaffold-smoke-tests) in GEN-9 and GEN-10 |
 | Before publishing the repository | GEN-33 writes SECURITY.md and verifies a private reporting path. |
 | Before distributing a build | GEN-34 writes RELEASING.md and rehearses the release and recovery steps. |
 
-The [license deadline](research/0012-licensing-and-costs.md#before-accepting-contributions-or-distributing-builds)
+The [license deadline](../0012-licensing-and-costs.md#before-accepting-contributions-or-distributing-builds)
 also applies independently. The two publication tasks are outside Reed.
 
 ## What overlaps
@@ -63,7 +63,7 @@ establish a missing requirement.
 - **Server boundary.** The [API guide](https://github.com/wesbos/freshbos/blob/081fa2cf7a79391f4101c30ead561abfda7b4945/docs/api-architecture.md) and
   [operation executor](https://github.com/wesbos/freshbos/blob/081fa2cf7a79391f4101c30ead561abfda7b4945/src/server/ops/execute.ts) put access checks,
   parsing and dispatch behind thin routes. Keep that separation in
-  [S45](specs/foundation.md#s45). Our services must also project results,
+  [S45](../../specs/foundation.md#s45). Our services must also project results,
   errors and receipts for the current viewer. Keep ArkType as the primary
   validator. Their Zod path cannot verify ours.
 - **Database.** The [deployment guide](https://github.com/wesbos/freshbos/blob/081fa2cf7a79391f4101c30ead561abfda7b4945/docs/deploy-cloudflare.md)
@@ -71,7 +71,7 @@ establish a missing requirement.
   [database object](https://github.com/wesbos/freshbos/blob/081fa2cf7a79391f4101c30ead561abfda7b4945/src/server/runtime/database-do.ts) checks pending
   migrations during startup and captures a recovery point. Preserve our
   deployment-time migrations on D1 and Compose/SQLite. Rehearse recovery
-  with access closed. Keep [Drizzle and Kit RC.6](adrs/0035-drizzle.md)
+  with access closed. Keep [Drizzle and Kit RC.6](../../adrs/0035-drizzle.md)
   together and test Better Auth Relations v2 separately.
 - **Build and routing.** The [workspace configuration](https://github.com/wesbos/freshbos/blob/081fa2cf7a79391f4101c30ead561abfda7b4945/pnpm-workspace.yaml)
   replaces Vite with Vite Plus core. The [build configuration](https://github.com/wesbos/freshbos/blob/081fa2cf7a79391f4101c30ead561abfda7b4945/vite.config.ts)
@@ -99,7 +99,7 @@ establish a missing requirement.
 
 | Order | Freshbos evidence | Folkledger check |
 | --- | --- | --- |
-| First build | [Route harness](https://github.com/wesbos/freshbos/blob/081fa2cf7a79391f4101c30ead561abfda7b4945/src/server/start-test-harness.ts) invokes operations through the real route handlers with simulated Worker boundaries. | For [S43 and S45](specs/foundation.md), submit valid, stale and unauthorized corrections. Check persisted rows and serialized errors. Repeat on both actual targets. Local simulation cannot prove host parity. |
+| First build | [Route harness](https://github.com/wesbos/freshbos/blob/081fa2cf7a79391f4101c30ead561abfda7b4945/src/server/start-test-harness.ts) invokes operations through the real route handlers with simulated Worker boundaries. | For [S43 and S45](../../specs/foundation.md), submit valid, stale and unauthorized corrections. Check persisted rows and serialized errors. Repeat on both actual targets. Local simulation cannot prove host parity. |
 | First build | [CI](https://github.com/wesbos/freshbos/blob/081fa2cf7a79391f4101c30ead561abfda7b4945/.github/workflows/ci.yml) specifies development and built preview smoke tests plus a [Worker size check](https://github.com/wesbos/freshbos/blob/081fa2cf7a79391f4101c30ead561abfda7b4945/scripts/check-worker-size.mjs). | Record bundle and browser chunk sizes separately. Seed a private marker and reject it even in a small bundle. Measure representative builds before choosing budgets. Keep CI Summary as the gate. |
 | Reed review | [Playwright and axe](https://github.com/wesbos/freshbos/blob/081fa2cf7a79391f4101c30ead561abfda7b4945/e2e/a11y.spec.ts) cover interactive states. | Trial `@playwright/test` with `@axe-core/playwright` on the loaded comparison, open citation dialog, error and confirmation. Seed a missing accessible name. Check keyboard return, zoom, screen reader and touch separately. |
 | Reed review | [Per-tab selection](https://github.com/wesbos/freshbos/blob/081fa2cf7a79391f4101c30ead561abfda7b4945/src/client/lib/tab-business.ts) and the [business guide](https://github.com/wesbos/freshbos/blob/081fa2cf7a79391f4101c30ead561abfda7b4945/docs/multiple-businesses.md) describe independent tab context. | Open two trees, withdraw access to one and resolve a late save. Keep the other tab intact. Never redirect a pending contribution into a fallback tree. A tab preference confers no authority. |
@@ -116,7 +116,7 @@ Write operator instructions from verified behavior when the paths exist.
 | [Document inbox](https://github.com/wesbos/freshbos/blob/081fa2cf7a79391f4101c30ead561abfda7b4945/docs/receipts.md) | Explain what persists after scanning, declining, cancelling and retrying. Distinguish a file from the editable draft. | Preserve the original and prior reading when a suggestion is discarded. |
 | [Repeat imports](https://github.com/wesbos/freshbos/blob/081fa2cf7a79391f4101c30ead561abfda7b4945/docs/importing-from-freshbooks.md) | Document what a repeat run skips, adds or stages and how to inspect the outcome. | A provider identifier belongs to its origin. Compare baseline, local and remote revisions before changing accepted research. |
 | [Configuration](https://github.com/wesbos/freshbos/blob/081fa2cf7a79391f4101c30ead561abfda7b4945/docs/configuration.md) and [updating](https://github.com/wesbos/freshbos/blob/081fa2cf7a79391f4101c30ead561abfda7b4945/docs/updating.md) | Separate first install, routine upgrade, failure recovery and rollback instructions. Explain which data may be lost. | Document both hosts and verify grants, erasures and pending deliveries before reopening. |
-| [Feature parity](https://github.com/wesbos/freshbos/blob/081fa2cf7a79391f4101c30ead561abfda7b4945/docs/freshbooks-parity.md) | Give operators a short capability view linked to [release checks](research/0076-release-review.md#3-bound-the-first-release-by-capability). | Keep planned, implemented, independently verified and operator-enabled states distinct. |
+| [Feature parity](https://github.com/wesbos/freshbos/blob/081fa2cf7a79391f4101c30ead561abfda7b4945/docs/freshbooks-parity.md) | Give operators a short capability view linked to [release checks](../0076-release-review.md#3-bound-the-first-release-by-capability). | Keep planned, implemented, independently verified and operator-enabled states distinct. |
 
 No third-party code or assets were copied. Review the source
 [license](https://github.com/wesbos/freshbos/blob/081fa2cf7a79391f4101c30ead561abfda7b4945/LICENSE) and asset notices separately before any reuse.

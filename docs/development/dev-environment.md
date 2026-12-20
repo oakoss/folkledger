@@ -13,7 +13,7 @@ These checks need no running database or external service account.
 
 ## Bootstrap the workspace in GEN-7
 
-1. Provision the [approved Node and pnpm versions](../dependencies.md#reed-versions-and-ownership)
+1. Provision the [approved Node and pnpm versions](../dependencies/README.md#reed-versions-and-ownership)
    through mise. Compare the active tools with the root package manager
    declaration. Exercise a mismatch and require it to fail.
 2. Use one pnpm workspace and one root lockfile. Review initial resolution
