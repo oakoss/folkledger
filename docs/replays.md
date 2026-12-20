@@ -3,9 +3,12 @@
 19 December 2026 · [Register](verification.md#verification-register)
 
 The register has 51 findings marked Experiment, Partial or Failed.
-The notes preserve outcomes. The repository contains the wireframe HTML
-but no original trial harnesses under docs. Even a named temporary script
-does not give another researcher its contents, dependencies or input files.
+The notes preserve outcomes. For the original register, the repository
+contains the wireframe HTML but lacks the original trial harnesses.
+The later [native worker comparison](service-worker.md#repeat-the-trial)
+includes its complete loopback fixture. The
+[dependency review](dependencies.md#testing-tool-follow-up) lists the
+inputs for separate disposable resolution trials.
 
 | Notes | What can be repeated from Git | Evidence still needed |
 | --- | --- | --- |

@@ -13,11 +13,12 @@ Neither issue requires changing the research model.
 
 ## Reading the register
 
-The [dependency register](dependencies.csv) contains 160 package-version
-records for 159 distinct npm names. It includes every entry in the
+The [dependency register](dependencies.csv) contains 169 package-version
+records for 165 distinct npm names. It includes every entry in the
 [original 76](evidence-review.md#versions-checked), every direct name in
 [Freshbos](freshbos.md) and additional comparison candidates. Two
 Better Auth MCP versions distinguish its reference and our trial.
+Three Storybook packages each have a prior version and a candidate.
 Origin indicates the first inventory used. A package can appear in both
 projects. Each row identifies one primary [specification](specs/README.md),
 a review point, evidence link and purpose. A–E indicate when to revisit
@@ -29,6 +30,7 @@ a choice, not a commitment to ship the package at that stage.
   approaches. **Hold** identifies a blocker. **Defer** needs a concrete
   use case first. **Indirect** avoids a direct dependency unless imported.
   **Tool only** excludes the package from the shipped application.
+  **Fallback** retains a contingency. **Exclude** rejects this entry.
 - The fixture column identifies the 17 runtime and 10 development
   entries in the first disposable manifest. It neither sets package
   ownership nor includes every tool needed to scaffold.
@@ -37,10 +39,84 @@ a choice, not a commitment to ship the package at that stage.
   Blank means unavailable. Neither size nor dependency count predicts
   shipped JavaScript, platform binaries, cold start or memory usage.
 - Compare each recorded release with its registry default tag at review.
-  Twenty-one differ, including 11 of the original records. Sixteen
+  Twenty-five differ, including 11 of the original 76 records. Sixteen
   records had a default release older than a year. Age prompts review
   of issue handling, ownership and support. It cannot establish neglect.
   Refresh registry data before pinning. Never upgrade by tag alone.
+
+## Review before planning
+
+**Proposed disposition.** Preserve the 38 Keep entries and the two
+Drizzle pins at their relevant milestones. These are not 40 direct
+runtime dependencies. Leave ten entries indirect, 13 for tooling only
+and Wrangler as the fallback. Retain 19 alternatives as comparison
+evidence. Defer 18, hold 11 and exclude the deprecated email components
+package. The remaining 56 entries are trials. None becomes a prerequisite
+merely by appearing in the register.
+
+The original register understated the accepted
+[testing direction](adrs/0040-testing-and-preferences.md) and
+[workspace checks](research/0057-workspace-boundaries.md). Keep Vitest
+projects, local Worker tests, Playwright journeys, Knip in report mode
+and the preference for Syncpack. Keep Storybook, property testing, V8
+coverage and targeted mutation checks. Review their actual versions and
+dependency paths separately. Continue to use the accepted manual and
+accessibility checks even when a tool is on hold.
+
+| Review point | Trial set | Decision test |
+| --- | --- | --- |
+| A · Build and runtime | Vite React plugin, Nitro, better-sqlite3 and its types, passkey integration | Prove rendering, cookies, migrations, revocation and decoding on the applicable hosts. Keep native SQLite as the comparison. Passkeys gate protected use. |
+| A · Contracts and formatting | Inlang CLI and message-format plugin, ArkType AOT, internationalized date and number, Temporal polyfill, Citation.js | Inspect actual generated imports. Add only necessary companions or a measured advantage over Intl, built-ins and printable canonical citations. |
+| A · Checks and diagnostics | dependency-cruiser, Cloudflare lint rules, Storybook 11 trio, axe, evlog and Pino | Require a caught regression, usable component workflow or operational signal without disclosing the synthetic private marker. |
+| B · Family workflow | Table, Virtual, React Compiler, React Flow, D3 hierarchy, Dagre, Leaflet, MapLibre, React Email and Resend | Compare to an accessible list, SVG, text geography and the inbox. Measure interactions, rights, recipient checks and host cost before adding each. |
+| C · Continuity | Offline Transactions, Query Collection, idb, Dexie, browser SQLite, read-gedcom, gedcom, fflate, zip.js, Sharp, exifr, tus, browser-image-compression and jpeg-js | Select storage and transport from recovery evidence. Test exchange, privacy and media independently. Do not install competing implementations together by default. |
+| D · Assisted work | CIMD, Better Auth MCP, SDK v2 client and server, AI MCP adapter, OpenAI, OpenRouter and Gemini adapters, Pacer, Fuse and uFuzzy | Test one issuer and transport, a permitted provider and authorized retrieval. Keep manual work available and spend disabled by default. |
+| E · Release | Oakum | Compare version and artifact reproducibility, interrupted upgrade and rollback against the existing release procedure. |
+
+The [seven Freshbos comparisons](#seven-freshbos-candidates) still stand.
+Treat Better Auth's OAuth provider as indirect unless a supported
+integration requires its own import. Do not register a second issuer.
+The [native worker trial](service-worker.md) supports deferring
+workbox-window as well as holding the build plugin.
+
+## Testing tool follow-up
+
+The original 27-package sample left out six testing packages. The nine
+rows with origin review cover these names and a second Storybook version
+set. Repeat the [resolution setup](#resolution-trials), adding fast-check
+5.0.1, @vitest/coverage-v8 4.1.12 and the indicated Storybook,
+@storybook/react-vite and @storybook/addon-a11y versions as development
+dependencies. For runner rows also add @stryker-mutator/vitest-runner
+10.2.0. The runner resolved its matching core. The original samples and
+their counts below are unchanged.
+
+| Storybook trio | Stryker runner | Packages excluding pnpm | Moderate advisories |
+| --- | --- | ---: | ---: |
+| 10.6.10 | Included | 704 | 8 |
+| 10.6.10 | Omitted | 559 | 4 |
+| 11.0.7 | Included | 623 | 6 |
+| 11.0.7 | Omitted | 470 | 0 |
+
+The first fixture's production-only audit reported zero. Its full audit
+included four qs advisories through Stryker core and typed-rest-client
+([one](https://github.com/advisories/GHSA-q8mj-m7cp-5q26),
+[two](https://github.com/advisories/GHSA-x5fp-wj9c-mxmx),
+[three](https://github.com/advisories/GHSA-4mjr-xmp4-gh2g),
+[four](https://github.com/advisories/GHSA-6pq8-jhm2-2vcw)).
+The runner and Storybook 10 shared two minimatch findings. The
+Storybook 10 React Vite adapter pulled glob 13.0.7 via the docgen plugin,
+with [two](https://github.com/advisories/GHSA-qxr8-q827-836c)
+[findings](https://github.com/advisories/GHSA-c6wh-w8c3-cv3g).
+Counts overlap. These are dependency reports, not measurements of
+exploitability. The 11.0.7 graph omitted the optional docgen plugin.
+Recheck after choosing real addons.
+
+Trial Storybook 11 separately before changing the design workspace.
+Check the component registry, Doop bridge, accessibility, generated
+controls and builds. Hold the 10.2.0 Stryker pair for dependency review.
+Use explicit broken-guard controls in the meantime. Keep the accepted
+mutation-testing requirement and repeat resolution before selecting
+versions. No upgrade or permanent replacement is approved here.
 
 ## Ten areas
 
@@ -195,8 +271,8 @@ when reviewing that design.
 
 ### 9. Offline and PWA
 
-Keep the responsive PWA and manual online path. Trial a small native
-service worker with explicit public asset caching. Check that private
+Keep the responsive PWA and manual online path. Prefer the
+[native worker pilot](service-worker.md) for public assets. Check that private
 HTML, API responses, media and approval data never enter a general
 cache. Verify an interrupted upgrade, stale tabs and sign-out before
 enabling offline access. Delaying a plugin leaves this requirement intact.
@@ -317,8 +393,10 @@ begins.
 
 ### What still needs the actual build
 
-The metadata screen covered all 746 distinct application package records
-across the three fixtures. Zod 4.6.6 and 4.6.7 appeared transitively
+The initial metadata screen covered all 746 distinct application package
+records across the three original fixtures. The testing follow-up checked
+direct metadata and advisory paths without repeating a transitive license
+review. Zod 4.6.6 and 4.6.7 appeared transitively
 even with ArkType primary. Miniflare brought Sharp into the tooling
 graph. Review platform-specific libvips, Lightning CSS, axe and data
 notices by shipped artifact. A development lockfile alone cannot identify

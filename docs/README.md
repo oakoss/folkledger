@@ -211,8 +211,9 @@ access controls, independent recovery and encrypted restore under the
 
 ### Current research checklist
 
-Use the [dependency audit](dependencies.md) and [package register](dependencies.csv)
-to review first-build choices. The [Freshbos comparison](freshbos.md)
+Review the [dependency recommendations](dependencies.md#review-before-planning),
+[package register](dependencies.csv) and [native worker trial](service-worker.md)
+before planning implementation. The [Freshbos comparison](freshbos.md)
 informs the proposed trials. No package change is implied by a registry check.
 
 Start with the [verification priorities](verification.md#priority-and-release-boundaries).
