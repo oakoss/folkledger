@@ -17,6 +17,12 @@ Use exactly 1.0.0-rc.6 for drizzle-orm and drizzle-kit. Use Better Auth's
 Relations v2 adapter for the tested integration. Keep schema generation
 and runtime on the same relations API.
 
+Apply the [six Reed refinements](../dependencies.md#accepted-decisions)
+in packages/server. Generate the auth schema first, assemble typed
+relations centrally and verify [query coverage](../research/0049-database-architecture.md#relational-queries-on-rc6)
+after regeneration. Keep generated auth relations last, include tree
+scope in local keys and select only permitted fields at every level.
+
 ## Consequences
 
 Review subsequent upgrades together and rerun generation, value decoding,

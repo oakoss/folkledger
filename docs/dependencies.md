@@ -1,49 +1,112 @@
-# Dependency audit for Folkledger
+# Dependency baseline for Folkledger
 
-20 December 2026 UTC · Source review and disposable resolution trials.
-Version recommendations remain open except for existing pins. The
-[Tabler repeat](version-review.md#tabler-repeat) records the 20 December
-follow-up to the accepted library choice.
-No application manifest, lockfile, task or dependency was added.
-
-See the [25 version differences](version-review.md) for compatibility,
-breaking changes, measured costs and proposed upgrade groups.
-
-**For Reed, keep the four-package architecture.** Test the smallest
-working path from a permitted scan through a reviewed correction to a
-printable report. Two package choices need early attention. Prove the
-Node hosting and SQLite pairing alongside Workers/D1. Keep the proposed
-PWA build plugin on hold pending the [resolution findings](#resolution-trials).
-Neither issue requires changing the research model.
+20 December 2026 UTC · The owner accepted all 24 decisions below and
+the [exact versions](#reed-versions-and-ownership) for the fictional
+[Reed milestone](specs/reed.md). These pins govern the first implementation.
+The [register](#reading-the-register) and [version comparisons](version-review.md)
+preserve the earlier research, including versions we did not choose.
+The application and its workspace lockfile have yet to be created.
 
 ## Reed readiness review
 
-**Ready to plan the fictional milestone after version review.** The
-owner has already approved [Reed](specs/reed.md) and the review split.
-The versions and ownership below are proposals except where already
-pinned. Keep the first build and each later release gate distinct.
+The specifications, scope and reviewer split are ready for task planning.
+Keep the following decisions distinct from the [unverified build checks](#build-and-test-boundaries).
 
-### Candidate versions and ownership
+### Accepted decisions
 
-Use Node 26.15.1 and pnpm 12.30.1 for the first reproduction. Match
-mise and packageManager. The disposable manifest used 18 dependencies
-and 28 development dependencies in one directory. The table assigns
-each name once for review. Each real package must declare what it
-imports, including shared test or type dependencies. Add a dependency
-when its first consumer lands. The four-package build remains untested.
+**Eight dependency decisions** under [A39](adrs/0039-developer-workflow.md).
 
-| Proposed owner | Use | Exact candidates |
+1. Use the 46 direct package pins below. Add each at first use.
+2. Keep Drizzle ORM and Kit together at 1.0.0-rc.6.
+3. Start with node:sqlite on Node and D1 on Workers. Keep better-sqlite3 as a fallback.
+4. Start Knip at 6.56.2. Keep the 24-hour age policy for updates.
+5. Defer Varlock. Validate configuration on the server without its integration.
+6. Use a [native service worker](service-worker.md) for the public offline fallback. Exclude private data.
+7. Hold Stryker. Retain targeted manual mutations and check that each test detects the fault.
+8. Keep the isolated Markdown lint hook and track its [KaTeX advisory](#resolution-and-controls).
+
+**Six [Drizzle refinements](research/0049-database-architecture.md#relational-queries-on-rc6)** under [A35](adrs/0035-drizzle.md).
+
+9. Register the full relations map centrally in packages/server. Spread generated auth relations last.
+10. Preserve inferred database and projection types across wrappers.
+11. Join on tree and local identifier together wherever identifiers are tree-local.
+12. Select permitted columns explicitly at every level of a nested query.
+13. Enable Better Auth joins after authorization and revocation checks pass on the target host.
+14. Test expected query keys and nested edges whenever the schema is regenerated.
+
+**Four safeguards** for access and deployment.
+
+15. Disable Better Auth session cookie caching. Verify [revoked cookies](research/0048-authentication-integration.md#session-revocation-with-joins) against the database.
+16. Check current tree permissions independently of session validity.
+17. Keep Nitro conditional on the Node hosting comparison. Its separate resolution trial does not select it.
+18. Check the resolved dependency graph in CI for duplicate React, React DOM, Drizzle ORM, Better Auth and TanStack Router versions.
+
+**Six [performance decisions](research/0051-database-performance-and-privacy.md#reed-performance-follow-up)** under [A36](adrs/0036-database-architecture.md).
+
+19. Generate the Better Auth schema first. Review its SQL and verify later tuning survives regeneration.
+20. Add performance indexes based on query plans and measured read and write costs. Preserve required constraints from the start.
+21. Avoid per-row queries and unused columns. Compare bounded nested reads with bulk reads.
+22. Prepare frequently repeated queries. Bind the current scope on each execution.
+23. Keep write transactions short and paginate large collections.
+24. Preserve authorization, privacy and revocation checks when optimizing. Keep sensitive values out of diagnostics.
+
+### Reed versions and ownership
+
+Pin Node 26.15.1 and pnpm 12.30.1 in mise. Match the packageManager
+field to pnpm. Retain strict peers and minimumReleaseAge 1440.
+The table lists 18 runtime and 28 development packages once each.
+Declare shared dependencies in every importing package at the same
+version. Keep packages/core free of runtime dependencies. The standalone
+trial used one directory. Verify the four-package graph at scaffold.
+
+| Owner | Use | Package | Pin |
 | --- | --- | --- |
-| packages/core | Domain rules | No runtime dependencies |
-| packages/contracts | Runtime | arktype 3.0.11 |
-| packages/server | Runtime | drizzle-orm 1.0.0-rc.6, better-auth, @better-auth/drizzle-adapter and @better-auth/passkey 1.7.31 each |
-| apps/web | Runtime | react and react-dom 19.3.1, react-aria-components 1.23.0, @tabler/icons-react 3.60.0, tailwind-merge 3.7.3, @inlang/paraglide-js 3.5.1 |
-| apps/web | Runtime | @tanstack/react-start 1.170.1, @tanstack/react-router 1.171.0, @tanstack/react-query 5.108.9, @tanstack/react-form 1.33.6, @tanstack/react-hotkeys 1.0.1, @xstate/store 4.3.0, @xstate/store-react 2.1.0 |
-| packages/server | Development | drizzle-kit 1.0.0-rc.6, auth 1.7.31 |
-| apps/web | Development | vite 8.4.4, @vitejs/plugin-react 6.3.1, cf 1.2.0, @cloudflare/vite-plugin 2.2.0, tailwindcss and @tailwindcss/vite 4.3.5, @types/react 19.3.4, @types/react-dom 19.3.0 |
-| apps/web | Development | storybook, @storybook/react-vite and @storybook/addon-a11y 11.0.7 each, @playwright/test 1.66.1, @axe-core/playwright 4.14.1 |
-| Workspace | Development | typescript 7.1.2, @types/node 26.6.12, turbo 2.11.17, lefthook 2.3.3, oxlint 1.98.0, oxfmt 0.83.0, eslint 10.17.0, knip 6.56.2, syncpack 15.6.0 |
-| Workspace | Development | vitest and @vitest/coverage-v8 5.1.2, @cloudflare/vitest-plugin 1.13.0, fast-check 5.0.1 |
+| apps/web | Runtime | `@inlang/paraglide-js` | 3.5.1 |
+| apps/web | Runtime | `@tabler/icons-react` | 3.60.0 |
+| apps/web | Runtime | `@tanstack/react-form` | 1.33.6 |
+| apps/web | Runtime | `@tanstack/react-hotkeys` | 1.0.1 |
+| apps/web | Runtime | `@tanstack/react-query` | 5.108.9 |
+| apps/web | Runtime | `@tanstack/react-router` | 1.171.0 |
+| apps/web | Runtime | `@tanstack/react-start` | 1.170.1 |
+| apps/web | Runtime | `@xstate/store-react` | 2.1.0 |
+| apps/web | Runtime | `@xstate/store` | 4.3.0 |
+| apps/web | Runtime | `react-aria-components` | 1.23.0 |
+| apps/web | Runtime | `react-dom` | 19.3.1 |
+| apps/web | Runtime | `react` | 19.3.1 |
+| apps/web | Runtime | `tailwind-merge` | 3.7.3 |
+| packages/contracts | Runtime | `arktype` | 3.0.11 |
+| packages/server | Runtime | `@better-auth/drizzle-adapter` | 1.7.31 |
+| packages/server | Runtime | `@better-auth/passkey` | 1.7.31 |
+| packages/server | Runtime | `better-auth` | 1.7.31 |
+| packages/server | Runtime | `drizzle-orm` | 1.0.0-rc.6 |
+| Workspace | Development | `@cloudflare/vitest-plugin` | 1.13.0 |
+| Workspace | Development | `@types/node` | 26.6.12 |
+| Workspace | Development | `@vitest/coverage-v8` | 5.1.2 |
+| Workspace | Development | `eslint` | 10.17.0 |
+| Workspace | Development | `fast-check` | 5.0.1 |
+| Workspace | Development | `knip` | 6.56.2 |
+| Workspace | Development | `lefthook` | 2.3.3 |
+| Workspace | Development | `oxfmt` | 0.83.0 |
+| Workspace | Development | `oxlint` | 1.98.0 |
+| Workspace | Development | `syncpack` | 15.6.0 |
+| Workspace | Development | `turbo` | 2.11.17 |
+| Workspace | Development | `typescript` | 7.1.2 |
+| Workspace | Development | `vitest` | 5.1.2 |
+| apps/web | Development | `@axe-core/playwright` | 4.14.1 |
+| apps/web | Development | `@cloudflare/vite-plugin` | 2.2.0 |
+| apps/web | Development | `@playwright/test` | 1.66.1 |
+| apps/web | Development | `@storybook/addon-a11y` | 11.0.7 |
+| apps/web | Development | `@storybook/react-vite` | 11.0.7 |
+| apps/web | Development | `@tailwindcss/vite` | 4.3.5 |
+| apps/web | Development | `@types/react-dom` | 19.3.0 |
+| apps/web | Development | `@types/react` | 19.3.4 |
+| apps/web | Development | `@vitejs/plugin-react` | 6.3.1 |
+| apps/web | Development | `cf` | 1.2.0 |
+| apps/web | Development | `storybook` | 11.0.7 |
+| apps/web | Development | `tailwindcss` | 4.3.5 |
+| apps/web | Development | `vite` | 8.4.4 |
+| packages/server | Development | `auth` | 1.7.31 |
+| packages/server | Development | `drizzle-kit` | 1.0.0-rc.6 |
 
 Use the existing isolated markdownlint-cli2 0.24.2 hook. Keep Knip
 advisory, Syncpack in detection mode until catalog drift is caught,
@@ -56,7 +119,7 @@ client imports Better Auth directly, declare it there too.
 On macOS arm64, repeat the [Tabler sample](version-review.md#tabler-repeat)
 in fresh directories with strict peers and minimumReleaseAge 1440.
 Run `pnpm install --ignore-scripts --lockfile-only`, then
-`pnpm install --ignore-scripts --frozen-lockfile` for the candidate.
+`pnpm install --ignore-scripts --frozen-lockfile` for the selected set.
 Compare `pnpm audit --json` and `pnpm outdated --format json`.
 
 - **48 entries.** Add turbo, lefthook, oxlint, oxfmt, eslint, knip,
@@ -135,11 +198,9 @@ or hosted D1 parity.
   Compose start, real cookies, revocation, shutdown, interrupted
   migrations and same-name drift controls. GEN-4 stays isolated.
 - **Configuration.** [Varlock PR 1351](https://github.com/dmno-dev/varlock/pull/1351)
-  was open at review. Start with server-validated configuration. Omit
-  the integration unless a released version passes both host builds
-  and the private marker stays out of browser outputs. Decide at
-  scaffold under [A39](adrs/0039-developer-workflow.md).
-- **Offline.** Favor the [native public fallback](service-worker.md).
+  was open at review. Use server-validated configuration without the
+  integration. Reconsider a compatible release under [A39](adrs/0039-developer-workflow.md).
+- **Offline.** Use the [native public fallback](service-worker.md).
   The unchanged replay passed Chromium 161.0.8219.4, Firefox 162.0.1
   and WebKit 27.2 with Playwright 1.66.1. Keep private research out
   of the cache. Repeat in production builds before enabling it.
@@ -158,7 +219,7 @@ or hosted D1 parity.
 The [specifications](specs/README.md), [acceptance map](acceptance.md)
 and [release matrix](research/0076-release-review.md#7-verify-decisions-by-milestone)
 cover the same 48 decisions. All stage labels matched. The check failed
-with a missing row and with A01 moved to E in memory. All 128 named
+with a missing row and with A01 moved to E in memory. All 130 named
 specification cases had distinct IDs. All seven [walkthrough cases](specs/reed.md#walkthrough-and-acceptance)
 have a pass condition and failure control. Coverage does not establish
 that an implementation passes.
@@ -175,7 +236,7 @@ personal data, invitations, assistance, outside contributions or distribution.
 
 ## Reading the register
 
-The [dependency register](dependencies.csv) contains 172 package-version
+The [historical dependency register](dependencies.csv) contains 172 package-version
 records for 168 distinct npm names. It includes every entry in the
 [original 76](evidence-review.md#versions-checked), every direct name in
 [Freshbos](freshbos.md) and additional comparison candidates. Two
@@ -186,8 +247,10 @@ projects. Each row identifies one primary [specification](specs/README.md),
 a review point, evidence link and purpose. A–E indicate when to revisit
 a choice, not a commitment to ship the package at that stage.
 
-- **Pin** preserves the exact accepted Drizzle pair. **Keep** preserves
-  a direction or existing tool. Other version numbers are trial inputs.
+- Use the [Reed table](#reed-versions-and-ownership) for installation.
+  The CSV preserves the original versions and dispositions so that
+  older trials can be reproduced. **Pin** recorded the accepted Drizzle
+  pair. **Keep** recorded a direction or existing tool.
 - **Trial** calls for a discriminating test. **Alternative** compares
   approaches. **Hold** identifies a blocker. **Defer** needs a concrete
   use case first. **Indirect** avoids a direct dependency unless imported.
@@ -204,17 +267,15 @@ a choice, not a commitment to ship the package at that stage.
   Twenty-five differ, including 11 of the original 76 records. Sixteen
   records had a default release older than a year. Age prompts review
   of issue handling, ownership and support. It cannot establish neglect.
-  Refresh registry data before pinning. Never upgrade by tag alone.
+  Refresh registry data before upgrades. Never upgrade by tag alone.
 
 ## Review before planning
 
-**Proposed disposition.** Preserve the 38 Keep entries and the two
-Drizzle pins at their relevant milestones. These are not 40 direct
-runtime dependencies. Leave ten entries indirect, 14 for tooling only
-and Wrangler as the fallback. Retain 20 alternatives as comparison
-evidence. Defer 18, hold 11 and exclude the deprecated email components
-package. The remaining 57 entries are trials. None becomes a prerequisite
-merely by appearing in the register.
+**Original audit.** The register recorded 38 Keep entries, two Drizzle
+pins, ten indirect entries, 14 tools, Wrangler as fallback, 20 alternatives,
+18 deferrals, 11 holds, one exclusion and 57 trials. The review points
+below describe the original comparisons. The accepted Reed decisions
+above take precedence for milestone A.
 
 The original register understated the accepted
 [testing direction](adrs/0040-testing-and-preferences.md) and
@@ -311,8 +372,7 @@ Use the [Oakoss component checks](oakoss-ui.md#implementation-checks)
 before adding class utilities, wrappers or a second component library.
 Inspect generated imports, icon labels, CSS, fonts and licenses.
 Use [Tabler alone](adrs/0028-design-system.md#interface-icons).
-The [tested version](icon-study.md#five-react-trials) is 3.60.0.
-Confirm the version with the Reed dependency set. Lucide remains
+The [tested version](icon-study.md#five-react-trials) is pinned at 3.60.0. Lucide remains
 in the register for the Freshbos comparison only.
 The [Pierre trials](pierre-trials.md) compare optical icon sizes,
 transcript review and archival tree navigation before version selection.

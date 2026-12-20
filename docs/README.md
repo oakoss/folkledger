@@ -211,10 +211,11 @@ access controls, independent recovery and encrypted restore under the
 
 ### Current research checklist
 
-Review the [Reed readiness findings and proposed versions](dependencies.md#reed-readiness-review),
-[package register](dependencies.csv) and [native worker trial](service-worker.md)
-before planning implementation. The [Freshbos comparison](freshbos.md)
-informs the proposed trials. No package change is implied by a registry check.
+Plan Reed from the [24 accepted decisions](dependencies.md#accepted-decisions)
+and [46 pinned packages](dependencies.md#reed-versions-and-ownership).
+Start with the [build and authorization checks](verification.md#scaffold).
+The [package register](dependencies.csv) and [Freshbos comparison](freshbos.md)
+preserve the research behind these choices.
 
 Start with the [verification priorities](verification.md#priority-and-release-boundaries).
 Use the [accepted workspace direction](adrs/0028-design-system.md#everyday-workspace)

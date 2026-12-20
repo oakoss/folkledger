@@ -1,9 +1,9 @@
 # Native service worker trial
 
-**Recommendation for review.** Use the browser's registration, fetch
+**Accepted for Reed.** Use the browser's registration, fetch
 and cache APIs for a small public offline page. Keep the build plugin
-on hold and defer workbox-window. Test this in the combined Start build
-before committing to production use. This trial ran outside Folkledger.
+on hold and defer workbox-window. Verify the combined Start build
+before enabling the fallback. This trial ran outside Folkledger.
 
 ## What a researcher experiences
 

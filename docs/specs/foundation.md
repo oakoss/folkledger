@@ -9,12 +9,13 @@ Apply the [shared contract](README.md#shared-contract) to each operation.
 
 **Build a clean workspace** · [A39](../adrs/0039-developer-workflow.md) · Demonstration A
 
-Build from matching mise and pnpm pins and the reviewed lockfile. Apply the dependency age policy. Put public, authentication and application layouts in apps/web with one owner for / and a signed-in /dashboard.
+Build from the [approved versions](../dependencies.md#reed-versions-and-ownership), matching mise and pnpm pins and the reviewed lockfile. Apply the dependency age policy. Put public, authentication and application layouts in apps/web with one owner for / and a signed-in /dashboard.
 
 Keep rules in packages/core, portable operation types in packages/contracts and trusted integrations in packages/server. Public navigation can preload only public content. Private navigation waits for authorization.
 
 - **S39.1** — Build Workers and Node without secrets. Follow a private deep link signed out, sign in and return to it. Inspect HTML, preload data and chunks.
 - **S39.2** — Introduce a server re-export into a browser module and a mismatched package manager separately. Each must break the appropriate check. Remove each change and rebuild.
+- **S39.3** — Check resolved versions of React, React DOM, Drizzle ORM, Better Auth and TanStack Router in CI. Introduce a second version in one test package and require the check to identify the package and version. Restore alignment and verify a clean result.
 
 Related requirements — No prerequisite feature.
 

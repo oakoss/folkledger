@@ -26,8 +26,8 @@ The handoff is external to Git and its relevant findings are recorded here
 and in the database notes.
 It proposed Varlock for environment schemas, ArkType for domain validation
 and Oakum for releases. The accepted mise setup adds runtime provisioning.
-[Decide on Varlock at scaffold](../adrs/0039-developer-workflow.md#decision)
-after checking the Cloudflare build and Docker paths.
+[Defer Varlock for Reed](../adrs/0039-developer-workflow.md#decision)
+and validate configuration on the server.
 
 Follow Oakoss UI conventions where appropriate. Use package-local
 `#/` imports, explicit exports, single quotes, function declarations,

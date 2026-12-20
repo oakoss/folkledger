@@ -1,13 +1,9 @@
 # Folkledger dependency version review
 
-20 December 2026 UTC · Proposed, pending approval. Start with the
-[Reed candidate set](dependencies.md#reed-readiness-review) for the
-current recommendation. The comparisons below record earlier samples.
-
-Keep the accepted Drizzle pair. Prioritize the matched Vitest and coverage
-upgrade, then the React types and Query patch. Test Storybook 11 separately
-before relying on the Doop bridge. Leave the lint hook unchanged for now.
-No change to the [native service worker proposal](service-worker.md).
+20 December 2026 UTC · The owner approved the [Reed versions](dependencies.md#reed-versions-and-ownership).
+The comparisons below preserve the original trials and recommendations.
+Keep the isolated Markdown lint hook and the [native service worker](service-worker.md).
+Repeat the component checks with Tabler in the actual workspace.
 
 ## All 25 differences
 
@@ -171,9 +167,9 @@ Keep real host and native checks in the [existing audit](dependencies.md#what-st
 
 ## Browser and component trial
 
-20 December 2026 UTC · Recommend Playwright 1.66.1 and the Storybook
-11.0.7 trio for the first workspace trial. Keep explicit controls and
-separate captures for markup changes. Versions remain open.
+20 December 2026 UTC · Playwright 1.66.1 and the Storybook 11.0.7 trio
+are pinned for Reed. Keep explicit controls and separate captures for
+markup changes.
 
 ### Playwright
 

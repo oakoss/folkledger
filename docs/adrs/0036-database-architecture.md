@@ -22,7 +22,10 @@ Adopt all 36 requirements in the following sections.
 | [Performance and privacy](../research/0051-database-performance-and-privacy.md#apply-the-vendor-guidance-selectively) | 10 | Minimize reads and diagnostic data, keep access checks current and commit critical effects before acknowledging success. |
 | [Acceptance checks](../research/0051-database-performance-and-privacy.md#acceptance-checks) | 3 | Check evidence preservation, isolation on reused connections and privacy after restore. |
 
-Start with D1 on Workers and native SQLite on a single host. Maintain a
+Start with D1 on Workers and built-in node:sqlite on a single Node host.
+Keep better-sqlite3 as a fallback. Apply the [Reed performance decisions](../dependencies.md#accepted-decisions)
+and compare [query plans and costs](../research/0051-database-performance-and-privacy.md#reed-performance-follow-up)
+before adding indexes beyond the generated schema. Maintain a
 separate PostgreSQL dialect with the same behavioral requirements.
 Deployment support waits for [parity](../research/0076-release-review.md#3-bound-the-first-release-by-capability). Move
 between engines by verified transfer. Run reviewed migrations at D1

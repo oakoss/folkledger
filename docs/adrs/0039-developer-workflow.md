@@ -32,12 +32,16 @@ remain open.
 | 32–36 | [Five clarifications](#five-clarifications) |
 | 37–40 | [Build and onboarding safeguards](#four-safeguards) |
 
-**Open at scaffold.** Decide whether to use Varlock when scaffolding.
-The [selected cf and Vite path](0041-deployment-and-recovery.md) is
-blocked for Varlock pending [PR 1351](https://github.com/dmno-dev/varlock/pull/1351),
-still open on 19 December 2026. Verify a released integration on Workers
-and Compose, including cold starts and secret isolation. If it remains
-blocked, validate configuration without the plugin.
+**Reed baseline, accepted 20 December 2026.** Apply the
+[24 decisions](../dependencies.md#accepted-decisions) and the
+[version and ownership table](../dependencies.md#reed-versions-and-ownership).
+Check the resolved workspace graph for duplicated runtime libraries in CI.
+The single-directory trial cannot catch differences across package boundaries.
+
+Defer Varlock and validate configuration on the server. The
+[cf and Vite integration](https://github.com/dmno-dev/varlock/pull/1351)
+was pending at review. Reconsider it only with a compatible release,
+including cold-start and secret-isolation checks on Workers and Compose.
 
 ### Five clarifications
 

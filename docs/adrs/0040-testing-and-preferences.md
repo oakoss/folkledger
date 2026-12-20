@@ -18,6 +18,10 @@ and eight safeguards below. These 29 decisions apply across the combined
 web application, core, contracts and server. The isolated trials establish
 selected behaviors. Production readiness still requires release checks.
 
+Use the [Reed testing pins](../dependencies.md#reed-versions-and-ownership).
+While [Stryker is on hold](../dependencies.md#testing-tool-follow-up),
+introduce targeted faults manually, verify failure and rerun after removal.
+
 ### Eight safeguards
 
 1. Track flaky tests with an owner and keep failures of critical checks blocking even when a retry passes.

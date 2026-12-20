@@ -32,7 +32,10 @@ actions. Keep actor identity, family permissions, protected data recovery
 and delegated work distinct.
 
 Use the application database as the initial authority for sessions and
-shared limits. Keep Redis optional. Require equivalent revocation and
+shared limits. Disable Better Auth session cookie caching. Recheck the
+current tree grant even when the session is valid. Enable database joins
+only after authorization and [revocation checks](../research/0048-authentication-integration.md#session-revocation-with-joins)
+pass on the target host. Keep Redis optional. Require equivalent revocation and
 failure behavior before changing session storage or introducing a cache.
 
 ## Consequences

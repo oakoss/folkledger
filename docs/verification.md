@@ -175,10 +175,10 @@ Follow the [approved Reed investigation and responsibilities](specs/reed.md).
 The following sequence is proposed. The register
 records prior experiments. The application still needs its own results.
 
-1. **Reproduce the build.** Match the pnpm pin in mise and packageManager, enforce
-   dependency age and install without credentials. Use validated server
-   configuration without Varlock unless the
-   [integration check](adrs/0039-developer-workflow.md) passes. Start
+1. **Reproduce the build.** Match the [Reed pins](dependencies.md#reed-versions-and-ownership)
+   in mise and package manifests. Enforce dependency age, install without
+   credentials and check the resolved graph under [S39](specs/foundation.md#s39).
+   Use validated server configuration without Varlock. Start
    with the [development security baseline](adrs/0011-phased-security.md).
 2. **Prove the boundary with one read.** Combine public and private
    routes in apps/web. Put evidence rules in packages/core, strict
@@ -205,7 +205,7 @@ records prior experiments. The application still needs its own results.
 | --- | --- | --- | --- | --- |
 | [R49](research/0049-database-architecture.md) | [A33](adrs/0033-better-auth.md), [A35](adrs/0035-drizzle.md), [A36](adrs/0036-database-architecture.md) | Partial | Relations v2 worked after default generation failed. A stale batch still inserted an observation. Changed SQL under the same name was skipped. The failed initializer showed no cooldown. | Verify generation and decoding on both adapters. Require a stale update to suppress dependent inserts and a changed migration checksum to halt deployment. |
 | [R55](research/0055-api-contracts.md) | [A38](adrs/0038-api-architecture.md) | Failed | A picked input retained privateNote and an update allowed a tree change. Strict checks caught extras, but MCP text and handler errors independently leaked a marker. | Test input, output, text, metadata and exception projections. Verify OAuth issuance separately from discovery. |
-| [R56](research/0056-developer-workflow.md) | [A39](adrs/0039-developer-workflow.md) | Experiment | A mismatched packageManager selected a different pnpm. Strict mismatch handling rejected it. | Decide on Varlock at scaffold after checking cf and Vite support. Pin matching tools and repeat a clean, credential-free install with the dependency age policy. |
+| [R56](research/0056-developer-workflow.md) | [A39](adrs/0039-developer-workflow.md) | Experiment | A mismatched packageManager selected a different pnpm. Strict mismatch handling rejected it. | Verify server configuration without Varlock. Match the Reed pins and repeat a clean, credential-free install with the dependency age policy. |
 | [R57](research/0057-workspace-boundaries.md) | [A39](adrs/0039-developer-workflow.md) | Partial | A four-package fixture and in-memory preload guard exercised imports and navigation. | Check production client chunks, direct links and private preloads in the combined web app. Keep the public root safe. |
 | [R58](research/0058-finance-tracker.md) | [A39](adrs/0039-developer-workflow.md) | Documented | Finance Tracker patterns were inspected. Its test suite was not run. | List reused patterns and test request protection independently on server functions, callbacks and MCP. |
 | [R59](research/0059-feature-modules.md) | [A39](adrs/0039-developer-workflow.md) | Experiment | A server import left functional assertions green but failed the module boundary check. | Repeat the deliberate bad import against the real client build and verify the check fails. |
@@ -399,7 +399,7 @@ conditional capability in the release notes.
 
 | Stage | Exercise | Required observation |
 | --- | --- | --- |
-| Scaffold | Trial Varlock on the selected builds. | No secrets in client output. Leave selection open if incompatibilities persist. |
+| Scaffold | Exercise server configuration without Varlock. | Reject invalid settings and keep secrets out of client output. |
 | A, before protected use | Enroll a verified passkey, exercise MFA, then lose all everyday devices. Try each enabled fallback and switch users on a shared tablet. | Recover with independent material without bypassing assurance. No previous drafts or notifications appear. |
 | Before invitations | Expire a seven-day invitation and a 30-day grant separately. Dispute a death during grouped approval. Review jurisdiction-specific duties and who may resolve disputes. | Block stale approval, AI and delivery. Preserve independent work. No publication from age alone. |
 | B | Inspect a citation, reuse it, then submit a copied index as corroboration. | Show full and shortened references, flag shared origin and reject self-verification. |

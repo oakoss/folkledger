@@ -28,7 +28,7 @@ Persist revocations and shared limits in the database. Show permitted sessions a
 
 Lock shared devices and clear private content on account change. Fail closed on uncertain authority. Explain recovery limits if independent material is also lost.
 
-- **S34.1** — Sign out a second session on one instance and repeat a private read through another instance without Redis. Require fresh authentication.
+- **S34.1** — With session cookie caching disabled, sign out a second session on one instance and repeat a private read through another instance without Redis. Require fresh authentication. Revoke a tree grant while the session stays valid and deny the next protected read and write for that tree. Repeat with joins enabled before enabling them outside the test.
 - **S34.2** — Try recovery using a shared mailbox alone. Verify no session or tree rights issue. Attempt a protected write from the revoked device.
 
 Related requirements — [S33](platform.md#s33), [S08](collaboration.md#s08).
@@ -56,6 +56,7 @@ Return the winning revision to permitted readers. Let the losing editor compare 
 
 - **S36.1** — Race two edits based on revision 6. One advances to 7 and exactly its evidence rows survive. Interrupt an upgrade and retry without duplication.
 - **S36.2** — Change SQL under the same name. Deployment stops. Load a normal page against an unready store and confirm no migration or hidden write occurs.
+- **S36.3** — Compare a bounded page of family records with the [performance controls](../research/0051-database-performance-and-privacy.md#reed-performance-follow-up). Inspect queries, rows read and written, and returned fields. Remove the lookup index in a fixture and verify the comparison detects extra work. Reuse a prepared query across tree changes without leaking data.
 
 Related requirements — [S35](platform.md#s35).
 
@@ -67,7 +68,7 @@ Track account, tree, permitted scope, base revision, operation identity and expi
 
 Show pending, conflicted, synchronized and locked states. Reauthenticate and reauthorize before revealing or replaying a locked draft. Offer online use when local protection is unavailable.
 
-- **S37.1** — Before beta, trial seven days of authorization, 30 days of receipts and a 250 MB pack under pressure. Interrupt and resume. Reconcile expired receipts before retry.
+- **S37.1** — Verify the [native public fallback](../service-worker.md) separately from private storage. Reject modified offline content and confirm private responses stay out of the cache. Before beta, trial seven days of authorization, 30 days of receipts and a 250 MB pack under pressure. Interrupt and resume. Reconcile expired receipts before retry.
 - **S37.2** — Replay revision 6 against 7 and revoke while offline. Require no overwrite or automatic renewal. Another account sees no draft. Explain disconnected revocation delay.
 - **S37.3** — Open two tabs in one workspace. Only one may write offline. Transfer ownership, preserve unsent input and reject a late commit by the old writer. Retry an unchanged operation and confirm one effect.
 - **S37.4** — Interrupt local persistence. Show “Saved on this device” only after the specific operation is durable. Distinguish host acknowledgement from verified backup. On authorized reconnect compare base, draft and current revision. Changed content requires a new reviewed intent.

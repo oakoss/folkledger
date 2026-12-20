@@ -13,6 +13,10 @@ draft before the server receives a request.
 
 ## Decision
 
+Use a [native service worker](../service-worker.md) for the public
+offline fallback. Keep private responses out of its cache. Offline
+research packs and queued edits retain their own access and storage rules.
+
 Adopt the [15 offline recommendations](../research/0052-offline-sync.md#fifteen-recommendations),
 the following ten refinements from the [comparative review](../research/0053-offline-trials.md)
 and the [five acceptance checks](../research/0053-offline-trials.md#five-checks-before-enabling-offline-writes).

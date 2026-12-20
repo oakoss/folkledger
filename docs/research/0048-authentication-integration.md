@@ -34,7 +34,7 @@ latency and concurrent writes separately for each host.
 ### Session revocation with joins
 
 20 December 2026 UTC · Partial evidence for [S34.1](../specs/platform.md#s34).
-Use the [Reed candidate](../dependencies.md#candidate-versions-and-ownership)
+Use the [Reed pins](../dependencies.md#reed-versions-and-ownership)
 and the [Relations v2 setup](0049-database-architecture.md#relational-queries-on-rc6).
 Two Better Auth instances shared a secret and one database within each
 test. Run on Node SQLite and in local workerd with D1. Enable

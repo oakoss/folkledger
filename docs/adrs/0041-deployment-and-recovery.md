@@ -27,12 +27,14 @@ Optional integrations and verification trials retain their stated scope.
 ### Hosting and installation
 
 Run one writable installation. For the project owner's invitation-only
-site, prefer Workers, D1 and private R2. Use the project-pinned (version due at scaffold) Cloudflare
-CLI (cf), typed cloudflare.config.ts and Cloudflare Vite plugin. Retain
+site, prefer Workers, D1 and private R2. Use the [pinned Cloudflare
+CLI and Vite plugin](../dependencies.md#reed-versions-and-ownership)
+with typed cloudflare.config.ts. Retain
 Wrangler for verified fallback procedures. Keep Alchemy v2 optional for
 future infrastructure automation. Require no shared Oakoss service.
 
-Support Docker Compose independently with Node and local SQLite. Keep
+Support Docker Compose independently with Node and local SQLite. Select
+Nitro only if the comparison with a minimal Node host warrants it. Keep
 Coolify optional and PostgreSQL subject to parity tests. In the personal
 recovery setup, use the Proxmox VM for local database storage and Unraid
 for independent backup copies. Normal Cloudflare operation must continue

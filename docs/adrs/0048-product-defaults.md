@@ -90,8 +90,9 @@ or authorize a live service.
     revocation, recovery and deletion on each host.
 25. Before demonstration D, trial the official MCP TypeScript SDK v2 first.
     Compare advertised schemas with enforcement, cancellation and revocation.
-26. At scaffold, evaluate Varlock with the selected Cloudflare CLI, Vite
-    and Compose paths. Verify secret isolation before selecting it.
+26. Defer Varlock under the [Reed decision](0039-developer-workflow.md#decision).
+    Use server validation. A future integration must pass the selected
+    Cloudflare CLI, Vite and Compose paths and preserve secret isolation.
 27. Before enabling a storage provider, verify the capabilities it claims.
     Migrate among local storage, NAS, R2 and supported S3 destinations
     with stable IDs, citations and relationships. Test cost previews,

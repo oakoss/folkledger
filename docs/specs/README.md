@@ -1,6 +1,9 @@
 # Folkledger implementation specifications
 
-**Baseline 1.1.** The owner requires specifications before tasks. The
+**Baseline 1.2.** The owner requires specifications before tasks.
+This revision incorporates the [24 accepted dependency and performance
+decisions](../dependencies.md#accepted-decisions) and
+the [duplicate-version check](foundation.md#s39). The
 [Reed milestone](reed.md) and its sign-off split are approved. The
 accepted ADRs define scope. The specifications below describe how to
 observe that scope. Examples and test values do not settle open choices.
@@ -95,7 +98,7 @@ keep accepted commitments separate from unfinished evaluations.
 
 | Boundary | Rule for planning | Evidence or decision still needed |
 | --- | --- | --- |
-| Scaffold | Use the four packages and server-validated configuration. | Evaluate Varlock with cf, Vite and Compose. Omit the plugin if compatibility or secret isolation fails. |
+| Scaffold | Use the four packages, [Reed pins](../dependencies.md#reed-versions-and-ownership) and server validation without Varlock. | Reproduce the lockfile, check for duplicate core libraries and prove secret isolation on both builds. |
 | First build | Use the accepted pins, typed contracts and form rules. | Reproduce the [scaffold failures](../verification.md#scaffold) as controls on both targets. Check the [component integration](../oakoss-ui.md#implementation-checks). |
 | Personal research | Stay fictional until personal controls pass. | Verify passkeys, MFA, recovery, encryption, restore and applicable security controls. Record operator visibility. |
 | Family invitations | Require the private-family checks on top of personal controls. | Resolve identity and privacy reviews, verify disabled genetic intake and repeat recovery, isolation and grant tests. |
