@@ -2,7 +2,8 @@
 
 ## Start from the issue
 
-Run `tm prime` and inspect the issue, its parent and blockers. For Reed,
+For work tracked in tm, run `tm prime` and inspect the issue, its parent
+and blockers. For Reed,
 use `tm list parent:GEN-6`. Read the linked specification, ADR clauses
 and failure case. Start the issue with `tm start KEY` when work begins.
 Record progress and limitations with `tm comment`. Keep future experiments
@@ -10,9 +11,16 @@ separate from evidence about the application.
 
 ## Name a branch
 
-Start independent changes from an up-to-date `main`. Use the suggestion
-from `tm start KEY`, adjusting the type and shortening the description.
-For example, for a documentation task the commands might be:
+Start independent changes from an up-to-date `main`. Choose a conventional
+commit type and a short description in lowercase words separated by hyphens.
+
+| Work | Pattern | Example |
+| --- | --- | --- |
+| Tracked locally | `<type>/gen-<number>-<description>` | `feat/gen-11-database` |
+| No local issue | `<type>/<description>` | `docs/update-installation` |
+
+For tracked work, include the task or shared parent key. Use a public-safe
+description even if the local issue title is private. For example:
 
 ```sh
 git switch main
@@ -20,21 +28,13 @@ tm start GEN-33
 git switch -c docs/gen-33-publication
 ```
 
-Use `<type>/gen-<number>-<short-description>` with the task or shared
-parent ID. Choose a conventional commit type and lowercase words separated
-by hyphens, such as `ci/gen-10-verification` or `feat/gen-11-database`.
-For untracked maintenance use `chore/<short-description>`.
+Adjust the suggestion from `tm start` to fit the change, adding a prefix
+such as `docs/` or `ci/` if needed. Without a local issue, skip `tm start`
+and use the shorter pattern.
 
-For GitHub reverts and web edits, replace suggested names like
-`revert-1-ci/gen-10-verification` or `author-patch-1` with a valid branch
-name before opening the PR. For example, use `revert/gen-36-restore-checks`
-for a revert. If the web editor offers no choice, create the branch locally.
-
-Lefthook checks the destination of every branch push. It leaves `main`
-to the repository rules and skips tags and deletions. CI checks the
-source branch of human pull requests, including forks. Bot-authored PRs
-skip only the naming step. Neither check needs access to your tm database.
-Use `git branch -m <new-name>` to rename an unpublished current branch.
+Branch names are a convention. Neither local hooks nor CI enforce them.
+GitHub-generated names for reverts and web edits can stay as they are.
+Use a conventional PR title because it becomes the squash commit subject.
 
 ## Review a change
 

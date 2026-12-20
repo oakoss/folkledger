@@ -10,7 +10,8 @@ The owner authorized the [GEN-7 scaffold](docs/roadmap.md#first-development-mile
 Use fictional data only. Keep design reviews separate from implementation evidence.
 
 Start independent work from `main`. Use [branch names](docs/development/workflows.md#name-a-branch)
-like `feat/gen-11-database` for each reviewable change. Include a standalone
+like `feat/gen-11-database` for tracked work or `docs/update-installation`
+when there is no local issue. Include a standalone
 `Closes GEN-11` line in the PR body only when it completes that issue.
 
 Keep the [roadmap](docs/roadmap.md), research notes, and decision records
