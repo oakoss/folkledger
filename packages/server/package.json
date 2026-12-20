@@ -3,6 +3,10 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./research": {
+      "browser": null,
+      "default": "./src/research.server.ts"
+    },
     "./config": {
       "browser": null,
       "default": "./src/config.server.ts"
@@ -15,6 +19,8 @@
   "dependencies": {
     "@better-auth/drizzle-adapter": "1.7.31",
     "@better-auth/passkey": "1.7.31",
+    "@folkledger/contracts": "workspace:*",
+    "@folkledger/core": "workspace:*",
     "@folkledger/database": "workspace:*",
     "better-auth": "1.7.31"
   },

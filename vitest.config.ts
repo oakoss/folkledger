@@ -27,7 +27,7 @@ export default defineConfig({
         ],
         test: {
           name: 'worker',
-          include: ['packages/*/src/**/*.worker.test.ts'],
+          include: ['{apps,packages}/*/src/**/*.worker.test.ts'],
           globalSetup: ['./packages/server/src/auth/store.setup.ts'],
         },
       },
