@@ -64,7 +64,7 @@ test discovery for accidental inclusion and empty runs. Follow the
 
 | Research check | Implementation owner | Evidence needed before removal |
 | --- | --- | --- |
-| [Relations and enrollment](#reed-database-replay) | GEN-11 · [S35](../../specs/platform.md#s35) | Verify generated types, permitted projections, nested reads and enrollment. Missing edges, excluded fields and an unscoped join must be detectable. |
+| [Relations and enrollment](#reed-database-replay) | GEN-11 · [S35](../../specs/platform.md#s35) | Replaced by [driver type checks](../../../packages/database/src/auth.test.ts) and [shared store tests](../../../packages/server/src/auth/store.cases.ts) on SQLite and local Workers/D1. |
 | [Revoked sessions](#reed-database-replay) | GEN-15 · [S34](../../specs/platform.md#s34) | Compare cached and fresh reads after revocation across instances. Check tree authority separately. |
 | [Query and session measurements](#reed-database-replay) | GEN-29 · [S36.3](../../specs/platform.md#s36) | Compare equivalent results and work with and without the index, including joined session reads. Preserve historical timings as observations. |
 | [Migration prefix](#migration-history-control) | GEN-12 · [S36](../../specs/platform.md#s36) | Reject changed SQL, reorder and downgrade on both hosts. Detect the missing digest. Keep the GEN-4 first-request experiment separate. |
@@ -81,6 +81,17 @@ as a passing application case or require B coverage to complete A.
 
 ## Reed database replay
 
+For GEN-11, [generate twice](../../development/data-changes.md#change-the-database)
+and run `pnpm check`. The [SQLite](../../../packages/server/src/auth/store.test.ts)
+and [Worker](../../../packages/server/src/auth/store.worker.test.ts) suites
+exercise the same enrollment, projected reads, sign-out and A/B/A tree
+lookups. Reversing the relation merge, exposing the session token, losing
+milliseconds or dropping tree scope failed on both hosts. Type checking
+also rejected an untyped D1 binding. The last revision with the SQLite
+graph runner was `8b71062`. The remaining standalone relation, graph and
+type probes last appear in `9b1c402`. Keep enrollment helpers for GEN-29's
+joined query counts and the shared setup for GEN-15's revocation tests.
+
 The [database fixtures](database/) cover the follow-up work in
 [R49](../../research/0049-database-architecture.md#relational-queries-on-rc6),
 [R48](../../research/0048-authentication-integration.md#session-revocation-with-joins)
@@ -90,10 +101,9 @@ They are isolated research material. Do not import them into the application.
 Copy the contents of `database/` into an empty directory outside the
 checkout. Use Node 26.15.1 and pnpm 12.30.1. Create one package.json
 with `private: true`, `type: "module"` and `packageManager: "pnpm@12.30.1"`.
-From the [46 pins](../../dependencies/README.md#reed-versions-and-ownership)
-put all 18 Runtime rows in `dependencies` and the 28 Development rows in
-`devDependencies` at exact versions, ignoring the Owner column. Keep
-the type-only package added below separate from the 46-pin trial.
+Use the [original 46 pins](../../dependencies/README.md#reed-versions-and-ownership).
+Omit Nitro and ignore the Owner column. Put the 18 Runtime rows in
+`dependencies` and the other 28 in `devDependencies` at exact versions.
 Use these pnpm-workspace.yaml settings in the disposable directory.
 
 ```yaml
@@ -111,12 +121,9 @@ the six-table SQL and indexes.
 ```sh
 export CLOUDFLARE_CF_FETCH_ENABLED=false WRANGLER_SEND_METRICS=false
 pnpm install --ignore-scripts
-pnpm add -D -E --ignore-scripts @cloudflare/workers-types@5.20261216.1
 pnpm exec auth generate --config ./auth.ts --output ./generated.ts -y
 pnpm exec auth generate --config ./auth.ts --output ./generated-again.ts -y
 cmp generated.ts generated-again.ts
-node queries-node.mjs
-node graph-node.mjs
 node enroll-node.mjs
 node session-node.mjs
 pnpm exec vitest run --maxWorkers=1
@@ -124,35 +131,13 @@ node family.mjs
 node lookup.mjs
 ```
 
-Run the [type checker](database/check-types.mjs) in the same shell.
-It loads Node and Workers declarations explicitly. Keep negative.ts.txt
-unchanged when copying so the line-specific checks match.
-
-```sh
-cp negative.ts.txt negative.ts
-pnpm exec node check-types.mjs
-```
-
 **Expected results.** Schema generation succeeds twice and `cmp` is silent.
-The checker prints “Positive types passed and all expected diagnostics
-matched.” It requires a clean positive build and eleven specific errors
-for invalid schema options, missing query keys, unknown edges and excluded
-token access. An unrelated failure or missing diagnostic fails the replay.
-Changing the positive binding to `any` must fail. The diagnostic codes,
-field names and source lines correspond to TypeScript 7.1.2 and the
-unchanged negative fixture. Review each diagnostic after compiler or
-fixture changes. A nonzero exit alone cannot establish coverage.
-These are consumer checks
-with `skipLibCheck`, not a full type check of dependencies.
+The original six Worker cases included the two retired relation and graph
+tests. Four remain. Expect two session queries without joins versus one
+with joins. Only the cache-enabled control reused a revoked session.
+A fresh database check denied it.
 
-Six local Worker tests passed. The Node and Worker
-cases retained eight query keys with the complete map, exposed both
-trees in the deliberately unscoped join and counted two session queries
-without joins versus one with joins. Only the cache-enabled control
-reused a revoked session. A fresh database check denied it.
-
-The graph control prints “single-key returned A+B” only after checking
-scoped A/B/A reads. The lookup trial reports query plans and timing pairs.
+The lookup trial reports query plans and timing pairs.
 The family trial compares per-person, bulk and nested reads in that
 order. On local D1, rows read went from 200060, 10241 and 200060 to
 260, 280 and 260 after indexing. The SQLite zero in the row-count

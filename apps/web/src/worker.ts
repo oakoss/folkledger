@@ -1,5 +1,5 @@
 import { validateRuntime } from '@folkledger/server/config';
-import { verifyD1 } from '@folkledger/server/d1';
+import { verifyD1 } from '@folkledger/database/d1';
 import { render } from './handle.server';
 
 type Bindings = {

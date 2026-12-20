@@ -16,8 +16,10 @@ function verifyGraph(): Plugin {
         }
         if (
           this.environment.name === 'client' &&
-          (/\/packages\/server\/|\.server\.[cm]?[jt]sx?/.test(path) ||
-            /^@folkledger\/server(?:\/|$)/.test(id))
+          (/\/packages\/(?:database|server)\/|\.server\.[cm]?[jt]sx?/.test(
+            path,
+          ) ||
+            /^@folkledger\/(?:database|server)(?:\/|$)/.test(id))
         ) {
           this.error('Server module in browser graph: ' + id);
         }
@@ -42,8 +44,8 @@ export default defineConfig(({ mode }) => ({
         behavior: 'error',
         include: ['**/apps/web/src/**', '**/packages/*/src/**'],
         client: {
-          specifiers: [/^@folkledger\/server(?:\/|$)/, /^node:/],
-          files: ['**/*.server.*', '**/packages/server/**'],
+          specifiers: [/^@folkledger\/(?:database|server)(?:\/|$)/, /^node:/],
+          files: ['**/*.server.*', '**/packages/{database,server}/**'],
         },
       },
     }),

@@ -3,6 +3,7 @@ import { defineConfig } from 'oxlint';
 const privateImports = [
   '**/packages/**',
   '**/../server/src/**',
+  '**/../database/src/**',
   '**/../contracts/src/**',
   '**/../core/src/**',
   '**/apps/web/**',
@@ -34,6 +35,15 @@ export default defineConfig({
       ],
       rules: {
         'no-restricted-imports': ['error', restrictImports(privateImports)],
+      },
+    },
+    {
+      files: ['packages/database/src/**/*'],
+      rules: {
+        'no-restricted-imports': [
+          'error',
+          restrictImports([...privateImports, '@folkledger/**']),
+        ],
       },
     },
     {

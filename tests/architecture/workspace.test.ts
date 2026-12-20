@@ -11,10 +11,16 @@ const allowed: Record<string, string[]> = {
   folkledger: [],
   '@folkledger/core': [],
   '@folkledger/contracts': [],
-  '@folkledger/server': ['@folkledger/core', '@folkledger/contracts'],
+  '@folkledger/database': [],
+  '@folkledger/server': [
+    '@folkledger/core',
+    '@folkledger/contracts',
+    '@folkledger/database',
+  ],
   '@folkledger/web': [
     '@folkledger/core',
     '@folkledger/contracts',
+    '@folkledger/database',
     '@folkledger/server',
   ],
 };

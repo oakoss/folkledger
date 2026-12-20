@@ -2,6 +2,7 @@ packages:
   - apps/web
   - packages/core
   - packages/contracts
+  - packages/database
   - packages/server
 
 catalog:
@@ -15,5 +16,6 @@ pmOnFail: error
 saveExact: true
 
 allowBuilds:
+  esbuild: false
   lefthook: true
   workerd: false

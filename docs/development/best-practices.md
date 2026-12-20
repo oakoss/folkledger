@@ -12,7 +12,7 @@ in [A39](../adrs/0039-developer-workflow.md#five-clarifications) and
 | `packages/contracts` | Portable ArkType schemas for each operation and its permitted results | Can a caller inject an actor, approval or extra private field? |
 | `packages/core` | Pure rules for readings, identity and dependent evidence | Which arguments need review when the reading changes? |
 | `packages/server` | Current permissions, transaction scope, file access and host adapters | Is the researcher still authorized for this version of the scan? |
-| `packages/database` (before GEN-11) | Drivers, schema, migrations and persistence | Which constraints preserve the revision? |
+| `packages/database` | Drivers, schema, migrations and persistence | Which constraints preserve the revision? |
 
 Keep related behavior together by feature. Create a matching feature in
 another package only when it owns some of that behavior. Import through

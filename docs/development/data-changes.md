@@ -42,7 +42,7 @@ Classify each operation by what it does under
 
 ## Organize a Drizzle query
 
-Keep feature tables and relations in the server package. Assemble the
+Keep feature tables and relations in `packages/database`. Assemble the
 typed relations for the selected adapter at one boundary. Keep generated
 auth relations last. Check both the inferred query keys and an actual
 nested read from the consuming service after regeneration.
@@ -60,7 +60,17 @@ Start with the generated Better Auth schema. Review generated SQL,
 constraints and decoded values. Join tree-local records on both tree
 and local ID. Preserve required uniqueness independently of tuning.
 
-Run generation twice and compare output. Confirm the application and
+From the workspace root, run these commands twice and compare both the
+formatted schema and the SQL. The export is for inspection and disposable
+tests. It does not apply a deployment migration.
+
+```sh
+pnpm --filter @folkledger/server generate:auth
+pnpm --filter @folkledger/database exec drizzle-kit export --dialect sqlite --schema ./src/auth.generated.ts
+```
+
+Run `pnpm check` to check the types and exercise enrollment on in-memory
+SQLite and local D1. Confirm the application and
 migration use the intended store with the
 [connection control](../dependencies/README.md#host-and-database-checks).
 Apply migrations at deployment. Reject changed SQL under an existing
