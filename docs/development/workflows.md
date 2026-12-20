@@ -25,6 +25,11 @@ parent ID. Choose a conventional commit type and lowercase words separated
 by hyphens, such as `ci/gen-10-verification` or `feat/gen-11-database`.
 For untracked maintenance use `chore/<short-description>`.
 
+For GitHub reverts and web edits, replace suggested names like
+`revert-1-ci/gen-10-verification` or `author-patch-1` with a valid branch
+name before opening the PR. For example, use `revert/gen-36-restore-checks`
+for a revert. If the web editor offers no choice, create the branch locally.
+
 Lefthook checks the destination of every branch push. It leaves `main`
 to the repository rules and skips tags and deletions. CI checks the
 source branch of human pull requests, including forks. Bot-authored PRs
