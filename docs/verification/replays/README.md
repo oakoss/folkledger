@@ -138,7 +138,11 @@ The checker prints “Positive types passed and all expected diagnostics
 matched.” It requires a clean positive build and eleven specific errors
 for invalid schema options, missing query keys, unknown edges and excluded
 token access. An unrelated failure or missing diagnostic fails the replay.
-Changing the positive binding to `any` must fail. These are consumer checks
+Changing the positive binding to `any` must fail. The diagnostic codes,
+field names and source lines correspond to TypeScript 7.1.2 and the
+unchanged negative fixture. Review each diagnostic after compiler or
+fixture changes. A nonzero exit alone cannot establish coverage.
+These are consumer checks
 with `skipLibCheck`, not a full type check of dependencies.
 
 Six local Worker tests passed. The Node and Worker
@@ -156,10 +160,15 @@ column means unmeasured. Both hosts must issue 21, 2 and 1 statements
 in each phase and return equal results. Timings vary. In a disposable
 copy skip the CREATE INDEX call while retaining the second measurement.
 Expect an assertion on indexed D1 method 0 (200060 instead of 260).
-Restore the fixture and verify a clean exit. The benchmark uses Miniflare from the selected Vite
-plugin. Recheck that import on upgrades. Neither test covers deployed
-D1 or Linux Compose. Dependency resolution can vary without the original
-transitive lockfile.
+Restore the fixture and verify a clean exit.
+
+The exact read counts above are regression checks for the local fixture.
+The review run resolved Miniflare 5.20261216.0 through the Vite plugin
+and workerd 1.20261216.1. Transitive versions can change without the
+original lockfile. If the counts change, compare the resolved versions,
+query plans and results, then repeat the missing-index control before
+revising expectations. These checks cover neither deployed D1 nor Linux
+Compose.
 
 ## Oakoss consumer replay
 
