@@ -1,4 +1,5 @@
 <svg role="img" aria-label="Folkledger" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 256 256">
 <title>Folkledger</title>
+<rect width="256" height="256" rx="48" fill="white"/>
 <path fill="#153E34" d="M112 175Q73 147 28 151V123C-4 99 16 48 66 58C78 1 178 1 190 58C240 48 260 99 228 123V151Q183 147 144 175V160Q144 125 201 92Q164 93 144 109L128 49.3L112 109Q92 93 55 92Q112 125 112 160V175ZM16 174Q76 175 128 204Q180 175 240 174V207Q183 211 128 241Q73 211 16 207Z"/>
 </svg>

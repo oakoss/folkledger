@@ -167,9 +167,12 @@ and [book](https://tmdesigncodes.uspto.gov/category/20) codes.
 | `DC:200505 AND DC:050102 AND LD:true AND IC:(009 OR 042 OR 045)` | 14 |
 | `DC:200505 AND DC:050102 AND GS:(genealogy OR genealogical OR ancestry OR "family history" OR "family tree")` | 2 |
 
-The pending [ROOTLY AI](https://tsdr.uspto.gov/#caseNumber=50016640&caseSearchType=US_APPLICATION&caseType=DEFAULT&searchType=statusSearch) software mark pairs a small
-plant and open book with a different name. Its incident management purpose
-differs, but its silhouette is a useful comparison at icon size.
+The [ROOTLY AI application](https://tsdr.uspto.gov/#caseNumber=50016640&caseSearchType=US_APPLICATION&caseType=DEFAULT&searchType=statusSearch)
+describes a plant growing from an open book alongside the name. The
+[record for serial 50016640](https://trademarks.justia.com/500/16/rootly-50016640.html)
+also covers software. Review the shared plant and book composition
+especially when the wordmark is absent. Differences in product purpose
+do not settle the question.
 [My Living Eulogy](https://tsdr.uspto.gov/#caseNumber=97824267&caseSearchType=US_APPLICATION&caseType=DEFAULT&searchType=statusSearch) has a registered tree and book
 drawing for website services. The [US Green Building Council](https://tsdr.uspto.gov/#caseNumber=77199039&caseSearchType=US_APPLICATION&caseType=DEFAULT&searchType=statusSearch)
 oak and book application and both genealogy results showed abandonment.
@@ -413,6 +416,16 @@ All six frames passed Doop layout inspection. The PNGs matched the hosted
 captures. The four symbol SVGs scored 100/100 in the geometry heuristic.
 This does not establish recognition or accessibility.
 
+### Favicon contrast follow-up
+
+The [small oak](../identity/oak-small.svg) keeps the forest silhouette
+on a rounded white background. A transparent version using a dark-mode
+media query retained green in the Firefox image test. The fixed
+background preserved solid green and white pixels at 16, 20 and 24 px
+under light and dark emulation in Chromium, Firefox and WebKit. This
+was an SVG image test. Inspect actual browser tabs and installed icons
+before treating the small-size review as complete.
+
 ### US visual screen
 
 19 December 2026. The [USPTO search](https://tmsearch.uspto.gov/) returned
@@ -433,8 +446,9 @@ includes bookmarks.
 I compared 23 distinct drawings after removing duplicate serials.
 [Tyndale](https://tsdr.uspto.gov/#caseNumber=99171674&caseSearchType=US_APPLICATION&caseType=DEFAULT&searchType=statusSearch)
 uses a geometric tree over a V for publications.
-[Rootly](https://tsdr.uspto.gov/#caseNumber=50016640&caseSearchType=US_APPLICATION&caseType=DEFAULT&searchType=statusSearch)
-uses loose leaves above a book-like baseline for incident management.
+[ROOTLY AI](https://tsdr.uspto.gov/#caseNumber=50016640&caseSearchType=US_APPLICATION&caseType=DEFAULT&searchType=statusSearch)
+also combines a growing plant and an open book for software. The shared
+motif warrants specific clearance review before relying on the design.
 Heritage relies on its solid canopy, branching cutout and separated pages.
 [Foreword](https://tsdr.uspto.gov/#caseNumber=88505545&caseSearchType=US_APPLICATION&caseType=DEFAULT&searchType=statusSearch)
 places a white F inside a horizontal bookmark for consulting and training.
