@@ -49,6 +49,13 @@ applying the scan. Keep GEN-32 for the owner's verdict.
 
 ## Keep local checks and CI aligned
 
+After checkout, use [pnpm/setup v3](https://github.com/pnpm/setup/tree/731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1)
+for both tools. Pin the action to a reviewed full commit SHA. Set
+`node-version-file: .nvmrc` and omit `version` so the root
+`packageManager` selects pnpm. Set `install: false` to check both
+versions before running `pnpm install --frozen-lockfile` once.
+Verify this on a clean hosted runner during scaffolding.
+
 Use pnpm scripts for the shared interface and Turbo for ordering and
 local caching. Keep secrets and private fixtures out of cacheable output.
 Record which jobs ran. Route every required job into one CI Summary
