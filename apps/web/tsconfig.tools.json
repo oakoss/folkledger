@@ -3,6 +3,13 @@
   "compilerOptions": {
     "types": ["node", "vite/client"]
   },
-  "include": ["*.ts", "src/server.ts", "src/worker.ts", "smoke/**/*.ts"],
+  "include": [
+    "*.ts",
+    "src/server.ts",
+    "src/worker.ts",
+    "runtime/**/*.ts",
+    "scripts/**/*.ts",
+    "tests/**/*.ts"
+  ],
   "exclude": []
 }

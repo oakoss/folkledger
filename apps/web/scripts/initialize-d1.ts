@@ -1,5 +1,5 @@
 import { Miniflare } from 'miniflare';
-import { schema } from './initialize.ts';
+import { reedMarkerSchema } from '@folkledger/server/reed-marker';
 
 const mf = new Miniflare({
   cf: false,
@@ -30,7 +30,7 @@ try {
       .first()
   )
     throw new Error('Refusing nonempty local D1.');
-  await db.exec(schema);
+  await db.exec(reedMarkerSchema);
   console.log(await db.prepare('SELECT marker FROM reed_host').first());
 } finally {
   await mf.dispose();

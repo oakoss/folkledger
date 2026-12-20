@@ -21,5 +21,9 @@ RUN pnpm build:node
 FROM base AS production
 ENV NODE_ENV=production
 COPY --from=build /app/apps/web/dist/node ./apps/web/dist/node
-COPY --from=build /app/apps/web/host.ts /app/apps/web/initialize.ts ./apps/web/
-CMD ["node", "apps/web/host.ts"]
+COPY --from=build /app/apps/web/runtime/node.ts ./apps/web/runtime/
+COPY --from=build /app/apps/web/scripts/initialize-sqlite.ts ./apps/web/scripts/
+COPY --from=build /app/packages/server/package.json ./packages/server/
+COPY --from=build /app/packages/server/src/reed-marker.server.ts ./packages/server/src/
+RUN mkdir -p node_modules/@folkledger && ln -s ../../packages/server node_modules/@folkledger/server
+CMD ["node", "apps/web/runtime/node.ts"]

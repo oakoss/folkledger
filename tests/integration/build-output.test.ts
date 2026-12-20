@@ -1,6 +1,6 @@
 import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { initialize } from '../../apps/web/initialize.ts';
+import { initialize } from '../../apps/web/scripts/initialize-sqlite.ts';
 import { dirname, join } from 'node:path';
 import { expect, test, vi } from 'vitest';
 

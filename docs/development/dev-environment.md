@@ -26,7 +26,7 @@ These checks need no running database or external service account.
    pnpm install
    pnpm check
    export FOLKLEDGER_SQLITE_PATH="$(mktemp -d)/reed.sqlite"
-   node apps/web/initialize.ts
+   node apps/web/scripts/initialize-sqlite.ts
    FOLKLEDGER_MODE=fictional pnpm dev
    ```
 
@@ -92,7 +92,7 @@ to discard the verified disposable project volume.
 export FOLKLEDGER_TARGET=development
 export COMPOSE_PROJECT_NAME="reed-$FOLKLEDGER_TARGET-$(date +%s)"
 docker compose build
-docker compose run --rm --no-deps web node apps/web/initialize.ts
+docker compose run --rm --no-deps web node apps/web/scripts/initialize-sqlite.ts
 docker compose up -d --no-build
 docker compose restart web
 ```

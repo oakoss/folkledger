@@ -7,6 +7,7 @@ const entries = [
   { name: '@folkledger/core', browser: true },
   { name: '@folkledger/server/config', browser: false },
   { name: '@folkledger/server/d1', browser: false },
+  { name: '@folkledger/server/reed-marker', browser: false },
   { name: '@folkledger/server/sqlite', browser: false },
 ];
 

@@ -1,9 +1,7 @@
 import { closeSync, openSync } from 'node:fs';
 import { isAbsolute } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-
-export const schema =
-  'CREATE TABLE reed_host(marker INTEGER PRIMARY KEY CHECK(marker = 77)); INSERT INTO reed_host VALUES (77);';
+import { reedMarkerSchema } from '@folkledger/server/reed-marker';
 
 export function initialize(path: string | undefined) {
   if (!path || !isAbsolute(path))
@@ -11,7 +9,7 @@ export function initialize(path: string | undefined) {
   closeSync(openSync(path, 'wx', 0o600));
   const client = new DatabaseSync(path);
   try {
-    client.exec(schema);
+    client.exec(reedMarkerSchema);
   } finally {
     client.close();
   }

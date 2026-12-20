@@ -9,6 +9,8 @@
 !apps/web/
 !apps/web/package.json
 !apps/web/*.ts
+!apps/web/runtime/**
+!apps/web/scripts/**
 !apps/web/tsconfig*.json
 !apps/web/src/**
 !packages/

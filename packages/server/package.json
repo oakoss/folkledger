@@ -3,6 +3,10 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./reed-marker": {
+      "browser": null,
+      "default": "./src/reed-marker.server.ts"
+    },
     "./sqlite": {
       "browser": null,
       "default": "./src/sqlite.server.ts"

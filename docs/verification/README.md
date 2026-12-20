@@ -221,7 +221,7 @@ For development, the Node response test checks HTML type, sniffing protection
 and absence of cross-origin permission for an untrusted origin (ASVS 5.0.0
 3.2.1 and 3.4.2). Both output trees are checked for configuration and
 repository metadata (partial 13.4.1). These checks cover one public route.
-In GEN-9, both [Playwright checks](../../apps/web/smoke/host.spec.ts)
+In GEN-9, both [Playwright checks](../../apps/web/tests/smoke/host.spec.ts)
 passed in development and fresh production previews on local Workers/D1
 and Linux Compose/SQLite. Blocking the wordmark broke the page check and
 restoring it passed. Missing D1 bindings and an uninitialized database

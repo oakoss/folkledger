@@ -2,7 +2,7 @@ import { createReadStream, readdirSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { pipeline } from 'node:stream/promises';
 
-const dist = new URL('./dist/node/', import.meta.url);
+const dist = new URL('../dist/node/', import.meta.url);
 const { default: app } = await import(new URL('server/server.js', dist).href);
 const assets = new URL('client/assets/', dist);
 const types: Record<string, string> = {
