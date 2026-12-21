@@ -66,7 +66,9 @@ export function HistoricalDetails({
   );
 }
 
-function CitedPage({ copy }: { copy: Copy }) {
+type ImageControls = { disabled: boolean; refresh: () => Promise<unknown> };
+
+function CitedPage({ copy, ...controls }: { copy: Copy } & ImageControls) {
   const modal = useRef<HTMLDialogElement>(null);
   const id = useId();
   const [open, setOpen] = useState(false);
@@ -94,7 +96,11 @@ function CitedPage({ copy }: { copy: Copy }) {
             {copy.locator} · {research.source.version()} {copy.sourceRevision}
           </h5>
           {open && (
-            <SourceImage content={copy.source.content} alt={copy.reading} />
+            <SourceImage
+              {...controls}
+              content={copy.source.content}
+              alt={copy.reading}
+            />
           )}
           <p>{copy.reading}</p>
           <Button
@@ -110,18 +116,18 @@ function CitedPage({ copy }: { copy: Copy }) {
 }
 
 export function CitationDetails({
+  refresh,
   item,
   canWrite,
   copies,
   choices,
   disabled,
   save,
-}: {
+}: ImageControls & {
   item: Copy;
   canWrite: boolean;
   copies: ReadonlyMap<string, Copy>;
   choices: Copy[];
-  disabled: boolean;
   save: (change: Change) => void;
 }) {
   const hint = useId();
@@ -185,7 +191,7 @@ export function CitationDetails({
             <p>{research.source.inspect()}</p>
           ))
         )}
-        <CitedPage copy={item} />
+        <CitedPage copy={item} disabled={disabled} refresh={refresh} />
       </section>
     );
   }
@@ -198,7 +204,7 @@ export function CitationDetails({
         <p>
           {trace.origin.locator} · {trace.origin.source?.acquisition}
         </p>
-        <CitedPage copy={trace.origin} />
+        <CitedPage copy={trace.origin} disabled={disabled} refresh={refresh} />
       </div>
     );
   return (

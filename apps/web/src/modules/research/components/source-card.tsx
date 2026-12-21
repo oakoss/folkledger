@@ -55,6 +55,8 @@ export function SourceCard({
         {item.sourceRevision} · {item.reading}
       </p>
       <SourceImage
+        disabled={disabled}
+        refresh={actions.refreshQuestion}
         content={source.content}
         alt={item.locator + ' · ' + item.reading}
       />
@@ -93,6 +95,7 @@ export function SourceCard({
         ))}
       <div id={'details-' + item.fragmentId} tabIndex={-1}>
         <CitationDetails
+          refresh={actions.refreshQuestion}
           item={item}
           canWrite={!!question.manageSources}
           copies={copies}

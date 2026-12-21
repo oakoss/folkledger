@@ -5,9 +5,13 @@ import { research } from '../messages';
 export function SourceImage({
   content,
   alt,
+  disabled,
+  refresh,
 }: {
   content: string;
   alt: string;
+  disabled: boolean;
+  refresh: () => Promise<unknown>;
 }) {
   const [failed, setFailed] = useState(false);
   if (!failed)
@@ -26,7 +30,10 @@ export function SourceImage({
         type="button"
         variant="outline"
         className="justify-self-start"
-        onPress={() => setFailed(false)}
+        isDisabled={disabled}
+        onPress={async () => {
+          if (await refresh()) setFailed(false);
+        }}
       >
         {research.source.retryImage()}
       </Button>

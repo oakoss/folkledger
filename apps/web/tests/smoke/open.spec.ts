@@ -824,14 +824,27 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
       await page.setViewportSize({ width: 1280, height: 800 });
     });
     await test.step('keep the checkpoint and citation when image decoding fails', async () => {
-      const image = page.locator('article img').first();
-      const citation = image.locator('..');
-      const heading = await citation
+      const heading = await page
+        .locator('article img')
+        .first()
+        .locator('..')
         .getByRole('heading', { level: 4 })
         .innerText();
-      await image.evaluate((node) =>
-        node.setAttribute('src', 'data:image/svg+xml,broken'),
-      );
+      let reads = 0;
+      await page.route('**/*_serverFn*/*', async (route) => {
+        if (!route.request().postData()?.includes('readQuestion'))
+          return route.fallback();
+        reads++;
+        if (reads === 2) return route.abort();
+        if (reads > 2) return route.fallback();
+        const response = await route.fetch();
+        const result = await response.json();
+        result.question.evidence.find(
+          (item: { source?: unknown }) => item.source,
+        ).source.content = btoa('invalid image');
+        return route.fulfill({ response, json: result });
+      });
+      await page.reload();
       await expect(page.getByText(/The image couldn’t load/)).toBeVisible();
       await expect(
         page.getByRole('heading', { name: heading, exact: true }),
@@ -840,7 +853,14 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
         page.getByRole('region', { name: 'Where you left off' }),
       ).toContainText('Partnership filings');
       await button('Retry image').click();
+      await expect(button('Retry image')).toBeEnabled();
+      await expect(
+        page.getByRole('heading', { name: heading, exact: true }),
+      ).toBeVisible();
+      await button('Retry image').click();
       await expect(page.locator('article img')).toHaveCount(2);
+      expect(reads).toBe(3);
+      const image = page.locator('article img').first();
       await expect
         .poll(() =>
           image.evaluate((node) => (node as HTMLImageElement).naturalWidth),

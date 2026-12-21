@@ -75,6 +75,7 @@ export const research = {
   source: {
     missingImage: () => m['research.source.missingImage'](),
     retryImage: () => m['research.source.retryImage'](),
+    reloading: () => m['research.source.reloading'](),
     activity: {
       imported: () => m['research.source.activity.imported'](),
       located: () => m['research.source.activity.located'](),

@@ -18,7 +18,7 @@ Only same-origin, query-free GET navigations to `/`, `/dashboard`, `/bell`
 and `/sign-in` are eligible. Network errors can show the notice. An HTTP
 error stays an error. Question links with identifiers, mutations, media
 and API calls never receive a substitute. The browser controls activation.
-Save and close other tabs when the update notice appears. Evicting the
+Online work can continue until all tabs close for an update. Evicting the
 cache removes offline access until a successful install. Online work continues.
 
 Run the [browser cases](../../../apps/web/tests/smoke/offline.spec.ts)

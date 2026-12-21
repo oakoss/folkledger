@@ -52,6 +52,7 @@
     "source": {
       "missingImage": "The image couldn’t load. The citation and reading are still available.",
       "retryImage": "Retry image",
+      "reloading": "Reloading the source…",
       "activity": {
         "imported": "Imported",
         "located": "Located",
