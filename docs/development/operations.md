@@ -91,3 +91,18 @@ separate operation in A.4.
 Migration `010-reed-identity` adds the fixed fictional references and
 empty history tables. Use the [local database commands](dev-environment.md#manage-local-databases)
 to upgrade. No new credentials or seed reset are needed.
+
+## Withdraw the Reed–Reid link
+
+Upgrade through `011-reed-withdrawal` before [Reed A.4](../specs/reed.md#walkthrough-and-acceptance).
+Open the preview, review both records and the affected passage, then give
+a reason and choose **Confirm withdrawal**. A remaining identity path
+blocks confirmation. If evidence or authority changes, review again.
+
+After a lost response, choose **Try again** to reuse the submitted operation.
+Reload and compare both IDs and the original citations. Employment, the
+household relationship, the story and the mixed passage need review.
+Residence and the household edit survive. Only the private hold appears
+for the ambiguous annotation. A combined reference requires a choice of
+person. Local undo cannot reverse the decision. Reassignment and editing
+the story are outside this walkthrough.

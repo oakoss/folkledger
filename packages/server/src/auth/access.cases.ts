@@ -175,6 +175,8 @@ export function verifyAccess(
       Promise.all(
         [
           'reed_identity',
+          'reed_withdrawal',
+          'reed_impact',
           'reed_dependency',
           'reed_connection',
           'reed_refresh',
@@ -272,6 +274,17 @@ export function verifyAccess(
       },
     ]);
     const edited = await history();
+    const withdraw = {
+      ...target,
+      kind: 'withdrawIdentity',
+      fragmentId: indexId,
+      originId: fragmentId,
+      readingRevision: 2,
+      operationId: 'split',
+      snapshot: link.snapshot,
+      basis: 'The directory does not establish membership in this household.',
+    };
+    expect(await send(withdraw)).toEqual({ status: 'stale' });
     expect(await send(check)).toEqual({ status: 'stale' });
     expect(await history()).toEqual(edited);
     const updated = await preview();
@@ -292,6 +305,101 @@ export function verifyAccess(
       'third',
       link.right,
     ]);
+    const connected = await preview();
+    expect(await send({ ...withdraw, snapshot: connected.snapshot })).toEqual({
+      status: 'stale',
+    });
+    expect(await store.read('SELECT * FROM reed_withdrawal')).toEqual([]);
+    await store.commit([
+      { sql: "DELETE FROM reed_connection WHERE link_id='L'" },
+    ]);
+    await store.commit([
+      { sql: "UPDATE tree_grant SET revision=revision+1 WHERE tree_id='reed'" },
+    ]);
+    expect(await send({ ...withdraw, snapshot: updated.snapshot })).toEqual({
+      status: 'stale',
+    });
+    const confirm = { ...withdraw, snapshot: (await preview()).snapshot };
+    await store.commit([
+      {
+        sql: `CREATE TRIGGER interrupt_split BEFORE INSERT ON reed_impact WHEN NEW.node='X' BEGIN SELECT RAISE(ABORT,'interrupt'); END`,
+      },
+    ]);
+    expect(await send(confirm)).toEqual({ status: 'unavailable' });
+    expect(await history()).toEqual(edited);
+    await store.commit([{ sql: 'DROP TRIGGER interrupt_split' }]);
+    expect(await send(confirm)).toMatchObject({ status: 'applied' });
+    const committed = await history();
+    expect(await send(confirm)).toMatchObject({ status: 'alreadyApplied' });
+    expect(await send({ ...confirm, basis: 'Different' })).toMatchObject({
+      issue: 'operationConflict',
+    });
+    expect(await send({ ...confirm, operationId: 'again' })).toEqual({
+      status: 'stale',
+    });
+    expect(await send({ ...approve, operationId: 'undo' })).toEqual({
+      status: 'stale',
+    });
+    expect(await send({ ...check, snapshot: updated.snapshot })).toEqual({
+      status: 'stale',
+    });
+    expect(await history()).toEqual(committed);
+    expect(
+      await store.read(
+        'SELECT operation_id,link_id,snapshot FROM reed_withdrawal',
+      ),
+    ).toEqual([
+      { operation_id: 'split', link_id: 'L', snapshot: confirm.snapshot },
+    ]);
+    expect(
+      await store.read(
+        'SELECT node,revision,outcome FROM reed_impact ORDER BY node',
+      ),
+    ).toEqual([
+      ...['J', 'K', 'S', 'T'].map((node) => ({
+        node,
+        revision: node === 'T' ? 2 : 1,
+        outcome: 'review',
+      })),
+      { node: 'X', revision: 1, outcome: 'private' },
+      { node: 'Y', revision: 1, outcome: 'keep' },
+    ]);
+    await store.commit([
+      {
+        sql: "INSERT INTO reed_dependency SELECT link_id,node,3,inputs,subject,'Later passage' FROM reed_dependency WHERE node='T' AND revision=2",
+      },
+    ]);
+    const resolved = await preview();
+    expect(resolved).toMatchObject({
+      left: link.left,
+      right: link.right,
+      withdrawal: {
+        basis: confirm.basis,
+        effects: withdrawalImpact(updated).effects,
+      },
+    });
+    expect(resolved.records).toEqual(
+      updated.records.filter((r) => r.node !== 'X'),
+    );
+    expect(
+      await store.read(
+        "SELECT subject,wording FROM reed_dependency WHERE node='X'",
+      ),
+    ).toEqual([{ subject: null, wording: 'Which name belongs on this note?' }]);
+    const result = await load();
+    if (!('question' in result)) throw Error('Missing history');
+    expect(JSON.stringify(result)).not.toContain('Which name belongs');
+    expect(
+      result.question.evidence.find((e) => e.fragmentId === fragmentId),
+    ).toMatchObject({
+      reading: 'M. Reed, clerk',
+      readingRevision: 2,
+      source: { directory: { observation: 'M. Reed' } },
+    });
+    expect(
+      result.question.evidence.find((e) => e.fragmentId === indexId)?.source
+        ?.originId,
+    ).toBe(fragmentId);
     expect(
       await send({
         ...target,
@@ -302,7 +410,72 @@ export function verifyAccess(
       }),
     ).toMatchObject({ status: 'applied' });
     expect(await send(check)).toEqual({ status: 'denied' });
+    expect(await send(confirm)).toEqual({ status: 'denied' });
     expect(await send(approve)).toEqual({ status: 'denied' });
+  });
+
+  test('an edit between withdrawal planning and the write requires another review', async () => {
+    const { store, db, request, target, send, indexId, fragmentId } =
+      await correctionCase();
+    const source = {
+      ...target,
+      fragmentId: indexId,
+      originId: fragmentId,
+      readingRevision: 1,
+      basis: 'Compare the household.',
+    };
+    const linked = await send({
+      ...source,
+      kind: 'reviewIdentity',
+      operationId: 'L',
+      decision: 'link',
+    });
+    if (!('question' in linked)) throw Error('Missing comparison');
+    const snapshot = linked.question.evidence.find(
+      (item) => item.fragmentId === indexId,
+    )?.source?.identity?.link?.snapshot;
+    const racing = new Proxy(db, {
+      get(target, key) {
+        if (key !== 'all') return Reflect.get(target, key);
+        return async (query: Parameters<typeof db.all>[0]) => {
+          const rows =
+            'batch' in target
+              ? await target.all<{ operation?: string }>(query)
+              : target.all<{ operation?: string }>(query);
+          if (rows[0]?.operation === 'L')
+            await store.commit([
+              {
+                sql: "INSERT INTO reed_dependency SELECT link_id,node,2,inputs,subject,'Changed story' FROM reed_dependency WHERE node='S' AND revision=1",
+              },
+            ]);
+          return rows;
+        };
+      },
+    });
+    const result = await research(
+      {
+        ...request,
+        source(grant, input, at) {
+          if (!grant.sessionId) throw Error('Missing session');
+          return recordSource(
+            racing,
+            { ...grant, sessionId: grant.sessionId },
+            input,
+            at,
+            withdrawalImpact,
+          );
+        },
+      },
+      { ...source, kind: 'withdrawIdentity', operationId: 'split', snapshot },
+    );
+    expect(result).toEqual({ status: 'stale' });
+    expect(
+      await store.read(
+        "SELECT revision FROM reed_dependency WHERE node='S' ORDER BY revision",
+      ),
+    ).toEqual([{ revision: 1 }, { revision: 2 }]);
+    expect(await store.read('SELECT * FROM reed_withdrawal')).toEqual([]);
+    expect(await store.read('SELECT * FROM reed_impact')).toEqual([]);
   });
 
   test('competing decisions on one base append exactly one revision and preserve its history', async () => {

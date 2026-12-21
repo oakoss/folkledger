@@ -169,7 +169,8 @@ async function execute(
         (item) => item.fragmentId === input.fragmentId,
       )?.source?.identity?.link;
       if (!grant.canWrite || !link) return { status: 'denied' };
-      if (link.snapshot !== input.snapshot) return { status: 'stale' };
+      if (link.withdrawal || link.snapshot !== input.snapshot)
+        return { status: 'stale' };
     }
     result = { status: 'read', question };
   } else if (

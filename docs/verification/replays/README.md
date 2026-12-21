@@ -69,7 +69,7 @@ test discovery for accidental inclusion and empty runs. Follow the
 | [Query and session measurements](#reed-database-replay) | GEN-29 · [S36.3](../../specs/platform.md#s36) | Compare equivalent results and work with and without the index, including joined session reads. Preserve historical timings as observations. |
 | [Migration prefix](#migration-history-control) | GEN-12 · [S36](../../specs/platform.md#s36) | Replaced by [both-store migration cases](../../../packages/database/src/migrations/migrations.cases.ts) and built host checks. GEN-4 stays separate. |
 | [Early form input](#oakoss-consumer-replay) | GEN-18 · [S43](../../specs/foundation.md#s43) | Replaced by [native and guarded controls](../../../apps/web/tests/controls/controls.spec.ts) and the [Reed editor](../../../apps/web/tests/smoke/open.spec.ts). |
-| [Affected records](#four-runnable-checks) | GEN-24 · [S03](../../specs/genealogy.md#s03) | Detect a one-hop traversal and preserve independent support. Keep the Brooks revocation case until [S08](../../specs/collaboration.md#s08) covers it in B. |
+| [Affected records](#four-runnable-checks) | GEN-24 · [S03](../../specs/genealogy.md#s03) | Reed moved to the [shared host tests](../../../packages/server/src/auth/access.cases.ts) and [browser walkthrough](../../../apps/web/tests/smoke/open.spec.ts). Last combined replay at `d910e43`. Keep Brooks until [S08](../../specs/collaboration.md#s08) covers revocation in B. |
 | [Search isolation](#four-runnable-checks) | GEN-29 · [S48](../../specs/operations.md#s48) | Hidden inserts must not change permitted ordering. Keep a control that detects ranking on the shared corpus. |
 | [Native fallback](service-worker.md#repeat-the-trial) | GEN-30 · [S37](../../specs/platform.md#s37) | Check request selection, cache contents, update lifecycle, offline behavior and both digest and private-response faults against the built worker. |
 | [Cost model](#four-runnable-checks) | GEN-30 · [S46.4](../../specs/operations.md#s46) | Preserve the rate assumptions. Check allowance boundaries separately from the manual path's usage report. |
@@ -193,7 +193,7 @@ module blocks the ranking check. A changed ranking deserves investigation.
 - [R17](../../research/0017-search-and-retrieval.md) detects a privacy failure.
   A filtered index changes visible order after hidden inserts. The permitted
   corpus remains stable.
-- [R76](../../research/0076-release-review.md) computes affected identifiers,
+- [R76](../../research/0076-release-review.md) computes affected Brooks identifiers,
   including the starting item. Review is different from deleting descendants.
   This checks reachability only. It does not exercise independent source
   counting, actual revocation or offline clients.
@@ -258,10 +258,8 @@ check(hits("grams", "Li"), [])
 check(hits("words", "Li"), ["Li"])
 print("R17", sqlite3.sqlite_version, "shared ranking changed and recovered")
 
-inputs = dict(D="", I="D", O="D", H="", L="IH", J="OL", K="LH", S="J",
-              P="", U="P", T="JU", X="L", Y="", G="", V="G", C="",
-              F="", N="F", A="N", W="A", Q="")
-check(len(inputs), 21)
+inputs = dict(F="", N="F", A="N", W="A", Q="")
+check(len(inputs), 5)
 def affected(start):
     seen = {start}
     while True:
@@ -269,9 +267,8 @@ def affected(start):
         if not more:
             return "".join(sorted(seen))
         seen.update(more)
-check(affected("L"), "JKLSTX")
 check(affected("F"), "AFNW")
-print("R76", affected("L"), affected("F"))
+print("R76", affected("F"))
 
 def extra(rate, cpu, storage, objects):
     total = (max(cpu-30, 0)*D(".02") + max(storage-5, 0)*D(".75")
@@ -286,9 +283,9 @@ for rate, expected in [(".015", ["0.00", "1.35", "16.44"]),
 ```
 
 The run returned all three expected candidate lists, the ranking reversal
-and recovery, `JKLSTX`, `AFNW` and both cost rows. Five independent changes
+and recovery, `AFNW` and both cost rows. Five independent changes
 each produced an assertion failure. Allow every mother, omit the hidden
-inserts, omit Q from the 21 identifiers, stop after one hop or remove
+inserts, omit Q from the Brooks identifiers, stop after one hop or remove
 the ten GB-month allowance. Apply
 only one change per run and restore the reference block between runs.
 

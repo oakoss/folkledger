@@ -167,6 +167,32 @@ export const release = [
         END`,
     ],
   },
+  {
+    name: '011-reed-withdrawal',
+    statements: [
+      `CREATE TABLE reed_withdrawal (
+        operation_id TEXT PRIMARY KEY NOT NULL, link_id TEXT UNIQUE NOT NULL REFERENCES reed_identity(operation_id),
+        tree_id TEXT NOT NULL, question_id TEXT NOT NULL, question_revision INTEGER NOT NULL,
+        fragment_id TEXT NOT NULL, origin_id TEXT NOT NULL, reading_revision INTEGER NOT NULL,
+        user_id TEXT NOT NULL, actor_id TEXT NOT NULL, grant_revision INTEGER NOT NULL,
+        recorded_at TEXT NOT NULL, expires_at INTEGER NOT NULL, intent_digest TEXT NOT NULL,
+        snapshot TEXT NOT NULL, basis TEXT NOT NULL, effects TEXT NOT NULL CHECK(json_valid(effects)),
+        FOREIGN KEY(tree_id,question_id,question_revision) REFERENCES question_revision(tree_id,question_id,revision)
+      )`,
+      `CREATE TABLE reed_impact (
+        link_id TEXT NOT NULL REFERENCES reed_withdrawal(link_id), node TEXT NOT NULL, revision INTEGER NOT NULL,
+        outcome TEXT NOT NULL CHECK(outcome IN ('review','private','keep')), surviving TEXT NOT NULL,
+        PRIMARY KEY(link_id,node),
+        FOREIGN KEY(link_id,node,revision) REFERENCES reed_dependency(link_id,node,revision)
+      )`,
+      `CREATE TRIGGER reed_apply_withdrawal AFTER INSERT ON reed_withdrawal
+        BEGIN
+          INSERT INTO reed_impact
+          SELECT NEW.link_id,value->>'node',value->>'revision',value->>'outcome',value->'surviving'
+          FROM json_each(NEW.effects);
+        END`,
+    ],
+  },
 ] as const;
 
 export async function deploy(store: Store) {

@@ -13,6 +13,7 @@ type Props = {
   disabled: boolean;
   decide: (decision: 'link' | 'neither', basis: string) => void;
   check: (snapshot: string) => void;
+  withdraw: (snapshot: string, basis: string) => void;
 };
 
 export function IdentityReview({
@@ -22,6 +23,7 @@ export function IdentityReview({
   disabled,
   decide,
   check,
+  withdraw,
 }: Props) {
   const labels = messages();
   const [basis, setBasis] = useState('');
@@ -30,11 +32,16 @@ export function IdentityReview({
   return (
     <section className="grid min-w-0 gap-4 border-y border-current/20 py-5">
       <h5 className="font-serif text-xl">
-        {link ? labels.identityLinked : labels.comparePeople}
+        {link?.withdrawal
+          ? labels.identityDone
+          : link
+            ? labels.identityLinked
+            : labels.comparePeople}
       </h5>
       <div className="grid grid-cols-2 gap-4">
         <div className="grid content-start gap-2">
           <strong>{directory.source?.directory?.observation}</strong>
+          {link?.withdrawal && <code className="break-all">{link.left}</code>}
           {[directory, index].map((item) => (
             <button
               key={item.fragmentId}
@@ -51,6 +58,7 @@ export function IdentityReview({
         </div>
         <div className="grid content-start gap-2">
           <strong>{comparison.household}</strong>
+          {link?.withdrawal && <code className="break-all">{link.right}</code>}
           <p>{comparison.householdLocator}</p>
         </div>
       </div>
@@ -85,6 +93,7 @@ export function IdentityReview({
             link={link}
             disabled={disabled}
             check={check}
+            withdraw={withdraw}
           />
         </>
       ) : (
@@ -131,11 +140,14 @@ function WithdrawalPreview({
   link,
   disabled,
   check,
-}: Pick<Props, 'comparison' | 'disabled' | 'check'> & {
+  withdraw,
+}: Pick<Props, 'comparison' | 'disabled' | 'check' | 'withdraw'> & {
   link: NonNullable<Comparison['link']>;
 }) {
   const labels = messages();
   const [open, setOpen] = useState(false);
+  const [reason, setReason] = useState('');
+  const { withdrawal } = link;
   const names: Record<string, string> = {
     J: labels.identityJ,
     K: labels.identityK,
@@ -149,47 +161,85 @@ function WithdrawalPreview({
     H: labels.identityH,
     U: labels.identityU,
   };
-  const { effects, remainingPath } = withdrawalImpact(link);
+  const { effects, remainingPath } = withdrawal
+    ? { ...withdrawal, remainingPath: undefined }
+    : withdrawalImpact(link);
   return (
     <>
-      <Button
-        className="justify-self-start"
-        aria-expanded={open}
-        isDisabled={disabled}
-        onPress={() => setOpen(!open)}
-      >
-        {open ? labels.identityCancel : labels.identityPreview}
-      </Button>
-      {open && (
+      {withdrawal ? (
         <>
-          <p>{labels.identityNoWrite}</p>
-          <p>
-            {remainingPath
-              ? labels.identityPath + ' ' + remainingPath.join(' → ')
-              : labels.identitySeparate}
+          <p className="wrap-anywhere">
+            <strong>{labels.identityReason}</strong> · {withdrawal.basis}
           </p>
+          <p>{labels.identityResolve}</p>
+        </>
+      ) : (
+        <Button
+          className="justify-self-start"
+          aria-expanded={open}
+          isDisabled={disabled}
+          onPress={() => {
+            setReason('');
+            setOpen(!open);
+          }}
+        >
+          {open ? labels.identityCancel : labels.identityPreview}
+        </Button>
+      )}
+      {(withdrawal || open) && (
+        <>
+          {!withdrawal && (
+            <>
+              <p>{labels.identityNoWrite}</p>
+              <p>
+                {remainingPath
+                  ? labels.identityPath + ' ' + remainingPath.join(' → ')
+                  : labels.identitySeparate}
+              </p>
+            </>
+          )}
           <table className="w-full table-fixed text-start">
             <thead>
               <tr>
-                <th className="text-start">{labels.identityBefore}</th>
-                <th className="text-start">{labels.identityAfter}</th>
+                <th className="text-start">
+                  {withdrawal ? labels.identityRecord : labels.identityBefore}
+                </th>
+                <th className="text-start">
+                  {withdrawal ? labels.identityResult : labels.identityAfter}
+                </th>
               </tr>
             </thead>
             <tbody>
-              {effects.map(({ node, outcome, surviving }, position) => (
+              {effects.map(({ node, outcome, surviving }) => (
                 <tr key={node} className="border-t border-current/20 align-top">
                   <th scope="row" className="py-3 pe-3 text-start font-medium">
                     {names[node]}
                     <span className="block font-normal">
-                      {link.records[position]?.wording}
+                      {
+                        link.records.find((record) => record.node === node)
+                          ?.wording
+                      }
                     </span>
                   </th>
                   <td className="py-3">
                     {outcome === 'private'
-                      ? labels.identityPrivate
+                      ? withdrawal
+                        ? labels.identityHeld
+                        : labels.identityPrivate
                       : outcome === 'keep'
                         ? labels.identityKept
-                        : labels.identityReview}{' '}
+                        : withdrawal
+                          ? labels.identityFlag
+                          : labels.identityReview}{' '}
+                    {withdrawal && outcome === 'review' && (
+                      <>
+                        {link.records
+                          .find((record) => record.node === node)
+                          ?.inputs.includes('L')
+                          ? labels.identityLost
+                          : labels.identityIndirect}{' '}
+                      </>
+                    )}
                     {surviving.map((id) => support[id]).join(' ')}
                   </td>
                 </tr>
@@ -204,14 +254,40 @@ function WithdrawalPreview({
               </tr>
             </tbody>
           </table>
-          <Button
-            className="justify-self-start"
-            variant="outline"
-            isDisabled={disabled}
-            onPress={() => check(link.snapshot)}
-          >
-            {labels.identityCheck}
-          </Button>
+          {!withdrawal && (
+            <>
+              <Button
+                className="justify-self-start"
+                variant="outline"
+                isDisabled={disabled}
+                onPress={() => check(link.snapshot)}
+              >
+                {labels.identityCheck}
+              </Button>
+              {!remainingPath && (
+                <>
+                  <label className="grid gap-2">
+                    {labels.identityReason}
+                    <textarea
+                      className="min-w-0 rounded-lg border bg-white p-3"
+                      required
+                      disabled={disabled}
+                      maxLength={4096}
+                      value={reason}
+                      onChange={(event) => setReason(event.target.value)}
+                    />
+                  </label>
+                  <Button
+                    className="justify-self-start"
+                    isDisabled={disabled || !reason.trim()}
+                    onPress={() => withdraw(link.snapshot, reason)}
+                  >
+                    {labels.identityWithdraw}
+                  </Button>
+                </>
+              )}
+            </>
+          )}
         </>
       )}
     </>

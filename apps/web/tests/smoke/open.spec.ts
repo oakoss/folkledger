@@ -524,6 +524,51 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
       ).toBeFocused();
       await expect(button('Preview withdrawal')).toBeEnabled();
     });
+    await test.step('recover a committed withdrawal after a lost response', async () => {
+      await button('Preview withdrawal').click();
+      await expect(button('Confirm withdrawal')).toBeDisabled();
+      await page
+        .getByLabel('Reason for withdrawal')
+        .fill('The household and directory describe different people.');
+      let lost = false;
+      await page.route('**/*_serverFn*/*', async (route) => {
+        if (lost || !route.request().postData()?.includes('withdrawIdentity'))
+          return route.fallback();
+        const response = await route.fetch();
+        expect(await response.json()).toMatchObject({ status: 'applied' });
+        expect(await response.text()).not.toContain('Which name belongs');
+        lost = true;
+        return route.abort();
+      });
+      await button('Confirm withdrawal').press('Enter');
+      await expect(button('Try again')).toBeVisible();
+      await expect(page.getByText(/Which name belongs/)).toHaveCount(0);
+      await button('Try again').click();
+      await expect(page.getByText(/Withdrawal recorded/)).toBeFocused();
+      for (const width of [320, 1280]) {
+        await page.setViewportSize({ width, height: 800 });
+        await page.reload();
+        await expect(
+          page.getByRole('heading', { name: 'Link withdrawn' }),
+        ).toBeVisible();
+        await expect(page.getByText(/Needs review\./)).toHaveCount(4);
+        await expect(page.getByText(/employment claim lost/)).toHaveCount(2);
+        await expect(
+          page.getByRole('row', { name: /Passage about work/ }),
+        ).toContainText('independent support');
+        await expect(page.getByText(/Held privately/)).toBeVisible();
+        await expect(
+          page.getByText(/combined reference is unresolved/),
+        ).toBeVisible();
+        await expect(button('Preview withdrawal')).toHaveCount(0);
+        await expect(button('Approve exercise link')).toHaveCount(0);
+        expect(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth,
+          ),
+        ).toBe(true);
+      }
+    });
     await expect(page.getByText(/Inspected ·/)).toHaveCount(1);
     await expect(page.getByText(/No independent review/)).toHaveCount(2);
     expect(

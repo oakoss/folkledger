@@ -93,6 +93,14 @@ const replace = type({
 });
 const sourceCommand = attach
   .or(reviewIdentity)
+  .or({
+    ...citation,
+    kind: "'withdrawIdentity'",
+    originId: id,
+    readingRevision: revision,
+    snapshot: /^[a-f0-9]{64}$/,
+    basis: text,
+  })
   .or(credit)
   .or(observe)
   .or(derive)
@@ -188,6 +196,16 @@ const evidence = type({
         basis: text,
         snapshot: /^[a-f0-9]{64}$/,
         reviewedRevision: revision,
+        'withdrawal?': {
+          '+': 'reject',
+          basis: text,
+          effects: type({
+            '+': 'reject',
+            node: id,
+            outcome: "'review' | 'private' | 'keep'",
+            surviving: id.array(),
+          }).array(),
+        },
         connections: type({ '+': 'reject', left: id, right: id }).array(),
         records: type({
           wording: text,
