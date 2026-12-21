@@ -1,0 +1,9 @@
+{
+  "common": {
+    "retry": "Try again",
+    "back": "Back",
+    "loading": "The form will be available shortly.",
+    "tree": "Tree",
+    "preview": "Fictional workspace"
+  }
+}

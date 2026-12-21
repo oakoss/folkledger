@@ -1,7 +1,10 @@
 import { createFileRoute, Link, useHydrated } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import { parseQuestionReference } from '@folkledger/contracts';
-import { messages } from '#/i18n/messages';
+import { common } from '#/i18n/common';
+import { auth } from '#/modules/auth/messages';
+import { dashboard } from '#/modules/dashboard/messages';
+import { research } from '#/modules/research/messages';
 import { Button } from '#/components/ui/inputs/button';
 import { changeSession } from '#/modules/auth/api/change-session';
 import { questionSearch } from '#/modules/research/validators';
@@ -15,7 +18,6 @@ export const Route = createFileRoute('/_app/dashboard')({
 
 function Dashboard() {
   const { trees } = Route.useRouteContext();
-  const labels = messages();
   const ready = useHydrated();
   const reference = parseQuestionReference(Route.useSearch());
   const canOpen = trees.some((tree) => tree.treeId === 'reed' && tree.canWrite);
@@ -30,7 +32,7 @@ function Dashboard() {
   return (
     <main className="research-controls w-[min(44rem,96vw)] px-5 py-10">
       <header className="flex flex-wrap items-center justify-between gap-4">
-        <p className="font-sans text-sm">Folkledger · {labels.preview}</p>
+        <p className="font-sans text-sm">Folkledger · {common.preview()}</p>
         <Button
           variant="outline"
           isDisabled={!ready || state === 'pending'}
@@ -40,13 +42,13 @@ function Dashboard() {
             else setState('failed');
           }}
         >
-          {state === 'pending' ? labels.signOutPending : labels.signOut}
+          {state === 'pending' ? auth.signOutPending() : auth.signOut()}
         </Button>
       </header>
-      {state === 'failed' && <p role="alert">{labels.signOutFailed}</p>}
-      <h1 className="mt-6 font-serif text-4xl">{labels.dashboard}</h1>
+      {state === 'failed' && <p role="alert">{auth.signOutFailed()}</p>}
+      <h1 className="mt-6 font-serif text-4xl">{dashboard.title()}</h1>
       <nav
-        aria-label={labels.tree}
+        aria-label={common.tree()}
         className="my-6 flex flex-wrap gap-5 border-b border-current/20 font-sans"
       >
         {trees.map(
@@ -63,13 +65,15 @@ function Dashboard() {
                   className: 'font-semibold underline underline-offset-8',
                 }}
               >
-                {treeId === 'reed' ? labels.reedTree : labels.controlTree}
+                {treeId === 'reed'
+                  ? dashboard.reedTree()
+                  : dashboard.controlTree()}
               </Link>
             ),
         )}
         {canOpen && reference && (
           <Link className="py-3 underline" to="/dashboard" search={{}}>
-            {labels.newQuestion}
+            {research.question.newQuestion()}
           </Link>
         )}
       </nav>
@@ -81,7 +85,7 @@ function Dashboard() {
       ) : canOpen ? (
         <OpenQuestion />
       ) : (
-        <p>{labels.selectTree}</p>
+        <p>{dashboard.selectTree()}</p>
       )}
     </main>
   );

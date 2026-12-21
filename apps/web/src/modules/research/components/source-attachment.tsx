@@ -1,6 +1,6 @@
 import type { Ref } from 'react';
 import { Button } from '#/components/ui/inputs/button';
-import { messages } from '#/i18n/messages';
+import { research } from '#/modules/research/messages';
 
 export function SourceAttachment({
   form,
@@ -11,7 +11,6 @@ export function SourceAttachment({
   disabled: boolean;
   attach: (values: FormData) => Promise<void>;
 }) {
-  const labels = messages();
   return (
     <form
       ref={form}
@@ -23,7 +22,7 @@ export function SourceAttachment({
       }}
     >
       <label className="grid min-w-0 gap-2 font-semibold">
-        {labels.sourceFile}
+        {research.source.file()}
         <input
           aria-describedby="source-help"
           className="w-full min-w-0 rounded-lg border p-3 font-normal file:me-3 file:underline"
@@ -34,9 +33,9 @@ export function SourceAttachment({
           disabled={disabled}
         />
       </label>
-      <p id="source-help">{labels.sourceHint}</p>
+      <p id="source-help">{research.source.hint()}</p>
       <label className="grid gap-2 font-semibold">
-        {labels.acquisition}
+        {research.source.acquisition()}
         <input
           className="min-w-0 rounded-lg border bg-white p-3 font-normal"
           name="acquisition"
@@ -47,14 +46,14 @@ export function SourceAttachment({
         />
       </label>
       <label className="grid gap-2 font-semibold">
-        {labels.useRights}
+        {research.source.useRights()}
         <select
           className="rounded-lg border bg-white p-3 font-normal"
           name="rights"
           disabled={disabled}
         >
-          <option value="private">{labels.privateCopy}</option>
-          <option value="tree">{labels.treeCopy}</option>
+          <option value="private">{research.source.privateCopy()}</option>
+          <option value="tree">{research.source.treeCopy()}</option>
         </select>
       </label>
       <Button
@@ -62,7 +61,7 @@ export function SourceAttachment({
         className="justify-self-start"
         isDisabled={disabled}
       >
-        {labels.addCopy}
+        {research.source.addCopy()}
       </Button>
     </form>
   );

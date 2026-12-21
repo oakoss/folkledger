@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useHydrated } from '@tanstack/react-router';
-import { messages } from '#/i18n/messages';
+import { research } from '#/modules/research/messages';
 import { questionDraftKey } from '../api/question-draft-key.functions';
 import { submitResearch } from '../api/submit-research.functions';
 import { questionDraft } from '../lib/question-draft';
@@ -11,7 +11,6 @@ function warn(event: BeforeUnloadEvent) {
 }
 
 export function useOpenQuestion() {
-  const labels = messages();
   const [outdated, setOutdated] = useState(false);
   const [protectedText, setProtectedText] = useState(false);
   const sequence = useRef(0);
@@ -46,7 +45,7 @@ export function useOpenQuestion() {
           setProtectedText(true);
           operation.current = saved.operation;
           setText(saved.text);
-          setNotice(labels.restoredDraft);
+          setNotice(research.question.restoredDraft());
           field.current?.focus();
         }
         setState(saved?.operation ? 'retry' : 'idle');
@@ -54,7 +53,7 @@ export function useOpenQuestion() {
         if (controller.signal.aborted) return;
         if (store.current) setState('locked');
         else {
-          setNotice(labels.memoryOnly);
+          setNotice(research.question.memoryOnly());
           setState('idle');
         }
       }
@@ -70,7 +69,7 @@ export function useOpenQuestion() {
       controller.abort();
       pending.current?.abort();
     };
-  }, [ready, labels.restoredDraft, labels.memoryOnly]);
+  }, [ready]);
 
   useEffect(() => {
     if (!text || protectedText) return;
@@ -88,7 +87,7 @@ export function useOpenQuestion() {
       if (sequence.current !== current) return;
       setProtectedText(true);
       if (!id && field.current?.value === value)
-        setNotice(value ? labels.draftReady : '');
+        setNotice(value ? research.question.draftReady() : '');
       return true;
     } catch {
       if (sequence.current !== current) return;
@@ -96,11 +95,11 @@ export function useOpenQuestion() {
         // A saved, editable copy must never outlive a submission without its retry ID.
         const previous = await store.current.read().catch(() => undefined);
         if (previous !== null && previous?.operation !== id) {
-          setNotice(labels.draftFull);
+          setNotice(research.question.draftFull());
           return false;
         }
       }
-      setNotice(labels.memoryOnly);
+      setNotice(research.question.memoryOnly());
       return true;
     }
   }
@@ -122,7 +121,7 @@ export function useOpenQuestion() {
     if (key === undefined) {
       pending.current = null;
       setState(operation.current ? 'retry' : 'idle');
-      setNotice(labels.retryQuestion);
+      setNotice(research.question.retryQuestion());
       field.current?.focus();
       return;
     }
@@ -145,14 +144,14 @@ export function useOpenQuestion() {
         store.current = next;
         scope.current = key;
         setProtectedText(true);
-        setNotice(labels.accessChanged);
+        setNotice(research.question.accessChanged());
         previous?.discard();
       } catch {
         if (controller.signal.aborted) return;
         if (scope.current.secret !== key.secret) {
           scope.current = key;
           store.current = null;
-          setNotice(labels.memoryOnly);
+          setNotice(research.question.memoryOnly());
         }
       }
       pending.current = null;
@@ -191,7 +190,7 @@ export function useOpenQuestion() {
       try {
         store.current?.discard();
       } catch {
-        setNotice(labels.memoryOnly);
+        setNotice(research.question.memoryOnly());
       }
       const query = new URLSearchParams({
         treeId: 'reed',
@@ -210,7 +209,7 @@ export function useOpenQuestion() {
       await persist(text, null);
       if (controller.signal.aborted) return;
       setState('idle');
-      setNotice(labels.reviewQuestion);
+      setNotice(research.question.reviewQuestion());
       field.current?.focus();
       return;
     }
@@ -233,7 +232,7 @@ export function useOpenQuestion() {
       setState('idle');
       field.current?.focus();
     } catch {
-      setNotice(labels.memoryOnly);
+      setNotice(research.question.memoryOnly());
     }
   }
   function edit(value: string) {

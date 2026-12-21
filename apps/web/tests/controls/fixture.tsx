@@ -7,14 +7,14 @@ import {
   ResearchActions,
   ReadingField,
 } from '../../src/components/folkledger/research';
-import { messages } from '../../src/i18n/messages';
+import { common } from '../../src/i18n/common';
+import { research } from '../../src/modules/research/messages';
 import { Alert, AlertTitle } from '../../src/components/ui/feedback/alert';
 
 export function Fixture({ query }: { query: string }) {
   const params = new URLSearchParams(query);
   const ready = useHydrated();
   const region = params.has('gb') ? 'en-GB' : 'en-US';
-  const labels = messages(region);
   const [action, setAction] = useState('');
   const rtl = params.has('rtl');
   if (params.has('draft')) return <OpenQuestion />;
@@ -35,7 +35,7 @@ export function Fixture({ query }: { query: string }) {
     );
   const name = params.has('long')
     ? 'Consultar el árbol genealógico de esta familia'
-    : labels.tree;
+    : common.tree();
   return (
     <I18nProvider locale={rtl ? 'ar' : region}>
       <main
@@ -61,26 +61,37 @@ export function Fixture({ query }: { query: string }) {
           <bdi lang="es">Empleado de tienda</bdi> · <bdi lang="ar">مريم</bdi>
         </p>
         <p>
-          <bdi>{labels.sourceDate({ date: '1904-01-01' })}</bdi>
+          <bdi>{research.source.date({ date: '1904-01-01' }, region)}</bdi>
         </p>
         <p>
-          <bdi>{labels.sourceCount({ count: 2 })}</bdi>
+          <bdi>{research.source.count({ count: 2 })}</bdi>
         </p>
         <form
           style={{ marginBlock: '1rem' }}
           onSubmit={(event) => event.preventDefault()}
         >
-          <ReadingField labels={labels} initialValue="Mary Reed" />
+          <ReadingField
+            labels={{
+              reading: research.correction.reading(),
+              requiredReading: research.correction.requiredReading(),
+              loading: common.loading(),
+            }}
+            initialValue="Mary Reed"
+          />
         </form>
         <div style={{ display: 'grid', rowGap: '1rem' }}>
           <ResearchActions
-            labels={{ ...labels, tree: name }}
+            labels={{
+              tree: name,
+              back: common.back(),
+              cite: research.source.cite(),
+            }}
             onTree={() => setAction('tree')}
             onCite={() => setAction('cite')}
             onBack={() => setAction('back')}
           />
           <Alert intent="info">
-            <AlertTitle>{labels.pendingReview}</AlertTitle>
+            <AlertTitle>{research.correction.pendingReview()}</AlertTitle>
           </Alert>
         </div>
         <output style={{ display: 'block', marginTop: '1rem' }}>

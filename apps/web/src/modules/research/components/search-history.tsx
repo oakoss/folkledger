@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Question } from '@folkledger/contracts';
 import { Button } from '#/components/ui/inputs/button';
-import { messages } from '#/i18n/messages';
+import { research } from '#/modules/research/messages';
 import { timestamp } from '../lib/timestamp';
 
 type Source = NonNullable<Question['evidence'][number]['source']>;
@@ -16,7 +16,6 @@ export function SearchHistory({
   disabled: boolean;
   save: (attempt: Choice['attempt']) => void;
 }) {
-  const labels = messages();
   const [selection, setSelection] = useState('');
   const { attempts = [], choices = [] } = source;
   const choice =
@@ -29,35 +28,37 @@ export function SearchHistory({
           {entry.repository} · {entry.jurisdiction}
         </p>
         <p>
-          {labels.searchTerms} · {entry.terms}
+          {research.search.terms()} · {entry.terms}
         </p>
         <p>
           {entry.coverage} · {entry.restriction}
         </p>
         <p>
-          {labels.searchNext} · {entry.nextStep}
+          {research.search.next()} · {entry.nextStep}
         </p>
       </div>
     );
   }
   return (
     <section className="grid min-w-0 gap-4">
-      <h5 className="font-semibold">{labels.searchLog}</h5>
+      <h5 className="font-semibold">{research.search.log()}</h5>
       {attempts.length > 0 && (
         <ol className="grid gap-4">
           {attempts.map((entry, index) => (
             <li key={index} className="grid gap-2 border-s-2 ps-3">
               <strong>
-                {entry.collection} · {labels[entry.outcome]}
+                {entry.collection} · {research.search.outcome[entry.outcome]()}
               </strong>
               <time dateTime={entry.at}>
                 {timestamp.format(new Date(entry.at))}
               </time>
               {details(entry)}
               {entry.outcome === 'inaccessible' && (
-                <p className="font-semibold">{labels.searchGap}</p>
+                <p className="font-semibold">{research.search.gap()}</p>
               )}
-              {entry.outcome === 'noResults' && <p>{labels.partialSearch}</p>}
+              {entry.outcome === 'noResults' && (
+                <p>{research.search.partialSearch()}</p>
+              )}
             </li>
           ))}
         </ol>
@@ -65,11 +66,11 @@ export function SearchHistory({
       {choice && (
         <details className="min-w-0">
           <summary className="cursor-pointer py-2 underline">
-            {labels.logAttempt}
+            {research.search.logAttempt()}
           </summary>
           <div className="grid min-w-0 gap-4 pt-2">
             <label className="grid min-w-0 gap-2 font-semibold">
-              {labels.attemptLabel}
+              {research.search.attemptLabel()}
               <select
                 className="w-full min-w-0 rounded-lg border bg-white p-3 font-normal"
                 disabled={disabled}
@@ -78,13 +79,14 @@ export function SearchHistory({
               >
                 {choices.map((entry) => (
                   <option key={entry.attempt} value={entry.attempt}>
-                    {entry.collection} · {labels[entry.outcome]}
+                    {entry.collection} ·{' '}
+                    {research.search.outcome[entry.outcome]()}
                   </option>
                 ))}
               </select>
             </label>
             <strong>
-              {choice.collection} · {labels[choice.outcome]}
+              {choice.collection} · {research.search.outcome[choice.outcome]()}
             </strong>
             {details(choice)}
             <Button
@@ -93,7 +95,7 @@ export function SearchHistory({
               isDisabled={disabled}
               onPress={() => save(choice.attempt)}
             >
-              {labels.saveAttempt}
+              {research.search.saveAttempt()}
             </Button>
           </div>
         </details>

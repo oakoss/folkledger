@@ -1,0 +1,8 @@
+{
+  "dashboard": {
+    "reedTree": "Reed tree",
+    "controlTree": "Mill tree",
+    "selectTree": "Choose a tree to open its latest question.",
+    "title": "Research desk"
+  }
+}

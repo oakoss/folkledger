@@ -2,7 +2,7 @@ import { useId, useRef, useState } from 'react';
 import { historicalView, traceOrigin } from '@folkledger/core';
 import type { Question } from '@folkledger/contracts';
 import { Button } from '#/components/ui/inputs/button';
-import { messages } from '#/i18n/messages';
+import { research } from '#/modules/research/messages';
 import { initialDisplay } from '#/i18n/display';
 
 type Copy = Question['evidence'][number];
@@ -15,7 +15,6 @@ export function HistoricalDetails({
 }: {
   view: ReturnType<typeof historicalView>;
 }) {
-  const labels = messages();
   const {
     source,
     displayYear,
@@ -25,9 +24,9 @@ export function HistoricalDetails({
     needsReview,
   } = view;
   const identity = {
-    uncertain: labels.sourceUncertain,
-    disputed: labels.sourceDisputed,
-    unknown: labels.sourceUnidentified,
+    uncertain: research.source.uncertain(),
+    disputed: research.source.disputed(),
+    unknown: research.source.unidentified(),
   };
   const language = new Intl.DisplayNames([initialDisplay.language], {
     type: 'language',
@@ -45,21 +44,21 @@ export function HistoricalDetails({
         {source.place} · {source.date}{' '}
         {displayYear && displayYear !== source.date && <>({displayYear}) </>}·{' '}
         {source.calendar}
-        {source.precision === 'year' && <> · {labels.sourceYear}</>}
+        {source.precision === 'year' && <> · {research.source.year()}</>}
       </p>
       {searchNames.length > 1 && (
         <p>
-          {labels.sourceAlias} · {searchNames.slice(1).join(' / ')}
+          {research.source.alias()} · {searchNames.slice(1).join(' / ')}
         </p>
       )}
       {searchPlaces.length > 1 && (
         <p>
-          {labels.sourcePlace} · {searchPlaces.slice(1).join(' / ')}
+          {research.source.place()} · {searchPlaces.slice(1).join(' / ')}
         </p>
       )}
       {needsReview && (
         <p>
-          {labels.competingDates} · {conversions.join(' / ')}
+          {research.source.competingDates()} · {conversions.join(' / ')}
         </p>
       )}
     </div>
@@ -69,7 +68,6 @@ export function HistoricalDetails({
 function CitedPage({ copy }: { copy: Copy }) {
   const modal = useRef<HTMLDialogElement>(null);
   const id = useId();
-  const labels = messages();
   const [open, setOpen] = useState(false);
   if (!copy.source) return null;
   return (
@@ -82,7 +80,7 @@ function CitedPage({ copy }: { copy: Copy }) {
           modal.current?.showModal();
         }}
       >
-        {labels.sourceView}
+        {research.source.view()}
       </Button>
       <dialog
         ref={modal}
@@ -92,7 +90,7 @@ function CitedPage({ copy }: { copy: Copy }) {
       >
         <div className="grid gap-4">
           <h5 id={id} className="font-semibold">
-            {copy.locator} · {labels.sourceVersion} {copy.sourceRevision}
+            {copy.locator} · {research.source.version()} {copy.sourceRevision}
           </h5>
           {open && (
             <img
@@ -106,7 +104,7 @@ function CitedPage({ copy }: { copy: Copy }) {
             className="justify-self-start"
             onPress={() => modal.current?.close()}
           >
-            {labels.sourceBack}
+            {research.source.back()}
           </Button>
         </div>
       </dialog>
@@ -129,7 +127,6 @@ export function CitationDetails({
   disabled: boolean;
   save: (change: Change) => void;
 }) {
-  const labels = messages();
   const hint = useId();
   const source = item.source;
   if (!source) return null;
@@ -143,14 +140,14 @@ export function CitationDetails({
         <HistoricalDetails
           view={historicalView(directory, initialDisplay.region)}
         />
-        <p>{labels.occupationOnly}</p>
+        <p>{research.source.occupationOnly()}</p>
         <p>
-          {labels.sourceLeads} · {directory.leads.join(' · ')}
+          {research.source.leads()} · {directory.leads.join(' · ')}
         </p>
         {directory.observation ? (
           <p>
-            <strong>{labels.citationReading}</strong> · {directory.observation},{' '}
-            {directory.occupation}
+            <strong>{research.source.citationReading()}</strong> ·{' '}
+            {directory.observation}, {directory.occupation}
           </p>
         ) : (
           canWrite &&
@@ -166,7 +163,7 @@ export function CitationDetails({
               }}
             >
               <label className="grid gap-2 font-semibold">
-                {labels.recordName}
+                {research.source.recordName()}
                 <input
                   className="min-w-0 rounded-lg border bg-white p-3 font-normal"
                   name="name"
@@ -177,18 +174,18 @@ export function CitationDetails({
                 />
               </label>
               <p id={hint}>
-                {labels.studyName} “{directory.exerciseName}”.
+                {research.source.studyName()} “{directory.exerciseName}”.
               </p>
               <Button
                 type="submit"
                 className="justify-self-start"
                 isDisabled={disabled}
               >
-                {labels.saveName}
+                {research.source.saveName()}
               </Button>
             </form>
           ) : (
-            <p>{labels.sourceInspect}</p>
+            <p>{research.source.inspect()}</p>
           ))
         )}
         <CitedPage copy={item} />
@@ -196,11 +193,11 @@ export function CitationDetails({
     );
   }
   const trace = traceOrigin(item, copies);
-  if (trace.status === 'circular') return <p>{labels.sourceCycle}</p>;
+  if (trace.status === 'circular') return <p>{research.source.cycle()}</p>;
   if (trace.origin)
     return (
       <div className="grid gap-3">
-        <p>{labels.sourceDerived}</p>
+        <p>{research.source.derived()}</p>
         <p>
           {trace.origin.locator} · {trace.origin.source?.acquisition}
         </p>
@@ -209,7 +206,7 @@ export function CitationDetails({
     );
   return (
     <div className="grid min-w-0 gap-3">
-      <p>{labels.sourceUnknown}</p>
+      <p>{research.source.unknown()}</p>
       {canWrite &&
         source.canLink &&
         (choices.length &&
@@ -224,11 +221,12 @@ export function CitationDetails({
                 save({ kind: 'relateIndex', originId: copy.fragmentId })
               }
             >
-              {labels.linkOrigin} · {copy.locator} · {copy.source?.acquisition}
+              {research.source.linkOrigin()} · {copy.locator} ·{' '}
+              {copy.source?.acquisition}
             </Button>
           ))
         ) : (
-          <p>{labels.sourceLocate}</p>
+          <p>{research.source.locate()}</p>
         ))}
     </div>
   );

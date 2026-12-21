@@ -1,5 +1,6 @@
 import { Button } from '#/components/ui/inputs/button';
-import { messages } from '#/i18n/messages';
+import { research } from '#/modules/research/messages';
+import { common } from '#/i18n/common';
 import {
   useSourceDesk,
   type SourceDeskOptions,
@@ -9,7 +10,6 @@ import { SourceCard } from './source-card';
 
 export function SourceDesk(props: SourceDeskOptions) {
   const { question } = props;
-  const labels = messages();
   const { form, feedback, notice, disabled, retry, pending, actions, attach } =
     useSourceDesk(props);
   const copies = new Map(
@@ -26,11 +26,11 @@ export function SourceDesk(props: SourceDeskOptions) {
         <SourceAttachment form={form} disabled={disabled} attach={attach} />
       )}
       <p ref={feedback} tabIndex={-1} role="status" className="empty:hidden">
-        {pending ? labels.sourcePending : notice}
+        {pending ? research.source.pending() : notice}
       </p>
       {retry && (
         <Button type="button" isDisabled={pending} onPress={retry}>
-          {labels.retry}
+          {common.retry()}
         </Button>
       )}
       {question.evidence.map((item) => (

@@ -49,6 +49,19 @@ Keep server rendering enabled. Resolve language, direction, timezone and
 initial labels per request. Use typed Paraglide messages for interface
 copy and Intl for display. Preserve source wording across locale changes.
 
+Put messages in `apps/web/messages/{locale}/{module}.json`. Match the
+top-level key to the filename and nest by workflow, for example
+`research.argument.save`. Reserve `common` for text with the same meaning
+across modules. Keep full sentences together so translators can reorder inputs.
+
+Expose each message through the module's typed `messages.ts` or
+[common adapter](../../apps/web/src/i18n/common.ts). Call the function when
+rendering or handling the event. Only adapters access generated message keys.
+Validate inputs with ArkType before formatting, as in
+[source dates and counts](../../apps/web/src/modules/research/messages.ts).
+Register new files in [inlang settings](../../apps/web/project.inlang/settings.json)
+and run `pnpm --filter @folkledger/web run messages` before type checking.
+
 | Interaction | Before scripts are ready | After startup |
 | --- | --- | --- |
 | Immediate native input | Keep the native field usable. | Compare the visible value before hydration, after hydration and at submission. |

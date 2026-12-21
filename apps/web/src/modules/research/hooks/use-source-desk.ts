@@ -5,7 +5,7 @@ import type {
   ResearchInput,
   SourceCommand,
 } from '@folkledger/contracts';
-import { messages } from '#/i18n/messages';
+import { research } from '#/modules/research/messages';
 import { readOutcome } from '../lib/outcome';
 import { submitResearch } from '../api/submit-research.functions';
 
@@ -26,7 +26,6 @@ export function useSourceDesk({
   onChange,
   onDenied,
 }: SourceDeskOptions) {
-  const labels = messages();
   const hydrated = useHydrated();
   const form = useRef<HTMLFormElement>(null);
   const feedback = useRef<HTMLParagraphElement>(null);
@@ -97,14 +96,14 @@ export function useSourceDesk({
       if (proposed) reviewTarget.current = 'correction-' + outcome.proposalId;
       setNotice(
         proposed && outcome.status === 'applied'
-          ? labels.proposalSaved
+          ? research.correction.proposalSaved()
           : command.kind === 'checkWithdrawal' ||
               command.kind === 'withdrawIdentity'
-            ? labels.identityStale
+            ? research.identity.stale()
             : command.kind === 'draftArgument' ||
                 command.kind === 'decideArgument'
-              ? labels.argumentStale
-              : labels.sourceRefreshed,
+              ? research.argument.stale()
+              : research.source.refreshed(),
       );
       return;
     }
@@ -117,14 +116,14 @@ export function useSourceDesk({
     if (outcome.status === 'invalid') {
       setRetry(null);
       const invalid: Partial<Record<Action['kind'], string>> = {
-        proposeCorrection: labels.invalidCorrection,
-        recordReading: labels.wrongName,
-        attachSource: labels.badCopy,
+        proposeCorrection: research.correction.invalidCorrection(),
+        recordReading: research.source.wrongName(),
+        attachSource: research.source.badCopy(),
       };
       setNotice(
         outcome.issue === 'invalidInput'
-          ? (invalid[command.kind] ?? labels.sourceChanged)
-          : labels.sourceChanged,
+          ? (invalid[command.kind] ?? research.source.changed())
+          : research.source.changed(),
       );
       return;
     }
@@ -135,10 +134,10 @@ export function useSourceDesk({
       ) {
         setRetry(null);
         onChange(outcome.question);
-        setNotice(labels.identityCurrent);
+        setNotice(research.identity.current());
       } else {
         setRetry(command);
-        setNotice(labels.sourceRetry);
+        setNotice(research.source.retry());
       }
       return;
     }
@@ -153,19 +152,19 @@ export function useSourceDesk({
       onChange(outcome.question);
       setNotice(
         command.kind === 'recordSearch'
-          ? labels.searchSaved
+          ? research.search.saved()
           : command.kind === 'withdrawIdentity'
-            ? labels.identitySaved
+            ? research.identity.saved()
             : command.kind === 'draftArgument'
-              ? labels.argumentSaved
+              ? research.argument.saved()
               : command.kind === 'decideArgument'
-                ? labels.argumentDecided
-                : labels.sourceSaved,
+                ? research.argument.decided()
+                : research.source.saved(),
       );
       return;
     }
     setRetry(command);
-    setNotice(labels.sourceRetry);
+    setNotice(research.source.retry());
   }
 
   async function attach(values: FormData) {
@@ -182,7 +181,7 @@ export function useSourceDesk({
       !acquisition.trim() ||
       (rights !== 'private' && rights !== 'tree')
     ) {
-      setNotice(labels.badCopy);
+      setNotice(research.source.badCopy());
       return;
     }
     const controller = new AbortController();
@@ -193,7 +192,7 @@ export function useSourceDesk({
     active.current = null;
     if (!bytes) {
       setPending(false);
-      setNotice(labels.badCopy);
+      setNotice(research.source.badCopy());
       return;
     }
     await send({
