@@ -64,6 +64,11 @@ export const expectedHistory = [
     name: '013-reed-editions',
     digest: '5d1a405b3f37dc3a0505915f693bd07e75f43d59aff7a24b2ef628cf06999411',
   },
+  {
+    position: 13,
+    name: '014-bell-review',
+    digest: '64ce2be53964045b477f694b84b55d35990c87d6ab03ccff988a3cde2ff54af4',
+  },
 ] as const;
 
 export function checkHistory(
@@ -93,7 +98,8 @@ WHERE (SELECT count(*) FROM reed_host) = 1 AND (SELECT marker FROM reed_host) = 
     OR (type = 'trigger' AND name IN ('reed_link_exercise','reed_apply_withdrawal'))
     OR (type = 'index' AND name IN ('account_userId_idx','passkey_userId_idx',
       'passkey_credentialID_idx','session_userId_idx','twoFactor_secret_idx',
-      'twoFactor_userId_idx','verification_identifier_idx','source_question_idx','reed_search_history','correction_history'))) = 39
+      'twoFactor_userId_idx','verification_identifier_idx','source_question_idx','reed_search_history','correction_history'))
+    OR (type = 'table' AND name='bell_event')) = 40
 ORDER BY position`;
 
 export function requireReady(history: Record<string, unknown>[]) {

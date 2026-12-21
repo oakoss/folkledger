@@ -7,11 +7,14 @@ import { changeSession } from '#/modules/auth/api/change-session';
 import { questionSearch } from '#/modules/research/validators';
 
 export const Route = createFileRoute('/_auth/sign-in')({
-  validateSearch: questionSearch,
+  validateSearch: (
+    search,
+  ): ReturnType<typeof questionSearch> & { returnTo?: 'bell' } =>
+    search.returnTo === 'bell' ? { returnTo: 'bell' } : questionSearch(search),
   component: SignIn,
 });
 function SignIn() {
-  const search = questionSearch(Route.useSearch());
+  const search = Route.useSearch();
   const ready = useHydrated();
   const [state, setState] = useState<'idle' | 'pending' | 'failed'>('idle');
   return (
@@ -31,7 +34,11 @@ function SignIn() {
           if (await changeSession(password)) {
             const query = new URLSearchParams(search).toString();
             window.location.replace(
-              query ? '/dashboard?' + query : '/dashboard',
+              search.returnTo === 'bell'
+                ? '/bell'
+                : query
+                  ? '/dashboard?' + query
+                  : '/dashboard',
             );
           } else setState('failed');
         }}

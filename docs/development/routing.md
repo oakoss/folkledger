@@ -27,9 +27,12 @@ Keep each layout inside its directory. Pathless groups add no URL segment.
 - `_auth/sign-in.tsx` owns `/sign-in`. Add `_auth/route.tsx` when guest
   pages share a layout or guard.
 - `_app/route.tsx` checks the session in `beforeLoad` and supplies permitted
-  trees to its children through route context. Only a validated tree and
-  question pair survives the redirect to sign-in. Incomplete pairs and
-  extra parameters return to plain `/sign-in`. Never forward a raw URL.
+  trees to its children through route context. Carry a validated dashboard
+  tree and question pair or the fixed `returnTo=bell` destination through
+  sign-in. Discard incomplete dashboard pairs. Never forward a raw URL.
+- `_app/bell.tsx` owns `/bell`. Its same-origin read checks the separate
+  Bell grant after hydration. Keep profile selection, notes and reasons
+  out of the URL.
 - `_app/dashboard.tsx` owns `/dashboard` and validates its own search state.
   The keyed question view reads evidence after hydration through the
   authorized server function and cancels on unmount. Every server operation

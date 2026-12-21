@@ -223,6 +223,21 @@ export const release = [
       )`,
     ],
   },
+  {
+    name: '014-bell-review',
+    statements: [
+      `CREATE TABLE bell_event (
+        sequence INTEGER PRIMARY KEY, operation_id TEXT NOT NULL UNIQUE,
+        user_id TEXT NOT NULL REFERENCES user(id), actor_id TEXT NOT NULL,
+        grant_revision INTEGER NOT NULL, recorded_at TEXT NOT NULL,
+        prior TEXT NOT NULL UNIQUE, kind TEXT NOT NULL CHECK(kind IN ('rename','restrict','withdraw','neither')),
+        subject TEXT NOT NULL CHECK(subject IN ('a','b','entry')),
+        detail TEXT NOT NULL
+      )`,
+      `INSERT INTO tree_grant(user_id,tree_id,actor_id,revision,permission)
+       SELECT user_id,'bell',lower(hex(randomblob(16))),1,'write' FROM reed_owner`,
+    ],
+  },
 ] as const;
 
 export async function deploy(store: Store) {

@@ -4,6 +4,7 @@ import { parseQuestionReference } from '@folkledger/contracts';
 import { common } from '#/i18n/common';
 import { auth } from '#/modules/auth/messages';
 import { dashboard } from '#/modules/dashboard/messages';
+import { bell } from '#/modules/bell/messages';
 import { research } from '#/modules/research/messages';
 import { Button } from '#/components/ui/inputs/button';
 import { changeSession } from '#/modules/auth/api/change-session';
@@ -76,6 +77,9 @@ function Dashboard() {
             {research.question.newQuestion()}
           </Link>
         )}
+        <Link to="/bell" preload={false} className="py-3 underline">
+          {bell.entry()}
+        </Link>
       </nav>
       {reference ? (
         <Question

@@ -182,3 +182,31 @@ account, actor and write grant when protected storage is available.
 After an uncertain submission, use **Try again** to reconcile that
 operation. Signing back in does not submit it automatically. Closing
 the tab can discard local work.
+
+## Compare the Bell cousins
+
+Use a disposable fictional store for [A.7](../specs/reed.md#walkthrough-and-acceptance).
+Apply migration `014-bell-review` before opening **Bell census review**
+from the dashboard or visiting `/bell`. Existing and newly bootstrapped
+owners receive a separate Bell grant. Reed question operations cannot
+use that grant.
+
+**Research** compares the profiles. **Tree** and **Family** provide
+branch and list views. **Inspect census** opens household 12 and its
+copied claim. Escape returns to the invoking control. In **Help**,
+change Alt + Shift + C to Alt + Shift + E or disable it for the tab.
+
+**Leave pending** keeps the disputed attribution. **Withdraw attribution**
+and **Neither candidate** preview different decisions. Each requires
+a reason and confirmation. Both remove the mistaken attribution without
+assigning the boarder to another profile. The fictional case keeps a
+single decision and the name history. A later edit or restriction
+invalidates an earlier confirmation.
+
+Use only fictional text. The private note is temporary and can be lost
+on a save, access change or reload. Shared-screen preview and print omit
+the note and decision reason. The preview stays in the signed-in tab.
+
+Exercise **Restrict profile** only on a disposable copy. Confirmation
+removes that profile from future reads and disables comparison. There
+is no in-app restore. Use another fresh test store to repeat the case.

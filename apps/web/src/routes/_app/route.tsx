@@ -8,7 +8,10 @@ export const Route = createFileRoute('/_app')({
     if (!trees)
       throw redirect({
         to: '/sign-in',
-        search: questionSearch(location.search),
+        search:
+          location.pathname === '/bell'
+            ? { returnTo: 'bell' }
+            : questionSearch(location.search),
         replace: true,
       });
     return { trees };

@@ -135,3 +135,42 @@ test('a private link resumes only authorized evidence and drops late results', a
   await expect(input).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test('restricting the attributed profile invalidates an open Bell confirmation', async ({
+  page,
+}) => {
+  if (!password) throw Error('Supply the fictional owner password.');
+  await page.goto(url + '/bell');
+  await page.getByLabel('Fictional owner password').fill(password);
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  await page.getByRole('button', { name: 'Withdraw attribution' }).click();
+  await page
+    .getByLabel('Reason for this decision')
+    .fill('Recheck Ruth and the 1891 attribution.');
+  const owner = await page.context().newPage();
+  await owner.goto(url + '/bell');
+  await owner.getByText('Edit profile').first().click();
+  await owner.getByRole('button', { name: 'Restrict profile' }).click();
+  await owner.getByRole('button', { name: 'Remove access' }).click();
+  await expect(owner.getByText(/Ruth Bell/)).toHaveCount(0);
+  const response = page.waitForResponse(
+    (r) => r.request().postData()?.includes('withdraw') === true,
+  );
+  await page.getByRole('button', { name: 'Confirm withdrawal' }).click();
+  const payload = await (await response).text();
+  expect(payload).not.toMatch(/Ruth|1891/);
+  expect(payload).toContain('Henry Bell');
+  await expect(page.getByRole('alert')).toContainText('changed');
+  await expect(
+    page.getByRole('button', { name: 'Confirm withdrawal' }),
+  ).toHaveCount(0);
+  await expect(page.getByText('Identity pending')).toBeVisible();
+  expect(await page.locator('body').ariaSnapshot()).not.toMatch(
+    /Ruth|1891|Attribution withdrawn/,
+  );
+  await page.getByRole('button', { name: 'Inspect census' }).click();
+  await expect(page.getByRole('dialog')).toContainText(
+    'Alex Bell, 19, boarder.',
+  );
+  await owner.close();
+});

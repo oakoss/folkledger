@@ -1,3 +1,4 @@
+export { parseBell, type BellInput } from './research/bell.ts';
 export {
   parseQuestionReference,
   parseResearchInput,
