@@ -71,11 +71,11 @@ run `git fetch origin`, inspect `tm git scan --dry-run`, then run
 
 Switch to `main`, fast-forward it and clean up the merged branch locally.
 For a squash merge, confirm the local tip matches the reviewed PR head
-and the squash commit is on `main`. Compare the tree from
+and the squash commit is on `main`. With Git 2.38 or newer, compare the tree from
 `git merge-tree --write-tree <squash>^ <head>` with
 `git rev-parse <squash>^{tree}`. Using the squash parent accounts for
-other changes merged while the PR was open. Keep the branch if either
-command fails, the trees differ, another worktree uses it or it contains
+other changes merged while the PR was open. Keep the branch if your Git
+is older, either command fails, the trees differ, another worktree uses it or it contains
 additional work. Confirm GitHub removed the remote branch and prune stale
 tracking references.
 
