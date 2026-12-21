@@ -211,6 +211,8 @@ export function SourceCard({
         />
       )}
       <SearchHistory
+        fragmentId={item.fragmentId}
+        locator={item.locator}
         source={source}
         disabled={disabled}
         save={(attempt) =>

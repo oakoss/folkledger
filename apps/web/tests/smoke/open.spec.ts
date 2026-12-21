@@ -140,8 +140,13 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
   await page.getByRole('button', { name: 'Try again' }).click();
   await expect(page.getByRole('alert')).toContainText('confirm the save');
   expect(first).toBeTruthy();
-  await page.reload();
+  await page.getByRole('button', { name: 'Sign out' }).click();
+  await expect(page.getByLabel('Fictional owner password')).toBeVisible();
+  expect(await page.content()).not.toContain(title);
+  await signIn();
   await expect(field).toHaveValue(title);
+  await expect(field).toBeFocused();
+  await expect(page.getByRole('button', { name: 'Try again' })).toHaveCount(1);
   await expect(field).not.toBeEditable();
   expect(writes).toHaveLength(2);
   await page.getByRole('button', { name: 'Try again' }).click();
@@ -463,6 +468,7 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
       await reason.fill('Exercise the disputed index and household match.');
       await button('Approve exercise link').click();
       await expect(button('Preview withdrawal')).toBeEnabled();
+      await expect(page.getByText('Where you left off')).toHaveCount(0);
       await page.reload();
       await expect(
         page.getByText(/Earlier decision · Neither candidate/),
@@ -590,8 +596,11 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
         );
       await button('Save private draft').click();
       await expect(button('Accept clerk only')).toBeDisabled();
-      await page.reload();
+      await button('Sign out').click();
+      await signIn();
+      await page.getByRole('link', { name: 'Reed tree' }).press('Enter');
       await expect(page.getByText(privateText)).toBeVisible();
+      await expect(page.getByText('Where you left off')).toHaveCount(0);
       await expect(
         page.locator('dd').filter({ hasText: 'Business license register' }),
       ).toHaveCount(1);
@@ -738,6 +747,80 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
         await expect(paper).toHaveCount(0);
       }
     });
+    await test.step('resume the reviewed question and filter private searches by keyboard', async () => {
+      await button('Sign out').press('Enter');
+      await expect(page.getByLabel('Fictional owner password')).toBeVisible();
+      expect(await page.content()).not.toContain('Cedar Quay Goods');
+      await signIn();
+      await page.setViewportSize({ width: 320, height: 800 });
+      const reed = page.getByRole('link', { name: 'Reed tree' });
+      await reed.press('Enter');
+      const heading = page.getByRole('heading', { name: title });
+      await expect(heading).toBeFocused();
+      const resume = page.getByRole('region', { name: 'Where you left off' });
+      for (const text of [
+        'employment as a clerk',
+        'Full identity and store ownership remain unresolved',
+        'Cedar Quay Goods · 18 Example Row',
+        'Business license register',
+        'Access blocked',
+        'Request the volume again',
+        'Partnership filings',
+        'Check alternate spellings',
+      ])
+        await expect(resume).toContainText(text);
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      ).toBe(true);
+      await page.keyboard.press('Tab');
+      await expect(button('Review search history')).toBeFocused();
+      await page.keyboard.press('Enter');
+      const filter = page.getByRole('searchbox', {
+        name: /Directory, page 118/,
+      });
+      await expect(filter).toBeFocused();
+      const location = page.url();
+      await page.keyboard.type('unlisted term');
+      await expect(
+        page.getByText('No searches match this filter.'),
+      ).toBeVisible();
+      await filter.fill('CEDAR QUAY');
+      const results = page
+        .locator('li')
+        .filter({ hasText: 'Cedar Quay Goods / 18 Example Row' });
+      await expect(results).toHaveCount(4);
+      await filter.fill('license register');
+      await expect(results).toHaveCount(3);
+      await expect(results.first()).toContainText('no pages examined');
+      expect(page.url()).toBe(location);
+      await page.getByRole('link', { name: 'New question' }).press('Enter');
+      await field.fill('Another private lead');
+      await expect(page.getByRole('status')).toContainText(
+        'available for recovery',
+      );
+      await page.goBack();
+      await expect(heading).toBeFocused();
+      await expect(filter).toHaveValue('');
+      await expect(resume).toBeVisible();
+      await page.goForward();
+      await expect(field).toBeFocused();
+      await expect(field).toHaveValue('Another private lead');
+      await expect(page.getByText(/Draft restored/)).toHaveCount(1);
+      expect(writes).toHaveLength(4);
+      await field.fill('');
+      await reed.press('Enter');
+      await expect(resume).toBeVisible();
+      await page.setViewportSize({ width: 1280, height: 800 });
+    });
+    const returning = await page.context().newPage();
+    await returning.goto(page.url());
+    await expect(returning.getByText('Where you left off')).toBeVisible();
+    await returning.getByRole('link', { name: 'New question' }).press('Enter');
+    await expect(
+      returning.getByLabel('Research question for the Reed tree'),
+    ).toBeEditable();
     await button('Withdraw access').first().click();
     await expect(page.getByRole('alert')).toContainText('Remove this copy');
     let withdrew = false;
@@ -760,6 +843,17 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
     await expect(directory).toHaveCount(0);
     await expect(page.getByText('Private research argument')).toHaveCount(0);
     await expect(page.locator('.edition-panel')).toHaveCount(0);
+    await returning.goBack();
+    await expect(returning.getByRole('heading', { name: title })).toBeFocused();
+    await returning.keyboard.press('ControlOrMeta+z');
+    await expect(returning.getByText('Where you left off')).toHaveCount(0);
+    await expect(returning.locator('body')).not.toContainText(
+      'Cedar Quay Goods',
+    );
+    await expect(
+      returning.getByRole('searchbox', { name: /Directory, page 118/ }),
+    ).toHaveCount(0);
+    await returning.close();
     expect(await page.content()).not.toContain(
       'Only the directory directly lists employment.',
     );

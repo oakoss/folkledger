@@ -48,6 +48,12 @@ export const research = {
     loadQuestion: () => m['research.question.loadQuestion'](),
   },
   search: {
+    resume: () => m['research.search.resume'](),
+    finding: () => m['research.search.finding'](),
+    unsearched: () => m['research.search.unsearched'](),
+    jump: () => m['research.search.jump'](),
+    filter: () => m['research.search.filter'](),
+    empty: () => m['research.search.empty'](),
     logAttempt: () => m['research.search.logAttempt'](),
     attemptLabel: () => m['research.search.attemptLabel'](),
     saveAttempt: () => m['research.search.saveAttempt'](),

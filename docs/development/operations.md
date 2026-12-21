@@ -159,3 +159,26 @@ to see its original wording. Review a revised argument and preview the
 changes before issuing again. Withdrawing either source removes access
 to the dependent edition. No issue or print action publishes, changes
 a conclusion or contacts a provider.
+
+## Resume the Reed question
+
+Sign out, sign back in and open **Reed tree**. **Where you left off**
+uses fixed wording for the Reed v1 exercise. Its only accepted finding
+is employment as a clerk. Full identity and ownership remain open.
+The server makes that review available only after the mistaken link
+is withdrawn. The summary requires a current accepted review and shows
+both unverified leads and the latest permitted license and partnership
+searches. No chat or provider is needed.
+
+From the question heading, press Tab and Enter on **Review search history**.
+Filter the directory log by terms, collection, coverage, outcome or next
+step. Clearing the field shows every permitted attempt. The filter stays
+on the page and resets when you leave the question. Back reopens the
+question with a fresh access check.
+
+A saved private argument follows the author's access to both copies.
+An unfinished new question is recoverable in the same tab with the same
+account, actor and write grant when protected storage is available.
+After an uncertain submission, use **Try again** to reconcile that
+operation. Signing back in does not submit it automatically. Closing
+the tab can discard local work.

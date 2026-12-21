@@ -14,7 +14,15 @@ export function useQuestion(treeId: string, questionId: string) {
       .then(readOutcome)
       .catch(() => ({ status: 'unavailable' }) as const)
       .then((value) => {
-        if (!controller.signal.aborted) setResult(value);
+        if (controller.signal.aborted) return;
+        if (
+          value.status === 'read' &&
+          value.question.questionId !== questionId
+        ) {
+          setResult({ status: 'denied' });
+          return;
+        }
+        setResult(value);
       });
     return () => controller.abort();
   }, [treeId, questionId]);
