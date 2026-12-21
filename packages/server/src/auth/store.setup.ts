@@ -22,7 +22,7 @@ export function exportSchema() {
       '--dialect',
       'sqlite',
       '--schema',
-      './src/auth.generated.ts',
+      './src/auth/auth.generated.ts',
       '--output',
       'json',
     ],

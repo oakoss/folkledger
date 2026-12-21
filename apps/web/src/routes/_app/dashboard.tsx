@@ -11,11 +11,14 @@ import {
 } from '@folkledger/contracts';
 import { messages } from '#/i18n/messages';
 import { Button } from '#/oakoss/components/ui/inputs/button';
-import { changeSession, questionSearch } from '#/research/session';
-import { readOutcome } from '#/research/outcome';
-import { SourceDesk } from '#/research/source-desk';
-import { OpenQuestion } from '#/research/open-question';
-import { previewTrees, submitResearch } from '#/research/research.functions';
+import { changeSession, questionSearch } from '#/modules/research/session';
+import { readOutcome } from '#/modules/research/outcome';
+import { SourceDesk } from '#/modules/research/source-desk';
+import { OpenQuestion } from '#/modules/research/open-question';
+import {
+  previewTrees,
+  submitResearch,
+} from '#/modules/research/research.functions';
 
 export const Route = createFileRoute('/_app/dashboard')({
   validateSearch: questionSearch,

@@ -1,12 +1,9 @@
 import { deploy } from '@folkledger/database/deployment';
-import {
-  appendQuestion,
-  recordSource,
-  type AuthDatabase,
-} from '@folkledger/database/auth';
+import { appendQuestion, recordSource } from '@folkledger/database/research';
+import type { AuthDatabase } from '@folkledger/database/auth';
 import { expect, test } from 'vitest';
-import { research, type ResearchStore } from '../research.server.ts';
-import { bootstrapReedOwner, reedAccess } from './access.server.ts';
+import { research, type ResearchStore } from '../research/service.ts';
+import { bootstrapReedOwner, reedAccess } from './access.ts';
 
 const settings = {
   FOLKLEDGER_MODE: 'fictional',

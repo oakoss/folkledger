@@ -1,8 +1,8 @@
 import { DatabaseSync } from 'node:sqlite';
 import { expect, onTestFinished, test } from 'vitest';
-import { deploy } from './deployment.server.ts';
+import { deploy } from './deployment.ts';
 import { verifyMigrations } from './migrations.cases.ts';
-import { sqliteDeployment } from './migrations.server.ts';
+import { sqliteDeployment } from './migrations.ts';
 
 function open() {
   const client = new DatabaseSync(':memory:');

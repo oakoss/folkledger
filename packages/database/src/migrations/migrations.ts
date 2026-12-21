@@ -1,7 +1,7 @@
 import type { DatabaseSync } from 'node:sqlite';
-import type { Store } from './store.ts';
+import type { Store } from '../store.ts';
 import type { D1Database } from '@cloudflare/workers-types';
-import { checkHistory } from './readiness.server.ts';
+import { checkHistory } from './readiness.ts';
 
 export interface Migration {
   readonly name: string;

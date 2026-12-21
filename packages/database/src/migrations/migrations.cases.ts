@@ -1,11 +1,7 @@
 import { expect, test } from 'vitest';
-import { migrate } from './migrations.server.ts';
-import { deploy, release } from './deployment.server.ts';
-import {
-  expectedHistory,
-  readinessQuery,
-  requireReady,
-} from './readiness.server.ts';
+import { migrate } from './migrations.ts';
+import { deploy, release } from './deployment.ts';
+import { expectedHistory, readinessQuery, requireReady } from './readiness.ts';
 
 const initial = {
   name: '001.sql',

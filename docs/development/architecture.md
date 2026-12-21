@@ -15,7 +15,7 @@ when deciding who owns an effect.
 | Contracts | Portable dependencies such as ArkType | Generated database imports and ambient host globals |
 | Core | Pure domain code, with no runtime package dependencies | I/O, React, validators tied to a transport and system clocks |
 | Server | Core, contracts, database and runtime-specific integrations | UI and routing dependencies |
-| Database (before GEN-11) | Schema, relations, migrations and host-specific drivers | Server services, authentication policy and browser imports |
+| Database | Schema, relations, queries, migrations and host-specific drivers | Server services, authentication policy and browser imports |
 
 Keep Better Auth configuration in server. Generate its tables into database
 without importing server back into database. Pass scoped operations through
@@ -38,6 +38,19 @@ to demonstrate the first web operation.
 
 ## Place the next file
 
+Group related code by feature inside the existing packages. For research,
+start in [web](../../apps/web/src/modules/research/),
+[contracts](../../packages/contracts/src/research/),
+[core](../../packages/core/src/research/),
+[server](../../packages/server/src/research/) or
+[database](../../packages/database/src/research/) according to the job.
+Keep unit tests beside the implementation. Browser walkthroughs belong
+in [tests/smoke](../../apps/web/tests/smoke/).
+
+Use explicit public exports between packages. Import research persistence
+from `@folkledger/database/research` and authentication and grant helpers
+from `@folkledger/database/auth`. Keep internal imports package-local.
+
 Keep feature names consistent where responsibilities overlap. A reading
 comparison belongs in core if the same inputs always yield the same
 result. Its dialog belongs in web. Loading the versions belongs in server.
@@ -45,9 +58,17 @@ The portable request and result belong in contracts. Create only the
 modules the change needs.
 
 Follow [A43 item 21](../adrs/0043-validation-and-hydration.md#additional-safeguards).
-Use `.server.ts` for privileged helpers, `.client.ts` for device code and
+In web, use `.server.ts` for privileged helpers, `.client.ts` for device code and
 `.functions.ts` for callable wrappers. Keep portable modules neutral and
 never mix server and client exports in a barrel.
+
+Use plain `.ts` inside database and server. Each package export has
+`"browser": null` and a [consumer check](../../tests/architecture/exports.test.ts).
+Direct file imports bypass package exports. Keep the
+[Vite client check](../../apps/web/vite-boundaries.ts) active during
+development and builds. Run the [boundary test](../../apps/web/tests/integration/boundaries.test.ts)
+with `pnpm check:build`. It exercises direct client loads alongside
+permitted portable and server loads.
 
 Review the resolved imports, including lazy chunks and re-exports. Test a
 deliberately forbidden edge. Inspect production assets for a synthetic

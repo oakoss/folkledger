@@ -2,7 +2,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { drizzleAdapter } from '@better-auth/drizzle-adapter/relations-v2';
 import { betterAuth } from 'better-auth';
 import { drizzle } from 'drizzle-orm/node-sqlite';
-import { authOptions } from './options.server.ts';
+import { authOptions } from './options.ts';
 
 export const auth = betterAuth({
   ...authOptions(),

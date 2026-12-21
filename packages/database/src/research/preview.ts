@@ -1,6 +1,6 @@
 import { and, eq } from 'drizzle-orm';
-import { integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
-import type { AuthDatabase } from './auth.server.ts';
+import { questions, fragments } from '../schema.ts';
+import type { AuthDatabase } from '../auth/relations.ts';
 
 export function previewSeed() {
   // Abort inside the bootstrap transaction if any application table is populated.
@@ -42,21 +42,6 @@ export function previewSeed() {
     },
   ];
 }
-
-const questions = sqliteTable('preview_question', {
-  treeId: text('tree_id').notNull(),
-  questionId: text('id').notNull(),
-  text: text('title').notNull(),
-  revision: integer('revision').notNull(),
-});
-const fragments = sqliteTable('preview_fragment', {
-  treeId: text('tree_id').notNull(),
-  questionId: text('question_id').notNull(),
-  fragmentId: text('id').notNull(),
-  locator: text('locator').notNull(),
-  reading: text('reading').notNull(),
-  permitted: integer('permitted').notNull(),
-});
 
 export async function previewQuestion(
   db: AuthDatabase,

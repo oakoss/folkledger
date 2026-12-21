@@ -6,7 +6,7 @@ import type { DrizzleD1Database } from 'drizzle-orm/d1';
 import type { NodeSQLiteDatabase } from 'drizzle-orm/node-sqlite';
 import { primaryKey, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 import { expect, expectTypeOf, test } from 'vitest';
-import { authOptions } from './options.server.ts';
+import { authOptions } from './options.ts';
 
 const person = sqliteTable(
   'person',

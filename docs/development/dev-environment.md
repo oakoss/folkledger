@@ -48,7 +48,7 @@ The D1 command targets local Miniflare state. Run SQLite setup against
 the intended file with the server stopped, including when using the
 Compose development image and its mounted volume.
 
-The [server service](../../packages/server/src/auth/access.server.ts)
+The [server service](../../packages/server/src/auth/access.ts)
 uses a fixed synthetic identity, a trusted application origin and a
 separate random `FOLKLEDGER_AUTH_SECRET` of at least 32 characters
 shared by the instances. Only the bootstrap command takes the initial

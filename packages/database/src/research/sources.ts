@@ -1,6 +1,14 @@
 import { sql, type SQL } from 'drizzle-orm';
-import type { AuthDatabase } from './auth.server.ts';
-import { rows, type Authority } from './questions.server.ts';
+import type { AuthDatabase } from '../auth/relations.ts';
+import { rows, type Authority } from './questions.ts';
+import { verify, digest } from './acquisition.ts';
+import { citationChecks, exerciseName } from './citations.ts';
+import {
+  searchDetails,
+  searchHistory,
+  type SearchAttempt,
+} from './searches.ts';
+import { visible, type Reader } from './visibility.ts';
 
 type Activity = 'located' | 'inspected' | 'checked' | 'reviewed' | 'withdrawn';
 type Rights = 'private' | 'tree';
@@ -20,139 +28,8 @@ type Change = {
   | { kind: 'recordActivity'; fragmentId: string; action: Activity }
   | { kind: 'recordReading'; fragmentId: string; name: string }
   | { kind: 'relateIndex'; fragmentId: string; originId: string }
-  | { kind: 'recordSearch'; fragmentId: string; attempt: keyof typeof searches }
+  | { kind: 'recordSearch'; fragmentId: string; attempt: SearchAttempt }
 );
-
-const exerciseName = 'Mary Reed';
-const originals = new Map([
-  [
-    '76e347ab016fdca9dcb970b5eb53080c939ccd41f34e77c35202edfc78f77458',
-    {
-      locator: 'Directory, page 118',
-      wording: 'M. Reed, clerk',
-      kind: 'directory' as const,
-      context: {
-        name: 'M. Reed',
-        occupation: 'clerk',
-        language: 'en',
-        script: 'Latn',
-        place: 'Nashville',
-        date: '1904',
-        precision: 'year' as const,
-        calendar: 'Gregorian',
-        identity: 'uncertain' as const,
-        leads: ['Cedar Quay Goods', '18 Example Row'],
-      },
-    },
-  ],
-  [
-    '19f9dc4d29897fc1ddc42cdcc5fa16be957544e5158441cc58bc9d1c0b71eef3',
-    { locator: 'Index, entry 17', wording: 'Mary', kind: 'index' as const },
-  ],
-]);
-
-const catalog = {
-  repository: 'Reed study archive',
-  jurisdiction: 'Nashville, Tennessee',
-};
-const filings = {
-  ...catalog,
-  collection: 'Partnership filings',
-  coverage: '1904 · catalog index only',
-  restriction: 'Originals available in the reading room only',
-};
-const searches = {
-  indexQuery: {
-    ...catalog,
-    collection: 'Directory index',
-    coverage: '1904 · Reed entries',
-    restriction: 'Index only',
-    outcome: 'discovered',
-    nextStep: 'Inspect directory page 118.',
-  },
-  pageInspection: {
-    ...catalog,
-    collection: 'City directory',
-    coverage: '1904 · page 118 only',
-    restriction: 'Study copy',
-    outcome: 'examined',
-    nextStep: 'Check the license register and partnership filings.',
-  },
-  license: {
-    ...catalog,
-    collection: 'Business license register',
-    coverage: '1904 · volume requested, no pages examined',
-    restriction: 'Volume unavailable for consultation',
-    outcome: 'inaccessible',
-    nextStep:
-      'Request the volume again. Check partnership filings in parallel.',
-  },
-  partnership: {
-    ...filings,
-    outcome: 'unexamined',
-    nextStep: 'Request the original filing for inspection.',
-  },
-  partnershipEmpty: {
-    ...filings,
-    outcome: 'noResults',
-    nextStep: 'Check alternate spellings and the unindexed volumes.',
-  },
-} as const;
-
-function searchDetails(attempt: keyof typeof searches, leads?: string[]) {
-  const terms =
-    attempt === 'indexQuery'
-      ? 'Reed'
-      : attempt === 'pageInspection'
-        ? 'M. Reed'
-        : leads?.join(' / ');
-  if (!terms) throw Error('Missing search leads');
-  return { ...searches[attempt], terms };
-}
-
-async function digest(bytes: Uint8Array<ArrayBuffer>) {
-  const hash = await crypto.subtle.digest('SHA-256', bytes);
-  return Array.from(new Uint8Array(hash), (b) =>
-    b.toString(16).padStart(2, '0'),
-  ).join('');
-}
-
-async function verify(content: string) {
-  if (content.length > 4096) return;
-  try {
-    const raw = atob(content);
-    if (btoa(raw) !== content) return;
-    const hash = await digest(Uint8Array.from(raw, (c) => c.charCodeAt(0)));
-    const original = originals.get(hash);
-    if (original) return { ...original, hash };
-  } catch {
-    return;
-  }
-}
-
-type Reader = Pick<Authority, 'treeId' | 'accountId' | 'actorId'>;
-
-function visible(grant: Reader, id: string) {
-  return sql`a.tree_id=${grant.treeId} AND a.question_id=${id} AND a.action='imported'
- AND (a.rights='tree' OR (a.user_id=${grant.accountId} AND a.actor_id=${grant.actorId}))
- AND NOT EXISTS(SELECT 1 FROM source_event w WHERE w.tree_id=a.tree_id AND w.question_id=a.question_id
- AND w.fragment_id=a.fragment_id AND w.action='withdrawn')`;
-}
-
-export async function sourcesVisible(
-  db: AuthDatabase,
-  grant: Reader,
-  id: string,
-  ids: string[],
-) {
-  const [row] = await rows<{ total: number }>(
-    db,
-    sql`
-    SELECT COUNT(*) total FROM source_event a WHERE ${visible(grant, id)}
-      AND a.fragment_id IN (SELECT value FROM json_each(${JSON.stringify(ids)}))`,
-  );
-  return row?.total === ids.length;
-}
 
 export async function sourceFragments(
   db: AuthDatabase,
@@ -189,34 +66,9 @@ export async function sourceFragments(
     if (existing) existing.push(row);
     else groups.set(row.fragmentId, [row]);
   }
-  const attempts = records.length
-    ? await rows<{
-        fragmentId: string;
-        at: string;
-        repository: string;
-        collection: string;
-        jurisdiction: string;
-        terms: string;
-        coverage: string;
-        restriction: string;
-        outcome: (typeof searches)[keyof typeof searches]['outcome'];
-        nextStep: string;
-      }>(
-        db,
-        sql`SELECT fragment_id fragmentId,recorded_at at,repository,collection,jurisdiction,terms,coverage,restriction,outcome,next_step nextStep
-    FROM reed_search WHERE tree_id=${grant.treeId} AND question_id=${id}
-    AND user_id=${grant.accountId} AND actor_id=${grant.actorId} ORDER BY rowid`,
-      )
-    : [];
-  const byCopy = new Map<
-    string,
-    Omit<(typeof attempts)[number], 'fragmentId'>[]
-  >();
-  for (const { fragmentId, ...attempt } of attempts) {
-    const list = byCopy.get(fragmentId);
-    if (list) list.push(attempt);
-    else byCopy.set(fragmentId, [attempt]);
-  }
+  const byCopy = records.length
+    ? await searchHistory(db, grant, id)
+    : undefined;
   const evidence = [];
   for (const history of groups.values()) {
     const first = history[0]!;
@@ -251,7 +103,7 @@ export async function sourceFragments(
       locator: first.locator,
       reading: first.wording,
       source: {
-        attempts: byCopy.get(first.fragmentId) ?? [],
+        attempts: byCopy?.get(first.fragmentId) ?? [],
         ...(grant.canWrite && ready
           ? {
               choices: choices.map((attempt) => ({
@@ -377,44 +229,20 @@ export async function recordSource(
     const name = citation?.kind === 'recordReading' ? citation.name : null;
     if ((name !== null && name !== exerciseName) || originId === fragment)
       return 'invalidInput';
-    const copies = await rows<{
-      fragment: string;
-      content: string;
-      digest: string;
-      locator: string;
-      wording: string;
-    }>(
+    const verified = await citationChecks(
       db,
-      sql`SELECT a.fragment_id fragment,a.content,a.digest,a.locator,a.wording FROM source_event a
-      WHERE ${visible(grant, questionId)} AND a.fragment_id IN (${fragment},${originId})`,
+      grant,
+      questionId,
+      fragment,
+      sourceRevision,
+      originId,
+      input.kind === 'recordSearch' && input.attempt === 'indexQuery',
     );
-    if (copies.length !== (originId ? 2 : 1)) return 'denied';
-    const checks = [
+    if (typeof verified === 'string') return verified;
+    const { checks, leads } = verified;
+    checks.push(
       sql`NOT EXISTS(SELECT 1 FROM source_event WHERE operation_id=${operationId})`,
-    ];
-    let leads: string[] | undefined;
-    for (const copy of copies) {
-      const original = await verify(copy.content);
-      if (
-        !original ||
-        original.hash !== copy.digest ||
-        original.locator !== copy.locator ||
-        original.wording !== copy.wording
-      )
-        return 'denied';
-      const index =
-        input.kind === 'recordSearch'
-          ? input.attempt === 'indexQuery'
-          : originId !== null && copy.fragment === fragment;
-      leads = original.context?.leads;
-      if (original.kind !== (index ? 'index' : 'directory'))
-        return 'invalidInput';
-      checks.push(sql`EXISTS(SELECT 1 FROM source_event a WHERE ${visible(grant, questionId)}
-        AND a.fragment_id=${copy.fragment} AND a.source_revision=${sourceRevision}
-        AND a.content=${copy.content} AND a.digest=${copy.digest} AND a.locator=${copy.locator} AND a.wording=${copy.wording}
-        AND EXISTS(SELECT 1 FROM source_event p WHERE p.tree_id=a.tree_id AND p.question_id=a.question_id
-        AND p.fragment_id=a.fragment_id AND p.action=${index ? 'located' : 'inspected'}))`);
-    }
+    );
     if (input.kind === 'recordSearch') {
       const entry = searchDetails(input.attempt, leads);
       return insert(sql`INSERT INTO reed_search(operation_id,tree_id,question_id,question_revision,fragment_id,source_revision,

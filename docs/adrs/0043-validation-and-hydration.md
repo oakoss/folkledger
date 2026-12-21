@@ -48,9 +48,13 @@ found separate risks in imports, serialized responses and initial rendering.
     HTTP 200 for both accepted and rejected inputs.
 20. Exercise older clients against newer contracts, including offline
     replay. Preserve incompatible drafts and block unsafe submissions.
-21. Use `.server.ts` for privileged helpers, `.client.ts` for device code,
+21. In web, use `.server.ts` for privileged helpers, `.client.ts` for device code,
     [`.functions.ts` for callable wrappers](https://tanstack.com/start/latest/docs/framework/react/guide/server-functions)
     and neutral modules for portable code. Prohibit mixed barrel exports.
+    Under the owner's 20 December 2026 organization decision, use plain
+    `.ts` in the server-only database and server packages. Deny browser
+    resolution of every entry point and reject direct client imports of
+    their files in development and production on both hosts.
 22. Isolate authentication, permissions, locale and private caches per
     request. Test concurrent users with different access to the same tree.
 23. Handle [missing chunks after deployments](https://vite.dev/guide/build#load-error-handling).

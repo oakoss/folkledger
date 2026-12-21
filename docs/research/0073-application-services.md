@@ -107,6 +107,10 @@ says. Establishing a birth year requires a separate evidence judgment.
 | `packages/server/src/evidence/propose-reading.ts` | Authorization, sequencing and outcome |
 | `packages/server/src/evidence/commit-proposal.server.ts` | Host-specific conditional persistence behind a shared contract |
 
+For the implemented layout, follow the [package boundaries](../development/architecture.md#package-boundaries).
+The example above predates the move of persistence to database and the
+plain TypeScript filenames inside the two server-only packages.
+
 ## Outcomes across interfaces
 
 | Service outcome | Caller behavior |

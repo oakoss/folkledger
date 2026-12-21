@@ -1,9 +1,9 @@
 import { reset } from 'cloudflare:test';
 import { env } from 'cloudflare:workers';
 import { beforeEach, test, vi } from 'vitest';
-import { deploy } from './deployment.server.ts';
+import { deploy } from './deployment.ts';
 import { verifyMigrations } from './migrations.cases.ts';
-import { d1Deployment } from './migrations.server.ts';
+import { d1Deployment } from './migrations.ts';
 
 beforeEach(() => reset());
 verifyMigrations(() => d1Deployment(env.DB));
