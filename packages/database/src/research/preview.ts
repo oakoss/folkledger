@@ -22,6 +22,8 @@ export function previewSeed() {
     'source_event',
     'reed_citation',
     'reed_search',
+    'reed_correction',
+    'reed_refresh',
   ];
   const occupied = tables
     .map((table) => `EXISTS(SELECT 1 FROM ${table})`)

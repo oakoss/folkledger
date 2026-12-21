@@ -1,6 +1,8 @@
 import { drizzleAdapter } from '@better-auth/drizzle-adapter/relations-v2';
 import {
   appendQuestion,
+  currentReading,
+  proposalReceipt,
   recordSource,
   sourceFragments,
   sourcesVisible,
@@ -167,16 +169,40 @@ export function reedAccess(
             at,
           );
         },
-        reading: async () => undefined,
-        receipt: (grant, operationId) =>
-          questionReceipt(db, grant, operationId),
+        reading: (grant, id) => currentReading(db, grant, id),
+        receipt: async (grant, operationId) =>
+          (await questionReceipt(db, grant, operationId)) ??
+          proposalReceipt(db, grant, operationId),
         async commit(grant, intent, at) {
-          if (
-            intent.kind !== 'createQuestion' ||
-            !grant.sessionId ||
-            intent.treeId !== grant.treeId
-          )
+          if (!grant.sessionId || intent.treeId !== grant.treeId)
             return { status: 'denied' };
+          if (intent.kind === 'proposeCorrection') {
+            const head = await currentReading(db, grant, intent.fragmentId);
+            if (!head) return { status: 'denied' };
+            const status = await recordSource(
+              db,
+              { ...grant, sessionId: grant.sessionId },
+              {
+                ...intent,
+                questionId: head.questionId,
+                questionRevision: head.questionRevision,
+              },
+              at,
+            );
+            if (status === 'invalidInput' || status === 'operationConflict')
+              return { status: 'invalid', issue: status };
+            if (status !== 'applied' && status !== 'alreadyApplied')
+              return { status };
+            return {
+              status,
+              receipt: {
+                accountId: grant.accountId,
+                actorId: grant.actorId,
+                intent,
+                resultId: intent.operationId,
+              },
+            };
+          }
           const resultId = crypto.randomUUID();
           try {
             await appendQuestion(

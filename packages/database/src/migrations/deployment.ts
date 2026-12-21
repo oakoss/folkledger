@@ -101,6 +101,30 @@ export const release = [
       'CREATE INDEX reed_search_history ON reed_search(tree_id,question_id,user_id,actor_id)',
     ],
   },
+  {
+    name: '009-reed-corrections',
+    statements: [
+      `CREATE TABLE reed_correction (
+        operation_id TEXT PRIMARY KEY NOT NULL, tree_id TEXT NOT NULL, question_id TEXT NOT NULL,
+        question_revision INTEGER NOT NULL, fragment_id TEXT NOT NULL, source_revision INTEGER NOT NULL,
+        actor_id TEXT NOT NULL, user_id TEXT NOT NULL, grant_revision INTEGER NOT NULL,
+        recorded_at TEXT NOT NULL, expires_at INTEGER NOT NULL, intent_digest TEXT NOT NULL,
+        action TEXT NOT NULL CHECK(action IN ('propose','accept','decline','replace')),
+        proposal_id TEXT UNIQUE REFERENCES reed_correction(operation_id),
+        replacement_id TEXT, locator TEXT NOT NULL, digest TEXT NOT NULL, base INTEGER NOT NULL CHECK(base>0),
+        original TEXT NOT NULL, proposed TEXT, reason TEXT,
+        CHECK((action IN ('accept','decline')) = (proposal_id IS NOT NULL)),
+        CHECK((action='replace') = (replacement_id IS NOT NULL)),
+        CHECK(action='replace' OR (proposed IS NOT NULL AND reason IS NOT NULL)),
+        FOREIGN KEY(tree_id,question_id,question_revision) REFERENCES question_revision(tree_id,question_id,revision)
+      )`,
+      'CREATE INDEX correction_history ON reed_correction(tree_id,question_id,fragment_id,action,base)',
+      `CREATE TABLE reed_refresh (
+        operation_id TEXT NOT NULL REFERENCES reed_correction(operation_id),
+        dependent TEXT NOT NULL, PRIMARY KEY(operation_id,dependent)
+      )`,
+    ],
+  },
 ] as const;
 
 export async function deploy(store: Store) {

@@ -129,6 +129,7 @@ export async function appendQuestion(
       WHERE NOT EXISTS(SELECT 1 FROM source_event WHERE operation_id=${operationId})
         AND NOT EXISTS(SELECT 1 FROM reed_citation WHERE operation_id=${operationId})
         AND NOT EXISTS(SELECT 1 FROM reed_search WHERE operation_id=${operationId})
+        AND NOT EXISTS(SELECT 1 FROM reed_correction WHERE operation_id=${operationId})
         AND g.user_id=${accountId} AND g.actor_id=${actorId} AND g.tree_id=${treeId}
         AND g.revision=${grantRevision} AND g.permission='write'
         AND s.id=${sessionId} AND s.expires_at>unixepoch('subsecond')*1000

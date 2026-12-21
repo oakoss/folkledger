@@ -73,6 +73,15 @@ Retry an uncertain save with its original ID. Save a new attempt for
 each return visit. An unavailable volume remains a gap even after an
 empty search of the partnership index. No external catalog is contacted.
 
+Migration `009-reed-corrections` adds an append-only correction history
+and a refresh ledger. Each event records the actor, time, grant revision,
+copy digest, locator, prior reading, intent digest and retry window in
+one guarded insert. A proposal is its own pending review. A decision
+references the proposal once. Only acceptance advances the reading.
+An acceptance or scan replacement also identifies the pending refresh.
+Retry that work by its existing operation ID. Each completed dependency
+has one ledger entry. Follow the [review walkthrough](operations.md#complete-the-review).
+
 Use the [isolated historical cases](../../tests/citations.test.ts) and
 [display test](../../apps/web/src/modules/research/citation-details.test.tsx)
 for the GEN-26 print checks. Preserve the dual date, original parish

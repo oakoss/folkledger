@@ -11,6 +11,7 @@ import { timestamp } from './timestamp';
 import { SearchHistory } from './search-history';
 import { readOutcome } from './outcome';
 import { CitationDetails } from './citation-details';
+import { CorrectionReview, type Edit } from './correction-review';
 import { submitResearch } from './research.functions';
 
 type Props = {
@@ -25,8 +26,9 @@ export function SourceDesk({ treeId, question, onChange, onDenied }: Props) {
   const hydrated = useHydrated();
   const form = useRef<HTMLFormElement>(null);
   const feedback = useRef<HTMLParagraphElement>(null);
+  const reviewTarget = useRef<string | null>(null);
   const active = useRef<AbortController | null>(null);
-  const [retry, setRetry] = useState<SourceCommand | null>(null);
+  const [retry, setRetry] = useState<SourceCommand | Edit | null>(null);
   const [notice, setNotice] = useState('');
   const [confirm, setConfirm] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -47,10 +49,16 @@ export function SourceDesk({ treeId, question, onChange, onDenied }: Props) {
   };
   useEffect(() => () => active.current?.abort(), []);
   useEffect(() => {
-    if (notice) feedback.current?.focus();
+    if (!notice) return;
+    const review = reviewTarget.current;
+    reviewTarget.current = null;
+    (review
+      ? (document.getElementById(review) ?? feedback.current)
+      : feedback.current
+    )?.focus();
   }, [notice]);
 
-  async function send(command: SourceCommand) {
+  async function send(command: SourceCommand | Edit) {
     if (active.current) return;
     const controller = new AbortController();
     active.current = controller;
@@ -66,8 +74,13 @@ export function SourceDesk({ treeId, question, onChange, onDenied }: Props) {
     const outcome = await submit(command);
     if (controller.signal.aborted) return;
     setConfirm(null);
-    if (outcome.status === 'stale') {
-      onChange({ ...question, evidence: [], nextAction: 'attachEvidence' });
+    const proposed =
+      command.kind === 'proposeCorrection' &&
+      'proposalId' in outcome &&
+      outcome.operationId === command.operationId;
+    if (outcome.status === 'stale' || proposed) {
+      if (!proposed)
+        onChange({ ...question, evidence: [], nextAction: 'attachEvidence' });
       const current = await submit({
         kind: 'readQuestion',
         treeId,
@@ -85,7 +98,12 @@ export function SourceDesk({ treeId, question, onChange, onDenied }: Props) {
       setPending(false);
       setRetry(null);
       onChange(current.question);
-      setNotice(labels.sourceRefreshed);
+      if (proposed) reviewTarget.current = 'correction-' + outcome.proposalId;
+      setNotice(
+        proposed && outcome.status === 'applied'
+          ? labels.proposalSaved
+          : labels.sourceRefreshed,
+      );
       return;
     }
     active.current = null;
@@ -96,11 +114,14 @@ export function SourceDesk({ treeId, question, onChange, onDenied }: Props) {
     }
     if (outcome.status === 'invalid') {
       setRetry(null);
+      const invalid: Partial<Record<(SourceCommand | Edit)['kind'], string>> = {
+        proposeCorrection: labels.invalidCorrection,
+        recordReading: labels.wrongName,
+        attachSource: labels.badCopy,
+      };
       setNotice(
         outcome.issue === 'invalidInput'
-          ? command.kind === 'recordReading'
-            ? labels.wrongName
-            : labels.badCopy
+          ? (invalid[command.kind] ?? labels.sourceChanged)
           : labels.sourceChanged,
       );
       return;
@@ -305,6 +326,16 @@ export function SourceDesk({ treeId, question, onChange, onDenied }: Props) {
                 })
               }
             />
+            {source.directory?.observation && (
+              <CorrectionReview
+                item={item}
+                question={question}
+                treeId={treeId}
+                disabled={disabled}
+                choices={inspectedPages}
+                send={(command) => void send(command)}
+              />
+            )}
             <SearchHistory
               source={source}
               disabled={disabled}

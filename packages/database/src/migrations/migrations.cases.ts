@@ -16,6 +16,29 @@ const upgrade = {
 };
 
 export function verifyMigrations(open: () => Parameters<typeof migrate>[0]) {
+  test('correction history and refresh work upgrade together or retry together', async () => {
+    const store = open();
+    await migrate(store, release.slice(0, 8), expectedHistory.slice(0, 8));
+    await expect(
+      deploy({
+        ...store,
+        commit: (commands) =>
+          store.commit([
+            ...commands,
+            { sql: 'INSERT INTO reed_host VALUES(0)' },
+          ]),
+      }),
+    ).rejects.toThrow();
+    expect(
+      await store.read(
+        "SELECT name FROM sqlite_schema WHERE name IN ('reed_correction','reed_refresh','correction_history')",
+      ),
+    ).toEqual([]);
+    await deploy(store);
+    await deploy(store);
+    expect(await store.read('SELECT * FROM reed_correction')).toEqual([]);
+    expect(await store.read('SELECT * FROM reed_refresh')).toEqual([]);
+  });
   test('a failed search history upgrade rolls back and can be retried', async () => {
     const store = open();
     await migrate(store, release.slice(0, 7), expectedHistory.slice(0, 7));
