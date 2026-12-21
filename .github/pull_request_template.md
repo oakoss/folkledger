@@ -22,6 +22,7 @@
 
 ## Verification
 
-<!-- Summarize observed results by host, skipped checks and limitations. Link detailed evidence. -->
+<!-- Use docs/development/definition-of-done.md to check readiness.
+Summarize results by host, skipped checks and limitations. Link detailed evidence. -->
 
 <!-- For each completed tm issue, add a standalone line in the form Closes GEN-123. -->
