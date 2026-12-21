@@ -30,6 +30,7 @@
   "addCopy": "Attach verified copy",
   "badCopy": "Choose an unchanged Reed study file and describe where you got it.",
   "sourceSaved": "Source history updated.",
+  "sourceRefreshed": "The question changed. Review the latest source history before continuing.",
   "sourcePending": "Saving source history…",
   "sourceRetry": "Save not confirmed. Retry the same request.",
   "sourceChanged": "Access or evidence changed. Reload the question to review it.",

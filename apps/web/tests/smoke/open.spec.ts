@@ -247,10 +247,20 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
       'src',
       'data:image/svg+xml;base64,' + bytes.toString('base64'),
     );
+    const other = await page.context().newPage();
+    await other.goto(page.url());
+    await other.getByRole('button', { name: 'Record inspection' }).click();
+    await expect(other.getByText(/Inspected ·/)).toHaveCount(1);
+    await other.close();
+    await context.fill('Manual lookup');
     await button('Record inspection').click();
+    await expect(page.getByRole('status')).toContainText(
+      'latest source history',
+    );
+    await expect(context).toHaveValue('Manual lookup');
+    await expect(page.getByText(/Inspected ·/)).toHaveCount(1);
     await button('Confirm transcription').click();
     await expect(page.getByText(/Transcription checked ·/)).toBeVisible();
-    await context.fill('Manual lookup');
     await file.setInputFiles(path('index'));
     await page.getByLabel('Who may read this copy?').selectOption('tree');
     await attach.click();

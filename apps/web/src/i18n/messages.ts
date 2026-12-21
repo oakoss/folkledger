@@ -66,6 +66,7 @@ export function messages(region: string = initialDisplay.region) {
     addCopy: m.addCopy(),
     badCopy: m.badCopy(),
     sourceSaved: m.sourceSaved(),
+    sourceRefreshed: m.sourceRefreshed(),
     sourcePending: m.sourcePending(),
     sourceRetry: m.sourceRetry(),
     sourceChanged: m.sourceChanged(),

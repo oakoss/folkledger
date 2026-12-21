@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { useHydrated } from '@tanstack/react-router';
-import type { Question, SourceCommand } from '@folkledger/contracts';
+import type {
+  Question,
+  ResearchInput,
+  SourceCommand,
+} from '@folkledger/contracts';
 import { Button } from '#/oakoss/components/ui/inputs/button';
 import { messages } from '#/i18n/messages';
 import { initialDisplay } from '#/i18n/display';
@@ -48,17 +52,41 @@ export function SourceDesk({ treeId, question, onChange, onDenied }: Props) {
     active.current = controller;
     setPending(true);
     setNotice('');
-    const outcome = await submitResearch({
-      data: command,
-      signal: controller.signal,
-    })
-      .then(readOutcome)
-      .catch(() => ({ status: 'unavailable' }) as const);
+    const submit = (data: ResearchInput) =>
+      submitResearch({
+        data,
+        signal: controller.signal,
+      })
+        .then(readOutcome)
+        .catch(() => ({ status: 'unavailable' }) as const);
+    const outcome = await submit(command);
     if (controller.signal.aborted) return;
+    setConfirm(null);
+    if (outcome.status === 'stale') {
+      onChange({ ...question, evidence: [], nextAction: 'attachEvidence' });
+      const current = await submit({
+        kind: 'readQuestion',
+        treeId,
+        questionId: question.questionId,
+      });
+      if (controller.signal.aborted) return;
+      if (
+        current.status !== 'read' ||
+        current.question.questionId !== question.questionId
+      ) {
+        onDenied();
+        return;
+      }
+      active.current = null;
+      setPending(false);
+      setRetry(null);
+      onChange(current.question);
+      setNotice(labels.sourceRefreshed);
+      return;
+    }
     active.current = null;
     setPending(false);
-    setConfirm(null);
-    if (outcome.status === 'denied' || outcome.status === 'stale') {
+    if (outcome.status === 'denied') {
       onDenied();
       return;
     }
