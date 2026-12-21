@@ -69,11 +69,7 @@ export function useOpenQuestion() {
       controller.abort();
       pending.current?.abort();
     };
-  }, [
-    ready,
-    research.question.restoredDraft(),
-    research.question.memoryOnly(),
-  ]);
+  }, [ready]);
 
   useEffect(() => {
     if (!text || protectedText) return;
