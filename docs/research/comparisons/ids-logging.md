@@ -8,7 +8,7 @@ production dependencies or release gates. These results supplement
 
 The owner subsequently chose [UUIDv7 text](../../adrs/0039-developer-workflow.md#application-identifiers)
 for all generated application IDs, superseding the v4 recommendations
-below. Logging remains open. GEN-48 rehearsed a reset and reseed on
+below. [Logging remains open](#four-logger-comparison-in-both-application-builds). GEN-48 rehearsed a reset and reseed on
 disposable copies of local SQLite and D1. Each preview had five distinct
 generated keys (user, account and three actors), all v4 before and v7
 afterward, four preview fragments and no foreign key violations. This
@@ -261,3 +261,69 @@ adoption, count dropped diagnostics without recursively logging them.
 Exercise asynchronous backpressure and startup failures independently.
 Keep security audit persistence outside this best-effort path.
 These trials did not change deployed logging or inspect hosted sinks.
+
+## Four-logger comparison in both application builds
+
+GEN-47 follow-up on `da37dd0`, 21 December 2026. Recommendation only.
+No migration blocker surfaced. The native Drizzle baseline supports these
+fictional trials. Security audit records still belong in the transaction.
+
+### Method
+
+In a disposable checkout, install the four exact versions below together.
+Import one adapter at a time in the shared server handler. Run the web
+package's `pnpm run build:node` and `pnpm run build:worker`. Mount the
+Nitro output in Node 26.15.1 bookworm-slim with migrated SQLite. Run
+`pnpm run preview:worker` with migrated local D1, compatibility date
+2026-12-16 and Node compatibility. All four ran on both hosts. This
+supersedes the earlier standalone bundler result for this setup.
+
+Use one synthetic POST per batch. Warm up with 500 events and time seven
+batches of 2,000. For each stale correction, construct the six fields in
+the [logging guide](../../development/logging.md) with a fresh UUIDv7.
+Serialize to an in-memory sink and parse each line before returning counts.
+Check every field, one-to-one correlation and exclusion of a marker in
+the query, cookie, body and incoming header. Each measured batch had
+2,000 matching events. No marker appeared in captured process output.
+As a negative control, a separate Node probe passed nested metadata
+directly and all five paths emitted its marker.
+
+| Adapter | Docker median ms | Worker median ms | Added Worker KiB | Next write after throw |
+| --- | ---: | ---: | ---: | --- |
+| Native JSON | 7.06 | 8.11 | 0 | Captured |
+| Pino 10.4.0 | 9.66 | 9.07 | 127 | Captured |
+| LogTape 2.4.3 | 14.72 | 12.96 | 107 | Captured |
+| Winston 3.19.0 | 13.99 | 141.43 | 277 | Missing |
+| Bunyan 1.8.15 | 13.59 | 15.15 | 114 | Captured |
+
+Times include local HTTP, readiness, UUID generation, serialization and
+validation. They exclude real log delivery. Size is the uncompressed
+Worker bundle directory delta against native. These are single local
+runs with overlapping timings, not production performance guarantees.
+Pino and Winston each initially hit an unexpected end of input in
+Nitro's mounted `_runtime.mjs`. Both passed on unchanged output after
+restarting the container. The cause remains unverified.
+
+### Choice and failure behavior
+
+- Pino used a Node stream and a browser writer, with base fields and
+  timestamp disabled. Both added level. It was the fastest library here.
+- LogTape used one synchronous configuration per isolate and a sink
+  serializing only event properties. It emitted exactly the six fields.
+  A thrown write did not reach the caller. Count failures inside the sink.
+- Winston used JSON and a writable stream. It added level and message.
+  After one synchronous throw the next event failed to reach the sink
+  on either host. This tests that stream adapter, not every transport.
+- Bunyan added name, hostname, PID, level, message, time and version.
+  The trial set a synthetic hostname. These extras need filtering.
+
+Every sink lost the deliberately failed event. The handler caught
+propagated errors and continued. A return from the logger alone cannot
+establish delivery. Keep the allowlist upstream of every adapter.
+
+Prefer native JSON for a single operational output. If adopting a
+library, favor LogTape for shared field control and category routing.
+Revisit Pino if measured production throughput warrants separate writers.
+Before relying on delivery, exercise asynchronous pressure, shutdown,
+streaming failures and [S12](../../specs/operations.md#s12) across the
+actual output destinations. No hosted collection or retention was tested.
