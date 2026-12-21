@@ -1,3 +1,4 @@
+import { newOperationId } from '@folkledger/core/ids';
 import { drizzleAdapter } from '@better-auth/drizzle-adapter/relations-v2';
 import {
   authTables,
@@ -201,7 +202,7 @@ export function verifyPerformance(host: 'SQLite' | 'D1', open: Open) {
       subject: 'a',
       grant: state.grant,
       prior: state.prior,
-      operationId: crypto.randomUUID(),
+      operationId: newOperationId(),
     });
     expect(hidden?.profiles).toEqual([
       { id: 'b', parent: 'Henry Bell', birth: 1893, names: ['Alex Bell'] },

@@ -1,3 +1,4 @@
+import { newOperationId, type OperationId } from '@folkledger/core/ids';
 import { useEffect, useRef, useState } from 'react';
 import { useHydrated } from '@tanstack/react-router';
 import { research } from '#/modules/research/messages';
@@ -23,7 +24,7 @@ export function useOpenQuestion() {
   const field = useRef<HTMLTextAreaElement>(null);
   const store = useRef<Awaited<ReturnType<typeof questionDraft>> | null>(null);
   const scope = useRef<Awaited<ReturnType<typeof questionDraftKey>>>(null);
-  const operation = useRef<string | null>(null);
+  const operation = useRef<OperationId | null>(null);
   const pending = useRef<AbortController | null>(null);
   useEffect(() => {
     if (!ready) return;
@@ -77,7 +78,7 @@ export function useOpenQuestion() {
     return () => window.removeEventListener('beforeunload', warn);
   }, [text, protectedText]);
 
-  async function persist(value: string, id: string | null) {
+  async function persist(value: string, id: OperationId | null) {
     const current = ++sequence.current;
     setProtectedText(false);
     if (!store.current) return true;
@@ -159,7 +160,7 @@ export function useOpenQuestion() {
       field.current?.focus();
       return;
     }
-    const id = operation.current ?? crypto.randomUUID();
+    const id = operation.current ?? newOperationId();
     const safeToSend = await persist(text, id);
     if (controller.signal.aborted) return;
     if (!safeToSend) {

@@ -1,3 +1,4 @@
+import { newOperationId } from '@folkledger/core/ids';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { BellInput } from '@folkledger/contracts';
 import { reviewBell, type BellCase } from '../api/bell.functions';
@@ -58,7 +59,7 @@ export function useBell() {
     if (record)
       void run({
         ...intent,
-        operationId: crypto.randomUUID(),
+        operationId: newOperationId(),
         prior: record.prior,
         grant: record.grant,
       });

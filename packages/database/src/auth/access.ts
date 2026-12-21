@@ -1,3 +1,4 @@
+import { newUserId, newAccountId, newActorId } from '@folkledger/core/ids';
 import { and, eq, sql } from 'drizzle-orm';
 import type { Store } from '../store.ts';
 import { grants } from '../schema.ts';
@@ -16,7 +17,7 @@ export async function insertReedOwner(
   hash: string,
   preview = false,
 ) {
-  const id = crypto.randomUUID();
+  const id = newUserId();
   // A competing bootstrap must roll back its credentials with the singleton claim.
   await store.commit([
     ...(preview ? previewSeed() : []),
@@ -26,7 +27,7 @@ export async function insertReedOwner(
     },
     {
       sql: "INSERT INTO account (id,account_id,provider_id,user_id,password,updated_at) VALUES (?,?, 'credential',?,?,?)",
-      args: [crypto.randomUUID(), id, id, hash, Date.now()],
+      args: [newAccountId(), id, id, hash, Date.now()],
     },
     {
       sql: 'INSERT INTO reed_owner (singleton,user_id) VALUES (1,?)',
@@ -34,17 +35,17 @@ export async function insertReedOwner(
     },
     {
       sql: "INSERT INTO tree_grant (user_id,tree_id,actor_id,revision,permission) VALUES (?, 'reed', ?, 1, 'write')",
-      args: [id, crypto.randomUUID()],
+      args: [id, newActorId()],
     },
     {
       sql: "INSERT INTO tree_grant (user_id,tree_id,actor_id,revision,permission) VALUES (?, 'bell', ?, 1, 'write')",
-      args: [id, crypto.randomUUID()],
+      args: [id, newActorId()],
     },
     ...(preview
       ? [
           {
             sql: "INSERT INTO tree_grant (user_id,tree_id,actor_id,revision,permission) VALUES (?, 'control', ?, 1, 'read')",
-            args: [id, crypto.randomUUID()],
+            args: [id, newActorId()],
           },
         ]
       : []),

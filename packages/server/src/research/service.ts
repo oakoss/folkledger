@@ -1,3 +1,4 @@
+import type { OperationId } from '@folkledger/core/ids';
 import {
   parseResearchInput,
   safeResearchResult,
@@ -69,7 +70,7 @@ export interface ResearchStore {
   >;
   receipt(
     grant: Grant,
-    operationId: string,
+    operationId: OperationId,
   ): Promise<Receipt | 'expired' | 'denied' | undefined>;
   commit(
     grant: Grant,

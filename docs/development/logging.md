@@ -20,10 +20,13 @@ comparison if authorized. An operational event for the same correction
 includes the [S12 fields](../specs/operations.md#s12).
 
 ```text
-category=revision_conflict correlation=demo-7f3a component=research operation=reviewCorrection outcome=stale host=worker
+category=revision_conflict correlation=0194230a-9c70-7000-8000-000000000001 component=research operation=reviewCorrection outcome=stale host=worker
 ```
 
-Use an opaque correlation reference and bounded categories.
+Use `newCorrelationId()` from [core/ids](../../packages/core/src/ids.ts)
+for each request and keep categories bounded. A retry keeps its original
+operation ID and receives a fresh correlation reference. UUIDv7 carries
+the generation time.
 Exclude names, search terms, text,
 record identifiers, raw exceptions, cookies and request bodies.
 

@@ -1,3 +1,4 @@
+import { newOperationId } from '@folkledger/core/ids';
 import { expect, test } from 'vitest';
 import { questionDraft } from './question-draft';
 
@@ -19,7 +20,7 @@ test('an older save cannot replace newer text or resurrect a discarded draft', a
   const storage = tab();
   const key = btoa('a'.repeat(32));
   const editor = await questionDraft(key, storage);
-  const id = crypto.randomUUID();
+  const id = newOperationId();
   await Promise.all([editor.save('first', null), editor.save('  last\n', id)]);
   const other = await questionDraft(btoa('b'.repeat(32)), storage);
   expect(await other.read()).toBeNull();
@@ -37,6 +38,7 @@ test('an older save cannot replace newer text or resurrect a discarded draft', a
 });
 
 test.each([
+  { version: 1, revision: 0, operation: crypto.randomUUID() },
   { version: 2, revision: 0 },
   { version: 1, revision: 1 },
 ])('quarantines incompatible versions and stale bases %o', async (metadata) => {
@@ -53,7 +55,7 @@ test.each([
   ]);
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const data = new TextEncoder().encode(
-    JSON.stringify({ ...metadata, text: 'old', operation: null }),
+    JSON.stringify({ operation: null, ...metadata, text: 'old' }),
   );
   const cipher = await crypto.subtle.encrypt(
     { name: 'AES-GCM', iv },

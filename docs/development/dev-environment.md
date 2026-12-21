@@ -39,6 +39,20 @@ server stopped, you can move the new directory aside and restore the
 saved directory to its original path. Remove old backups when no longer
 needed. Never reset to work around unexpected migration drift.
 
+### UUIDv7 cutover
+
+Stop both local hosts. Finish pending edits and save draft text with the
+old build before switching. An empty store needs only `db:up`. For a
+disposable pre-v7 preview, use the matching reset and seed commands above.
+For a walkthrough, bootstrap without the preview and replay the fictional
+case. Start a fresh browser session. Old retries and Bell predecessors
+cannot be reused. Incompatible encrypted drafts stay untouched.
+
+Reset archives the previous store and starts a new history. If any work
+must survive, keep the old build and store together until a reviewed
+migration preserves references and retry receipts. Never edit applied
+migration SQL or use a reset for retained records.
+
 ## Bootstrap the fictional Reed owner
 
 Stop the local host and migrate the selected store through

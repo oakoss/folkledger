@@ -1,3 +1,4 @@
+import type { OperationId } from '@folkledger/core/ids';
 import { sql } from 'drizzle-orm';
 import type { AuthDatabase } from '../auth/relations.ts';
 import { rows, type Authority } from './questions.ts';
@@ -11,7 +12,7 @@ const uses = [
 type Event = {
   fragment: string;
   action: 'propose' | 'accept' | 'decline' | 'replace';
-  operation: string;
+  operation: OperationId;
   remaining: number;
   proposal: string | null;
   base: number;

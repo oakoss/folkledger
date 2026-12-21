@@ -1,12 +1,13 @@
+import { type OperationId } from '@folkledger/core/ids';
 import { type } from 'arktype';
-import { researchTextLimit } from '@folkledger/contracts';
+import { operationId, researchTextLimit } from '@folkledger/contracts';
 
 const draft = type({
   '+': 'reject',
   version: '1',
   revision: '0',
   text: type('string').atMostLength(researchTextLimit),
-  operation: 'string.uuid | null',
+  operation: operationId.or('null'),
 });
 
 function encode(bytes: ArrayBuffer) {
@@ -42,10 +43,11 @@ export async function questionDraft(secret: string, storage: Storage) {
         data.slice(12),
       );
       const value: unknown = JSON.parse(new TextDecoder().decode(clear));
-      if (!draft.allows(value)) throw Error('Draft unavailable');
-      return value;
+      const parsed = draft(value);
+      if (parsed instanceof type.errors) throw Error('Draft unavailable');
+      return parsed;
     },
-    async save(text: string, operation: string | null) {
+    async save(text: string, operation: OperationId | null) {
       if (!text) return discard();
       const current = ++generation;
       const iv = crypto.getRandomValues(new Uint8Array(12));

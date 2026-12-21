@@ -80,9 +80,9 @@ The five refinements limit what the hosting choice enables.
 Pin Node 26.15.1 in [`.nvmrc`](../../.nvmrc). Set `packageManager` to
 `pnpm@12.30.1` in the root package.json and `pmOnFail: error` in
 pnpm-workspace.yaml. Retain strict peers and minimumReleaseAge 1440.
-The table lists 18 runtime and 31 development packages once each.
+The table lists 19 runtime and 31 development packages once each.
 Declare shared dependencies in every importing package at the same
-version. Keep packages/core free of runtime dependencies. The standalone
+version. Only the [ID entry point](../adrs/0039-developer-workflow.md#application-identifiers) in core uses uuid. Core imports ArkType for types only. The standalone
 trial used one directory. Run `pnpm check:workspace` after each addition.
 
 | Owner | Use | Package | Pin |
@@ -101,6 +101,7 @@ trial used one directory. Run `pnpm check:workspace` after each addition.
 | apps/web | Runtime | `react` | 19.3.1 |
 | apps/web | Runtime | `tailwind-merge` | 3.7.3 |
 | packages/contracts | Runtime | `arktype` | 3.0.11 |
+| packages/core | Runtime | `uuid` | 14.0.3 |
 | packages/server | Runtime | `@better-auth/drizzle-adapter` | 1.7.31 |
 | packages/server | Runtime | `@better-auth/passkey` | 1.7.31 |
 | packages/server | Runtime | `better-auth` | 1.7.31 |

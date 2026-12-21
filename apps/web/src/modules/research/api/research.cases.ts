@@ -1,3 +1,4 @@
+import { newOperationId } from '@folkledger/core/ids';
 import { expect, expectTypeOf, test, vi } from 'vitest';
 import { defaultParseSearch } from '@tanstack/react-router';
 import {
@@ -30,7 +31,7 @@ const read = {
 const create = {
   kind: 'createQuestion',
   treeId: 'tree',
-  operationId: 'create-Q',
+  operationId: newOperationId(),
   text: 'Did M. Reed own a Nashville store in 1904?',
 } satisfies ResearchInput;
 const reading = {
@@ -42,7 +43,7 @@ const reading = {
 const propose = {
   kind: 'proposeCorrection',
   treeId: 'tree',
-  operationId: 'correct-O',
+  operationId: newOperationId(),
   ...reading,
   proposedText: 'M. Reed',
   reason: 'Transcribe the scan without expanding the initial.',

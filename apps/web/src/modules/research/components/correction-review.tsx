@@ -1,3 +1,4 @@
+import { newOperationId } from '@folkledger/core/ids';
 import {
   researchTextLimit,
   type Question,
@@ -60,7 +61,7 @@ export function CorrectionReview({
             ...target,
             kind: 'reviewCorrection',
             decision,
-            operationId: crypto.randomUUID(),
+            operationId: newOperationId(),
             proposalId: p.proposalId,
             original: p.original,
             proposedText: p.proposedText,
@@ -150,7 +151,7 @@ export function CorrectionReview({
                   send({
                     ...base,
                     kind: 'proposeCorrection',
-                    operationId: crypto.randomUUID(),
+                    operationId: newOperationId(),
                     locator,
                     proposedText: String(form.get('name')),
                     reason: String(form.get('reason')),
@@ -247,7 +248,7 @@ export function CorrectionReview({
                 send({
                   ...target,
                   kind: 'replaceScan',
-                  operationId: crypto.randomUUID(),
+                  operationId: newOperationId(),
                   replacementId: String(
                     new FormData(event.currentTarget).get('replacement'),
                   ),

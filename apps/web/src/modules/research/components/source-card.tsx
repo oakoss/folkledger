@@ -1,3 +1,4 @@
+import { newOperationId } from '@folkledger/core/ids';
 import type { Question } from '@folkledger/contracts';
 import { SourceImage } from './source-image';
 import { Button } from '#/components/ui/inputs/button';
@@ -105,7 +106,7 @@ export function SourceCard({
             void send({
               ...target,
               fragmentId: item.fragmentId,
-              operationId: crypto.randomUUID(),
+              operationId: newOperationId(),
               ...change,
             })
           }
@@ -134,7 +135,7 @@ export function SourceCard({
               void send({
                 ...target,
                 kind: 'withdrawIdentity',
-                operationId: crypto.randomUUID(),
+                operationId: newOperationId(),
                 fragmentId: item.fragmentId,
                 originId: origin.fragmentId,
                 readingRevision: origin.readingRevision,
@@ -147,7 +148,7 @@ export function SourceCard({
               void send({
                 ...target,
                 kind: 'reviewIdentity',
-                operationId: crypto.randomUUID(),
+                operationId: newOperationId(),
                 fragmentId: item.fragmentId,
                 originId: origin.fragmentId,
                 readingRevision: origin.readingRevision,
@@ -180,7 +181,7 @@ export function SourceCard({
               fragmentId: item.fragmentId,
               originId: origin.fragmentId,
               readingRevision: origin.readingRevision,
-              operationId: crypto.randomUUID(),
+              operationId: newOperationId(),
               snapshot: argument.snapshot,
               version: argument.version,
               ...change,
@@ -203,7 +204,7 @@ export function SourceCard({
             void send({
               ...target,
               kind: 'issueEdition',
-              operationId: crypto.randomUUID(),
+              operationId: newOperationId(),
               fragmentId: item.fragmentId,
               originId: origin.fragmentId,
               readingRevision: origin.readingRevision,
@@ -223,7 +224,7 @@ export function SourceCard({
             ...target,
             kind: 'recordSearch',
             fragmentId: item.fragmentId,
-            operationId: crypto.randomUUID(),
+            operationId: newOperationId(),
             attempt,
           })
         }
