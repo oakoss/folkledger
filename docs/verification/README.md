@@ -1,5 +1,7 @@
 # Verification audit
 
+See the [Reed rehearsal and owner walkthrough](reed.md) for local demonstration A results.
+
 **19 December 2026 · Research and architecture**
 
 The project has enough evidence to compare design approaches and specify a

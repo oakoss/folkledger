@@ -1,0 +1,114 @@
+# Reed rehearsal and owner review
+
+21 December 2026 · GEN-31 · Native Drizzle baseline, seeded workspaces and native JSON diagnostics.
+Codex exercised the fictional Reed researcher on local builds. The
+[walkthrough](../specs/reed.md#walkthrough-and-acceptance) defines the
+expected effects and the [clause map](../specs/reed.md#evidence-for-review)
+applies to both host columns, including access, retry and fallback rules.
+
+**Owner review is unverified.** GEN-32 requires a separate verdict.
+Protected use, invitations, distribution and release remain closed.
+Missing recovery, isolation or update evidence keeps its respective
+[S11 gate](../specs/operations.md#s11) closed even with a complete table.
+
+## Owner walkthrough
+
+Use a disposable checkout of the revision containing this packet.
+Follow [local setup](../development/dev-environment.md#manage-local-databases)
+on a fresh store with no integrations. Run `pnpm db:seed reed` for
+SQLite or `pnpm db:seed reed d1` for local D1. This creates the owner
+and study inputs without creating the question. Ordinary bootstrap
+alone leaves the workspace empty. Keep the password and signing secret
+local. Use a separate store from the automated run.
+
+1. Sign in, open Reed and ask “Did M. Reed own a Nashville store in 1904?”
+   Attach [D](../specs/fixtures/reed-directory.svg) privately as “Study room copy”.
+   Record inspection, check the transcription and deliberately save Mary Reed.
+   Attach [I](../specs/fixtures/reed-index.svg) as “Manual lookup” for tree
+   readers. Record lookup, link to the page and log both attempts separately.
+2. Propose M. Reed because page 118 gives an initial. Inspect the page
+   before accepting. Compare the old and new names and check entry 17.
+3. Approve the exercise link, inspect the later edits and cancel the
+   withdrawal preview. Open it again, explain the mistaken match and
+   confirm. Check both people, residence and held annotation.
+4. Log a blocked license search. Save an argument explaining the conflict.
+   Accept clerk alone. Preview, issue privately and print. Compare the
+   two originals to notes 1 and 2. Check ownership, identity and omissions.
+5. Sign out, sign back in and resume without a conversation. Locate both
+   next searches by business and address.
+
+Record reviewer, revision, host, A.2–A.6 findings and verdict in GEN-32.
+A discrepancy or skipped step leaves review incomplete. Recheck the
+affected case after correction. The automated sample deliberately includes
+three blocked attempts and a partial partnership search.
+
+## Local evidence
+
+Each row records the same observed effects independently on both hosts.
+A.1–A.6 share one history per host. Bell uses its own tree. Use the
+[fixture labels](../specs/reed.md#question-and-fixture) for the records.
+
+| Case | Compose/SQLite | Worker/D1 | Before → after | Failure control observed |
+| --- | --- | --- | --- | --- |
+| A.1 | Passed | Passed | Blank → one question, separate lookup and inspection, D and I share one origin. Returning preserves focus, draft, uncertain identity and English Gregorian year 1904. | Damaged D rejected. Removing derivation in a fresh store removes the origin and permits linking again. |
+| A.2 | Passed | Passed | Proposal leaves O at Mary Reed. Solo acceptance appends M. Reed at revision 2 with reason and locator. Two uses stale, I still Mary. | Separate decline, competing revision and replacement runs refused old acceptance. Interrupted proposal left no receipt or refresh. |
+| A.3 | Passed | Passed | Separate people → link L with dependent records and later edits. Cancel kept history unchanged. | Editing S during confirmation made the snapshot stale. No withdrawal or impacts. |
+| A.4 | Passed | Passed | L withdrawn once across retry. Both people and D, I, P survive. J, K, S, T need review, X held privately, Y and U retained. | Interrupting Y left zero withdrawals and impacts. Retry produced one withdrawal and six impacts. |
+| A.5 | Passed | Passed | Blocked register → private argument → clerk accepted alone. Preview precedes one issued edition with conflict, notes, citations and next searches. | Coverage change invalidated draft. Revoked authority blocked issuance. No stale story, mixed passage, mill data or outbound browser request. |
+| A.6 | Passed | Passed | Closed session → fresh sign-in restored Cedar Quay Goods and 18 Example Row with license and partnership leads. | Late Reed response after switching to mill discarded in separate preview. Old cookie refused. Manual return also worked with service workers blocked. |
+| A.7 | Passed | Passed | Two Alex Bells → mistaken attribution withdrawn. Both histories retained, boarder unidentified. Keyboard return and 320 px comparison checked. | Profile rename left “Alex Bell, 19, boarder.” intact. Restricted profile invalidated confirmation. |
+
+## Reproduce and inspect
+
+Run `pnpm check` and `pnpm --filter @folkledger/web run test:controls`.
+Follow the [host commands](../../.github/workflows/ci.yml) in disposable
+workspaces. Migrate a fresh store for each of `host` (empty), `private`
+(`preview` seed) and the production walkthrough (`all` seed). Run
+`open`, `offline` and `bell` in order on the last store. Both hosts also
+passed with Bell on a separately seeded store. Run the
+[shared controls](../../packages/server/src/auth/access.cases.ts) with
+`pnpm test`. Each store test starts independently. Lost browser responses
+exercise real writes and retries within the continuous walkthrough.
+
+| Build | Public and asset control | Private preview | Production walkthrough |
+| --- | --- | --- | --- |
+| Compose development | 3 passed | 2 passed | Outside scope |
+| Worker development | 3 passed | 2 passed | Outside scope |
+| Compose production | 3 passed | 2 passed | Open 1, offline 3, Bell 1 passed |
+| Worker preview | 3 passed | 2 passed | Open 1, offline 3, Bell 1 passed |
+
+Both production roots also returned Folkledger via curl outside Playwright.
+Signed-out dashboard requests redirected to sign-in (307). Build checks cover
+private markers, store readiness and migration refusal. The attachment
+retry control must find the seeded workspace's “Study file” label.
+Keep failure diagnostics and credentials out of the packet.
+
+From apps/web with the host port and synthetic owner password set, run
+`pnpm exec playwright test tests/smoke/open.spec.ts --workers=1 --output=test-results/reed`
+with seeded inputs and no existing questions. Copy `reed-Letter.pdf` and
+`reed-A4.pdf` out before another run. Each of eight local Chromium PDFs
+had two pages and eight named destinations. All 14 link annotations
+resolved to four distinct targets per document. The text, link targets
+and metadata contained no UUIDs. Physical printing, hosted D1,
+independent review and paid services remain unverified.
+
+## Replacement audit
+
+The [replacement map](replays/README.md#replacement-map) links the suites.
+These commit references identify historical checks and their original
+limits. Current [migration cases](../../packages/database/src/migrations/migrations.cases.ts)
+exercise edited SQL, changed journal hashes and interrupted native retries.
+The retired application journal is outside this rehearsal.
+
+| Introduced | Test or control | Observation and limit |
+| --- | --- | --- |
+| `58234e6` | Enrolls, decodes projected relations and signs out | Two [generations](../development/data-changes.md#change-the-database) matched tracked schema and each other’s SQL. Legacy output failed TS2724. Missing verification and cross-tree relations checked. SQLite explicit client read 77, wrong client failed. |
+| `51527da` | Revocation denies the next read and write | Session and tree loss independently denied access. |
+| `1f2749b` | Rejects changed SQL, reorder and downgrade | Interrupted migrations recovered on retry. Request-time repair remains forbidden. |
+| `db042a3` | Native submission preserves early typing | Unguarded reset detected in isolated controls. Both built editors recovered early input. |
+| `f79595e` | Review both identities and recheck dependency graph | Stale and interrupted changes covered above. Keep Brooks for B revocation and namesake matching for B candidate review. |
+| `3a4759f` | Bounded family reads and hidden documents | Dropped index detected. Shared BM25 changed with hidden data, scoped order did not. Keep tokenizer probes until application search. |
+| `4c62472` | Built worker guards navigation, storage integrity and waiting updates | Corrupt cache rejected on both builds. Keep R76 cost formulas until allowance and rate faults are tested at budget review. |
+
+No research replay earns a pass here. Recheck earlier results after a
+relevant change. A missing host result leaves the rehearsal incomplete.

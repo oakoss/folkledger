@@ -75,7 +75,7 @@ test discovery for accidental inclusion and empty runs. Follow the
 | [Cost model](#four-runnable-checks) | GEN-30 · [S46.4](../../specs/operations.md#s46) | Keep R76. The [usage report](../../development/performance.md#reed-monthly-usage) counts operations but cannot detect a broken allowance or rate formula. |
 | [Candidate matching](#four-runnable-checks) | Demonstration B · [S03](../../specs/genealogy.md#s03) | Recheck namesake candidate sets with a missing or conflicting parent. Reversing a seeded link alone cannot replace matching tests. |
 
-GEN-31 reviews the handoffs for Reed. Record remaining research-only
+[GEN-31 reviewed the handoffs for Reed](../reed.md#replacement-audit). Record remaining research-only
 checks and later-stage obligations separately. Do not count a replay
 as a passing application case or require B coverage to complete A.
 

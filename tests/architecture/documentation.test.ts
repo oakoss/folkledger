@@ -30,6 +30,41 @@ const pages = new Map(
   [...tracked].filter((f) => f.endsWith('.md')).map((f) => [f, parsePage(f)]),
 );
 
+test('Reed rehearsal needs a result from each host for every case', () => {
+  const cases = (path: string) =>
+    readFileSync(path, 'utf8')
+      .split('\n')
+      .filter((line) => /^\| A\.\d+ \|/.test(line))
+      .map((line) =>
+        line
+          .split('|')
+          .slice(1, -1)
+          .map((cell) => cell.trim()),
+      );
+  const required = cases('docs/specs/reed.md')
+    .filter((row) => row.length === 4)
+    .map(([id]) => id);
+  const results = cases('docs/verification/reed.md');
+  const complete = (rows: string[][]) =>
+    rows.length === required.length &&
+    required.every((id) => {
+      const matches = rows.filter(([name]) => name === id);
+      return (
+        matches.length === 1 &&
+        matches[0]![1] === 'Passed' &&
+        matches[0]![2] === 'Passed'
+      );
+    });
+  expect(required.length).toBeGreaterThan(0);
+  expect(complete(results)).toBe(true);
+  expect(complete(results.slice(1))).toBe(false);
+  for (const host of [1, 2]) {
+    const partial = structuredClone(results);
+    partial[0]![host] = 'Unverified';
+    expect(complete(partial)).toBe(false);
+  }
+});
+
 test('local Markdown paths and heading fragments resolve', () => {
   const broken: string[] = [];
   for (const [path, page] of pages) {

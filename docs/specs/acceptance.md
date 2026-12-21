@@ -1,7 +1,8 @@
 # Acceptance tests by requirement
 
 19 December 2026 · Proposed tests for the 48 accepted decisions.
-**All cases here are planned.** A research experiment can inform an
+This map defines coverage. The [Reed rehearsal](../verification/reed.md)
+records the cases exercised locally. A research experiment can inform an
 assertion without passing it against the application.
 
 ## Assign a case
