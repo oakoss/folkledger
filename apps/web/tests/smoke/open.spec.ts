@@ -711,29 +711,32 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
       await page.evaluate(() => {
         window.print = () => {};
       });
-      await button('Print issued edition').click();
-      await expect(page.locator('.edition-print')).toHaveCount(1);
-      await page.emulateMedia({ media: 'print' });
-      await expect(panel).toBeHidden();
-      const paper = page.locator('.edition-print');
-      await expect(paper).toBeVisible();
-      await expect(paper).toContainText('Directory, page 118');
-      await expect(paper).toContainText('Index, entry 17');
-      await expect(paper).not.toContainText('Withdraw access');
-      await expect(paper).toContainText('Reviewed by Reed researcher');
-      await expect(paper).not.toContainText(
-        /[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}/i,
-      );
-      const pdf = await page.pdf({
-        format: 'Letter',
-        margin: { top: '16mm', bottom: '16mm', left: '16mm', right: '16mm' },
-      });
-      expect(
-        pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length,
-      ).toBeGreaterThan(1);
-      await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
-      await page.emulateMedia({ media: 'screen' });
-      await expect(paper).toHaveCount(0);
+      for (const format of ['Letter', 'A4']) {
+        await button('Print issued edition').click();
+        await expect(page.locator('.edition-print')).toHaveCount(1);
+        await page.emulateMedia({ media: 'print' });
+        await expect(panel).toBeHidden();
+        const paper = page.locator('.edition-print');
+        await expect(paper).toBeVisible();
+        await expect(paper).toContainText('Directory, page 118');
+        await expect(paper).toContainText('Index, entry 17');
+        await expect(paper).not.toContainText('Withdraw access');
+        await expect(paper).toContainText('Reviewed by Reed researcher');
+        await expect(paper).not.toContainText(
+          /[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}/i,
+        );
+        await expect(paper).toHaveCSS('page', 'reed-edition');
+        await expect(paper).toContainText('Private · Only you');
+        const marker = paper.locator('sup').first();
+        await expect(marker).toHaveCSS('position', 'static');
+        await expect(marker).toHaveCSS('vertical-align', 'baseline');
+        const pdf = await page.pdf({ format });
+        expect(
+          pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length,
+        ).toBeGreaterThan(1);
+        await page.emulateMedia({ media: 'screen' });
+        await expect(paper).toHaveCount(0);
+      }
     });
     await button('Withdraw access').first().click();
     await expect(page.getByRole('alert')).toContainText('Remove this copy');

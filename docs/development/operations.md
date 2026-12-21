@@ -147,8 +147,12 @@ No external link is fetched.
 
 Choose **Approve and issue** to record the edition. Expand its timestamp
 under **Issued editions** and choose **Print issued edition**. Printing
-checks access and freshness again. Keep the printout private. The app
-cannot recall a paper copy or a saved PDF.
+checks access and freshness again. Use the browser's print dialog to print
+or save a PDF. Turn off browser headers and footers if they include the
+private page address. Check the preview for the audience label, complete
+names and all four references. Supporting browsers add **Private** and
+page numbers in the bottom margin. Keep every page private even if those
+footers are missing. The app cannot recall a paper copy or a saved PDF.
 
 After a correction, open the earlier edition under the same permissions
 to see its original wording. Review a revised argument and preview the

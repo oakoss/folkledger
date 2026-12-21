@@ -5,6 +5,26 @@
 This is a source and documentation comparison. No installation, runtime
 test, dependency selection or change to a release commitment took place.
 
+## Reporting and PDF delivery
+
+A separate source review at `da29429` found two paths. The
+[report screen](https://github.com/wesbos/freshbos/blob/da29429d268fea513823fe3fd5f12e026ce53465/src/client/pages/reports.tsx#L1307-L1310)
+calls `window.print()` for Print / Save as PDF. Its
+[print stylesheet](https://github.com/wesbos/freshbos/blob/da29429d268fea513823fe3fd5f12e026ce53465/src/client/pages/reports.tsx#L986-L1008)
+expands collapsed rows and switches wide tables to landscape. CSV is a
+separate export.
+
+For [email attachments](https://github.com/wesbos/freshbos/blob/da29429d268fea513823fe3fd5f12e026ce53465/src/server/ops/domain-reporting.ts#L289-L325),
+the server rebuilds the report, applies sorting, flags omitted rows and
+generates CSV or PDF. Its [PDF writer](https://github.com/wesbos/freshbos/blob/da29429d268fea513823fe3fd5f12e026ce53465/src/server/services/pdf-service.ts#L2495-L2566)
+builds a structure tree and uses [script shaping](https://github.com/wesbos/freshbos/blob/da29429d268fea513823fe3fd5f12e026ce53465/src/server/services/pdf-shaper.ts)
+for complex text. We did not run Freshbos or validate its PDFs.
+
+Reed only needs the first path. Print the complete authorized edition
+independently of which panels are expanded. Keep any future attachment
+delivery subject to its own audience check and
+[document requirements](../../dependencies/README.md#5-documents-and-citations).
+
 ## Adopted contributor practices
 
 The owner accepted nine adaptations after reviewing the
