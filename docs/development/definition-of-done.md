@@ -21,6 +21,9 @@ owner's milestone verdict separate from implementation checks.
   changes to behavior or authority through [change control](../specs/README.md#change-control).
 - [ ] Check package boundaries, generated output and dependency changes.
   Compare the production client graph with the intended public surface.
+- [ ] Inspect the diff and review artifacts for personal data and secrets.
+- [ ] Document changes to permissions, stored evidence, retries and
+  configuration. Explain migration and recovery steps where applicable.
 - [ ] Exercise a permitted and a denied or interrupted path. Inspect
   stored effects, safe errors and recovery. Verify a deliberate fault
   triggers the intended assertion.
@@ -32,10 +35,20 @@ owner's milestone verdict separate from implementation checks.
   identify what remains and when it will be checked.
 - [ ] For interface changes, test keyboard, touch, assistive technology,
   narrow layouts, locale, focus and hydration. Inspect print when relevant.
-- [ ] Record results for each affected host. Review the staged diff,
-  update related guidance and verify links and relevant tests.
+- [ ] Verify a clean start without imported data or optional services.
+  Record development and production build results for each affected
+  local host (Workers/D1 and Compose/SQLite).
+- [ ] Compare [performance](performance.md) before and after changes to
+  loading, queries or bundle size.
+- [ ] Review the staged diff, update related guidance and verify links
+  and relevant tests. Record remaining risks and required follow-up.
 
-For documentation changes, follow the repository checks in
+Use the [PR template](../../.github/pull_request_template.md) to summarize
+outcomes and link supporting evidence. Aim for fewer than 40 lines.
+Remove empty sections and comment prompts. Keep the checklist here.
+Follow the [issue closure convention](workflows.md#review-a-change).
+
+For documentation changes, report source and link checks and follow
 [AGENTS.md](../../AGENTS.md). Add application command examples after
 the workspace provides them and a clean checkout verifies them.
 
