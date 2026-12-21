@@ -156,7 +156,7 @@ export function reedAccess(
             ...(grant.canWrite && grant.treeId === 'reed'
               ? { manageSources: true as const }
               : {}),
-            evidence: await sourceFragments(db, grant, id),
+            evidence: await sourceFragments(db, grant, id, saved.revision),
           };
         },
         sourcesVisible: (grant, id, ids) => sourcesVisible(db, grant, id, ids),

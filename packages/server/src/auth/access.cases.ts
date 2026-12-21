@@ -1,4 +1,5 @@
 import { deploy } from '@folkledger/database/deployment';
+import { withdrawalImpact } from '@folkledger/core';
 import {
   appendQuestion,
   recordSource,
@@ -153,8 +154,156 @@ export function verifyAccess(
       proposal,
       accept,
       fragmentId,
+      indexId: i.fragmentId,
     };
   }
+
+  test('review both identities, cancel without writing and recheck the dependency graph', async () => {
+    const { store, send, load, target, indexId, fragmentId, proposal, accept } =
+      await correctionCase();
+    const review = {
+      ...target,
+      kind: 'reviewIdentity',
+      fragmentId: indexId,
+      originId: fragmentId,
+      decision: 'link',
+      operationId: 'L',
+      basis: 'Compare the index with the Nashville household.',
+      readingRevision: 1,
+    };
+    const history = async () =>
+      Promise.all(
+        [
+          'reed_identity',
+          'reed_dependency',
+          'reed_connection',
+          'reed_refresh',
+          'question_revision',
+          'question_work',
+          'question_receipt',
+          'reed_correction',
+          'question_audit',
+          'source_event',
+          'reed_citation',
+        ].map((table) =>
+          store.read('SELECT * FROM ' + table + ' ORDER BY rowid'),
+        ),
+      );
+    expect(
+      await send({ ...review, decision: 'neither', operationId: 'abstain' }),
+    ).toMatchObject({ status: 'applied' });
+    expect(await store.read('SELECT * FROM reed_dependency')).toEqual([]);
+    expect(await send({ ...review, treeId: 'control' })).toEqual({
+      status: 'denied',
+    });
+    expect(await send(proposal)).toMatchObject({ status: 'applied' });
+    expect(await send(accept)).toMatchObject({ status: 'applied' });
+    expect(await send(review)).toEqual({ status: 'stale' });
+    const approve = { ...review, readingRevision: 2 };
+    await store.commit([
+      {
+        sql: `CREATE TRIGGER interrupt_link BEFORE INSERT ON reed_dependency WHEN NEW.node='X' BEGIN SELECT RAISE(ABORT,'interrupt'); END`,
+      },
+    ]);
+    const interrupted = await history();
+    expect(await send(approve)).toEqual({ status: 'unavailable' });
+    expect(await history()).toEqual(interrupted);
+    await store.commit([{ sql: 'DROP TRIGGER interrupt_link' }]);
+    expect(await send(approve)).toMatchObject({ status: 'applied' });
+    expect(await send(approve)).toMatchObject({ status: 'alreadyApplied' });
+    expect(await send({ ...approve, basis: 'Different' })).toMatchObject({
+      issue: 'operationConflict',
+    });
+    expect(
+      await store.read('SELECT node FROM reed_dependency ORDER BY rowid'),
+    ).toEqual(['J', 'K', 'S', 'T', 'X', 'Y'].map((node) => ({ node })));
+    async function preview() {
+      const outcome = await load();
+      if (!('question' in outcome)) throw Error('Missing question');
+      const comparison = outcome.question.evidence.find(
+        (e) => e.fragmentId === indexId,
+      )?.source?.identity;
+      expect(comparison?.dismissed).toBe(review.basis);
+      expect(comparison).toMatchObject({
+        household: 'Martha Reid household, 7 Sample Lane',
+        householdLocator: 'Household list, row 8',
+        register: 'Martha Reid, 7 Sample Lane, Nashville',
+        registerLocator: 'Residence register, entry 42',
+        residence: 'Martha Reid lived at 7 Sample Lane.',
+      });
+      const link = comparison?.link;
+      if (!link) throw Error('Missing link');
+      expect(link).toMatchObject({
+        basis: review.basis,
+        reviewedRevision: 2,
+      });
+      return link;
+    }
+    const before = await history();
+    const link = await preview();
+    expect(link.left).not.toBe(link.right);
+    expect(link.records.find((r) => r.node === 'Y')?.subject).toBe(link.right);
+    expect(
+      await store.read('SELECT DISTINCT left_id,right_id FROM reed_identity'),
+    ).toEqual([{ left_id: link.left, right_id: link.right }]);
+    const check = {
+      kind: 'checkWithdrawal',
+      treeId: 'reed',
+      questionId: target.questionId,
+      fragmentId: indexId,
+      snapshot: link.snapshot,
+    };
+    expect(withdrawalImpact(link)).toEqual({
+      remainingPath: undefined,
+      effects: [
+        { node: 'J', outcome: 'review', surviving: ['O'] },
+        { node: 'K', outcome: 'review', surviving: ['H'] },
+        { node: 'S', outcome: 'review', surviving: [] },
+        { node: 'T', outcome: 'review', surviving: ['U'] },
+        { node: 'X', outcome: 'private', surviving: [] },
+        { node: 'Y', outcome: 'keep', surviving: ['H'] },
+      ],
+    });
+    expect(await send(check)).toMatchObject({ status: 'read' });
+    expect(await history()).toEqual(before);
+    await store.commit([
+      {
+        sql: `INSERT INTO reed_dependency SELECT link_id,node,2,inputs,subject,'Edited passage' FROM reed_dependency WHERE node='T'`,
+      },
+    ]);
+    const edited = await history();
+    expect(await send(check)).toEqual({ status: 'stale' });
+    expect(await history()).toEqual(edited);
+    const updated = await preview();
+    expect(updated.records.find((record) => record.node === 'T')?.wording).toBe(
+      'Edited passage',
+    );
+    await store.commit([
+      {
+        sql: `INSERT INTO reed_connection VALUES ('L',?,'third'),('L',?,'third')`,
+        args: [link.left, link.right],
+      },
+    ]);
+    expect(await send({ ...check, snapshot: updated.snapshot })).toEqual({
+      status: 'stale',
+    });
+    expect(withdrawalImpact(await preview()).remainingPath).toEqual([
+      link.left,
+      'third',
+      link.right,
+    ]);
+    expect(
+      await send({
+        ...target,
+        kind: 'recordActivity',
+        operationId: 'hide',
+        fragmentId,
+        action: 'withdrawn',
+      }),
+    ).toMatchObject({ status: 'applied' });
+    expect(await send(check)).toEqual({ status: 'denied' });
+    expect(await send(approve)).toEqual({ status: 'denied' });
+  });
 
   test('competing decisions on one base append exactly one revision and preserve its history', async () => {
     const { send, proposal, accept, access, password, store, load } =

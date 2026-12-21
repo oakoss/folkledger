@@ -11,6 +11,11 @@ import {
 import { visible, type Reader } from './visibility.ts';
 import { correctionStatement, type Correction } from './corrections.ts';
 import { correctionHistory, refreshDrafts } from './drafts.ts';
+import {
+  identityHistory,
+  identityStatement,
+  type IdentityReview,
+} from './identity.ts';
 
 type Activity = 'located' | 'inspected' | 'checked' | 'reviewed' | 'withdrawn';
 type Rights = 'private' | 'tree';
@@ -32,6 +37,7 @@ type Change = {
   | { kind: 'relateIndex'; fragmentId: string; originId: string }
   | { kind: 'recordSearch'; fragmentId: string; attempt: SearchAttempt }
   | Correction
+  | IdentityReview
   | { kind: 'refreshSupport'; fragmentId: string }
 );
 
@@ -39,6 +45,7 @@ export async function sourceFragments(
   db: AuthDatabase,
   grant: Reader & { canWrite?: boolean },
   id: string,
+  revision: number,
 ) {
   const records = await rows<{
     fragmentId: string;
@@ -154,12 +161,33 @@ export async function sourceFragments(
       },
     });
   }
-  const permitted = new Set(evidence.map((item) => item.fragmentId));
+  const permitted = new Map(evidence.map((item) => [item.fragmentId, item]));
+  const compare =
+    grant.canWrite &&
+    grant.treeId === 'reed' &&
+    records.some((row) => row.originId)
+      ? await identityHistory(db, grant, id, revision)
+      : undefined;
+  const projected = [];
   for (const item of evidence) {
-    if (item.source.originId && !permitted.has(item.source.originId))
-      delete item.source.originId;
+    const origin = item.source.originId && permitted.get(item.source.originId);
+    if (!origin) delete item.source.originId;
+    if (
+      compare &&
+      origin &&
+      origin.source.directory?.observation &&
+      !origin.source.directory.anchorReview
+    ) {
+      projected.push({
+        ...item,
+        source: {
+          ...item.source,
+          identity: await compare(item.fragmentId, origin.readingRevision),
+        },
+      });
+    } else projected.push(item);
   }
-  return evidence;
+  return projected;
 }
 
 export async function recordSource(
@@ -221,6 +249,7 @@ export async function recordSource(
       UNION ALL SELECT user_id,actor_id,tree_id,'citation',fragment_id,origin_id,intent_digest,expires_at FROM reed_citation WHERE operation_id=${operationId}
       UNION ALL SELECT user_id,actor_id,tree_id,'search',fragment_id,NULL,intent_digest,expires_at FROM reed_search WHERE operation_id=${operationId}
       UNION ALL SELECT user_id,actor_id,tree_id,'correction',fragment_id,NULL,intent_digest,expires_at FROM reed_correction WHERE operation_id=${operationId}
+      UNION ALL SELECT user_id,actor_id,tree_id,'identity',fragment_id,origin_id,intent_digest,expires_at FROM reed_identity WHERE operation_id=${operationId}
     ) e`,
     );
     if (!row) return;
@@ -254,7 +283,19 @@ export async function recordSource(
  AND NOT EXISTS(SELECT 1 FROM question_audit WHERE operation_id=${operationId})
  AND NOT EXISTS(SELECT 1 FROM reed_citation WHERE operation_id=${operationId})
  AND NOT EXISTS(SELECT 1 FROM reed_search WHERE operation_id=${operationId})
- AND NOT EXISTS(SELECT 1 FROM reed_correction WHERE operation_id=${operationId})`;
+ AND NOT EXISTS(SELECT 1 FROM reed_correction WHERE operation_id=${operationId})
+ AND NOT EXISTS(SELECT 1 FROM reed_identity WHERE operation_id=${operationId})`;
+  if (input.kind === 'reviewIdentity') {
+    const statement = await identityStatement(
+      db,
+      grant,
+      input,
+      at,
+      fingerprint,
+      authority,
+    );
+    return typeof statement === 'string' ? statement : insert(statement);
+  }
   if (
     input.kind === 'proposeCorrection' ||
     input.kind === 'reviewCorrection' ||

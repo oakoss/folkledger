@@ -451,6 +451,79 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
       await expect(button('Refresh draft references')).toHaveCount(0);
       await expect(page.getByText(/Reading changed\. Review/)).toHaveCount(2);
     });
+    await test.step('compare the household and preview without withdrawing', async () => {
+      const reason = page.getByLabel('Reason for this decision');
+      await expect(
+        page.getByText('Martha Reid household, 7 Sample Lane'),
+      ).toBeVisible();
+      await expect(button('Approve exercise link')).toBeDisabled();
+      await reason.fill('The similar names leave the identity unresolved.');
+      await button('Neither candidate').click();
+      await expect(page.getByText(/Neither selected/)).toBeVisible();
+      await reason.fill('Exercise the disputed index and household match.');
+      await button('Approve exercise link').click();
+      await expect(button('Preview withdrawal')).toBeEnabled();
+      await page.reload();
+      await expect(
+        page.getByText(/Earlier decision · Neither candidate/),
+      ).toBeVisible();
+      await expect(page.getByText(/Neither selected/)).toHaveCount(0);
+      await expect(
+        page.locator('p').filter({ hasText: 'Reason for linking' }),
+      ).toContainText('Exercise the disputed index and household match.');
+      for (const width of [1280, 320]) {
+        await page.setViewportSize({ width, height: 812 });
+        const toggle = button('Preview withdrawal');
+        await expect(toggle).toBeEnabled();
+        await toggle.press('Enter');
+        await expect(button('Cancel preview')).toHaveAttribute(
+          'aria-expanded',
+          'true',
+        );
+        await expect(page.getByText(/No other path connects/)).toBeVisible();
+        await expect(
+          page.getByRole('row', { name: /Annotation with no clear subject/ }),
+        ).toContainText('Hold privately');
+        await expect(
+          page.getByRole('row', { name: /Unrelated edit/ }),
+        ).toContainText('Keep on the original profile');
+        await expect(
+          page.getByRole('row', { name: /Martha Reid lived at 7 Sample Lane/ }),
+        ).toContainText('Residence register, entry 42');
+        await expect(page.getByText(/Reopen for review/)).toHaveCount(4);
+        expect(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth,
+          ),
+        ).toBe(true);
+        await button('Check for changes').click();
+        await expect(
+          page.getByText(/The reviewed evidence is current/),
+        ).toBeVisible();
+        await button('Cancel preview').click();
+        await expect(page.getByText(/No other path connects/)).toHaveCount(0);
+        await expect(toggle).toBeFocused();
+      }
+      await button('Preview withdrawal').click();
+      await page.route(
+        '**/*_serverFn*/*',
+        async (route) => {
+          const body = route.request().postData();
+          if (!body?.includes('checkWithdrawal')) return route.fallback();
+          const response = await route.fetch({
+            postData: body.replace(/[0-9a-f]{64}/, '0'.repeat(64)),
+          });
+          expect(await response.json()).toMatchObject({ status: 'stale' });
+          return route.fulfill({ response });
+        },
+        { times: 1 },
+      );
+      await button('Check for changes').click();
+      await expect(
+        page.getByText(/Evidence changed\. Review the new comparison/),
+      ).toBeFocused();
+      await expect(button('Preview withdrawal')).toBeEnabled();
+    });
     await expect(page.getByText(/Inspected ·/)).toHaveCount(1);
     await expect(page.getByText(/No independent review/)).toHaveCount(2);
     expect(

@@ -70,3 +70,24 @@ choose **Replace this scan** and select the new copy. Check that the
 earlier scan and locator remain available, old proposals cannot apply,
 and existing anchors require review. The demo accepts only the verified
 fictional files.
+
+## Preview a mistaken identity link
+
+Continue [Reed A.3](../specs/reed.md#walkthrough-and-acceptance) on the
+linked index. Compare the directory and index with Martha Reid’s household
+and the independent residence register. Explain the decision. **Neither
+candidate** records uncertainty without asserting the people are distinct.
+**Approve exercise link** creates the fictional link and its dependent
+records in one transaction. The two profiles retain separate IDs.
+
+Choose **Preview withdrawal**. Check that the mixed passage loses its
+employment attribution but keeps the residence citation. The annotation
+needs private reassignment. The household locator stays with the household.
+**Cancel preview** discards the comparison locally. **Check for changes**
+rechecks the reviewed versions and remaining paths without writing.
+A stale result requires a fresh review. Applying a withdrawal is a
+separate operation in A.4.
+
+Migration `010-reed-identity` adds the fixed fictional references and
+empty history tables. Use the [local database commands](dev-environment.md#manage-local-databases)
+to upgrade. No new credentials or seed reset are needed.

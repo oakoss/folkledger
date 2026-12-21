@@ -51,6 +51,20 @@ const credit = type({
   action: activity,
 });
 const citation = { ...sourceTarget, fragmentId: id };
+const reviewIdentity = type({
+  ...citation,
+  kind: "'reviewIdentity'",
+  originId: id,
+  readingRevision: revision,
+  decision: "'link' | 'neither'",
+  basis: text,
+});
+const checkWithdrawal = type({
+  ...reference,
+  kind: "'checkWithdrawal'",
+  fragmentId: id,
+  snapshot: /^[a-f0-9]{64}$/,
+});
 const observe = type({ ...citation, kind: "'recordReading'", name: text });
 const derive = type({ ...citation, kind: "'relateIndex'", originId: id });
 const searchCase = type(
@@ -78,6 +92,7 @@ const replace = type({
   replacementId: id,
 });
 const sourceCommand = attach
+  .or(reviewIdentity)
   .or(credit)
   .or(observe)
   .or(derive)
@@ -86,7 +101,11 @@ const sourceCommand = attach
   .or({ ...citation, kind: "'refreshSupport'" })
   .or(replace);
 export type SourceCommand = typeof sourceCommand.infer;
-const operation = create.or(read).or(propose).or(sourceCommand);
+const operation = create
+  .or(read)
+  .or(propose)
+  .or(sourceCommand)
+  .or(checkWithdrawal);
 export type ResearchInput = typeof operation.infer;
 export type ResearchCommand = typeof create.infer | typeof propose.infer;
 
@@ -153,6 +172,33 @@ const evidence = type({
       }).array(),
     },
     'originId?': id,
+    'identity?': {
+      '+': 'reject',
+      household: text,
+      householdLocator: text,
+      register: text,
+      registerLocator: text,
+      residence: text,
+      readingRevision: revision,
+      'dismissed?': text,
+      'link?': {
+        '+': 'reject',
+        left: id,
+        right: id,
+        basis: text,
+        snapshot: /^[a-f0-9]{64}$/,
+        reviewedRevision: revision,
+        connections: type({ '+': 'reject', left: id, right: id }).array(),
+        records: type({
+          wording: text,
+          '+': 'reject',
+          node: id,
+          revision,
+          inputs: id.array(),
+          subject: id.or('null'),
+        }).array(),
+      },
+    },
     'canLink?': 'true',
     'attempts?': type({
       ...searchDetails,
