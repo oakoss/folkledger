@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
 import { migrate } from './migrations.ts';
+import { verifyAuthIds } from './auth-ids.cases.ts';
 import { deploy, release } from './deployment.ts';
 import { expectedHistory, readinessQuery, requireReady } from './readiness.ts';
 
@@ -16,6 +17,7 @@ const upgrade = {
 };
 
 export function verifyMigrations(open: () => Parameters<typeof migrate>[0]) {
+  verifyAuthIds(open);
   test('a workspace requires a non-null text key', async () => {
     const store = open();
     await deploy(store);

@@ -79,6 +79,11 @@ export const expectedHistory = [
     name: '016-comparison-history',
     digest: '8c524aaada3dcbf313a96b33eb5ce9e8382f6cc0a25cc93a61e9e96f29638d66',
   },
+  {
+    position: 16,
+    name: '017-auth-ids',
+    digest: 'c9fb9383d14c148497c09ced7295e67f07c3390eae1e8e891fe2f7b7a3f2cef5',
+  },
 ] as const;
 
 export function checkHistory(

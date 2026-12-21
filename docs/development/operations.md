@@ -186,7 +186,7 @@ the tab can discard local work.
 ## Compare the Bell cousins
 
 Use a disposable fictional store for [A.7](../specs/reed.md#walkthrough-and-acceptance).
-Apply migrations through `016-comparison-history` and choose `bell` or
+Apply the [current migrations](dev-environment.md#bootstrap-the-fictional-reed-owner) and choose `bell` or
 `all` on a fresh store. Open **Census review** from the dashboard.
 The legacy `/bell` path resolves a single comparison. A selected tree
 scopes its own predecessor chain, permissions and decision history.

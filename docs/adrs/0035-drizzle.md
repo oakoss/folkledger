@@ -50,3 +50,17 @@ GEN-49 and GEN-50 established the following implementation rules.
 14. Keep one deployment journal and recovery path. Never run Kit push or a second migration runner on an installation.
 
 See [database changes](../development/data-changes.md) for the workflow.
+
+## Better Auth text keys
+
+The owner approved a generation-time transformation and guarded migration
+on 21 December 2026. Kit RC.6 exports nullable inline SQLite text keys
+even when its snapshot reports no change. Keep Better Auth as the schema
+source. Validate its output before converting the six ID columns to
+explicitly non-null text with table-level primary keys.
+
+Rebuild the six tables together in migration 017. Preserve dependent rows
+and reject null IDs or unexpected objects before dropping tables. Test
+regeneration, populated upgrades, rollback and retry on both hosts.
+Retire the transformation once unmodified generation meets the
+[same checks](../development/data-changes.md#better-auth-id-constraints).

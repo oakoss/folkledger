@@ -7,7 +7,8 @@ import {
   recordSource,
   refreshDrafts,
 } from '@folkledger/database/research';
-import type { AuthDatabase } from '@folkledger/database/auth';
+import { insertReedOwner, type AuthDatabase } from '@folkledger/database/auth';
+import { hashPassword } from 'better-auth/crypto';
 import { expect, test, vi } from 'vitest';
 import { research, type ResearchStore } from '../research/service.ts';
 import { bootstrapReedOwner, reedAccess } from './access.ts';
@@ -55,6 +56,41 @@ export function verifyAccess(
   },
   directory: (index?: boolean) => string,
 ) {
+  test('existing owner sessions and passwords survive the auth ID rebuild', async () => {
+    const { store, connect } = open();
+    await expect(
+      deploy({
+        ...store,
+        commit(commands) {
+          if (commands[0]?.args?.[1] === '017-auth-ids')
+            throw Error('Paused before auth rebuild');
+          return store.commit(commands);
+        },
+      }),
+    ).rejects.toThrow('Paused before auth rebuild');
+    const password = crypto.randomUUID();
+    await expect(bootstrapReedOwner(store, settings, password)).rejects.toThrow(
+      'not ready',
+    );
+    await insertReedOwner(
+      store,
+      'researcher@example.invalid',
+      await hashPassword(password),
+    );
+    const first = reedAccess(connect(), settings, origin);
+    const headers = cookie(await first.signIn(password));
+    const trees = await first.previewTrees(headers);
+    expect(trees).toHaveLength(1);
+    await deploy(store);
+    const next = reedAccess(connect(), settings, origin);
+    expect(await next.previewTrees(headers)).toEqual(trees);
+    await next.signOut(headers);
+    expect(await next.previewTrees(headers)).toBeNull();
+    expect(
+      await next.previewTrees(cookie(await next.signIn(password))),
+    ).toEqual(trees);
+  });
+
   test('ordinary bootstrap opens an empty desk without any exercise grants', async () => {
     const { store, connect } = open();
     await deploy(store);

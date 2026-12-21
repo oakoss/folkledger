@@ -73,7 +73,7 @@ migration SQL or use a reset for retained records.
 ## Bootstrap the fictional Reed owner
 
 Stop the local host and migrate the selected store through
-`016-comparison-history`. Set `FOLKLEDGER_MODE=fictional` and supply a fresh
+[`017-auth-ids`](data-changes.md#better-auth-id-constraints). Set `FOLKLEDGER_MODE=fictional` and supply a fresh
 synthetic `FOLKLEDGER_OWNER_PASSWORD` (16–128 characters) through the
 command's private environment. Keep it out of shell history and Git.
 For SQLite set `FOLKLEDGER_SQLITE_PATH` to the existing absolute file.

@@ -141,9 +141,8 @@ consume the full set.
 Review generated SQL, constraints and decoded values. Join tree-local records on both tree
 and local ID. Preserve required uniqueness independently of tuning.
 
-From the workspace root, run these commands twice and compare both the
-formatted schema and the SQL. The export is for inspection and disposable
-tests. It does not apply a deployment migration.
+From the workspace root, regenerate the schema and inspect its SQL.
+The export does not apply a deployment migration.
 
 ```sh
 pnpm --filter @folkledger/server generate:auth
@@ -172,6 +171,38 @@ Before adding an index, compare query plans and rows read and written for
 a bounded page. Check repeated queries with a different tree bound on
 each execution. Repeat after regeneration. Follow
 [S35](../specs/platform.md#s35) and [S36](../specs/platform.md#s36).
+
+## Better Auth ID constraints
+
+Use `pnpm --filter @folkledger/server generate:auth`. The
+[generator](../../packages/server/src/auth/generate-schema.ts) runs Better
+Auth in a temporary location, compares its SQL with step 002 and parses
+the TypeScript before changing the six text keys. It checks the formatted
+result against the table and index definitions in 017 before replacing
+the tracked file. The store test regenerates without replacing that file.
+If either comparison fails, inspect the generator and Kit changes before
+updating expectations. Never edit an applied migration.
+
+[017-auth-ids](../../packages/database/drizzle/20261221213822_auth_ids/migration.sql)
+needs space for a second copy of the auth data and transaction overhead.
+Stop writers and rehearse on a recoverable copy. The migration stages the
+rows and drops children first because [deferred foreign keys still cascade](https://developers.cloudflare.com/d1/sql-api/foreign-keys/).
+It restores parents before children in one SQLite transaction or D1 batch.
+
+- `null_auth_id` stops the upgrade. Identify affected tables using counts
+  such as `SELECT count(*) FROM session WHERE id IS NULL`. Restore a known
+  good copy or review a repair with the owner. Never invent IDs or discard rows.
+- `unexpected_object` stops the upgrade before an unreviewed index, trigger
+  or dependent table can be lost. Inventory the schema and review the
+  difference before retrying. Do not drop objects to force an upgrade.
+- After an interruption, rerun deployment against the same store. Verify
+  the journal, foreign keys, existing sessions, sign-out and fresh sign-in.
+
+When [Drizzle's inline key issue](https://github.com/drizzle-team/drizzle-orm/issues/6165)
+is fixed, compare the raw export against the migrated schema. Retire the
+transformation and its parser only after unmodified generation is repeatable,
+all six tables reject omitted and null IDs, and both hosts pass the
+populated upgrade and recovery tests. Keep 017 for existing installations.
 
 ## Check a schema change
 
