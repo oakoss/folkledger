@@ -33,7 +33,7 @@ export const Route = createFileRoute('/_app/dashboard')({
 
 function Dashboard() {
   const { trees } = Route.useRouteContext();
-  const labels = messages('en');
+  const labels = messages();
   const ready = useHydrated();
   const reference = parseQuestionReference(Route.useSearch());
   const canOpen = trees.some((tree) => tree.treeId === 'reed' && tree.canWrite);
@@ -112,7 +112,7 @@ function Question({
   treeId: string;
   questionId: string;
 }) {
-  const labels = messages('en');
+  const labels = messages();
   const [result, setResult] = useState<ResearchResult>();
   useEffect(() => {
     const controller = new AbortController();

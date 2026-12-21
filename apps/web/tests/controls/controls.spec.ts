@@ -2,6 +2,52 @@ import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { messages } from '../../src/i18n/messages';
 
+test('native submission preserves early typing and detects the unguarded reset', async ({
+  page,
+}) => {
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route('**/client.tsx', async (route) => {
+    await gate;
+    await route.continue();
+  });
+  await page.goto('/?immediate', { waitUntil: 'commit' });
+  const input = page.getByLabel('Immediate');
+  const control = page.getByLabel('Unguarded');
+  for (const field of [input, control]) {
+    await field.fill('Typed & checked');
+    await expect(field).toHaveValue('Typed & checked');
+  }
+  release();
+  const submit = page.getByRole('button', { name: 'Ready' });
+  await expect(submit).toBeVisible();
+  await expect(input).toHaveValue('Typed & checked');
+  await expect(control).toHaveValue('Initial');
+  const response = page.waitForResponse('**/submit');
+  await submit.click();
+  const values = new URLSearchParams(await (await response).text());
+  expect(values.get('reading')).toBe('Typed & checked');
+  expect(values.get('control')).toBe('Initial');
+});
+
+test.describe('without scripts', () => {
+  test.use({ javaScriptEnabled: false });
+  test('the immediate field submits its visible value', async ({ page }) => {
+    await page.goto('/?immediate');
+    const input = page.getByLabel('Immediate');
+    await input.fill('Verbatim & immediate');
+    const visible = await input.inputValue();
+    expect(visible).toBe('Verbatim & immediate');
+    const response = page.waitForResponse('**/submit');
+    await page.getByRole('button', { name: 'Submit' }).click();
+    expect(
+      new URLSearchParams(await (await response).text()).get('reading'),
+    ).toBe(visible);
+  });
+});
+
 async function expectStatusGap(page: Page) {
   const bottom = await page
     .getByRole('button')

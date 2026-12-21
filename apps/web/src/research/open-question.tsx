@@ -2,19 +2,98 @@ import { useEffect, useRef, useState } from 'react';
 import { useHydrated } from '@tanstack/react-router';
 import { Button } from '#/oakoss/components/ui/inputs/button';
 import { messages } from '#/i18n/messages';
-import { submitResearch } from './research.functions';
+import { questionDraftKey, submitResearch } from './research.functions';
+import { questionDraft } from './question-draft';
 import { readOutcome } from './outcome';
 
+function warn(event: BeforeUnloadEvent) {
+  event.preventDefault();
+}
+
 export function OpenQuestion() {
-  const labels = messages('en');
+  const labels = messages();
+  const [outdated, setOutdated] = useState(false);
+  const [protectedText, setProtectedText] = useState(false);
+  const sequence = useRef(0);
   const ready = useHydrated();
   const [text, setText] = useState('');
   const [state, setState] = useState<
-    'idle' | 'pending' | 'retry' | 'review' | 'denied'
-  >('idle');
+    'checking' | 'locked' | 'idle' | 'pending' | 'retry' | 'review' | 'denied'
+  >('checking');
+  const [notice, setNotice] = useState('');
+  const field = useRef<HTMLTextAreaElement>(null);
+  const store = useRef<Awaited<ReturnType<typeof questionDraft>> | null>(null);
+  const scope = useRef<string | null>(null);
   const operation = useRef<string | null>(null);
   const pending = useRef<AbortController | null>(null);
-  useEffect(() => () => pending.current?.abort(), []);
+  useEffect(() => {
+    if (!ready) return;
+    const controller = new AbortController();
+    async function restore() {
+      const key = await questionDraftKey({ signal: controller.signal }).catch(
+        () => null,
+      );
+      if (controller.signal.aborted) return;
+      if (!key) return setState('denied');
+      scope.current = key;
+      try {
+        const draft = await questionDraft(key, window.sessionStorage);
+        if (controller.signal.aborted) return;
+        store.current = draft;
+        const saved = await draft.read();
+        if (controller.signal.aborted) return;
+        if (saved) {
+          setProtectedText(true);
+          operation.current = saved.operation;
+          setText(saved.text);
+          setNotice(labels.restoredDraft);
+          field.current?.focus();
+        }
+        setState(saved?.operation ? 'retry' : 'idle');
+      } catch {
+        if (controller.signal.aborted) return;
+        if (store.current) setState('locked');
+        else {
+          setNotice(labels.memoryOnly);
+          setState('idle');
+        }
+      }
+    }
+    void restore();
+    function stale(event: Event) {
+      event.preventDefault();
+      setOutdated(true);
+    }
+    window.addEventListener('vite:preloadError', stale);
+    return () => {
+      window.removeEventListener('vite:preloadError', stale);
+      controller.abort();
+      pending.current?.abort();
+    };
+  }, [ready, labels.restoredDraft, labels.memoryOnly]);
+
+  useEffect(() => {
+    if (!text || protectedText) return;
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [text, protectedText]);
+
+  async function persist(value: string, id: string | null) {
+    const current = ++sequence.current;
+    setProtectedText(false);
+    if (!store.current) return;
+    setNotice('');
+    try {
+      await store.current.save(value, id);
+      if (sequence.current !== current) return;
+      setProtectedText(true);
+      if (!id && field.current?.value === value)
+        setNotice(value ? labels.draftReady : '');
+    } catch {
+      if (sequence.current !== current) return;
+      setNotice(labels.memoryOnly);
+    }
+  }
   return (
     <form
       method="post"
@@ -22,6 +101,8 @@ export function OpenQuestion() {
       onSubmit={async (event) => {
         event.preventDefault();
         if (
+          !ready ||
+          outdated ||
           pending.current ||
           !text.trim() ||
           (state !== 'idle' && state !== 'retry')
@@ -29,8 +110,28 @@ export function OpenQuestion() {
           return;
         const controller = new AbortController();
         pending.current = controller;
-        operation.current ??= crypto.randomUUID();
         setState('pending');
+        const key = await questionDraftKey({ signal: controller.signal }).catch(
+          () => undefined,
+        );
+        if (controller.signal.aborted) return;
+        if (key === undefined) {
+          pending.current = null;
+          setState(operation.current ? 'retry' : 'idle');
+          setNotice(labels.retryQuestion);
+          field.current?.focus();
+          return;
+        }
+        if (!key || key !== scope.current) {
+          pending.current = null;
+          setText('');
+          setNotice('');
+          setState('denied');
+          return;
+        }
+        operation.current ??= crypto.randomUUID();
+        await persist(text, operation.current);
+        if (controller.signal.aborted) return;
         const result = await submitResearch({
           data: {
             kind: 'createQuestion',
@@ -46,15 +147,36 @@ export function OpenQuestion() {
         pending.current = null;
         if (
           (result.status === 'applied' || result.status === 'alreadyApplied') &&
-          'question' in result
+          'question' in result &&
+          result.operationId === operation.current
         ) {
+          try {
+            store.current?.discard();
+          } catch {
+            setNotice(labels.memoryOnly);
+          }
           const query = new URLSearchParams({
             treeId: 'reed',
             questionId: result.question.questionId,
           });
+          window.removeEventListener('beforeunload', warn);
           window.location.replace('/dashboard?' + query);
           return;
         }
+        if (result.status === 'denied') {
+          setText('');
+          setNotice('');
+        }
+        if (result.status === 'invalid' && result.issue === 'invalidInput') {
+          operation.current = null;
+          await persist(text, null);
+          if (controller.signal.aborted) return;
+          setState('idle');
+          setNotice(labels.reviewQuestion);
+          field.current?.focus();
+          return;
+        }
+        field.current?.focus();
         setState(
           result.status === 'unavailable'
             ? 'retry'
@@ -67,16 +189,58 @@ export function OpenQuestion() {
       <label className="grid gap-2">
         {labels.questionLabel}
         <textarea
+          ref={field}
+          autoComplete="off"
+          aria-describedby="question-status"
           rows={3}
           className="rounded-lg border bg-white p-3"
           value={text}
-          disabled={!ready}
           required
           maxLength={4096}
-          readOnly={state !== 'idle'}
-          onChange={(event) => setText(event.target.value)}
+          readOnly={!ready || outdated || state !== 'idle'}
+          onChange={(event) => {
+            const value = event.target.value;
+            setText(value);
+            void persist(value, null);
+          }}
         />
       </label>
+      <div id="question-status" role="status" className="empty:hidden">
+        {state === 'checking'
+          ? labels.checkingDraft
+          : state === 'locked'
+            ? labels.lockedDraft
+            : notice}
+      </div>
+      {outdated && (
+        <p role="alert">
+          {protectedText || !text ? labels.updatedPage : labels.memoryOnly}
+        </p>
+      )}
+      {(state === 'checking' ||
+        state === 'locked' ||
+        state === 'denied' ||
+        (outdated && (protectedText || !text))) && (
+        <a className="underline" href="/dashboard">
+          {labels.reloadForm}
+        </a>
+      )}
+      {state === 'locked' && (
+        <Button
+          type="button"
+          onPress={() => {
+            try {
+              store.current?.discard();
+              setState('idle');
+              field.current?.focus();
+            } catch {
+              setNotice(labels.memoryOnly);
+            }
+          }}
+        >
+          {labels.discardDraft}
+        </Button>
+      )}
       {state === 'retry' && <p role="alert">{labels.retryQuestion}</p>}
       {state === 'review' && <p role="alert">{labels.reviewQuestion}</p>}
       {state === 'denied' && <p role="alert">{labels.unavailable}</p>}
@@ -84,7 +248,10 @@ export function OpenQuestion() {
         type="submit"
         className="justify-self-start"
         isDisabled={
-          !ready || !text.trim() || (state !== 'idle' && state !== 'retry')
+          !ready ||
+          outdated ||
+          !text.trim() ||
+          (state !== 'idle' && state !== 'retry')
         }
       >
         {state === 'pending'

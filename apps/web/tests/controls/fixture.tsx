@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useHydrated } from '@tanstack/react-router';
 import { I18nProvider } from 'react-aria-components';
 import { ResearchActions, ReadingField } from '../../src/controls/research';
 import { messages } from '../../src/i18n/messages';
@@ -9,10 +10,25 @@ import {
 
 export function Fixture({ query }: { query: string }) {
   const params = new URLSearchParams(query);
+  const ready = useHydrated();
   const region = params.has('gb') ? 'en-GB' : 'en-US';
   const labels = messages(region);
   const [action, setAction] = useState('');
   const rtl = params.has('rtl');
+  if (params.has('immediate'))
+    return (
+      <form method="post" action="/submit">
+        <label>
+          Immediate
+          <input name="reading" defaultValue="Initial" />
+        </label>
+        <label>
+          Unguarded
+          <input name="control" value="Initial" onChange={() => undefined} />
+        </label>
+        <button type="submit">{ready ? 'Ready' : 'Submit'}</button>
+      </form>
+    );
   const name = params.has('long')
     ? 'Consultar el árbol genealógico de esta familia'
     : labels.tree;

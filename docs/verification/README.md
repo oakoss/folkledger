@@ -144,7 +144,7 @@ research notes. Their remaining checks are tracked separately here.
 
 | Supporting audit | Evidence and limits | Next verification |
 | --- | --- | --- |
-| [Oakoss UI](../design/oakoss-ui.md#consumer-trial) · [A43](../adrs/0043-validation-and-hydration.md#form-readiness) | The [external archive](replays/README.md#oakoss-consumer-replay) reproduced early input loss and the guarded path. Git alone lacks the fixture. | Repeat the five implementation checks with application controls. |
+| [Oakoss UI](../design/oakoss-ui.md#consumer-trial) · [A43](../adrs/0043-validation-and-hydration.md#form-readiness) | [Repository controls](replays/README.md#oakoss-consumer-replay) cover native and guarded entry. The [Reed smoke test](../../apps/web/tests/smoke/open.spec.ts) exercises tab recovery and explicit retries. | Repeat on the real correction, across browsers and on deployed hosts. |
 | [Skill screening](../design/skill-screening.md#paired-trial) · [A28](../adrs/0028-design-system.md) | The paired review identified layout failures in synthetic examples. It cannot measure what another reviewer would miss. | Test first-use comprehension and access to Research navigation with participants. |
 
 The [Oakoss UI audit](../design/oakoss-ui.md#1-implementation-and-release-evidence)

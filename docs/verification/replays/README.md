@@ -68,7 +68,7 @@ test discovery for accidental inclusion and empty runs. Follow the
 | [Revoked sessions](#reed-database-replay) | GEN-15 · [S34](../../specs/platform.md#s34) | Replaced by [cross-instance sessions](../../../packages/server/src/auth/store.cases.ts) and [tree grant cases](../../../packages/server/src/auth/access.cases.ts) on SQLite and local Workers/D1. |
 | [Query and session measurements](#reed-database-replay) | GEN-29 · [S36.3](../../specs/platform.md#s36) | Compare equivalent results and work with and without the index, including joined session reads. Preserve historical timings as observations. |
 | [Migration prefix](#migration-history-control) | GEN-12 · [S36](../../specs/platform.md#s36) | Replaced by [both-store migration cases](../../../packages/database/src/migrations.cases.ts) and built host checks. GEN-4 stays separate. |
-| [Early form input](#oakoss-consumer-replay) | GEN-18 · [S43](../../specs/foundation.md#s43) | Catch silent input loss in an unguarded control and compare the actual submitted value with the visible one. |
+| [Early form input](#oakoss-consumer-replay) | GEN-18 · [S43](../../specs/foundation.md#s43) | Replaced by [native and guarded controls](../../../apps/web/tests/controls/controls.spec.ts) and the [Reed editor](../../../apps/web/tests/smoke/open.spec.ts). |
 | [Affected records](#four-runnable-checks) | GEN-24 · [S03](../../specs/genealogy.md#s03) | Detect a one-hop traversal and preserve independent support. Keep the Brooks revocation case until [S08](../../specs/collaboration.md#s08) covers it in B. |
 | [Search isolation](#four-runnable-checks) | GEN-29 · [S48](../../specs/operations.md#s48) | Hidden inserts must not change permitted ordering. Keep a control that detects ranking on the shared corpus. |
 | [Native fallback](service-worker.md#repeat-the-trial) | GEN-30 · [S37](../../specs/platform.md#s37) | Check request selection, cache contents, update lifecycle, offline behavior and both digest and private-response faults against the built worker. |
@@ -160,26 +160,24 @@ Compose.
 
 ## Oakoss consumer replay
 
-The [form readiness trial](../../design/oakoss-ui.md#consumer-trial) uses the external
-`Bell-immediate.zip` fixture. A Git checkout alone cannot run it. Check
-the archive with `shasum -a 256 Bell-immediate.zip` before extraction.
+The [form readiness trial](../../design/oakoss-ui.md#consumer-trial) used
+the external `Bell-immediate.zip` fixture. Its instructions last appear
+in `7a69f44`. The archive was never in Git.
 The copy tested on 19 December 2026 had SHA-256
 `7e644d363cafee3ce6198605b649feb54305cc09cdf6381bd4de1e2aec9c12eb`.
-It includes both the Router guard and immediate submission routes.
+Chrome 159, Firefox 157 and WebKit 27.2 retained “Typed” in the
+native input. Four values cleared and one reverted to “Initial”.
+All nodes survived. The guarded checks passed. Immediate submission
+returned 200 and “Matched” with scripts disabled or delayed. A wrong
+second value returned 422 and “Different” in all three engines.
 
-1. Extract into an empty directory. Follow the included README for Node,
-   pnpm, Chrome and Playwright browser prerequisites. Install from the
-   lockfile, build, type-check and start the loopback preview on 45812.
-2. In a second terminal in that directory run `node verify.mjs` and
-   `node immediate.mjs`. Read the unguarded values even on a zero exit.
-   The script warns on early input loss without requiring it to occur.
-3. The clean extraction used the local pnpm cache with
-   `pnpm install --offline --ignore-scripts --frozen-lockfile`.
-   Chrome 159, Firefox 157 and WebKit 27.2 retained “Typed” in the
-   native input. Four values cleared and one reverted to “Initial”.
-   All nodes survived. The guarded checks passed. Immediate submission
-   returned 200 and “Matched” with scripts disabled or delayed. A wrong
-   second value returned 422 and “Different” in all three engines.
+Run `pnpm --filter @folkledger/web run test:controls`. Chromium checks
+the delayed field against the native POST and detects the unguarded
+reset to “Initial”. The [CI host runs](../../../.github/workflows/ci.yml)
+use production Compose and Worker preview for blocked scripts, a simulated
+preload failure, incompatible storage, malformed success and a lost reply.
+Keep the cross-browser and deployed checks open. GEN-22 repeats the
+workflow with a real correction.
 
 ## Four runnable checks
 
