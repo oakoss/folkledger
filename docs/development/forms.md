@@ -22,7 +22,8 @@ Keep feature-specific views with their module.
 On upgrades, compare a clean install with the [consumer check](../design/oakoss-ui.md#tabler-consumer-check).
 Review the files before overwriting, remove obsolete helpers after checking
 imports and keep only registry files in [the declaration project](../../apps/web/tsconfig.oakoss.json).
-Include new component locations in [Tailwind discovery](../../apps/web/src/style.css).
+Keep global CSS in [src/styles/global.css](../../apps/web/src/styles/global.css).
+Include new component locations in its Tailwind source paths.
 Check computed styles in the built application as well as isolated controls.
 
 ## Space related controls

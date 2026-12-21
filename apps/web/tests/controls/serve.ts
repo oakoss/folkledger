@@ -24,7 +24,7 @@ server.middlewares.use(async (req, res, next) => {
     const { render } = await server.ssrLoadModule('/tests/controls/server.tsx');
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.end(
-      `<!doctype html><html lang="en"><head><title>Reed controls</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/src/style.css?direct"></head><body><div id="root">${render(url.search)}</div><script type="module" src="/tests/controls/client.tsx"></script></body></html>`,
+      `<!doctype html><html lang="en"><head><title>Reed controls</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/src/styles/global.css?direct"></head><body><div id="root">${render(url.search)}</div><script type="module" src="/tests/controls/client.tsx"></script></body></html>`,
     );
   } catch (error) {
     next(error);

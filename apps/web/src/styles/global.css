@@ -3,11 +3,11 @@
 @plugin "tailwindcss-react-aria-components";
 
 @custom-variant dark (&:is(.dark *));
-@source "./components";
-@source "./hooks";
-@source "./lib";
-@source "./modules";
-@source "./routes";
+@source "../components";
+@source "../hooks";
+@source "../lib";
+@source "../modules";
+@source "../routes";
 
 html {
   color: #153e34;
