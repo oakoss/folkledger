@@ -268,6 +268,13 @@ export function verifyAccess(
     const headers = cookie(await access.signIn(password));
     const scoped = access.forRequest(headers);
     expect(await access.previewTrees(new Headers())).toBeNull();
+    expect(await access.questionDraftKey(new Headers())).toBeNull();
+    const key = await access.questionDraftKey(headers);
+    expect(key).toEqual({
+      owner: expect.any(String),
+      secret: expect.any(String),
+    });
+    expect(await access.questionDraftKey(headers)).toEqual(key);
     expect(await access.previewTrees(headers)).toEqual([
       { treeId: 'reed', canWrite: true, questionId: 'ownership' },
       { treeId: 'control', canWrite: false, questionId: 'ownership' },
@@ -287,6 +294,12 @@ export function verifyAccess(
     expect(await question('control')).toMatchObject({
       question: { evidence: [{ reading: 'Mill operator' }] },
     });
+    await store.commit([
+      { sql: "UPDATE tree_grant SET revision=revision+1 WHERE tree_id='reed'" },
+    ]);
+    const rotated = await access.questionDraftKey(headers);
+    expect(rotated?.owner).toBe(key?.owner);
+    expect(rotated?.secret).not.toBe(key?.secret);
     expect(await question('other')).toEqual({ status: 'denied' });
     await store.commit([
       {
@@ -294,6 +307,7 @@ export function verifyAccess(
       },
     ]);
     expect(await question('reed')).toEqual({ status: 'denied' });
+    expect(await access.questionDraftKey(headers)).toBeNull();
     expect(await access.previewTrees(headers)).toEqual([
       { treeId: 'control', canWrite: false, questionId: 'ownership' },
     ]);

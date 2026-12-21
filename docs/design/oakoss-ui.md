@@ -107,8 +107,7 @@ The extracted trial archive passed `pnpm install --frozen-lockfile --ignore-scri
 pnpm 12.30.1, Start 1.170.1, Router 1.171.0, Vite 8.4.4, Tailwind 4.3.5,
 React and React DOM 19.3.1 and React Aria Components 1.23.0.
 The trial used Start's `validator` after TypeScript rejected
-`inputValidator`. Serve the production build with `pnpm exec vite preview`
-on loopback port 45812. See the [archive digest and replay](../verification/replays/README.md#oakoss-consumer-replay)
+`inputValidator`. See the [archive digest and replacement tests](../verification/replays/README.md#oakoss-consumer-replay)
 for both browser checks. The trial uses 1871 and 1874 as input values,
 independent of the Bell desk's 1891 and 1893 birth years.
 

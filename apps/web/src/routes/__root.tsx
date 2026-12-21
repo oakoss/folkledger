@@ -6,6 +6,7 @@ import {
 } from '@tanstack/react-router';
 import favicon from '../../../../docs/design/identity/oak-small.svg';
 import stylesheet from '../style.css?url';
+import { initialDisplay } from '#/i18n/display';
 
 export const Route = createRootRoute({
   head: () => ({
@@ -31,7 +32,7 @@ export const Route = createRootRoute({
 
 function Root() {
   return (
-    <html lang="en">
+    <html lang={initialDisplay.language}>
       <head>
         <HeadContent />
       </head>

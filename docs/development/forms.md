@@ -44,6 +44,23 @@ hydration path. For a blocked script or stale page, explain how to
 recover without a reload loop. Follow the
 [six readiness decisions](../adrs/0043-validation-and-hydration.md#form-readiness).
 
+The fictional [Reed editor](../../apps/web/src/research/open-question.tsx)
+keeps an encrypted [tab draft](../../apps/web/src/research/question-draft.ts).
+The server releases its key only after a fresh session and write check.
+The scope includes the account, Reed tree, actor, grant revision and
+creation base of zero. Other questions do not change that base. Changing
+the server secret or grant can make previous ciphertext inaccessible.
+If the same account and actor retain write access, the open editor can
+protect visible text under the new grant. Review it before submitting again.
+If an editable copy exists and recording its retry ID fails, the editor
+holds the request. Discarding a conflicted draft clears the local retry.
+Recovery needs the same tab, access and host. It offers no protection
+against scripts running in the authorized page. It is not an offline backup.
+
+Before sending, record the operation ID with the exact input. Retry an
+uncertain save only on request with that ID. For a correction, use the
+actual source revision and repeat the [Reed checks](../specs/reed.md#walkthrough-and-acceptance).
+
 ## Validate through the edit lifecycle
 
 1. **Edit.** Keep verbatim input in the draft. Associate instructions and

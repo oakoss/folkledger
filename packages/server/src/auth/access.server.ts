@@ -71,6 +71,49 @@ export function reedAccess(
   });
 
   return {
+    async questionDraftKey(headers: Headers) {
+      const session = await auth.api.getSession({
+        headers,
+        query: { disableCookieCache: true },
+      });
+      if (!session) return null;
+      const account = session.user.id;
+      const grant = await currentGrant(db, account, 'reed');
+      if (grant?.permission !== 'write') return null;
+      // A new question starts at revision zero, independent of other questions on the desk.
+      const scope = [
+        'folkledger:createQuestion',
+        account,
+        'reed',
+        grant.actorId,
+        0,
+      ];
+      const encoder = new TextEncoder();
+      const key = await crypto.subtle.importKey(
+        'raw',
+        encoder.encode(secret),
+        'HKDF',
+        false,
+        ['deriveBits'],
+      );
+      const derive = async (purpose: string) => {
+        const bytes = await crypto.subtle.deriveBits(
+          {
+            name: 'HKDF',
+            hash: 'SHA-256',
+            salt: encoder.encode('folkledger:draft:v1'),
+            info: encoder.encode(JSON.stringify([...scope, purpose])),
+          },
+          key,
+          256,
+        );
+        return btoa(String.fromCharCode(...new Uint8Array(bytes)));
+      };
+      return {
+        owner: await derive('owner'),
+        secret: await derive('grant:' + grant.grantRevision),
+      };
+    },
     async previewTrees(headers: Headers) {
       const session = await auth.api.getSession({
         headers,

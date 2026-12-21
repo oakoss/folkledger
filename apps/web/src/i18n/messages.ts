@@ -1,4 +1,5 @@
 import { type } from 'arktype';
+import { initialDisplay } from './display';
 import { m } from '../paraglide/messages.js';
 
 const countInput = type({ '+': 'reject', count: 'number.integer >= 0' }).narrow(
@@ -26,13 +27,14 @@ type Checked<K extends Message> = K extends keyof Inputs
     ? string
     : never;
 
-export function messages(region: string) {
+export function messages(region: string = initialDisplay.region) {
   const dateFormat = new Intl.DateTimeFormat(region, {
     dateStyle: 'medium',
-    calendar: 'gregory',
+    calendar: initialDisplay.calendar,
     timeZone: 'UTC',
   });
   return {
+    updatedPage: m.updatedPage(),
     tree: m.tree(),
     signIn: m.signIn(),
     signOut: m.signOut(),
@@ -46,6 +48,15 @@ export function messages(region: string) {
     selectTree: m.selectTree(),
     openQuestion: m.openQuestion(),
     newQuestion: m.newQuestion(),
+    checkingDraft: m.checkingDraft(),
+    reloadForm: m.reloadForm(),
+    restoredDraft: m.restoredDraft(),
+    lockedDraft: m.lockedDraft(),
+    discardDraft: m.discardDraft(),
+    memoryOnly: m.memoryOnly(),
+    draftReady: m.draftReady(),
+    draftFull: m.draftFull(),
+    accessChanged: m.accessChanged(),
     questionLabel: m.questionLabel(),
     savingQuestion: m.savingQuestion(),
     retryQuestion: m.retryQuestion(),

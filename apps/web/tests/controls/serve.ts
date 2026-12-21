@@ -12,6 +12,13 @@ const server = await createServer({
 });
 server.middlewares.use(async (req, res, next) => {
   const url = new URL(req.url ?? '/', 'http://localhost');
+  if (url.pathname === '/submit' && req.method === 'POST') {
+    let data = '';
+    for await (const chunk of req) data += String(chunk);
+    res.setHeader('Content-Type', 'text/plain');
+    res.end(data);
+    return;
+  }
   if (url.pathname !== '/') return next();
   try {
     const { render } = await server.ssrLoadModule('/tests/controls/server.tsx');

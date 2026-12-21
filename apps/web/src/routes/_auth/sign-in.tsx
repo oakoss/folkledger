@@ -9,7 +9,7 @@ export const Route = createFileRoute('/_auth/sign-in')({
   component: SignIn,
 });
 function SignIn() {
-  const labels = messages('en');
+  const labels = messages();
   const search = questionSearch(Route.useSearch());
   const ready = useHydrated();
   const [state, setState] = useState<'idle' | 'pending' | 'failed'>('idle');
@@ -23,7 +23,7 @@ function SignIn() {
         className="mt-8 grid gap-4 font-sans"
         onSubmit={async (event) => {
           event.preventDefault();
-          if (state === 'pending') return;
+          if (!ready || state === 'pending') return;
           const password = new FormData(event.currentTarget).get('password');
           if (typeof password !== 'string') return;
           setState('pending');
@@ -44,7 +44,7 @@ function SignIn() {
             autoComplete="current-password"
             required
             maxLength={128}
-            disabled={!ready || state === 'pending'}
+            readOnly={!ready || state === 'pending'}
           />
         </label>
         {state === 'failed' && <p role="alert">{labels.signInFailed}</p>}
