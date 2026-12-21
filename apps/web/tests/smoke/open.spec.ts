@@ -261,6 +261,19 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
     await expect(page.getByText(/Inspected ·/)).toHaveCount(1);
     await button('Confirm transcription').click();
     await expect(page.getByText(/Transcription checked ·/)).toBeVisible();
+    const reading = page.getByLabel('Name as read');
+    await expect(reading).toHaveAccessibleDescription(/Mary Reed/);
+    await reading.fill('Mary Reed');
+    const cited = button('View cited page');
+    await cited.focus();
+    await page.keyboard.press('Enter');
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toContainText('M. Reed, clerk');
+    await page.keyboard.press('Escape');
+    await expect(cited).toBeFocused();
+    await expect(reading).toHaveValue('Mary Reed');
+    await button('Save reading').click();
+    await expect(page.getByText(/Mary Reed, clerk/)).toBeVisible();
     await file.setInputFiles(path('index'));
     await page.getByLabel('Who may read this copy?').selectOption('tree');
     await attach.click();
@@ -273,9 +286,53 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
       .getByRole('button', { name: 'Record lookup' })
       .click();
     await expect(page.getByText(/Located ·/)).toBeVisible();
+    await expect(page.getByText(/Independence unknown/)).toBeVisible();
+    await page.getByRole('button', { name: /Link to inspected page/ }).click();
+    await expect(
+      page.getByText(/Two citations share one origin/),
+    ).toBeVisible();
+    await cited.last().click();
+    await expect(dialog).toContainText('Directory, page 118');
+    await button('Back to reading').click();
+    await expect(cited.last()).toBeFocused();
     await page.setViewportSize({ width: 320, height: 812 });
     await page.reload();
     await expect(page.getByText('Revision 1 · 2 sources')).toBeVisible();
+    await expect(page.getByText(/Mary Reed, clerk/)).toBeVisible();
+    await expect(
+      page.getByText(/Two citations share one origin/),
+    ).toBeVisible();
+    await expect(page.getByText(/1904 · Gregorian · Year only/)).toBeVisible();
+    await expect(
+      page.getByText(/Cedar Quay Goods · 18 Example Row/),
+    ).toBeVisible();
+    await expect(page.getByText(/Identity uncertain/)).toBeVisible();
+    const browser = page.context().browser();
+    if (!browser) throw Error('Expected browser');
+    const alternate = await browser.newContext({
+      locale: 'fr-FR',
+      hasTouch: true,
+      viewport: { width: 375, height: 812 },
+      timezoneId: 'Pacific/Honolulu',
+      storageState: await page.context().storageState(),
+    });
+    try {
+      const local = await alternate.newPage();
+      await local.goto(page.url());
+      await local.getByRole('button', { name: 'View cited page' }).last().tap();
+      await expect(local.getByRole('dialog')).toContainText('M. Reed, clerk');
+      await local.getByRole('button', { name: 'Back to reading' }).tap();
+      await expect(local.getByRole('dialog')).toHaveCount(0);
+      await expect(
+        local.getByText(/1904 · Gregorian · Year only/),
+      ).toBeVisible();
+      await expect(local.getByText(/M\. Reed · English · Latin/)).toBeVisible();
+      await expect(
+        local.getByText(/Two citations share one origin/),
+      ).toBeVisible();
+    } finally {
+      await alternate.close();
+    }
     await expect(page.getByText(/Inspected ·/)).toHaveCount(1);
     await expect(page.getByText(/No independent review/)).toHaveCount(2);
     expect(
@@ -305,6 +362,10 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
     await expect(directory).toHaveCount(0);
     await page.reload();
     await expect(index).toBeVisible();
+    await expect(page.getByText(/Independence unknown/)).toBeVisible();
+    await expect(
+      page.getByText(/Mary Reed, clerk|Cedar Quay Goods/),
+    ).toHaveCount(0);
     await expect(page.locator('article img')).toHaveCount(1);
     expect(await page.content()).not.toContain(bytes.toString('base64'));
     expect(await page.content()).not.toContain('Study room copy');

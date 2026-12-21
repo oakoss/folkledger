@@ -164,7 +164,10 @@ async function execute(
     const question = await permittedQuestion(store, grant, input.questionId);
     if (!question) return { status: 'denied' };
     result = { status: 'read', question };
-  } else if (input.kind === 'attachSource' || input.kind === 'recordActivity') {
+  } else if (
+    input.kind !== 'createQuestion' &&
+    input.kind !== 'proposeCorrection'
+  ) {
     if (!grant.canWrite || !store.source) return { status: 'denied' };
     const status = await store.source(grant, input, new Date().toISOString());
     if (status === 'invalidInput' || status === 'operationConflict')

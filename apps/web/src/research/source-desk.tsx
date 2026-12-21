@@ -9,6 +9,7 @@ import { Button } from '#/oakoss/components/ui/inputs/button';
 import { messages } from '#/i18n/messages';
 import { initialDisplay } from '#/i18n/display';
 import { readOutcome } from './outcome';
+import { CitationDetails } from './citation-details';
 import { submitResearch } from './research.functions';
 
 type Props = {
@@ -35,6 +36,14 @@ export function SourceDesk({ treeId, question, onChange, onDenied }: Props) {
   const [confirm, setConfirm] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const disabled = !hydrated || pending || !!retry;
+  const copies = new Map(
+    question.evidence.map((copy) => [copy.fragmentId, copy]),
+  );
+  const inspectedPages = question.evidence.filter(
+    (copy) =>
+      copy.source?.directory &&
+      copy.source.history.some((entry) => entry.action === 'inspected'),
+  );
   const target = {
     treeId,
     questionId: question.questionId,
@@ -94,7 +103,9 @@ export function SourceDesk({ treeId, question, onChange, onDenied }: Props) {
       setRetry(null);
       setNotice(
         outcome.issue === 'invalidInput'
-          ? labels.badCopy
+          ? command.kind === 'recordReading'
+            ? labels.wrongName
+            : labels.badCopy
           : labels.sourceChanged,
       );
       return;
@@ -280,6 +291,21 @@ export function SourceDesk({ treeId, question, onChange, onDenied }: Props) {
               </ol>
               {!done.has('reviewed') && <p>{labels.noReview}</p>}
             </div>
+            <CitationDetails
+              item={item}
+              canWrite={!!question.manageSources}
+              copies={copies}
+              choices={inspectedPages}
+              disabled={disabled}
+              save={(change) =>
+                void send({
+                  ...target,
+                  fragmentId: item.fragmentId,
+                  operationId: crypto.randomUUID(),
+                  ...change,
+                })
+              }
+            />
             {question.manageSources && (
               <div className="flex flex-wrap gap-3">
                 {!done.has('located') && (

@@ -14,7 +14,7 @@ verifyAccess(
     store: d1Deployment(env.DB),
     connect: () => drizzle(env.DB, { relations }),
   }),
-  () => inject('directory'),
+  (index) => (index ? inject('indexCopy') : inject('directory')),
 );
 
 verifyStore(

@@ -6,7 +6,7 @@ Keep real data out.
 ## Bootstrap the fictional Reed owner
 
 Stop the local host and migrate the selected store through
-`006-reed-sources`. Set `FOLKLEDGER_MODE=fictional` and supply a fresh
+`007-reed-citations`. Set `FOLKLEDGER_MODE=fictional` and supply a fresh
 synthetic `FOLKLEDGER_OWNER_PASSWORD` (16–128 characters) through the
 command's private environment. Keep it out of shell history and Git.
 For SQLite set `FOLKLEDGER_SQLITE_PATH` to the existing absolute file.
@@ -31,6 +31,13 @@ exact files pass verification. Record the index lookup and directory
 inspection separately. Check the transcription against the visible copy.
 The single researcher cannot claim independent review. Withdrawing
 access hides that copy and preserves its private acquisition history.
+
+For [Reed A.1](../specs/reed.md#walkthrough-and-acceptance), enter
+**Mary Reed** as the exercise reading after inspecting the directory.
+Open **View cited page** and press Escape. Check that focus returns and
+the draft remains intact. Save the reading, then link the index to the
+inspected copy. Reload and verify two locators share one origin. Withdrawing
+the directory leaves the index with unknown independence.
 
 Remove the password from the server environment after setup. If the store is
 not ready, confirm the selected file or binding and migration history

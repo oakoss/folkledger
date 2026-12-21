@@ -6,6 +6,7 @@ declare module 'vitest' {
   interface ProvidedContext {
     authDDL: string[];
     directory: string;
+    indexCopy: string;
   }
 }
 
@@ -33,10 +34,12 @@ export function exportSchema() {
   return result.statements;
 }
 
-export function directory() {
+export function directory(index = false) {
   return readFileSync(
     new URL(
-      '../../../../docs/specs/fixtures/reed-directory.svg',
+      index
+        ? '../../../../docs/specs/fixtures/reed-index.svg'
+        : '../../../../docs/specs/fixtures/reed-directory.svg',
       import.meta.url,
     ),
     'base64',
@@ -44,5 +47,6 @@ export function directory() {
 }
 export default function setup(project: TestProject) {
   project.provide('directory', directory());
+  project.provide('indexCopy', directory(true));
   project.provide('authDDL', exportSchema());
 }

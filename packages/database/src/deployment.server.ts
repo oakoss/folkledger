@@ -74,6 +74,21 @@ export const release = [
       'CREATE INDEX source_question_idx ON source_event(tree_id,question_id,action)',
     ],
   },
+  {
+    name: '007-reed-citations',
+    statements: [
+      `CREATE TABLE reed_citation (
+        operation_id TEXT PRIMARY KEY NOT NULL, tree_id TEXT NOT NULL, question_id TEXT NOT NULL,
+        question_revision INTEGER NOT NULL, fragment_id TEXT NOT NULL, source_revision INTEGER NOT NULL CHECK(source_revision=1),
+        actor_id TEXT NOT NULL, user_id TEXT NOT NULL, grant_revision INTEGER NOT NULL,
+        recorded_at TEXT NOT NULL, expires_at INTEGER NOT NULL, intent_digest TEXT NOT NULL,
+        reading TEXT, origin_id TEXT,
+        CHECK((reading IS NULL) != (origin_id IS NULL)), CHECK(origin_id != fragment_id),
+        FOREIGN KEY(tree_id,question_id,question_revision) REFERENCES question_revision(tree_id,question_id,revision),
+        UNIQUE(tree_id,question_id,fragment_id)
+      )`,
+    ],
+  },
 ] as const;
 
 export async function deploy(store: Store) {
