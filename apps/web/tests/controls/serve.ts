@@ -6,6 +6,7 @@ const server = await createServer({
   configFile: false,
   plugins: [tailwindcss()],
   appType: 'custom',
+  optimizeDeps: { entries: ['tests/controls/client.tsx'] },
   resolve: { tsconfigPaths: true },
   server: { host: '127.0.0.1', port: 4197, strictPort: true, hmr: false },
 });
