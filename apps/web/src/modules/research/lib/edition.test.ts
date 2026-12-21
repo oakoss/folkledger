@@ -2,6 +2,7 @@ import { expect, test } from 'vitest';
 import {
   copyFindings,
   findings,
+  needsReissue,
   references,
   type Copy,
   type Report,
@@ -33,6 +34,13 @@ const index: Copy = {
     originId: 'page',
   },
 };
+
+test('a current edition clears the warning without hiding older editions', () => {
+  const prior = { stale: true };
+  expect(needsReissue([])).toBe(false);
+  expect(needsReissue([prior])).toBe(true);
+  expect(needsReissue([{ stale: false }, prior])).toBe(false);
+});
 
 test('reports only flag copies visible in the current projection', () => {
   const copies = new Map([

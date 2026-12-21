@@ -568,6 +568,47 @@ export function verifyAccess(
     expect(await send(issue)).toEqual({ status: 'denied' });
   });
 
+  test('restored write access requires fresh review and permits reissue', async () => {
+    const { send, issue, store, view, reports, draft, decide } =
+      await editionCase();
+    expect(await send(issue)).toMatchObject({ status: 'applied' });
+    for (const permission of ['read', 'write']) {
+      await store.commit([
+        {
+          sql: "UPDATE tree_grant SET permission=?,revision=revision+1 WHERE tree_id='reed'",
+          args: [permission],
+        },
+      ]);
+      if (permission === 'read') expect(await reports()).toBeUndefined();
+    }
+    expect((await reports())?.preview).toBeUndefined();
+    const reissue = { ...issue, operationId: 'reissue' };
+    expect(await send(reissue)).toEqual({ status: 'stale' });
+    const { snapshot, version } = await view();
+    expect(
+      await send({ ...draft, operationId: 'revised', snapshot, version }),
+    ).toMatchObject({ status: 'applied' });
+    expect(
+      await send({
+        ...decide,
+        operationId: 'review-again',
+        draftId: 'revised',
+        snapshot,
+        version: version + 1,
+      }),
+    ).toMatchObject({ status: 'applied' });
+    const current = await reports();
+    expect(current?.issued).toEqual([]);
+    const fresh = current?.preview?.snapshot;
+    expect(fresh).not.toBe(issue.snapshot);
+    expect(await send({ ...reissue, snapshot: fresh })).toMatchObject({
+      status: 'applied',
+    });
+    expect((await reports())?.issued).toMatchObject([
+      { id: 'reissue', stale: false },
+    ]);
+  });
+
   test('withdrawal during issuance prevents printing and removes the private preview', async () => {
     const {
       db,

@@ -54,6 +54,10 @@ export function copyFindings(item: Copy, copies: ReadonlyMap<string, Copy>) {
   return issues;
 }
 
+export function needsReissue(issued: readonly { stale: boolean }[]) {
+  return issued.length > 0 && issued.every((item) => item.stale);
+}
+
 export function findings(
   copies: ReadonlyMap<string, Copy>,
   pageId: string,
@@ -69,7 +73,7 @@ export function findings(
   const draft = index.source.argument?.draft;
   if (!draft?.review || draft.review.decision !== 'accept')
     issues.push({ id: indexId, kind: 'unsupported' });
-  if (draft?.stale || index.source.editions?.issued.some((item) => item.stale))
+  if (draft?.stale || needsReissue(index.source.editions?.issued ?? []))
     issues.push({ id: indexId, kind: 'stale' });
   for (const item of [page, index]) {
     for (const kind of copyFindings(item, copies))
