@@ -51,25 +51,28 @@ function fingerprint(value: string) {
 }
 
 export async function editions(db: AuthDatabase, g: Author, p: Pair) {
-  const [current] = await rows<{ body: string | null }>(
-    db,
-    sql`SELECT ${report(g, p)} body`,
-  );
-  const issued = await rows<{
-    id: string;
-    at: string;
-    snapshot: string;
-    body: string;
-  }>(
+  const records = await rows<
+    | { id: null; body: string | null }
+    | {
+        id: string;
+        at: string;
+        snapshot: string;
+        body: string;
+      }
+  >(
     db,
     sql`
- SELECT operation_id id,recorded_at at,snapshot,report body FROM reed_edition e JOIN reed_owner USING(user_id)
+ SELECT NULL id,NULL at,NULL snapshot,${report(g, p)} body,NULL position
+ UNION ALL
+ SELECT operation_id id,recorded_at at,snapshot,report body,e.rowid position FROM reed_edition e JOIN reed_owner USING(user_id)
  WHERE e.tree_id=${g.treeId} AND e.user_id=${g.accountId} AND e.actor_id=${g.actorId} AND e.grant_revision=${g.grantRevision}
  AND e.question_id=${p.questionId} AND e.fragment_id=${p.fragmentId} AND e.origin_id=${p.originId}
  AND EXISTS(SELECT 1 FROM source_event a WHERE ${visible(g, p.questionId)} AND a.fragment_id=e.fragment_id AND a.rights=json_extract(e.report,'$.indexCopy.rights'))
  AND EXISTS(SELECT 1 FROM source_event a WHERE ${visible(g, p.questionId)} AND a.fragment_id=e.origin_id AND a.rights=json_extract(e.report,'$.page.rights'))
- ORDER BY e.rowid DESC`,
+ ORDER BY position DESC`,
   );
+  const current = records.find((row) => row.id === null);
+  const issued = records.filter((row) => row.id !== null);
   const snapshot = current?.body ? await fingerprint(current.body) : undefined;
   return {
     ...(current?.body && snapshot

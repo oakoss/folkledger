@@ -66,11 +66,11 @@ test discovery for accidental inclusion and empty runs. Follow the
 | --- | --- | --- |
 | [Relations and enrollment](#reed-database-replay) | GEN-11 · [S35](../../specs/platform.md#s35) | Replaced by [driver type checks](../../../packages/database/src/auth/auth.test.ts) and [shared store tests](../../../packages/server/src/auth/store.cases.ts) on SQLite and local Workers/D1. |
 | [Revoked sessions](#reed-database-replay) | GEN-15 · [S34](../../specs/platform.md#s34) | Replaced by [cross-instance sessions](../../../packages/server/src/auth/store.cases.ts) and [tree grant cases](../../../packages/server/src/auth/access.cases.ts) on SQLite and local Workers/D1. |
-| [Query and session measurements](#reed-database-replay) | GEN-29 · [S36.3](../../specs/platform.md#s36) | Compare equivalent results and work with and without the index, including joined session reads. Preserve historical timings as observations. |
+| [Query and session measurements](#reed-database-replay) | GEN-29 · [S36.3](../../specs/platform.md#s36) | Replaced by [shared performance cases](../../../packages/server/src/auth/performance.cases.ts) on both local runtimes. |
 | [Migration prefix](#migration-history-control) | GEN-12 · [S36](../../specs/platform.md#s36) | Replaced by [both-store migration cases](../../../packages/database/src/migrations/migrations.cases.ts) and built host checks. GEN-4 stays separate. |
 | [Early form input](#oakoss-consumer-replay) | GEN-18 · [S43](../../specs/foundation.md#s43) | Replaced by [native and guarded controls](../../../apps/web/tests/controls/controls.spec.ts) and the [Reed editor](../../../apps/web/tests/smoke/open.spec.ts). |
 | [Affected records](#four-runnable-checks) | GEN-24 · [S03](../../specs/genealogy.md#s03) | Reed moved to the [shared host tests](../../../packages/server/src/auth/access.cases.ts) and [browser walkthrough](../../../apps/web/tests/smoke/open.spec.ts). Last combined replay at `d910e43`. Keep Brooks until [S08](../../specs/collaboration.md#s08) covers revocation in B. |
-| [Search isolation](#four-runnable-checks) | GEN-29 · [S48](../../specs/operations.md#s48) | Hidden inserts must not change permitted ordering. Keep a control that detects ranking on the shared corpus. |
+| [Search isolation](#four-runnable-checks) | GEN-29 · [S48](../../specs/operations.md#s48) | [Shared performance cases](../../../packages/server/src/auth/performance.cases.ts) reproduce the shared BM25 failure on both stores. Keep tokenizer probes until application search exists. |
 | [Native fallback](service-worker.md#repeat-the-trial) | GEN-30 · [S37](../../specs/platform.md#s37) | Check request selection, cache contents, update lifecycle, offline behavior and both digest and private-response faults against the built worker. |
 | [Cost model](#four-runnable-checks) | GEN-30 · [S46.4](../../specs/operations.md#s46) | Preserve the rate assumptions. Check allowance boundaries separately from the manual path's usage report. |
 | [Candidate matching](#four-runnable-checks) | Demonstration B · [S03](../../specs/genealogy.md#s03) | Recheck namesake candidate sets with a missing or conflicting parent. Reversing a seeded link alone cannot replace matching tests. |
@@ -89,74 +89,25 @@ lookups. Reversing the relation merge, exposing the session token, losing
 milliseconds or dropping tree scope failed on both hosts. Type checking
 also rejected an untyped D1 binding. The last revision with the SQLite
 graph runner was `8b71062`. The remaining standalone relation, graph and
-type probes last appear in `9b1c402`. Keep enrollment helpers for GEN-29's
-joined query counts.
+type probes last appear in `9b1c402`.
 
 GEN-15 replaced the [R48 session replay](../../research/0048-authentication-integration.md#session-revocation-with-joins)
 last present at `902d1ec`. The shared suites compare cookie caching on
 and off with both join settings. Only the cache-enabled control reused a
 revoked session. A fresh read denied it. Allowing a revoked grant in a
-disposable copy failed both host suites. Keep joins disabled in the
-service pending the full authorization matrix with joins enabled.
+disposable copy failed both host suites. GEN-29 enabled joins after the
+[authorization matrix](../../development/performance.md#optimized-application-reads)
+passed on Node SQLite and local Worker D1. Cookie caching remains off.
 
-The [database fixtures](database/) cover the follow-up work in
-[R49](../../research/0049-database-architecture.md#relational-queries-on-rc6)
-and [R51](../../research/0051-database-performance-and-privacy.md#reed-performance-follow-up).
-They are isolated research material. Do not import them into the application.
-
-Copy the contents of `database/` into an empty directory outside the
-checkout. Use Node 26.15.1 and pnpm 12.30.1. Create one package.json
-with `private: true`, `type: "module"` and `packageManager: "pnpm@12.30.1"`.
-Use the [original 46 pins](../../dependencies/README.md#reed-versions-and-ownership).
-Omit Nitro and ignore the Owner column. Put the 18 Runtime rows in
-`dependencies` and the other 28 in `devDependencies` at exact versions.
-Use these pnpm-workspace.yaml settings in the disposable directory.
-
-```yaml
-strictPeerDependencies: true
-minimumReleaseAge: 1440
-pmOnFail: error
-```
-
-Run from that directory. The environment setting and fixture `cf: false`
-disable Miniflare's default Cloudflare metadata fetch. This is not a
-network isolation test. Package downloads still require a populated cache
-or registry access. The [schema fixture](database/schema.mjs) contains
-the six-table SQL and indexes.
-
-```sh
-export CLOUDFLARE_CF_FETCH_ENABLED=false WRANGLER_SEND_METRICS=false
-pnpm install --ignore-scripts
-pnpm exec auth generate --config ./auth.ts --output ./generated.ts -y
-pnpm exec auth generate --config ./auth.ts --output ./generated-again.ts -y
-cmp generated.ts generated-again.ts
-node enroll-node.mjs
-pnpm exec vitest run --maxWorkers=1
-node family.mjs
-node lookup.mjs
-```
-
-**Expected results.** Schema generation succeeds twice and `cmp` is silent.
-Two Worker cases remain. Expect two session queries without joins versus
-one with joins.
-
-The lookup trial reports query plans and timing pairs.
-The family trial compares per-person, bulk and nested reads in that
-order. On local D1, rows read went from 200060, 10241 and 200060 to
-260, 280 and 260 after indexing. The SQLite zero in the row-count
-column means unmeasured. Both hosts must issue 21, 2 and 1 statements
-in each phase and return equal results. Timings vary. In a disposable
-copy skip the CREATE INDEX call while retaining the second measurement.
-Expect an assertion on indexed D1 method 0 (200060 instead of 260).
-Restore the fixture and verify a clean exit.
-
-The exact read counts above are regression checks for the local fixture.
-The review run resolved Miniflare 5.20261216.0 through the Vite plugin
-and workerd 1.20261216.1. Transitive versions can change without the
-original lockfile. If the counts change, compare the resolved versions,
-query plans and results, then repeat the missing-index control before
-revising expectations. These checks cover neither deployed D1 nor Linux
-Compose.
+GEN-29 replaced the remaining R51 family, enrollment and session
+fixtures and R17 ranking reconstruction last present at `20e08b8`.
+Run the [workspace benchmarks](../../development/performance.md#gen-29-scoped-reads)
+on SQLite and local Worker/D1. Keep the original [R51 observations](../../research/0051-database-performance-and-privacy.md#reed-performance-follow-up)
+separate. The new page uses a cursor and caps children. Disabling joins
+in the joined case, omitting the lookup index or using the shared corpus
+for permitted ranking failed the corresponding test on each host.
+These are database controls. Repeat them through application search
+when it exists.
 
 ## Oakoss consumer replay
 
@@ -186,13 +137,12 @@ They assert no family relationships.
 
 Run the whole block as Python 3 with SQLite FTS5, without network access.
 The reference run used Python 3.15.3 and SQLite 3.55.0. A missing FTS5
-module blocks the ranking check. A changed ranking deserves investigation.
+module blocks the tokenizer check.
 
 - [R06](../../research/0006-identity-resolution.md) compares every candidate set
   in record order. A missing mother withholds contextual suggestions.
-- [R17](../../research/0017-search-and-retrieval.md) detects a privacy failure.
-  A filtered index changes visible order after hidden inserts. The permitted
-  corpus remains stable.
+- [R17](../../research/0017-search-and-retrieval.md) checks tokenization,
+  accent folding, prefix matches and short names.
 - [R76](../../research/0076-release-review.md) computes affected Brooks identifiers,
   including the starting item. Review is different from deleting descendants.
   This checks reachability only. It does not exercise independent source
@@ -227,19 +177,6 @@ check(results, ["A A - B C - A", "AB AB AB AB C - AB", "A B A - - - -"])
 print("R06", results)
 
 db = sqlite3.connect(":memory:")
-def first(table):
-    return db.execute(f"""SELECT words FROM {table}
-        WHERE {table} MATCH 'Veldin OR Landry' AND allowed=1
-        ORDER BY bm25({table}), rowid LIMIT 1""").fetchone()[0]
-for table in ("shared", "permitted"):
-    db.execute(f"CREATE VIRTUAL TABLE {table} USING fts5(words, allowed UNINDEXED)")
-    db.executemany(f"INSERT INTO {table} VALUES (?,1)",
-                   [(w,) for w in ["Veldin Veldin", "Landry"] + ["Other"]*10])
-    check(first(table), "Veldin Veldin")
-db.executemany("INSERT INTO shared VALUES (?,0)", [("Veldin",)]*10)
-check((first("shared"), first("permitted")), ("Landry", "Veldin Veldin"))
-db.execute("DELETE FROM shared WHERE allowed=0")
-check(first("shared"), first("permitted"))
 names = ["Élodie", "O'Neil", "Veldin", "Veldinot", "Velden", "Li"]
 for table, tokenizer in (("words", "unicode61"), ("grams", "trigram")):
     db.execute(f"CREATE VIRTUAL TABLE {table} USING fts5(name, tokenize='{tokenizer}')")
@@ -256,7 +193,7 @@ check(hits("words", "Veldin*"), ["Veldin", "Veldinot"])
 check(hits("grams", "eldi"), ["Veldin", "Veldinot"])
 check(hits("grams", "Li"), [])
 check(hits("words", "Li"), ["Li"])
-print("R17", sqlite3.sqlite_version, "shared ranking changed and recovered")
+print("R17", sqlite3.sqlite_version, "tokenizers")
 
 inputs = dict(F="", N="F", A="N", W="A", Q="")
 check(len(inputs), 5)

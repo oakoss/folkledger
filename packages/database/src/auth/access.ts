@@ -1,4 +1,4 @@
-import { and, eq } from 'drizzle-orm';
+import { and, eq, sql } from 'drizzle-orm';
 import type { Store } from '../store.ts';
 import { grants } from '../schema.ts';
 import { previewSeed } from '../research/preview.ts';
@@ -51,14 +51,34 @@ export async function insertReedOwner(
   ]);
 }
 
+function prepareGrant(db: AuthDatabase) {
+  const fields = {
+    actorId: grants.actorId,
+    permission: grants.permission,
+    grantRevision: grants.grantRevision,
+  };
+  return ('batch' in db ? db.select(fields) : db.select(fields))
+    .from(grants)
+    .where(
+      and(
+        eq(grants.userId, sql.placeholder('accountId')),
+        eq(grants.treeId, sql.placeholder('treeId')),
+      ),
+    )
+    .prepare();
+}
+const statements = new WeakMap<AuthDatabase, ReturnType<typeof prepareGrant>>();
+
 export async function currentGrant(
   db: AuthDatabase,
   accountId: string,
   treeId: string,
 ) {
-  const [grant] = await db
-    .select()
-    .from(grants)
-    .where(and(eq(grants.userId, accountId), eq(grants.treeId, treeId)));
+  let query = statements.get(db);
+  if (!query) {
+    query = prepareGrant(db);
+    statements.set(db, query);
+  }
+  const [grant] = await query.execute({ accountId, treeId });
   return grant;
 }

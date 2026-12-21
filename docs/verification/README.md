@@ -111,6 +111,9 @@ are tests, not five additional releases. [A48](../adrs/0048-product-defaults.md)
   (−2.711 versus 0.000 rounded). The permitted index was unchanged.
   Removing the rows restored the order. This reproduces the
   [ranking failure](../research/0017-search-and-retrieval.md#why-isolating-ranking-matters).
+  [GEN-29](../development/performance.md#gen-29-scoped-reads) repeated
+  the reversal and recovery on both local hosts alongside the R51 query
+  and session controls. Production search remains unverified.
 - **Wireframes.** Playwright drove Chrome 159.0.8154.108 against the
   tracked local HTML. Selecting each Actions entry yielded twelve distinct
   headings at both 320 and 1280 CSS pixels. All 24 views fit horizontally.

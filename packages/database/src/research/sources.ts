@@ -67,25 +67,20 @@ export async function sourceFragments(
     observation: string | null;
     originId: string | null;
     rights: Rights;
-    action: Activity | 'imported';
     userId: string;
     actorId: string;
-    at: string;
+    history: string;
   }>(
     db,
     sql`
  SELECT a.fragment_id fragmentId,a.source_revision sourceRevision,a.content,a.digest,a.locator,a.wording,a.acquisition,a.rights,
- e.action,e.actor_id actorId,e.user_id userId,e.recorded_at at,c.reading observation,c.origin_id originId
- FROM source_event a JOIN source_event e USING(tree_id,question_id,fragment_id)
+ a.actor_id actorId,a.user_id userId,c.reading observation,c.origin_id originId,
+ (SELECT json_group_array(json_object('action',e.action,'actorId',e.actor_id,'userId',e.user_id,'at',e.recorded_at) ORDER BY e.rowid)
+ FROM source_event e WHERE e.tree_id=a.tree_id AND e.question_id=a.question_id AND e.fragment_id=a.fragment_id) history
+ FROM source_event a
  LEFT JOIN reed_citation c ON c.tree_id=a.tree_id AND c.question_id=a.question_id AND c.fragment_id=a.fragment_id AND c.source_revision=a.source_revision
- WHERE ${visible(grant, id)} ORDER BY a.rowid,e.rowid`,
+ WHERE ${visible(grant, id)} ORDER BY a.rowid`,
   );
-  const groups = new Map<string, typeof records>();
-  for (const row of records) {
-    const existing = groups.get(row.fragmentId);
-    if (existing) existing.push(row);
-    else groups.set(row.fragmentId, [row]);
-  }
   const byCopy = records.length
     ? await searchHistory(db, grant, id)
     : undefined;
@@ -93,8 +88,13 @@ export async function sourceFragments(
   const changes = records.some((row) => row.observation)
     ? await correctionHistory(db, grant, id)
     : undefined;
-  for (const history of groups.values()) {
-    const first = history[0]!;
+  for (const first of records) {
+    const history = JSON.parse(first.history) as {
+      action: Activity | 'imported';
+      actorId: string;
+      userId: string;
+      at: string;
+    }[];
     const original = await verify(first.content);
     if (
       !original ||

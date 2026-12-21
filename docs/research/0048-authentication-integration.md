@@ -33,7 +33,7 @@ latency and concurrent writes separately for each host.
 
 ### Session revocation with joins
 
-[Repeat the local trials](../verification/replays/README.md#reed-database-replay) with the checked-in fixtures.
+[Run the replacement workspace checks](../verification/replays/README.md#reed-database-replay).
 
 20 December 2026 UTC · Partial evidence for [S34.1](../specs/platform.md#s34).
 Use the [Reed pins](../dependencies/README.md#reed-versions-and-ownership)

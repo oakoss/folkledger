@@ -9,6 +9,7 @@ import type { AuthDatabase } from '@folkledger/database/auth';
 import { expect, test } from 'vitest';
 import { research, type ResearchStore } from '../research/service.ts';
 import { bootstrapReedOwner, reedAccess } from './access.ts';
+import { captureReads, measure } from './performance.cases.ts';
 
 const settings = {
   FOLKLEDGER_MODE: 'fictional',
@@ -32,12 +33,18 @@ function cookie(values: string[]) {
 export function verifyAccess(
   open: () => {
     store: Parameters<typeof deploy>[0];
-    connect: () => AuthDatabase;
+    connect: (
+      logger?: ReturnType<typeof captureReads>['logger'],
+    ) => AuthDatabase;
+    inspect: (
+      query: string,
+      args: (string | number)[],
+    ) => Promise<{ rows: Record<string, unknown>[]; reads?: number }>;
   },
   directory: (index?: boolean) => string,
 ) {
   async function blank() {
-    const { store, connect } = open();
+    const { store, connect, inspect } = open();
     await deploy(store);
     const password = crypto.randomUUID();
     await bootstrapReedOwner(store, settings, password);
@@ -50,7 +57,17 @@ export function verifyAccess(
       (SELECT count(*) FROM question_audit) AS audits,
       (SELECT count(*) FROM question_receipt) AS receipts,
       (SELECT count(*) FROM question_work) AS pending`);
-    return { store, db, access, headers, request, password, counts };
+    return {
+      store,
+      db,
+      access,
+      headers,
+      request,
+      password,
+      counts,
+      connect,
+      inspect,
+    };
   }
 
   async function correctionCase(rights: 'tree' | 'private' = 'private') {
@@ -509,6 +526,71 @@ export function verifyAccess(
     };
     return { ...session, preview, issue, reports };
   }
+
+  test('measure scoped Reed reads after withdrawal, issuance and correction', async () => {
+    const {
+      send,
+      issue,
+      proposal,
+      accept,
+      connect,
+      inspect,
+      store,
+      headers,
+      target,
+      load,
+    } = await editionCase();
+    const { log, logger } = captureReads();
+    const access = reedAccess(connect(logger), settings, origin);
+    const run = async () => {
+      log.length = 0;
+      return research(access.forRequest(headers), {
+        ...read,
+        questionId: target.questionId,
+      });
+    };
+    async function check(stage: 'withdrawn' | 'issued' | 'corrected') {
+      const expected = await load();
+      if (expected.status !== 'read') throw Error('Missing Reed question');
+      const editions = expected.question.evidence.find(
+        (item) => item.fragmentId === issue.fragmentId,
+      )?.source?.editions;
+      expect(editions?.issued.map((item) => item.stale)).toEqual(
+        stage === 'withdrawn' ? [] : [stage === 'corrected'],
+      );
+      await measure(store.kind, { [stage]: run }, (_, value) =>
+        expect(value).toEqual(expected),
+      );
+      let reads = 0;
+      let bytes = 0;
+      let copies = 0;
+      for (const { query, args } of log) {
+        const result = await inspect(query, args);
+        reads += result.reads ?? 0;
+        if (result.rows.some((row) => 'content' in row)) {
+          bytes += new TextEncoder().encode(JSON.stringify(result.rows)).length;
+          copies += result.rows.filter((r) => r.content).length;
+        }
+      }
+      expect(log).toHaveLength(13);
+      expect(copies).toBe(2);
+      console.info(
+        store.kind,
+        stage,
+        'queries/reads/source bytes/copies',
+        log.length,
+        store.kind === 'd1' ? reads : 'n/a',
+        bytes,
+        copies,
+      );
+    }
+    await check('withdrawn');
+    expect(await send(issue)).toMatchObject({ status: 'applied' });
+    await check('issued');
+    await send(proposal);
+    expect(await send(accept)).toMatchObject({ status: 'applied' });
+    await check('corrected');
+  }, 60000);
 
   test('issue only the reviewed private edition and preserve it after correction', async () => {
     const { send, store, issue, preview, reports, proposal, accept } =
@@ -1894,6 +1976,12 @@ export function verifyAccess(
       profiles: initial.profiles,
     });
     expect(await access.bell(headers, decision)).toEqual(result);
+    expect(
+      await access.bell(headers, { ...decision, detail: 'Changed reason.' }),
+    ).toMatchObject({
+      stale: true,
+      comparison: { reason: decision.detail },
+    });
     expect(
       await access.bell(headers, {
         ...decision,

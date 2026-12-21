@@ -12,7 +12,13 @@ beforeEach(() => reset());
 verifyAccess(
   () => ({
     store: d1Deployment(env.DB),
-    connect: () => drizzle(env.DB, { relations }),
+    connect: (logger) => drizzle(env.DB, { relations, logger }),
+    inspect: async (query, args) => {
+      const { results, meta } = await env.DB.prepare(query)
+        .bind(...args)
+        .all();
+      return { rows: results, reads: meta.rows_read };
+    },
   }),
   (index) => (index ? inject('indexCopy') : inject('directory')),
 );

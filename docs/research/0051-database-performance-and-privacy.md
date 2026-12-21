@@ -19,7 +19,7 @@ ran against a deployed Worker or real family data.
 
 ## Reed performance follow-up
 
-[Repeat the local trials](../verification/replays/README.md#reed-database-replay) with the checked-in fixtures.
+[Repeat the replacement measurements](../development/performance.md#gen-29-scoped-reads).
 
 20 December 2026 UTC · The owner prefers starting with Better Auth's
 generated schema and tuning it when evidence warrants a change. Use
