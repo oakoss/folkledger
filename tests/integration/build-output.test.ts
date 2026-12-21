@@ -10,7 +10,7 @@ import { expect, test } from 'vitest';
 const nodeEntry = 'apps/web/.output/server/index.mjs';
 const worker = 'apps/web/.cloudflare/output/v1/workers/default';
 const privateContent =
-  /FOLKLEDGER_MODE|FOLKLEDGER_SQLITE_PATH|FOLKLEDGER_AUTH_SECRET|FOLKLEDGER_OWNER_PASSWORD|reed_host|reed_owner|@folkledger\/server|docs\/verification\/replays|FOLKLEDGER_PRIVATE_PROBE|Nashville store|Mary Reed|Mill operator|M\. Reed, clerk|Fictional Reed study|source_event|reed_citation|reed_search|Reed study archive|Cedar Quay Goods|18 Example Row/;
+  /FOLKLEDGER_MODE|FOLKLEDGER_SQLITE_PATH|FOLKLEDGER_AUTH_SECRET|FOLKLEDGER_OWNER_PASSWORD|reed_host|reed_owner|@folkledger\/server|docs\/verification\/replays|FOLKLEDGER_PRIVATE_PROBE|Nashville store|Mary Reed|Mill operator|M\. Reed, clerk|Fictional Reed study|source_event|reed_citation|reed_search|reed_correction|reed_refresh|Reed study archive|Cedar Quay Goods|18 Example Row/;
 
 test.each([
   { host: 'Node', client: 'apps/web/.output/public', entry: nodeEntry },

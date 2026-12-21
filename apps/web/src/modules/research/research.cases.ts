@@ -262,6 +262,19 @@ export function verifyResearch() {
     expect(commit).not.toHaveBeenCalled();
   });
 
+  test('a rejected correction cannot echo storage diagnostics', async () => {
+    const { store } = fixture();
+    store.commit = async () => ({
+      status: 'invalid' as const,
+      issue: 'invalidInput' as const,
+      detail: secret,
+    });
+    expect(await call(store, propose)).toEqual({
+      status: 'invalid',
+      issue: 'invalidInput',
+    });
+  });
+
   test('requires fresh review for changed readings, scans and locators', async () => {
     const { store, commit } = fixture();
     for (const change of [

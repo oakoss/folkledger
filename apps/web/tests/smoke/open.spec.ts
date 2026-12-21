@@ -399,6 +399,58 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
     } finally {
       await alternate.close();
     }
+    await test.step('correct only the transcription and recover a lost acceptance', async () => {
+      const propose = async () => {
+        await page.getByText('Propose a correction', { exact: true }).click();
+        await page.getByLabel('Corrected name').fill('M. Reed');
+        await page
+          .getByLabel('Reason for the correction')
+          .fill('Page 118 gives an initial.');
+        await button('Save proposal').click();
+        await expect(button('Accept correction')).toBeEnabled();
+        await expect(
+          page.getByRole('group', { name: 'Awaiting review', exact: true }),
+        ).toBeFocused();
+        await expect(page.getByText(/Mary Reed, clerk/)).toBeVisible();
+      };
+      await propose();
+      await button('Decline correction').click();
+      await expect(page.getByText(/^Declined ·/)).toBeVisible();
+      await propose();
+      await page.reload();
+      await expect(button('Accept correction')).toBeEnabled();
+      await cited.first().click();
+      await expect(dialog).toContainText('M. Reed, clerk');
+      await button('Back to reading').click();
+      let lost = false;
+      await page.route('**/*_serverFn*/*', async (route) => {
+        if (lost || !route.request().postData()?.includes('reviewCorrection'))
+          return route.fallback();
+        const response = await route.fetch();
+        expect(await response.json()).toMatchObject({ status: 'applied' });
+        lost = true;
+        return route.abort();
+      });
+      await button('Accept correction').click();
+      await button('Try again').click();
+      await expect(page.getByText(/^Accepted ·/)).toHaveCount(1);
+      for (const name of ['Declined', 'Accepted']) {
+        const decision = page.getByRole('group', { name, exact: true });
+        await expect(decision).toContainText('Self-review');
+        await expect(decision.locator('del')).toHaveText('Mary Reed');
+        await expect(decision.locator('ins')).toHaveText('M. Reed');
+      }
+      await expect(page.getByText(/Reading changed\. Review/)).toHaveCount(2);
+      await expect(
+        page.getByText(/Independent residence evidence/),
+      ).toBeVisible();
+      await expect(page.getByText(/Reading revision 2/)).toBeVisible();
+      await expect(page.getByText(/Version 1 · Mary$/i)).toBeVisible();
+      await expect(button('Accept correction')).toHaveCount(0);
+      await button('Refresh draft references').click();
+      await expect(button('Refresh draft references')).toHaveCount(0);
+      await expect(page.getByText(/Reading changed\. Review/)).toHaveCount(2);
+    });
     await expect(page.getByText(/Inspected ·/)).toHaveCount(1);
     await expect(page.getByText(/No independent review/)).toHaveCount(2);
     expect(

@@ -61,7 +61,30 @@ const search = type({
   kind: "'recordSearch'",
   attempt: searchCase,
 });
-const sourceCommand = attach.or(credit).or(observe).or(derive).or(search);
+const review = type({
+  ...citation,
+  kind: "'reviewCorrection'",
+  proposalId: id,
+  readingRevision: revision,
+  locator: text,
+  original: text,
+  proposedText: text,
+  decision: "'accept' | 'decline'",
+});
+const replace = type({
+  ...citation,
+  kind: "'replaceScan'",
+  readingRevision: revision,
+  replacementId: id,
+});
+const sourceCommand = attach
+  .or(credit)
+  .or(observe)
+  .or(derive)
+  .or(search)
+  .or(review)
+  .or({ ...citation, kind: "'refreshSupport'" })
+  .or(replace);
 export type SourceCommand = typeof sourceCommand.infer;
 const operation = create.or(read).or(propose).or(sourceCommand);
 export type ResearchInput = typeof operation.infer;
@@ -106,6 +129,28 @@ const evidence = type({
       leads: text.array(),
       exerciseName: text,
       'observation?': text,
+      'anchorReview?': 'true',
+      'pendingRefresh?': id,
+      'corrections?': type({
+        '+': 'reject',
+        proposalId: id,
+        base: revision,
+        original: text,
+        proposedText: text,
+        reason: text,
+        locator: text,
+        actorId: id,
+        at: text,
+        state: "'pending' | 'accepted' | 'declined' | 'stale'",
+        'review?': { '+': 'reject', actorId: id, at: text, solo: 'boolean' },
+      }).array(),
+      'drafts?': type({
+        '+': 'reject',
+        label: "'occupation' | 'identity'",
+        role: "'direct' | 'indirect'",
+        stale: 'boolean',
+        independent: 'boolean',
+      }).array(),
     },
     'originId?': id,
     'canLink?': 'true',

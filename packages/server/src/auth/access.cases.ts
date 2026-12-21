@@ -1,5 +1,9 @@
 import { deploy } from '@folkledger/database/deployment';
-import { appendQuestion, recordSource } from '@folkledger/database/research';
+import {
+  appendQuestion,
+  recordSource,
+  refreshDrafts,
+} from '@folkledger/database/research';
 import type { AuthDatabase } from '@folkledger/database/auth';
 import { expect, test } from 'vitest';
 import { research, type ResearchStore } from '../research/service.ts';
@@ -47,6 +51,421 @@ export function verifyAccess(
       (SELECT count(*) FROM question_work) AS pending`);
     return { store, db, access, headers, request, password, counts };
   }
+
+  async function correctionCase() {
+    const session = await blank();
+    const send = (data: unknown) => research(session.request, data);
+    const opened = await send(write);
+    if (!('question' in opened)) throw Error('Missing question');
+    const questionId = opened.question.questionId;
+    const target = {
+      treeId: 'reed',
+      questionId,
+      questionRevision: 1,
+      sourceRevision: 1,
+    };
+    const load = () => send({ ...read, questionId });
+    async function attach(operationId: string, index = false) {
+      const result = await send({
+        ...target,
+        kind: 'attachSource',
+        operationId,
+        content: directory(index),
+        acquisition: operationId,
+        rights: 'private',
+      });
+      if (!('question' in result)) throw Error('Missing scan');
+      const item = result.question.evidence.at(-1)!;
+      expect(
+        await send({
+          ...target,
+          kind: 'recordActivity',
+          fragmentId: item.fragmentId,
+          action: index ? 'located' : 'inspected',
+          operationId: 'check-' + operationId,
+        }),
+      ).toMatchObject({ status: 'applied' });
+      return item;
+    }
+    const d = await attach('D');
+    const i = await attach('I', true);
+    const fragmentId = d.fragmentId;
+    const grant = await session.request.authorize(read);
+    if (!grant?.sessionId) throw Error('Missing grant');
+    const refresh = (
+      workId: string,
+      graph?: { label: string; from: string[] }[],
+    ) =>
+      refreshDrafts(
+        session.db,
+        { ...grant, sessionId: grant.sessionId! },
+        { workId, questionId, fragmentId },
+        graph,
+      );
+    expect(
+      await send({
+        ...target,
+        kind: 'recordReading',
+        name: 'Mary Reed',
+        operationId: 'O',
+        fragmentId,
+      }),
+    ).toMatchObject({ status: 'applied' });
+    expect(
+      await send({
+        ...target,
+        kind: 'relateIndex',
+        operationId: 'link',
+        fragmentId: i.fragmentId,
+        originId: fragmentId,
+      }),
+    ).toMatchObject({ status: 'applied' });
+    const base = {
+      fragmentId,
+      readingRevision: 1,
+      locator: d.locator,
+      proposedText: 'M. Reed',
+    };
+    const proposal = {
+      ...base,
+      kind: 'proposeCorrection',
+      treeId: 'reed',
+      sourceRevision: 1,
+      operationId: 'edit',
+      reason: 'Page 118 gives an initial.',
+    };
+    const accept = {
+      ...target,
+      ...base,
+      kind: 'reviewCorrection',
+      proposalId: 'edit',
+      original: 'Mary Reed',
+      decision: 'accept',
+      operationId: 'accept',
+    };
+    return {
+      ...session,
+      refresh,
+      load,
+      send,
+      target,
+      attach,
+      proposal,
+      accept,
+      fragmentId,
+    };
+  }
+
+  test('competing decisions on one base append exactly one revision and preserve its history', async () => {
+    const { send, proposal, accept, access, password, store, load } =
+      await correctionCase();
+    const other = access.forRequest(cookie(await access.signIn(password)));
+    expect(await send(proposal)).toMatchObject({ status: 'applied' });
+    const rival = {
+      ...proposal,
+      proposedText: 'M Reed',
+      operationId: 'second',
+    };
+    expect(await research(other, rival)).toMatchObject({ status: 'applied' });
+    const decisions = await Promise.all([
+      send(accept),
+      research(other, {
+        ...accept,
+        proposalId: rival.operationId,
+        proposedText: rival.proposedText,
+        operationId: 'decide-second',
+      }),
+    ]);
+    expect(decisions.map((d) => d.status).sort()).toEqual(['applied', 'stale']);
+    const chosen =
+      decisions[0]?.status === 'applied'
+        ? proposal.proposedText
+        : rival.proposedText;
+    expect(
+      await store.read(
+        "SELECT base,proposed FROM reed_correction WHERE action='accept'",
+      ),
+    ).toEqual([{ base: 1, proposed: chosen }]);
+    const next = {
+      ...proposal,
+      operationId: 'third',
+      readingRevision: 2,
+      proposedText: 'M. Reed (initial)',
+    };
+    expect(await send(next)).toMatchObject({ status: 'applied' });
+    expect(
+      await send({
+        ...accept,
+        operationId: 'decide-third',
+        proposalId: next.operationId,
+        readingRevision: 2,
+        original: chosen,
+        proposedText: next.proposedText,
+      }),
+    ).toMatchObject({ status: 'applied' });
+    expect(await load()).toMatchObject({
+      question: {
+        evidence: [
+          {
+            readingRevision: 3,
+            source: { directory: { observation: next.proposedText } },
+          },
+          { reading: 'Mary' },
+        ],
+      },
+    });
+    expect(
+      await store.read(
+        "SELECT base,original FROM reed_correction WHERE action='accept' ORDER BY base",
+      ),
+    ).toEqual([
+      { base: 1, original: 'Mary Reed' },
+      { base: 2, original: chosen },
+    ]);
+  });
+
+  test('review appends one reading across sessions and invalidates both uses before refresh', async () => {
+    const {
+      send,
+      load,
+      proposal,
+      accept,
+      store,
+      access,
+      password,
+      refresh,
+      request,
+    } = await correctionCase();
+    await store.commit([
+      {
+        sql: "CREATE TRIGGER stop_proposal AFTER INSERT ON reed_correction BEGIN SELECT RAISE(ABORT,'interrupted'); END",
+      },
+    ]);
+    expect(await send(proposal)).toEqual({ status: 'unavailable' });
+    await store.commit([{ sql: 'DROP TRIGGER stop_proposal' }]);
+    expect(await send({ ...proposal, locator: 'different' })).toEqual({
+      status: 'stale',
+    });
+    expect(await send({ ...proposal, reason: '' })).toMatchObject({
+      status: 'invalid',
+    });
+    expect(await store.read('SELECT * FROM reed_correction')).toEqual([]);
+    expect(await send(proposal)).toMatchObject({
+      status: 'applied',
+      state: 'pendingReview',
+    });
+    expect(await send({ ...proposal, operationId: 'another' })).toMatchObject({
+      status: 'applied',
+    });
+    expect(await load()).toMatchObject({
+      question: {
+        evidence: [
+          {
+            readingRevision: 1,
+            source: {
+              directory: {
+                observation: 'Mary Reed',
+                drafts: [{ stale: false }, { stale: false }],
+              },
+            },
+          },
+          { reading: 'Mary' },
+        ],
+      },
+    });
+    expect(await send({ ...accept, proposedText: 'Different' })).toEqual({
+      status: 'stale',
+    });
+    expect(await send({ ...accept, sourceRevision: 2 })).toEqual({
+      status: 'stale',
+    });
+    const other = access.forRequest(cookie(await access.signIn(password)));
+    expect(await research(other, proposal)).toMatchObject({
+      status: 'alreadyApplied',
+    });
+    expect(
+      await research(other, { ...proposal, reason: 'changed' }),
+    ).toMatchObject({ status: 'invalid', issue: 'operationConflict' });
+    expect(
+      await research(
+        {
+          ...request,
+          source: async (...args) => {
+            await request.source!(...args);
+            throw Error('Lost acknowledgment');
+          },
+        },
+        accept,
+      ),
+    ).toEqual({ status: 'unavailable' });
+    const recovered = await research(other, accept);
+    expect(recovered).toMatchObject({
+      status: 'alreadyApplied',
+      question: {
+        evidence: [
+          {
+            readingRevision: 2,
+            reading: 'M. Reed, clerk',
+            source: {
+              content: directory(),
+              directory: {
+                observation: 'M. Reed',
+                corrections: [
+                  {
+                    state: 'accepted',
+                    base: 1,
+                    original: 'Mary Reed',
+                    reason: proposal.reason,
+                    locator: proposal.locator,
+                    review: { solo: true },
+                  },
+                  { state: 'stale' },
+                ],
+                drafts: [
+                  {
+                    label: 'occupation',
+                    role: 'direct',
+                    stale: true,
+                    independent: false,
+                  },
+                  {
+                    label: 'identity',
+                    role: 'indirect',
+                    stale: true,
+                    independent: true,
+                  },
+                ],
+              },
+            },
+          },
+          {
+            reading: 'Mary',
+            source: { content: directory(true), originId: proposal.fragmentId },
+          },
+        ],
+      },
+    });
+    expect(
+      await send({ ...accept, proposalId: 'another', operationId: 'old' }),
+    ).toEqual({ status: 'stale' });
+    expect(await send({ ...proposal, operationId: 'old-base' })).toEqual({
+      status: 'stale',
+    });
+    expect(
+      await store.read(
+        'SELECT reading FROM reed_citation WHERE reading IS NOT NULL',
+      ),
+    ).toEqual([{ reading: 'Mary Reed' }]);
+    expect(
+      await store.read(
+        "SELECT operation_id FROM reed_correction WHERE action='accept'",
+      ),
+    ).toEqual([{ operation_id: 'accept' }]);
+    expect(await store.read('SELECT * FROM reed_refresh')).toEqual([]);
+    expect(await refresh('edit')).toEqual([]);
+    expect(await refresh('accept')).toEqual([{ dependent: 'identity' }]);
+    expect(await refresh('accept')).toEqual([{ dependent: 'occupation' }]);
+    expect(await refresh('accept')).toEqual([]);
+    const retry = {
+      kind: 'refreshSupport',
+      treeId: 'reed',
+      questionId: accept.questionId,
+      fragmentId: proposal.fragmentId,
+      sourceRevision: 1,
+      questionRevision: 1,
+      operationId: 'accept',
+    };
+    expect(await send(retry)).toMatchObject({ status: 'alreadyApplied' });
+    expect(await send({ ...retry, readingRevision: 2 })).toMatchObject({
+      status: 'invalid',
+    });
+    expect(await send({ ...retry, operationId: 'edit' })).toEqual({
+      status: 'denied',
+    });
+    expect(await load()).toMatchObject({
+      question: {
+        evidence: [
+          {
+            source: {
+              directory: { drafts: [{ stale: true }, { stale: true }] },
+            },
+          },
+          {},
+        ],
+      },
+    });
+  });
+
+  test('decline, replacement and withdrawal keep prior references without granting access', async () => {
+    const {
+      send,
+      load,
+      proposal,
+      accept,
+      attach,
+      target,
+      fragmentId,
+      refresh,
+    } = await correctionCase();
+    await send(proposal);
+    expect(
+      await send({ ...accept, decision: 'decline', operationId: 'declined' }),
+    ).toMatchObject({ status: 'applied' });
+    expect(await send(accept)).toEqual({ status: 'stale' });
+    expect(await refresh('declined')).toEqual([]);
+    await send({ ...proposal, operationId: 'again' });
+    const next = await attach('replacement');
+    const replacement = {
+      ...target,
+      kind: 'replaceScan',
+      fragmentId,
+      replacementId: next.fragmentId,
+      operationId: 'replace',
+      readingRevision: 1,
+    };
+    expect(await send(replacement)).toMatchObject({ status: 'applied' });
+    expect(await send({ ...accept, proposalId: 'again' })).toEqual({
+      status: 'stale',
+    });
+    expect(await load()).toMatchObject({
+      question: {
+        evidence: [
+          {
+            source: {
+              content: directory(),
+              directory: {
+                anchorReview: true,
+                observation: 'Mary Reed',
+                corrections: [{ state: 'declined' }, { state: 'stale' }],
+              },
+            },
+          },
+          { source: { originId: fragmentId } },
+          { fragmentId: next.fragmentId },
+        ],
+      },
+    });
+    const cycle = [
+      { label: 'a', from: ['O', 'b'] },
+      { label: 'b', from: ['a'] },
+    ];
+    expect(await refresh('replace', cycle)).toEqual([{ dependent: 'a' }]);
+    expect(await refresh('replace', cycle)).toEqual([{ dependent: 'b' }]);
+    expect(await refresh('replace', cycle)).toEqual([]);
+    await send({
+      ...target,
+      fragmentId,
+      kind: 'recordActivity',
+      operationId: 'withdraw',
+      action: 'withdrawn',
+    });
+    expect(await send(proposal)).toEqual({ status: 'denied' });
+    expect(await refresh('replace')).toEqual([]);
+    expect(
+      await send({ ...accept, decision: 'decline', operationId: 'declined' }),
+    ).toEqual({ status: 'denied' });
+    expect(JSON.stringify(await load())).not.toContain(proposal.reason);
+  });
 
   test('manual searches resume with both leads and preserve every unavailable attempt', async () => {
     const { request, access, password, headers, store } = await blank();

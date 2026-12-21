@@ -9,6 +9,8 @@ import {
   type SearchAttempt,
 } from './searches.ts';
 import { visible, type Reader } from './visibility.ts';
+import { correctionStatement, type Correction } from './corrections.ts';
+import { correctionHistory, refreshDrafts } from './drafts.ts';
 
 type Activity = 'located' | 'inspected' | 'checked' | 'reviewed' | 'withdrawn';
 type Rights = 'private' | 'tree';
@@ -29,6 +31,8 @@ type Change = {
   | { kind: 'recordReading'; fragmentId: string; name: string }
   | { kind: 'relateIndex'; fragmentId: string; originId: string }
   | { kind: 'recordSearch'; fragmentId: string; attempt: SearchAttempt }
+  | Correction
+  | { kind: 'refreshSupport'; fragmentId: string }
 );
 
 export async function sourceFragments(
@@ -70,6 +74,9 @@ export async function sourceFragments(
     ? await searchHistory(db, grant, id)
     : undefined;
   const evidence = [];
+  const changes = records.some((row) => row.observation)
+    ? await correctionHistory(db, grant, id)
+    : undefined;
   for (const history of groups.values()) {
     const first = history[0]!;
     const original = await verify(first.content);
@@ -94,12 +101,13 @@ export async function sourceFragments(
         entry.action ===
         (original.kind === 'directory' ? 'inspected' : 'located'),
     );
+    const corrected = changes?.get(first.fragmentId);
     evidence.push({
       treeId: grant.treeId,
       permitted: true,
       fragmentId: first.fragmentId,
       sourceRevision: first.sourceRevision,
-      readingRevision: 1,
+      readingRevision: corrected?.revision ?? 1,
       locator: first.locator,
       reading: first.wording,
       source: {
@@ -118,7 +126,10 @@ export async function sourceFragments(
                 ...original.context,
                 exerciseName,
                 ...(first.observation
-                  ? { observation: first.observation }
+                  ? {
+                      observation: corrected?.observation ?? first.observation,
+                      ...corrected?.details,
+                    }
                   : {}),
               },
             }
@@ -161,6 +172,25 @@ export async function recordSource(
   const { questionId, operationId, questionRevision, sourceRevision } = input;
   if (treeId !== 'reed' || input.treeId !== treeId) return 'denied';
   if (sourceRevision !== 1) return 'stale';
+  if (input.kind === 'refreshSupport') {
+    const [work] = await rows(
+      db,
+      sql`SELECT 1 FROM reed_correction c JOIN source_event a USING(tree_id,question_id,fragment_id)
+    WHERE ${visible(grant, questionId)} AND c.fragment_id=${input.fragmentId} AND c.operation_id=${operationId}
+    AND c.action IN ('accept','replace')`,
+    );
+    if (!work) return 'denied';
+    // Retry the same durable work without creating a new reading or approving a draft.
+    const job = {
+      workId: operationId,
+      questionId,
+      fragmentId: input.fragmentId,
+    };
+    const first = await refreshDrafts(db, grant, job);
+    if (!first.length) return 'alreadyApplied';
+    await refreshDrafts(db, grant, job);
+    return 'applied';
+  }
   const attachment = input.kind === 'attachSource' ? input : null;
   const file = attachment ? await verify(attachment.content) : undefined;
   if (attachment && !file) return 'invalidInput';
@@ -190,6 +220,7 @@ export async function recordSource(
       SELECT user_id,actor_id,tree_id,action,fragment_id,NULL origin_id,intent_digest,expires_at FROM source_event WHERE operation_id=${operationId}
       UNION ALL SELECT user_id,actor_id,tree_id,'citation',fragment_id,origin_id,intent_digest,expires_at FROM reed_citation WHERE operation_id=${operationId}
       UNION ALL SELECT user_id,actor_id,tree_id,'search',fragment_id,NULL,intent_digest,expires_at FROM reed_search WHERE operation_id=${operationId}
+      UNION ALL SELECT user_id,actor_id,tree_id,'correction',fragment_id,NULL,intent_digest,expires_at FROM reed_correction WHERE operation_id=${operationId}
     ) e`,
     );
     if (!row) return;
@@ -222,7 +253,23 @@ export async function recordSource(
  AND (SELECT MAX(revision) FROM question_revision WHERE tree_id=g.tree_id AND question_id=${questionId})=${questionRevision}
  AND NOT EXISTS(SELECT 1 FROM question_audit WHERE operation_id=${operationId})
  AND NOT EXISTS(SELECT 1 FROM reed_citation WHERE operation_id=${operationId})
- AND NOT EXISTS(SELECT 1 FROM reed_search WHERE operation_id=${operationId})`;
+ AND NOT EXISTS(SELECT 1 FROM reed_search WHERE operation_id=${operationId})
+ AND NOT EXISTS(SELECT 1 FROM reed_correction WHERE operation_id=${operationId})`;
+  if (
+    input.kind === 'proposeCorrection' ||
+    input.kind === 'reviewCorrection' ||
+    input.kind === 'replaceScan'
+  ) {
+    const statement = await correctionStatement(
+      db,
+      grant,
+      input,
+      at,
+      fingerprint,
+      authority,
+    );
+    return typeof statement === 'string' ? statement : insert(statement);
+  }
   if (citation || input.kind === 'recordSearch') {
     const originId =
       citation?.kind === 'relateIndex' ? citation.originId : null;

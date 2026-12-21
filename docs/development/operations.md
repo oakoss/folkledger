@@ -33,7 +33,7 @@ uses the server request context. Bind a fresh
 authenticated request when connecting the private workspace. Without that
 binding valid inputs return `denied`. Never pass a grant from the browser.
 
-For durable question creation, run
+For durable question creation and correction review, run
 `pnpm exec vitest run packages/server/src/auth/store packages/database/src/migrations`.
 The [access cases](../../packages/server/src/auth/access.cases.ts) and
 [upgrade cases](../../packages/database/src/migrations/migrations.cases.ts) use real
@@ -52,5 +52,21 @@ revision and one logical follow-up from a second authorized session.
 Revoke access and repeat. The receipt must not reveal the earlier result.
 See [recovery outcomes](data-changes.md#handle-an-uncertain-result).
 
-GEN-13 covers the contract, GEN-17 the transaction and GEN-22 the complete
-interaction. Record independent results on both local hosts.
+In the fictional tree, inspect the directory, record “Mary Reed” and
+link the located index to the inspected page. Choose **Propose a correction**,
+enter “M. Reed” and explain the initial on the scan. Save the proposal,
+reopen the cited page and compare the two names before deciding. A solo
+decision leaves independent verification outstanding.
+
+The [two drafts](fixtures.md#pick-a-starting-state) cite reading revision 1.
+After acceptance, inspect both warnings before choosing **Refresh draft
+references**. The demonstration runs this work on demand in bounded steps.
+Refreshing records which uses were reached. It cannot approve the revised
+support or invalidate the independent residence evidence.
+
+For the replacement control, import and inspect another copy of the
+verified directory under a different acquisition label. On the original,
+choose **Replace this scan** and select the new copy. Check that the
+earlier scan and locator remain available, old proposals cannot apply,
+and existing anchors require review. The demo accepts only the verified
+fictional files.

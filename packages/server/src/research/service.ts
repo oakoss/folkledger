@@ -35,6 +35,7 @@ export type Receipt = {
 };
 
 type Decision =
+  | { status: 'invalid'; issue: 'invalidInput' | 'operationConflict' }
   | { status: 'applied' | 'alreadyApplied'; receipt: Receipt }
   | { status: 'stale' | 'denied' | 'unavailable' };
 
@@ -178,7 +179,10 @@ async function execute(
     result = { status, operationId: input.operationId, question };
   } else {
     const decision = await apply(store, grant, input);
-    if (!('receipt' in decision)) return { status: decision.status };
+    if (!('receipt' in decision))
+      return decision.status === 'invalid'
+        ? safeResearchResult({ status: decision.status, issue: decision.issue })
+        : { status: decision.status };
     const { receipt, status } = decision;
     if (
       receipt.actorId !== grant.actorId ||

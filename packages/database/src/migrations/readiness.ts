@@ -39,6 +39,11 @@ export const expectedHistory = [
     name: '008-reed-searches',
     digest: '14f25ffb8c38ab3f92bf446ad98b252131f15a906ee770e66d111e428fac52a1',
   },
+  {
+    position: 8,
+    name: '009-reed-corrections',
+    digest: '98788d6fa48c887edffa067eeb84ac846a2163b9b651beca2c3b04c921256ef6',
+  },
 ] as const;
 
 export function checkHistory(
@@ -62,10 +67,10 @@ export const readinessQuery = `SELECT position, name, digest FROM folkledger_mig
 WHERE (SELECT count(*) FROM reed_host) = 1 AND (SELECT marker FROM reed_host) = 77
   AND (SELECT count(*) FROM sqlite_schema WHERE
     (type = 'table' AND name IN ('account','passkey','session','two_factor','user','verification','reed_owner','tree_grant','preview_question','preview_fragment',
-      'question_revision','question_audit','question_receipt','question_work','source_event','reed_citation','reed_search'))
+      'question_revision','question_audit','question_receipt','question_work','source_event','reed_citation','reed_search','reed_correction','reed_refresh'))
     OR (type = 'index' AND name IN ('account_userId_idx','passkey_userId_idx',
       'passkey_credentialID_idx','session_userId_idx','twoFactor_secret_idx',
-      'twoFactor_userId_idx','verification_identifier_idx','source_question_idx','reed_search_history'))) = 26
+      'twoFactor_userId_idx','verification_identifier_idx','source_question_idx','reed_search_history','correction_history'))) = 29
 ORDER BY position`;
 
 export function requireReady(history: Record<string, unknown>[]) {
