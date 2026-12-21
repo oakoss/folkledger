@@ -13,7 +13,7 @@ import {
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { createServer, resolveConfig } from 'vite';
+import { createLogger, createServer, resolveConfig } from 'vite';
 import { expect, onTestFinished, test, vi } from 'vitest';
 import { localStore } from '../../scripts/local-db.ts';
 
@@ -78,7 +78,10 @@ test.each(['sqlite', 'd1'])(
     onTestFinished(() => {
       vi.unstubAllEnvs();
     });
+    const logger = createLogger('silent');
+    const errors = vi.spyOn(logger, 'error');
     const server = await createServer({
+      customLogger: logger,
       root: cwd,
       configFile: false,
       mode: target === 'sqlite' ? 'development' : 'worker',
@@ -94,6 +97,11 @@ test.each(['sqlite', 'd1'])(
         expect(process.env.FOLKLEDGER_SQLITE_PATH).toBe(file);
         expect(existsSync(file)).toBe(true);
       }
+      expect(run(reset).stderr).toContain('Stop the local host');
+      const original = server.httpServer;
+      await server.restart();
+      expect(errors).not.toHaveBeenCalled();
+      expect(server.httpServer).not.toBe(original);
       expect(run(reset).stderr).toContain('Stop the local host');
     } finally {
       await server.close();

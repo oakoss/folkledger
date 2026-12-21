@@ -35,7 +35,7 @@ function localDirectory(
 }
 
 // A separate SQLite transaction locks the store across renames and releases on process exit.
-function lockStore(directory: string) {
+function lockStore(directory: string, access: 'serve' | 'change') {
   mkdirSync(dirname(directory), { recursive: true, mode: 0o700 });
   const path = directory + '.lock';
   const entry = lstatSync(path, { throwIfNoEntry: false });
@@ -43,7 +43,12 @@ function lockStore(directory: string) {
     throw new Error('Expected a regular lock file.');
   const lock = new DatabaseSync(path);
   try {
-    lock.exec('BEGIN EXCLUSIVE');
+    // Vite starts the replacement server before closing the old one.
+    lock.exec(
+      access === 'serve'
+        ? 'BEGIN; SELECT * FROM sqlite_schema'
+        : 'BEGIN EXCLUSIVE',
+    );
     return lock;
   } catch (cause) {
     lock.close();
@@ -72,7 +77,7 @@ export function localStore(): Plugin {
       )
         return;
       const directory = localDirectory('sqlite', root);
-      using _lock = lockStore(directory);
+      using _lock = lockStore(directory, 'change');
       process.env.FOLKLEDGER_SQLITE_PATH = await prepareSQLite(directory);
       process.env.FOLKLEDGER_MODE ??= 'fictional';
     },
@@ -87,12 +92,13 @@ export function localStore(): Plugin {
       if (mode !== 'development' && mode !== 'worker') return;
       const lock = lockStore(
         localDirectory(mode === 'worker' ? 'd1' : 'sqlite', root),
+        'serve',
       );
       httpServer.once('close', () => lock.close());
     },
     configurePreviewServer({ config: { mode, root }, httpServer }) {
       if (mode !== 'production') return;
-      const lock = lockStore(localDirectory('d1', root));
+      const lock = lockStore(localDirectory('d1', root), 'serve');
       httpServer.once('close', () => lock.close());
     },
   };
@@ -124,7 +130,7 @@ async function run([action, selected, ...options]: string[]) {
     );
 
   const directory = localDirectory(target);
-  using _lock = lockStore(directory);
+  using _lock = lockStore(directory, 'change');
   if (action === 'reset' && lstatSync(directory, { throwIfNoEntry: false })) {
     const backup = mkdtempSync(directory + '-backup-');
     renameSync(directory, join(backup, target));
