@@ -10,6 +10,9 @@ declare module '@tanstack/react-start' {
   interface Register {
     server: {
       requestContext: {
+        bell?: (
+          input: Parameters<ReturnType<typeof reedAccess>['bell']>[1],
+        ) => ReturnType<ReturnType<typeof reedAccess>['bell']>;
         research?: ResearchStore;
         questionDraftKey?: () => ReturnType<
           ReturnType<typeof reedAccess>['questionDraftKey']
@@ -74,6 +77,7 @@ async function dispatch(
           ...(request.method === 'POST' &&
           request.headers.get('origin') === origin
             ? {
+                bell: (input) => access.bell(request.headers, input),
                 research: access.forRequest(request.headers),
                 questionDraftKey: () =>
                   access.questionDraftKey(request.headers),

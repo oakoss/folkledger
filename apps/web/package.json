@@ -26,6 +26,7 @@
     "@folkledger/server": "workspace:*",
     "@inlang/paraglide-js": "3.5.1",
     "@tabler/icons-react": "3.60.0",
+    "@tanstack/react-hotkeys": "1.0.1",
     "@tanstack/react-router": "1.171.0",
     "@tanstack/react-start": "1.170.1",
     "arktype": "3.0.11",

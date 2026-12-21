@@ -1,6 +1,8 @@
 import { drizzleAdapter } from '@better-auth/drizzle-adapter/relations-v2';
 import { withdrawalImpact } from '@folkledger/core';
+import type { BellInput } from '@folkledger/contracts';
 import {
+  bellReview,
   appendQuestion,
   currentReading,
   proposalReceipt,
@@ -122,6 +124,25 @@ export function reedAccess(
         secret: await derive('grant:' + grant.grantRevision),
       };
     },
+    async bell(headers: Headers, input: BellInput) {
+      const session = await auth.api.getSession({
+        headers,
+        query: { disableCookieCache: true },
+      });
+      if (!session) return null;
+      return bellReview(
+        db,
+        session.user.id,
+        session.session.id,
+        input.kind === 'read'
+          ? undefined
+          : {
+              ...input,
+              subject: 'subject' in input ? input.subject : 'entry',
+              detail: 'detail' in input ? input.detail.trim() : '',
+            },
+      );
+    },
     async previewTrees(headers: Headers) {
       const session = await auth.api.getSession({
         headers,
@@ -240,6 +261,7 @@ export function reedAccess(
       return {
         ...resources,
         async authorize(input) {
+          if (input.treeId === 'bell') return;
           const session = await auth.api.getSession({
             headers,
             query: { disableCookieCache: true },

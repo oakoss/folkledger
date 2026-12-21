@@ -166,6 +166,10 @@ form, physical devices and screen reader output separately.
   draft with Forward. Withdraw the directory in another tab, navigate
   Back and try undo. Neither the leads nor the dependent review may return.
   In the two-tree fixture delay the Reed read until after opening Mill.
+- Run [the Bell comparison](operations.md#compare-the-bell-cousins)
+  in `bell.spec.ts` on the normal fictional store. The preview store in
+  `private.spec.ts` exercises restriction during confirmation. Use fresh
+  stores for repeat runs because both tests commit changes.
 - Keep Bell separate. Use a second synthetic tree with a recognizable
   private marker. Check nested output, errors, HTML, preload data,
   lazy chunks, caches and print. Assert permitted evidence remains

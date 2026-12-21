@@ -1869,6 +1869,88 @@ export function verifyAccess(
     ]);
   });
 
+  test('Bell decisions use current access, preserve the household and reject competing withdrawals', async () => {
+    const { access, headers, store } = await blank();
+    const read = () => access.bell(headers, { kind: 'read' });
+    const initial = await read();
+    if (!initial) throw Error('Missing Bell case');
+    expect(
+      await research(access.forRequest(headers), { ...write, treeId: 'bell' }),
+    ).toEqual({ status: 'denied' });
+    expect(await store.read('SELECT * FROM question_revision')).toEqual([]);
+    expect(await access.bell(new Headers(), { kind: 'read' })).toBeNull();
+    const decision = {
+      kind: 'neither',
+      grant: initial.grant,
+      prior: initial.prior,
+      operationId: crypto.randomUUID(),
+      detail: 'Neither is established.',
+    } as const;
+    const result = await access.bell(headers, decision);
+    expect(result).toMatchObject({
+      stale: false,
+      reviewed: 'neither',
+      household: initial.household,
+      profiles: initial.profiles,
+    });
+    expect(await access.bell(headers, decision)).toEqual(result);
+    expect(
+      await access.bell(headers, {
+        ...decision,
+        kind: 'withdraw',
+        operationId: crypto.randomUUID(),
+      }),
+    ).toMatchObject({ stale: true, reviewed: 'neither' });
+    expect(await store.read('SELECT kind FROM bell_event')).toEqual([
+      { kind: 'neither' },
+    ]);
+    await store.commit([
+      {
+        sql: "UPDATE tree_grant SET permission='revoked' WHERE tree_id='bell'",
+      },
+    ]);
+    expect(await read()).toBeNull();
+    expect(await access.bell(headers, decision)).toBeNull();
+    expect(await access.previewTrees(headers)).toHaveLength(1);
+  });
+
+  test('a stale Bell review cannot expose a restricted history or write under a new grant', async () => {
+    const { access, headers, store } = await blank();
+    const state = await access.bell(headers, { kind: 'read' });
+    if (!state) throw Error('Missing Bell case');
+    const base = {
+      prior: state.prior,
+      grant: state.grant,
+      operationId: crypto.randomUUID(),
+    };
+    await store.commit([
+      { sql: "UPDATE tree_grant SET revision=revision+1 WHERE tree_id='bell'" },
+    ]);
+    const hidden = { ...base, kind: 'restrict', subject: 'b' } as const;
+    expect(await access.bell(headers, hidden)).toMatchObject({
+      stale: true,
+      profiles: state.profiles,
+    });
+    await access.bell(headers, { ...hidden, grant: base.grant + 1 });
+    const current = await access.bell(headers, {
+      ...base,
+      grant: base.grant + 1,
+      operationId: crypto.randomUUID(),
+      kind: 'withdraw',
+      detail: 'Wrong link',
+    });
+    expect(current).toMatchObject({
+      stale: true,
+      reviewed: null,
+      comparison: null,
+      profiles: [state.profiles[0]],
+    });
+    expect(JSON.stringify(current)).not.toMatch(/Henry|1893/);
+    expect(await store.read('SELECT kind FROM bell_event')).toEqual([
+      { kind: 'restrict' },
+    ]);
+  });
+
   test('only the winner based on revision six leaves dependent rows', async () => {
     const { store, request, db } = await blank();
     const grant = await request.authorize(write);
@@ -2059,7 +2141,15 @@ export function verifyAccess(
     await expect(
       bootstrapReedOwner(store, settings, crypto.randomUUID()),
     ).rejects.toThrow('setup refused');
-    for (const table of ['user', 'account', 'reed_owner', 'tree_grant']) {
+    expect(
+      await store.read(
+        'SELECT tree_id,permission FROM tree_grant ORDER BY tree_id',
+      ),
+    ).toEqual([
+      { tree_id: 'bell', permission: 'write' },
+      { tree_id: 'reed', permission: 'write' },
+    ]);
+    for (const table of ['user', 'account', 'reed_owner']) {
       expect(await store.read('SELECT count(*) AS n FROM ' + table)).toEqual([
         { n: 1 },
       ]);

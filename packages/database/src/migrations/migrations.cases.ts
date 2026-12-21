@@ -16,6 +16,30 @@ const upgrade = {
 };
 
 export function verifyMigrations(open: () => Parameters<typeof migrate>[0]) {
+  test('upgrade the fictional owner without changing Reed access or seeding a Bell decision', async () => {
+    const store = open();
+    await migrate(store, release.slice(0, 13), expectedHistory.slice(0, 13));
+    await store.commit([
+      {
+        sql: "INSERT INTO user(id,name,email) VALUES ('owner','Owner','owner@example.invalid')",
+      },
+      { sql: "INSERT INTO reed_owner VALUES (1,'owner')" },
+      {
+        sql: "INSERT INTO tree_grant VALUES ('owner','reed','author',3,'revoked')",
+      },
+    ]);
+    await deploy(store);
+    await deploy(store);
+    expect(
+      await store.read(
+        'SELECT tree_id,revision,permission FROM tree_grant ORDER BY tree_id',
+      ),
+    ).toEqual([
+      { tree_id: 'bell', revision: 1, permission: 'write' },
+      { tree_id: 'reed', revision: 3, permission: 'revoked' },
+    ]);
+    expect(await store.read('SELECT * FROM bell_event')).toEqual([]);
+  });
   test('upgrade reviewed arguments without issuing an edition', async () => {
     const store = open();
     await migrate(store, release.slice(0, 12), expectedHistory.slice(0, 12));

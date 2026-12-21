@@ -36,6 +36,10 @@ export async function insertReedOwner(
       sql: "INSERT INTO tree_grant (user_id,tree_id,actor_id,revision,permission) VALUES (?, 'reed', ?, 1, 'write')",
       args: [id, crypto.randomUUID()],
     },
+    {
+      sql: "INSERT INTO tree_grant (user_id,tree_id,actor_id,revision,permission) VALUES (?, 'bell', ?, 1, 'write')",
+      args: [id, crypto.randomUUID()],
+    },
     ...(preview
       ? [
           {
