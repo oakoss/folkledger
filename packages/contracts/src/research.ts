@@ -88,6 +88,7 @@ const evidence = type({
       'observation?': text,
     },
     'originId?': id,
+    'canLink?': 'true',
     history: type({
       '+': 'reject',
       action: activity.or("'imported'"),

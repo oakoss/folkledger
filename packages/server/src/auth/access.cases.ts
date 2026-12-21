@@ -1,5 +1,9 @@
 import { deploy } from '@folkledger/database/deployment';
-import { appendQuestion, type AuthDatabase } from '@folkledger/database/auth';
+import {
+  appendQuestion,
+  recordSource,
+  type AuthDatabase,
+} from '@folkledger/database/auth';
 import { expect, test } from 'vitest';
 import { research, type ResearchStore } from '../research.server.ts';
 import { bootstrapReedOwner, reedAccess } from './access.server.ts';
@@ -48,7 +52,7 @@ export function verifyAccess(
   }
 
   test('the inspected directory anchors a reading and a separate, revocable index citation', async () => {
-    const { request, store } = await blank();
+    const { request, store, db } = await blank();
     const send = (data: unknown) => research(request, data);
     const opened = await send(write);
     if (!('question' in opened)) throw Error('Missing question');
@@ -74,6 +78,7 @@ export function verifyAccess(
     const [d, i] = saved.question.evidence;
     if (!d || !i) throw Error('Missing copies');
     expect(i.source).not.toHaveProperty('originId');
+    expect(i.source?.canLink).toBe(true);
     const observation = {
       ...target,
       kind: 'recordReading',
@@ -118,7 +123,41 @@ export function verifyAccess(
     expect(await send({ ...link, originId: 'missing' })).toEqual({
       status: 'denied',
     });
-    expect(await send(observation)).toMatchObject({ status: 'applied' });
+    let lost = false;
+    const interrupted = new Proxy(db, {
+      get(target, key) {
+        if (key !== 'all') return Reflect.get(target, key);
+        return async (query: Parameters<typeof db.all>[0]) => {
+          const result =
+            'batch' in target
+              ? await target.all<{ operation_id?: string }>(query)
+              : target.all<{ operation_id?: string }>(query);
+          if (result[0]?.operation_id === observation.operationId) {
+            lost = true;
+            throw Error('Lost citation acknowledgment');
+          }
+          return result;
+        };
+      },
+    });
+    const recovered = await research(
+      {
+        ...request,
+        source(grant, input, at) {
+          if (!grant.sessionId) throw Error('Expected an active session');
+          return recordSource(
+            interrupted,
+            { ...grant, sessionId: grant.sessionId },
+            input,
+            at,
+          );
+        },
+      },
+      observation,
+    );
+    expect(lost).toBe(true);
+    expect(recovered).toMatchObject({ status: 'alreadyApplied' });
+    expect(await send(observation)).toMatchObject({ status: 'alreadyApplied' });
     expect(await send(link)).toMatchObject({ status: 'applied' });
     expect(await send(link)).toMatchObject({ status: 'alreadyApplied' });
     expect(await send({ ...link, operationId: 'O' })).toMatchObject({
@@ -158,6 +197,7 @@ export function verifyAccess(
       question: { evidence: [{ reading: 'Mary' }] },
     });
     expect(JSON.stringify(restricted)).not.toContain(d.fragmentId);
+    expect(JSON.stringify(restricted)).not.toContain('canLink');
     expect(JSON.stringify(restricted)).not.toContain('Cedar Quay');
     expect(await send(link)).toEqual({ status: 'denied' });
   });

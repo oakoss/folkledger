@@ -369,5 +369,19 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
     await expect(page.locator('article img')).toHaveCount(1);
     expect(await page.content()).not.toContain(bytes.toString('base64'));
     expect(await page.content()).not.toContain('Study room copy');
+    await context.fill('Another directory copy');
+    await file.setInputFiles(path('directory'));
+    await attach.click();
+    await page
+      .locator('article')
+      .filter({ has: directory })
+      .last()
+      .getByRole('button', { name: 'Record inspection' })
+      .click();
+    await expect(page.getByText(/Inspected ·/)).toHaveCount(1);
+    await expect(page.getByText(/Independence unknown/)).toBeVisible();
+    await expect(
+      page.getByRole('button', { name: /Link to inspected page/ }),
+    ).toHaveCount(0);
   });
 });

@@ -211,6 +211,7 @@ export function CitationDetails({
     <div className="grid min-w-0 gap-3">
       <p>{labels.sourceUnknown}</p>
       {canWrite &&
+        source.canLink &&
         (choices.length &&
         source.history.some((entry) => entry.action === 'located') ? (
           choices.map((copy) => (

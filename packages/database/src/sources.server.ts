@@ -1,4 +1,4 @@
-import { sql } from 'drizzle-orm';
+import { sql, type SQL } from 'drizzle-orm';
 import type { AuthDatabase } from './auth.server.ts';
 import { rows, type Authority } from './questions.server.ts';
 
@@ -96,7 +96,7 @@ export async function sourcesVisible(
 
 export async function sourceFragments(
   db: AuthDatabase,
-  grant: Reader,
+  grant: Reader & { canWrite?: boolean },
   id: string,
 ) {
   const records = await rows<{
@@ -161,6 +161,11 @@ export async function sourceFragments(
             }
           : {}),
         ...(first.originId ? { originId: first.originId } : {}),
+        ...(grant.canWrite &&
+        original.kind === 'index' &&
+        first.originId === null
+          ? { canLink: true as const }
+          : {}),
         content: first.content,
         owned:
           first.actorId === grant.actorId && first.userId === grant.accountId,
@@ -230,6 +235,15 @@ export async function recordSource(
       ? ('alreadyApplied' as const)
       : ('operationConflict' as const);
   }
+  async function insert(statement: SQL) {
+    try {
+      const inserted = await rows(db, statement);
+      if (inserted.length) return 'applied' as const;
+      return (await prior()) ?? ('stale' as const);
+    } catch {
+      return (await prior()) ?? ('unavailable' as const);
+    }
+  }
   const replay = await prior();
   if (replay) return replay;
   const [head] = await rows<{ revision: number }>(
@@ -280,8 +294,7 @@ export async function recordSource(
         AND EXISTS(SELECT 1 FROM source_event p WHERE p.tree_id=a.tree_id AND p.question_id=a.question_id
         AND p.fragment_id=a.fragment_id AND p.action=${index ? 'located' : 'inspected'}))`);
     }
-    const added = await rows(
-      db,
+    return insert(
       sql`INSERT INTO reed_citation(operation_id,tree_id,question_id,question_revision,fragment_id,source_revision,
       actor_id,user_id,grant_revision,recorded_at,expires_at,intent_digest,reading,origin_id)
       SELECT ${operationId},g.tree_id,${questionId},${questionRevision},${fragment},${sourceRevision},g.actor_id,g.user_id,g.revision,
@@ -289,7 +302,6 @@ export async function recordSource(
       AND NOT EXISTS(SELECT 1 FROM source_event WHERE operation_id=${operationId})
       AND ${sql.join(checks, sql` AND `)} ON CONFLICT DO NOTHING RETURNING operation_id`,
     );
-    return added.length ? 'applied' : ((await prior()) ?? 'stale');
   }
   if (!attachment) {
     const [source] = await rows<{
@@ -326,16 +338,9 @@ export async function recordSource(
  AND (${action}!='withdrawn' OR (a.user_id=${accountId} AND a.actor_id=${actorId}))
  AND (${previous} IS NULL OR EXISTS(SELECT 1 FROM source_event p WHERE p.tree_id=a.tree_id AND p.question_id=a.question_id AND p.fragment_id=a.fragment_id AND p.action=${previous}))
  AND (${action}!='reviewed' OR NOT EXISTS(SELECT 1 FROM source_event r WHERE r.tree_id=a.tree_id AND r.question_id=a.question_id AND r.fragment_id=a.fragment_id AND (r.actor_id=${actorId} OR r.user_id=${accountId}))))`;
-  try {
-    const statement = sql`INSERT INTO source_event(operation_id,tree_id,question_id,question_revision,fragment_id,source_revision,user_id,actor_id,grant_revision,action,recorded_at,expires_at,intent_digest,content,digest,locator,wording,acquisition,rights)
+  return insert(sql`INSERT INTO source_event(operation_id,tree_id,question_id,question_revision,fragment_id,source_revision,user_id,actor_id,grant_revision,action,recorded_at,expires_at,intent_digest,content,digest,locator,wording,acquisition,rights)
  SELECT ${operationId},g.tree_id,${questionId},${questionRevision},${fragment},${sourceRevision},g.user_id,g.actor_id,g.revision,${action},${at},${Date.parse(at) + 30 * 86400000},${fingerprint},
  ${attachment?.content ?? null},${file?.hash ?? null},${file?.locator ?? null},${file?.wording ?? null},${attachment?.acquisition ?? null},${attachment?.rights ?? null}
  ${authority} AND ${guard}
- ON CONFLICT DO NOTHING RETURNING operation_id`;
-    const inserted = await rows(db, statement);
-    if (inserted.length) return 'applied';
-    return (await prior()) ?? 'stale';
-  } catch {
-    return (await prior()) ?? 'unavailable';
-  }
+ ON CONFLICT DO NOTHING RETURNING operation_id`);
 }
