@@ -1,13 +1,12 @@
 import { DatabaseSync } from 'node:sqlite';
 import { expect, onTestFinished, test } from 'vitest';
-import { deploy } from './deployment.ts';
 import { verifyMigrations } from './migrations.cases.ts';
-import { sqliteDeployment } from './migrations.ts';
+import { deploy, sqliteDeployment } from './deployment.ts';
 
-function open() {
+function open(folder?: string) {
   const client = new DatabaseSync(':memory:');
   onTestFinished(() => client.close());
-  return sqliteDeployment(client);
+  return sqliteDeployment(client, folder);
 }
 
 verifyMigrations(open);

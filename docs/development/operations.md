@@ -36,7 +36,7 @@ binding valid inputs return `denied`. Never pass a grant from the browser.
 For durable question creation and correction review, run
 `pnpm exec vitest run packages/server/src/auth/store packages/database/src/migrations`.
 The [access cases](../../packages/server/src/auth/access.cases.ts) and
-[upgrade cases](../../packages/database/src/migrations/migrations.cases.ts) use real
+[migration cases](../../packages/database/src/migrations/migrations.cases.ts) use real
 SQLite and local D1. Follow with the
 [blank-tree walkthrough](testing.md#scaffold-smoke-tests) on both hosts.
 

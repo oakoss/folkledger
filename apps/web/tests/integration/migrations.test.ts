@@ -50,11 +50,11 @@ test('the built Worker never initializes or repairs D1 on a page request', async
   expect(await ready.text()).toContain('Fictional records only');
   await store.commit([
     {
-      sql: "UPDATE folkledger_migrations SET digest='unexpected' WHERE position=1",
+      sql: "UPDATE __drizzle_migrations SET hash='unexpected' WHERE id=2",
     },
   ]);
   const history = () =>
-    store.read('SELECT * FROM folkledger_migrations ORDER BY position');
+    store.read('SELECT * FROM __drizzle_migrations ORDER BY id');
   const before = await history();
   await denied();
   expect(await history()).toEqual(before);

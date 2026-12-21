@@ -233,9 +233,10 @@ last appears in `3e1cc82`. Its same-name control failed when the digest
 was omitted. Run `pnpm check` for its replacement.
 
 The [shared cases](../../../packages/database/src/migrations/migrations.cases.ts)
-exercise SQLite transactions and local D1 batches. They reject SQL drift,
-rename, reorder and downgrade, then check rollback and retry after a lost
-acknowledgement. Removing digest comparison accepted altered SQL on both.
+exercise native SQLite and local D1 migrations. They reject edited SQL
+before writing, interrupt deployment with a failing statement and retry
+with the original files. Removing hash comparison in a disposable copy
+failed the edited-file and altered-journal cases on both hosts.
 The built [Worker](../../../apps/web/tests/integration/migrations.test.ts)
 returns 503 without repairing D1. [Nitro](../../../tests/integration/build-output.test.ts)
 rejects altered history before listening and leaves the file unchanged.

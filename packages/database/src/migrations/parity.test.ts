@@ -1,9 +1,8 @@
 import { execFileSync } from 'node:child_process';
-import { readFileSync, readdirSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { join } from 'node:path';
 import { expect, test } from 'vitest';
-import { deploy, release, sqliteDeployment } from './deployment.ts';
+import { deploy, sqliteDeployment } from './deployment.ts';
 
 function kit(...args: string[]) {
   return JSON.parse(
@@ -22,7 +21,7 @@ function checks(ddl: string) {
 function shape(db: DatabaseSync) {
   const read = (query: string) => db.prepare(query).all();
   return read(
-    "SELECT name,sql FROM sqlite_schema WHERE type='table' AND name NOT GLOB 'sqlite_*' AND name!='folkledger_migrations' ORDER BY name",
+    "SELECT name,sql FROM sqlite_schema WHERE type='table' AND name NOT GLOB 'sqlite_*' AND name!='__drizzle_migrations' ORDER BY name",
   ).map(({ name, sql }) => ({
     checks: checks(String(sql)),
     name,
@@ -38,17 +37,6 @@ function shape(db: DatabaseSync) {
   }));
 }
 test('Kit snapshot and exported schema agree with the reviewed release', async () => {
-  const dir = join(import.meta.dirname, '../../drizzle');
-  const folders = readdirSync(dir)
-    .filter((name) => /^\d+_/.test(name))
-    .sort();
-  const upgrades = folders.slice(1).map((name) =>
-    readFileSync(join(dir, name, 'migration.sql'), 'utf8')
-      .trim()
-      .split('--> statement-breakpoint')
-      .map((step) => step.trim().replace(/;$/, '')),
-  );
-  expect(upgrades).toEqual(release.slice(14).map((step) => step.statements));
   expect(kit('check').status).toBe('ok');
   expect(kit('generate', '--explain').status).toBe('no_changes');
   const generated = new DatabaseSync(':memory:');

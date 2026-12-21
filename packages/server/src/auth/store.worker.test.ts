@@ -1,3 +1,4 @@
+import { testMigrations } from '../../../../fixtures/worker-migrations.ts';
 import { reset } from 'cloudflare:test';
 import { env } from 'cloudflare:workers';
 import { drizzle } from 'drizzle-orm/d1';
@@ -11,7 +12,7 @@ beforeEach(() => reset());
 
 verifyAccess(
   () => ({
-    store: d1Deployment(env.DB),
+    store: d1Deployment(env.DB, testMigrations()),
     connect: (logger) => drizzle(env.DB, { relations, logger }),
     inspect: async (query, args) => {
       const { results, meta } = await env.DB.prepare(query)

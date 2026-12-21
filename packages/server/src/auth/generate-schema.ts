@@ -1,5 +1,4 @@
 import { parse } from '@babel/parser';
-import { release } from '@folkledger/database/deployment';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import {
@@ -128,20 +127,21 @@ export function generateSchema(checkOnly: boolean) {
       ],
       { cwd: server },
     );
-    assert.deepEqual(
-      exportSchema(candidate),
-      release[1].statements,
-      'Better Auth output changed. Review the raw schema and whether Drizzle still needs the ID transformation.',
+    const raw = exportSchema(candidate);
+    const expected = raw.map((sql) =>
+      sql.replace('`id` text PRIMARY KEY,', '`id` text PRIMARY KEY NOT NULL,'),
+    );
+    assert.equal(
+      expected.filter((sql, i) => sql !== raw[i]).length,
+      6,
+      'Review whether Drizzle still needs the auth ID transformation.',
     );
     writeFileSync(candidate, protectIds(readFileSync(candidate, 'utf8')));
     execFileSync('pnpm', ['-w', 'exec', 'oxfmt', candidate], { cwd: server });
-    const definitions = release[16].statements.filter((sql) =>
-      /^CREATE (TABLE|INDEX) `/.test(sql),
-    );
     assert.deepEqual(
-      exportSchema(candidate).map((sql) => sql.replace(/;$/, '')),
-      definitions,
-      'Transformed auth SQL differs from the reviewed migration.',
+      exportSchema(candidate),
+      expected,
+      'Only the ID nullability may change.',
     );
     if (checkOnly)
       assert.equal(

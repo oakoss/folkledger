@@ -21,6 +21,7 @@ apps/web/src/paraglide/**
 !packages/*/package.json
 !packages/*/tsconfig.json
 !packages/*/src/**
+!packages/database/drizzle/**
 !docs/
 !docs/design/
 !docs/design/identity/

@@ -154,18 +154,18 @@ SQLite and local D1. Confirm the application and
 migration use the intended store with the
 [connection control](../dependencies/README.md#host-and-database-checks).
 Apply migrations at [deployment](dev-environment.md#exercise-each-host-in-gen-9).
-Append reviewed statements to the [release](../../packages/database/src/migrations/deployment.ts).
-Record their position, name and SHA-256 of the UTF-8 JSON statement array
-in the [readiness check](../../packages/database/src/migrations/readiness.ts).
-Keep prior steps immutable. Review statement order, constraints, indexes
-and the corresponding readiness query. The digest compares SQL with a
-trusted release. It cannot authenticate a replacement of both files.
+Use the native Drizzle migrations in `packages/database/drizzle` on
+both hosts. The [deployment command](../../packages/database/src/migrations/deployment.ts)
+checks the files and applied journal prefix before calling the SQLite or
+D1 migrator. Drizzle owns execution and the `__drizzle_migrations` journal.
+Ordinary requests check readiness without migrating or loading SQL files.
 
-Reject changed SQL under an existing
-name by comparing the applied digest with the candidate migration.
-Stop writes on uncertain schema state. Interrupt an upgrade, retry and
-inspect history for duplicate effects. An ordinary page request must
-never migrate the store.
+During fictional development we can consolidate migrations. Use a fresh
+store for a revised baseline. Follow the [reset and seed procedure](dev-environment.md#manage-local-databases)
+only for disposable local data. Keep any retained store with its matching
+build. Never rewrite its journal or silently reset it. Before retaining
+records or accepting real family data, freeze the baseline and require
+forward migrations, tested upgrades and recovery on both hosts.
 
 Before adding an index, compare query plans and rows read and written for
 a bounded page. Check repeated queries with a different tree bound on
@@ -176,33 +176,17 @@ each execution. Repeat after regeneration. Follow
 
 Use `pnpm --filter @folkledger/server generate:auth`. The
 [generator](../../packages/server/src/auth/generate-schema.ts) runs Better
-Auth in a temporary location, compares its SQL with step 002 and parses
-the TypeScript before changing the six text keys. It checks the formatted
-result against the table and index definitions in 017 before replacing
-the tracked file. The store test regenerates without replacing that file.
-If either comparison fails, inspect the generator and Kit changes before
-updating expectations. Never edit an applied migration.
+Auth in a temporary location and converts the six inline text keys to
+explicit non-null columns with table-level primary keys. It compares the
+raw and formatted SQL, allowing only those six nullability changes before
+replacing the tracked file. The store test regenerates without replacing it.
 
-[017-auth-ids](../../packages/database/drizzle/20261221213822_auth_ids/migration.sql)
-needs space for a second copy of the auth data and transaction overhead.
-Stop writers and rehearse on a recoverable copy. The migration stages the
-rows and drops children first because [deferred foreign keys still cascade](https://developers.cloudflare.com/d1/sql-api/foreign-keys/).
-It restores parents before children in one SQLite transaction or D1 batch.
-
-- `null_auth_id` stops the upgrade. Identify affected tables using counts
-  such as `SELECT count(*) FROM session WHERE id IS NULL`. Restore a known
-  good copy or review a repair with the owner. Never invent IDs or discard rows.
-- `unexpected_object` stops the upgrade before an unreviewed index, trigger
-  or dependent table can be lost. Inventory the schema and review the
-  difference before retrying. Do not drop objects to force an upgrade.
-- After an interruption, rerun deployment against the same store. Verify
-  the journal, foreign keys, existing sessions, sign-out and fresh sign-in.
-
-When [Drizzle's inline key issue](https://github.com/drizzle-team/drizzle-orm/issues/6165)
-is fixed, compare the raw export against the migrated schema. Retire the
-transformation and its parser only after unmodified generation is repeatable,
-all six tables reject omitted and null IDs, and both hosts pass the
-populated upgrade and recovery tests. Keep 017 for existing installations.
+With Kit RC.6 the raw export produced zero required IDs out of six in
+SQLite's `pragma_table_info`. The transformed export produced six.
+[Both hosts](../../packages/database/src/migrations/migrations.cases.ts)
+reject omitted IDs, null inserts and null updates. Retire the transform
+and parser once the unmodified generator produces the same constraints,
+regeneration is repeatable and both hosts pass those tests.
 
 ## Check a schema change
 
@@ -216,14 +200,20 @@ pnpm --filter @folkledger/database exec drizzle-kit check --output json
 pnpm test parity.test.ts migrations
 ```
 
-The baseline models tables and indexes at 014 for comparison only.
-Never apply its SQL or use a second journal. Review each later SQL file,
-including constraints Kit omitted, then register each complete statement
-in the release above. Keep triggers whole. The parity test compares the
-reviewed SQL with those statements and checks the exported schema against
-a migrated store without rewriting the exported SQL. Deployment compares
-actual object definitions before and after an upgrade. A matching journal
-alone cannot detect a replaced trigger.
+Generate the reviewed change with `pnpm --filter @folkledger/database exec drizzle-kit generate --name description`.
+Use `generate --custom` only for operations outside the schema model.
+The initial schema comes from Kit. The research migration inserts the
+host marker and defines a view and two triggers. Keep each trigger whole
+between statement breakpoints. Review constraints, indexes and the SQL.
+
+Run `shasum -a 256 packages/database/drizzle/*/migration.sql` and record
+each folder name and raw file hash in [readiness](../../packages/database/src/migrations/readiness.ts).
+Update its object checks when the schema changes. The hashes detect
+divergence from a trusted build. They cannot authenticate a replacement
+of both files or detect an altered object definition under the same name.
+The parity test compares a freshly migrated database with the Kit export.
+After an interrupted deployment, retry the same build and check the journal
+and resulting objects. Stop on unexpected drift.
 
 For application-owned SQLite text keys, declare the column with
 `text('operation_id').notNull()` and add
@@ -231,7 +221,6 @@ For application-owned SQLite text keys, declare the column with
 Keep integer row keys and generated auth declarations separate.
 [Kit RC.6 omits NOT NULL on inline text primary keys](https://github.com/drizzle-team/drizzle-orm/issues/6165)
 in either chaining order. [SQLite can accept nulls in those keys](https://www.sqlite.org/lang_createtable.html#the_primary_key).
-The release already requires non-null application keys. No rebuild is needed.
 
 Keep composite uniqueness explicit with `unique().on(...)` and check the
 actual SQLite indexes after introspection. [Kit pull omitted unnamed
@@ -239,11 +228,7 @@ composite constraints](https://github.com/drizzle-team/drizzle-orm/issues/6847)
 in RC.6, including five in the original study schema. A named constraint
 survived the same round trip. Review the diff before replacing any schema.
 
-Step 015 preserves existing grants and supplies legacy inputs only for
-existing exercise trees. The scoped reference view reads stored material.
-An identity link materializes only dependencies listed in that study.
-Step 016 copies old Bell history with its sequence and predecessor intact
-before dropping the old table. For any table replacement, rehearse a
+For any table replacement, rehearse a
 populated upgrade and an interruption on both hosts. Compare child rows,
 indexes, views, trigger effects and foreign keys after retry.
 

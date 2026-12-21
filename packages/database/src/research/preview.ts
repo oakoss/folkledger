@@ -35,7 +35,7 @@ export function prepareWorkspaces(trees: readonly Workspace[]) {
           index === 0
             ? `CASE WHEN ${occupied}
  OR EXISTS(SELECT 1 FROM sqlite_schema WHERE type='table' AND name NOT GLOB 'sqlite_*'
- AND name NOT IN ('reed_host','folkledger_migrations','_cf_KV',${tables.map((t) => `'${t}'`).join(',')}))
+ AND name NOT IN ('reed_host','__drizzle_migrations','_cf_KV',${tables.map((t) => `'${t}'`).join(',')}))
  THEN NULL ELSE ? END`
             : '?'
         }, ?,nullif(?,''),nullif(?,''))`,
