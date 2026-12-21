@@ -129,10 +129,16 @@ as the page fills.
 ## Change the database
 
 Keep [generated Better Auth tables](../../packages/database/src/auth/auth.generated.ts)
-separate from the [application schema](../../packages/database/src/schema.ts)
+separate from the [application tables](../../packages/database/src/schemas/index.ts)
 and [relation assembly](../../packages/database/src/auth/relations.ts).
-Review generated SQL,
-constraints and decoded values. Join tree-local records on both tree
+Group related tables by domain under `packages/database/src/schemas/`.
+Import individual tables directly from their defining files, including
+for cross-module foreign keys. Re-export each module from `schemas/index.ts`.
+Keep its runtime exports limited to tables. Drizzle Kit, relation assembly
+and the [bootstrap occupancy check](../../packages/database/src/research/preview.ts)
+consume the full set.
+
+Review generated SQL, constraints and decoded values. Join tree-local records on both tree
 and local ID. Preserve required uniqueness independently of tuning.
 
 From the workspace root, run these commands twice and compare both the

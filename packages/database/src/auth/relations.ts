@@ -1,4 +1,4 @@
-import * as tables from '../schema.ts';
+import * as tables from '../schemas/index.ts';
 import { defineRelations } from 'drizzle-orm';
 import type { DrizzleD1Database } from 'drizzle-orm/d1';
 import type { NodeSQLiteDatabase } from 'drizzle-orm/node-sqlite';

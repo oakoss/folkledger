@@ -1,7 +1,7 @@
 import { newUserId, newAccountId, newActorId } from '@folkledger/core/ids';
 import { and, eq, sql } from 'drizzle-orm';
 import type { Store } from '../store.ts';
-import { grants, workspaces } from '../schema.ts';
+import { grants, workspaces } from '../schemas/workspaces.ts';
 import { prepareWorkspaces, type Workspace } from '../research/preview.ts';
 import { readinessQuery, requireReady } from '../migrations/readiness.ts';
 import type { AuthDatabase } from './relations.ts';

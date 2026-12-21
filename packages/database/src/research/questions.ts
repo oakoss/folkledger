@@ -1,5 +1,6 @@
 import { and, eq, desc } from 'drizzle-orm';
-import { questionRevision as q, workspaces as w } from '../schema.ts';
+import { questionRevision as q } from '../schemas/questions.ts';
+import { workspaces as w } from '../schemas/workspaces.ts';
 
 import type { OperationId } from '@folkledger/core/ids';
 import { sql, type SQL } from 'drizzle-orm';

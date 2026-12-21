@@ -18,7 +18,9 @@ when deciding who owns an effect.
 | Database | Schema, relations, queries, migrations, host-specific drivers and `@folkledger/core/ids` | Server services, authentication policy and browser imports |
 
 Keep Better Auth configuration in server. Generate its tables into database
-without importing server back into database. Pass scoped operations through
+without importing server back into database. Group application tables by
+[domain inside the database package](data-changes.md#change-the-database).
+Pass scoped operations through
 [Start request context](https://tanstack.com/start/latest/docs/framework/react/guide/server-entry-point#request-context).
 Keep identity and permissions local to each request.
 

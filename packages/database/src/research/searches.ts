@@ -1,6 +1,6 @@
 import { and, eq, sql } from 'drizzle-orm';
 import type { AuthDatabase } from '../auth/relations.ts';
-import { reedSearch as search } from '../schema.ts';
+import { reedSearch as search } from '../schemas/sources.ts';
 import { type Authority } from './questions.ts';
 import type { Study } from './acquisition.ts';
 export type SearchAttempt =

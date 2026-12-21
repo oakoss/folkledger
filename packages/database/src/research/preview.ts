@@ -1,5 +1,5 @@
 import { getTableName } from 'drizzle-orm';
-import * as schema from '../schema.ts';
+import * as schema from '../schemas/index.ts';
 import { authTables } from '../auth/relations.ts';
 import type { Comparison } from './comparison.ts';
 import type { Study } from './acquisition.ts';
