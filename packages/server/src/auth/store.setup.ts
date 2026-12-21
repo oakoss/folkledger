@@ -1,9 +1,11 @@
+import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import type { TestProject } from 'vitest/node';
 
 declare module 'vitest' {
   interface ProvidedContext {
     authDDL: string[];
+    directory: string;
   }
 }
 
@@ -31,6 +33,16 @@ export function exportSchema() {
   return result.statements;
 }
 
+export function directory() {
+  return readFileSync(
+    new URL(
+      '../../../../docs/specs/fixtures/reed-directory.svg',
+      import.meta.url,
+    ),
+    'base64',
+  );
+}
 export default function setup(project: TestProject) {
+  project.provide('directory', directory());
   project.provide('authDDL', exportSchema());
 }

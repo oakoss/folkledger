@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
 
 test('open a question on a blank Reed tree and reconcile a lost response across sessions', async ({
@@ -196,4 +198,115 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
   await signIn();
   await page.getByRole('link', { name: 'Reed tree' }).click();
   await check();
+  await test.step('attach both Reed copies, inspect separately and withdraw the directory', async () => {
+    const path = (name: string) =>
+      fileURLToPath(
+        new URL(
+          '../../../../docs/specs/fixtures/reed-' + name + '.svg',
+          import.meta.url,
+        ),
+      );
+    const file = page.getByLabel('Reed study file');
+    const context = page.getByLabel('Where did you get this copy?');
+    const button = (name: string) =>
+      page.getByRole('button', { name, exact: true });
+    const attach = button('Attach verified copy');
+    const bytes = readFileSync(path('directory'));
+    const damaged = Buffer.from(bytes);
+    damaged[30] = damaged[30]! ^ 1;
+    await file.setInputFiles({
+      name: 'reed-directory.svg',
+      mimeType: 'image/svg+xml',
+      buffer: damaged,
+    });
+    await context.fill('Study room copy');
+    await attach.click();
+    await expect(page.getByRole('status')).toContainText('unchanged');
+    await expect(context).toHaveValue('Study room copy');
+    await expect(page.locator('article img')).toHaveCount(0);
+    await file.setInputFiles(path('directory'));
+    let lost = false;
+    await page.route('**/*_serverFn*/*', async (route) => {
+      if (lost || !route.request().postData()?.includes('attachSource'))
+        return route.fallback();
+      const response = await route.fetch();
+      expect(response.headers()['cache-control']).toContain('no-store');
+      expect(await response.json()).toMatchObject({ status: 'applied' });
+      lost = true;
+      return route.abort();
+    });
+    await attach.click();
+    await button('Try again').click();
+    const directory = page.getByRole('heading', {
+      name: 'Directory, page 118',
+    });
+    await expect(directory).toBeVisible();
+    await expect(page.getByText(/Imported ·/)).toHaveCount(1);
+    await expect(page.getByText(/Inspected ·/)).toHaveCount(0);
+    await expect(page.locator('article img')).toHaveAttribute(
+      'src',
+      'data:image/svg+xml;base64,' + bytes.toString('base64'),
+    );
+    const other = await page.context().newPage();
+    await other.goto(page.url());
+    await other.getByRole('button', { name: 'Record inspection' }).click();
+    await expect(other.getByText(/Inspected ·/)).toHaveCount(1);
+    await other.close();
+    await context.fill('Manual lookup');
+    await button('Record inspection').click();
+    await expect(page.getByRole('status')).toContainText(
+      'latest source history',
+    );
+    await expect(context).toHaveValue('Manual lookup');
+    await expect(page.getByText(/Inspected ·/)).toHaveCount(1);
+    await button('Confirm transcription').click();
+    await expect(page.getByText(/Transcription checked ·/)).toBeVisible();
+    await file.setInputFiles(path('index'));
+    await page.getByLabel('Who may read this copy?').selectOption('tree');
+    await attach.click();
+    const index = page.getByRole('heading', { name: 'Index, entry 17' });
+    await expect(index).toBeVisible();
+    await page
+      .locator('article')
+      .filter({ has: index })
+      .last()
+      .getByRole('button', { name: 'Record lookup' })
+      .click();
+    await expect(page.getByText(/Located ·/)).toBeVisible();
+    await page.setViewportSize({ width: 320, height: 812 });
+    await page.reload();
+    await expect(page.getByText('Revision 1 · 2 sources')).toBeVisible();
+    await expect(page.getByText(/Inspected ·/)).toHaveCount(1);
+    await expect(page.getByText(/No independent review/)).toHaveCount(2);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+    await button('Withdraw access').first().click();
+    await expect(page.getByRole('alert')).toContainText('Remove this copy');
+    let withdrew = false;
+    await page.route('**/*_serverFn*/*', async (route) => {
+      if (withdrew || !route.request().postData()?.includes('withdrawn'))
+        return route.fallback();
+      const response = await route.fetch();
+      expect(await response.json()).toMatchObject({ status: 'applied' });
+      withdrew = true;
+      return route.abort();
+    });
+    await button('Withdraw access').first().click();
+    await expect(button('Try again')).toBeVisible();
+    expect(await page.content()).not.toContain('Study room copy');
+    await expect(page.locator('article img')).toHaveCount(1);
+    await button('Try again').click();
+    await expect(page.getByRole('status')).toContainText(
+      'Source history updated',
+    );
+    await expect(directory).toHaveCount(0);
+    await page.reload();
+    await expect(index).toBeVisible();
+    await expect(page.locator('article img')).toHaveCount(1);
+    expect(await page.content()).not.toContain(bytes.toString('base64'));
+    expect(await page.content()).not.toContain('Study room copy');
+  });
 });

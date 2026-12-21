@@ -1,7 +1,7 @@
 import { sql, type SQL } from 'drizzle-orm';
 import type { AuthDatabase } from './auth.server.ts';
 
-type Authority = {
+export type Authority = {
   accountId: string;
   sessionId: string;
   actorId: string;
@@ -9,7 +9,10 @@ type Authority = {
   grantRevision: number;
 };
 
-function rows<T extends Record<string, unknown>>(db: AuthDatabase, query: SQL) {
+export function rows<T extends Record<string, unknown>>(
+  db: AuthDatabase,
+  query: SQL,
+) {
   if ('batch' in db) return db.all<T>(query);
   return db.all<T>(query);
 }
@@ -123,7 +126,8 @@ export async function appendQuestion(
     INSERT INTO question_revision(tree_id,question_id,revision,title,actor_id,created_at)
     VALUES (${treeId},${questionId},${revision},${text},(
       SELECT g.actor_id FROM tree_grant g JOIN session s ON s.user_id=g.user_id
-      WHERE g.user_id=${accountId} AND g.actor_id=${actorId} AND g.tree_id=${treeId}
+      WHERE NOT EXISTS(SELECT 1 FROM source_event WHERE operation_id=${operationId})
+        AND g.user_id=${accountId} AND g.actor_id=${actorId} AND g.tree_id=${treeId}
         AND g.revision=${grantRevision} AND g.permission='write'
         AND s.id=${sessionId} AND s.expires_at>unixepoch('subsecond')*1000
         AND COALESCE((SELECT MAX(revision) FROM question_revision

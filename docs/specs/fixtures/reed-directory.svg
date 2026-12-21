@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 232" width="640" height="232">
+  <rect width="640" height="232" fill="#f6f1df"/>
+  <g fill="#302d23" font-family="serif">
+    <text x="32" y="46" font-size="22" letter-spacing="2">1904   /   CITY DIRECTORY</text>
+    <text x="604" y="46" font-size="22" text-anchor="end">118</text>
+    <path d="M32 64H608M32 69H608M32 166H608" stroke="#776c50"/>
+    <text x="32" y="132" font-size="38">M. Reed, clerk</text>
+    <text x="32" y="204" font-size="20">Fictional Reed study · Directory page · Version 1</text>
+  </g>
+</svg>

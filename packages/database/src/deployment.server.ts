@@ -57,6 +57,23 @@ export const release = [
       "CREATE TABLE question_work (operation_id TEXT PRIMARY KEY NOT NULL REFERENCES question_audit(operation_id), kind TEXT NOT NULL CHECK(kind='indexQuestion'))",
     ],
   },
+  {
+    name: '006-reed-sources',
+    statements: [
+      `CREATE TABLE source_event (
+        operation_id TEXT PRIMARY KEY NOT NULL, tree_id TEXT NOT NULL, question_id TEXT NOT NULL,
+        question_revision INTEGER NOT NULL, fragment_id TEXT NOT NULL, source_revision INTEGER NOT NULL CHECK(source_revision=1),
+        user_id TEXT NOT NULL, actor_id TEXT NOT NULL, grant_revision INTEGER NOT NULL,
+        action TEXT NOT NULL CHECK(action IN ('imported','located','inspected','checked','reviewed','withdrawn')),
+        recorded_at TEXT NOT NULL, expires_at INTEGER NOT NULL, intent_digest TEXT NOT NULL,
+        content TEXT, digest TEXT, locator TEXT, wording TEXT, acquisition TEXT, rights TEXT CHECK(rights IN ('private','tree')),
+        CHECK(action!='imported' OR (content IS NOT NULL AND digest IS NOT NULL AND locator IS NOT NULL AND wording IS NOT NULL AND acquisition IS NOT NULL AND rights IS NOT NULL)),
+        FOREIGN KEY(tree_id,question_id,question_revision) REFERENCES question_revision(tree_id,question_id,revision),
+        UNIQUE(tree_id,question_id,fragment_id,action)
+      )`,
+      'CREATE INDEX source_question_idx ON source_event(tree_id,question_id,action)',
+    ],
+  },
 ] as const;
 
 export async function deploy(store: Store) {

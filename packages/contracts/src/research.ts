@@ -27,9 +27,33 @@ const propose = type({
   proposedText: text,
   reason: text,
 });
-const operation = create.or(read).or(propose);
+const rights = type("'private' | 'tree'");
+const activity = type(
+  "'located' | 'inspected' | 'checked' | 'reviewed' | 'withdrawn'",
+);
+const sourceTarget = {
+  ...reference,
+  operationId: id,
+  questionRevision: revision,
+  sourceRevision: revision,
+};
+const attach = type({
+  ...sourceTarget,
+  kind: "'attachSource'",
+  content: /^[A-Za-z0-9+/]+={0,2}$/,
+  acquisition: text,
+  rights,
+});
+const credit = type({
+  ...sourceTarget,
+  kind: "'recordActivity'",
+  fragmentId: id,
+  action: activity,
+});
+export type SourceCommand = typeof attach.infer | typeof credit.infer;
+const operation = create.or(read).or(propose).or(attach).or(credit);
 export type ResearchInput = typeof operation.infer;
-export type ResearchCommand = Exclude<ResearchInput, { kind: 'readQuestion' }>;
+export type ResearchCommand = typeof create.infer | typeof propose.infer;
 
 const evidence = type({
   '+': 'reject',
@@ -38,6 +62,20 @@ const evidence = type({
   readingRevision: revision,
   locator: 'string',
   reading: 'string',
+  'source?': {
+    '+': 'reject',
+    content: /^[A-Za-z0-9+/]{1,4096}={0,2}$/,
+    owned: 'boolean',
+    acquisition: text,
+    rights,
+    history: type({
+      '+': 'reject',
+      action: activity.or("'imported'"),
+      actorId: id,
+      self: 'boolean',
+      at: type('string').narrow((value) => Number.isFinite(Date.parse(value))),
+    }).array(),
+  },
 });
 const question = type({
   '+': 'reject',
@@ -47,6 +85,7 @@ const question = type({
   state: "'open'",
   evidence: evidence.array(),
   nextAction: "'attachEvidence' | 'reviewEvidence' | 'none'",
+  'manageSources?': 'true',
 });
 export type Question = typeof question.infer;
 
@@ -63,13 +102,13 @@ const failure = type({
 const result = failure
   .or({
     '+': 'reject',
-    status: "'read'",
+    status: "'applied' | 'alreadyApplied'",
+    operationId: id,
     question,
   })
   .or({
     '+': 'reject',
-    status: "'applied' | 'alreadyApplied'",
-    operationId: id,
+    status: "'read'",
     question,
   })
   .or({

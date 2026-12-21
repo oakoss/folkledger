@@ -5,7 +5,7 @@ import { release, sqliteDeployment } from '@folkledger/database/deployment';
 import { relations } from '@folkledger/database/auth';
 import { verifyAccess } from './access.cases.ts';
 import { storeRelations, verifyStore } from './store.cases.ts';
-import { exportSchema } from './store.setup.ts';
+import { directory, exportSchema } from './store.setup.ts';
 
 test('the reviewed auth migration matches the generated schema', () => {
   expect(release[1].statements).toEqual(exportSchema());
@@ -18,7 +18,7 @@ verifyAccess(() => {
     store: sqliteDeployment(client),
     connect: () => drizzle({ client, relations }),
   };
-});
+}, directory);
 
 verifyStore(() => {
   const client = new DatabaseSync(':memory:');

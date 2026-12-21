@@ -5,6 +5,7 @@ import {
   type ResearchCommand,
   type ResearchInput,
   type ResearchResult,
+  type SourceCommand,
 } from '@folkledger/contracts';
 import { matchesReading, type ReadingRevision } from '@folkledger/core';
 
@@ -40,6 +41,20 @@ type Decision =
 // Bind these methods to one authenticated request. A commit must guard the grant,
 // revisions and operation ID together with the receipt, audit and pending work.
 export interface ResearchStore {
+  sourcesVisible?(grant: Grant, id: string, ids: string[]): Promise<boolean>;
+  source?(
+    grant: Grant,
+    input: SourceCommand,
+    at: string,
+  ): Promise<
+    | 'applied'
+    | 'alreadyApplied'
+    | 'stale'
+    | 'denied'
+    | 'unavailable'
+    | 'operationConflict'
+    | 'invalidInput'
+  >;
   authorize(input: ResearchInput): Promise<Grant | undefined>;
   question(
     grant: Grant,
@@ -85,7 +100,15 @@ async function permittedQuestion(
   const evidence = row.evidence
     .filter((item) => item.permitted && item.treeId === grant.treeId)
     .map(
-      ({ fragmentId, readingRevision, sourceRevision, locator, reading }) => ({
+      ({
+        fragmentId,
+        readingRevision,
+        sourceRevision,
+        locator,
+        reading,
+        source,
+      }) => ({
+        ...(source ? { source } : {}),
         fragmentId,
         readingRevision,
         sourceRevision,
@@ -95,6 +118,7 @@ async function permittedQuestion(
     );
   return {
     questionId: id,
+    ...(row.manageSources ? { manageSources: true as const } : {}),
     text: row.text,
     state: row.state,
     revision: row.revision,
@@ -140,6 +164,15 @@ async function execute(
     const question = await permittedQuestion(store, grant, input.questionId);
     if (!question) return { status: 'denied' };
     result = { status: 'read', question };
+  } else if (input.kind === 'attachSource' || input.kind === 'recordActivity') {
+    if (!grant.canWrite || !store.source) return { status: 'denied' };
+    const status = await store.source(grant, input, new Date().toISOString());
+    if (status === 'invalidInput' || status === 'operationConflict')
+      return { status: 'invalid', issue: status };
+    if (status !== 'applied' && status !== 'alreadyApplied') return { status };
+    const question = await permittedQuestion(store, grant, input.questionId);
+    if (!question) return { status: 'denied' };
+    result = { status, operationId: input.operationId, question };
   } else {
     const decision = await apply(store, grant, input);
     if (!('receipt' in decision)) return { status: decision.status };
@@ -177,6 +210,16 @@ async function execute(
     current.grantRevision !== grant.grantRevision
   )
     return { status: 'denied' };
+  if ('question' in result) {
+    const ids = result.question.evidence
+      .filter((item) => item.source)
+      .map((item) => item.fragmentId);
+    if (
+      ids.length &&
+      !(await store.sourcesVisible?.(current, result.question.questionId, ids))
+    )
+      return { status: 'denied' };
+  }
   return safeResearchResult(result);
 }
 

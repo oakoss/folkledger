@@ -20,6 +20,42 @@ const upgrade = {
 };
 
 export function verifyMigrations(open: () => Parameters<typeof migrate>[0]) {
+  test('an interrupted source upgrade preserves the saved question and retries once', async () => {
+    const store = open();
+    await migrate(store, release.slice(0, 5), expectedHistory.slice(0, 5));
+    await store.commit([
+      {
+        sql: "INSERT INTO question_revision VALUES('reed','Q',1,'Saved','A','2026-01-01')",
+      },
+    ]);
+    await expect(
+      deploy({
+        ...store,
+        commit: (commands) =>
+          store.commit([
+            ...commands,
+            { sql: 'INSERT INTO reed_host VALUES(0)' },
+          ]),
+      }),
+    ).rejects.toThrow();
+    expect(
+      await store.read(
+        "SELECT name FROM sqlite_schema WHERE name='source_event'",
+      ),
+    ).toEqual([]);
+    expect(
+      await store.read(
+        'SELECT name FROM folkledger_migrations WHERE position=5',
+      ),
+    ).toEqual([]);
+    await deploy(store);
+    await deploy(store);
+    expect(await store.read('SELECT title FROM question_revision')).toEqual([
+      { title: 'Saved' },
+    ]);
+    expect(await store.read('SELECT * FROM source_event')).toEqual([]);
+  });
+
   test('an interrupted question upgrade preserves the seeded preview and can retry', async () => {
     const store = open();
     await migrate(store, release.slice(0, 4), expectedHistory.slice(0, 4));

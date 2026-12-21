@@ -9,10 +9,13 @@ import { storeRelations, verifyStore } from './store.cases.ts';
 
 beforeEach(() => reset());
 
-verifyAccess(() => ({
-  store: d1Deployment(env.DB),
-  connect: () => drizzle(env.DB, { relations }),
-}));
+verifyAccess(
+  () => ({
+    store: d1Deployment(env.DB),
+    connect: () => drizzle(env.DB, { relations }),
+  }),
+  () => inject('directory'),
+);
 
 verifyStore(
   () => {

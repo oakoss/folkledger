@@ -2,6 +2,9 @@ import { drizzleAdapter } from '@better-auth/drizzle-adapter/relations-v2';
 import {
   authTables,
   appendQuestion,
+  recordSource,
+  sourceFragments,
+  sourcesVisible,
   savedQuestion,
   questionReceipt,
   currentGrant,
@@ -136,13 +139,32 @@ export function reedAccess(
     forRequest(
       headers: Headers,
       resources: Omit<ResearchStore, 'authorize'> = {
-        question: async (grant, id) =>
-          (await savedQuestion(
+        question: async (grant, id) => {
+          const saved = await savedQuestion(
             db,
             grant.treeId,
             id,
             grant.canWrite === true,
-          )) ?? previewQuestion(db, grant.treeId, id),
+          );
+          if (!saved) return previewQuestion(db, grant.treeId, id);
+          return {
+            ...saved,
+            ...(grant.canWrite && grant.treeId === 'reed'
+              ? { manageSources: true as const }
+              : {}),
+            evidence: await sourceFragments(db, grant, id),
+          };
+        },
+        sourcesVisible: (grant, id, ids) => sourcesVisible(db, grant, id, ids),
+        async source(grant, input, at) {
+          if (!grant.sessionId) return 'denied';
+          return recordSource(
+            db,
+            { ...grant, sessionId: grant.sessionId },
+            input,
+            at,
+          );
+        },
         reading: async () => undefined,
         receipt: (grant, operationId) =>
           questionReceipt(db, grant, operationId),
