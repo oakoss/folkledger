@@ -99,8 +99,11 @@ jobs:
             password="$(openssl rand -hex 24)"
             FOLKLEDGER_MODE=fictional FOLKLEDGER_OWNER_PASSWORD="$password" pnpm run bootstrap:owner d1 preview
             smoke_worker private
-            if [[ "$mode" == dev ]]; then
-              mv .cloudflare/state "$(mktemp -d)/state"
+            mv .cloudflare/state "$(mktemp -d)/state"
+            if [[ "$mode" == preview ]]; then
+              pnpm run migrate:d1
+              FOLKLEDGER_MODE=fictional FOLKLEDGER_OWNER_PASSWORD="$password" pnpm run bootstrap:owner d1
+              smoke_worker open
             fi
           done
       - name: Check Compose and SQLite
@@ -135,6 +138,12 @@ jobs:
             docker run --rm -v "${COMPOSE_PROJECT_NAME}_database:/data" -e FOLKLEDGER_OWNER_PASSWORD "$setup_image" node apps/web/scripts/bootstrap-owner.ts sqlite preview
             smoke_compose private
             docker compose down -v
+            if [[ "$target" == production ]]; then
+              docker compose run --rm --no-deps web "${args[@]}"
+              docker run --rm -v "${COMPOSE_PROJECT_NAME}_database:/data" -e FOLKLEDGER_OWNER_PASSWORD "$setup_image" node apps/web/scripts/bootstrap-owner.ts sqlite
+              smoke_compose open
+              docker compose down -v
+            fi
             trap - EXIT
           done
 

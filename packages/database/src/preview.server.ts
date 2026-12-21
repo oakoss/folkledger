@@ -15,6 +15,10 @@ export function previewSeed() {
     'tree_grant',
     'preview_question',
     'preview_fragment',
+    'question_revision',
+    'question_audit',
+    'question_receipt',
+    'question_work',
   ];
   const occupied = tables
     .map((table) => `EXISTS(SELECT 1 FROM ${table})`)

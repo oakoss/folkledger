@@ -11,7 +11,9 @@ declare module '@tanstack/react-start' {
     server: {
       requestContext: {
         research?: ResearchStore;
-        previewTrees?: () => Promise<string[] | null>;
+        previewTrees?: () => ReturnType<
+          ReturnType<typeof reedAccess>['previewTrees']
+        >;
       };
     };
   }
@@ -66,7 +68,10 @@ async function dispatch(
   return handleRequest(request, {
     context: access
       ? {
-          research: access.forRequest(request.headers),
+          ...(request.method === 'POST' &&
+          request.headers.get('origin') === origin
+            ? { research: access.forRequest(request.headers) }
+            : {}),
           previewTrees: () => access.previewTrees(request.headers),
         }
       : {},

@@ -48,6 +48,15 @@ export const release = [
       'CREATE TABLE preview_fragment (tree_id TEXT NOT NULL, question_id TEXT NOT NULL, id TEXT NOT NULL, locator TEXT NOT NULL, reading TEXT NOT NULL, permitted INTEGER NOT NULL CHECK(permitted IN (0,1)), attachment_key TEXT NOT NULL, PRIMARY KEY(tree_id,question_id,id), FOREIGN KEY(tree_id,question_id) REFERENCES preview_question(tree_id,id))',
     ],
   },
+  {
+    name: '005-question-revisions',
+    statements: [
+      'CREATE TABLE question_revision (tree_id TEXT NOT NULL, question_id TEXT NOT NULL, revision INTEGER NOT NULL CHECK(revision > 0), title TEXT NOT NULL, actor_id TEXT NOT NULL, created_at TEXT NOT NULL, PRIMARY KEY(tree_id,question_id,revision))',
+      'CREATE TABLE question_audit (operation_id TEXT PRIMARY KEY NOT NULL, user_id TEXT NOT NULL, actor_id TEXT NOT NULL, grant_revision INTEGER NOT NULL, tree_id TEXT NOT NULL, question_id TEXT NOT NULL, revision INTEGER NOT NULL, recorded_at TEXT NOT NULL, FOREIGN KEY(tree_id,question_id,revision) REFERENCES question_revision(tree_id,question_id,revision))',
+      'CREATE TABLE question_receipt (operation_id TEXT PRIMARY KEY NOT NULL REFERENCES question_audit(operation_id), expires_at INTEGER NOT NULL)',
+      "CREATE TABLE question_work (operation_id TEXT PRIMARY KEY NOT NULL REFERENCES question_audit(operation_id), kind TEXT NOT NULL CHECK(kind='indexQuestion'))",
+    ],
+  },
 ] as const;
 
 export async function deploy(store: Store) {

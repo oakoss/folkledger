@@ -13,6 +13,7 @@ import { messages } from '#/i18n/messages';
 import { Button } from '#/oakoss/components/ui/inputs/button';
 import { changeSession, questionSearch } from '#/research/session';
 import { readOutcome } from '#/research/outcome';
+import { OpenQuestion } from '#/research/open-question';
 import { previewTrees, submitResearch } from '#/research/research.functions';
 
 export const Route = createFileRoute('/_app/dashboard')({
@@ -35,6 +36,7 @@ function Dashboard() {
   const labels = messages('en');
   const ready = useHydrated();
   const reference = parseQuestionReference(Route.useSearch());
+  const canOpen = trees.some((tree) => tree.treeId === 'reed' && tree.canWrite);
   const [state, setState] = useState<'idle' | 'pending' | 'failed'>('idle');
   useEffect(() => {
     function restore(event: PageTransitionEvent) {
@@ -65,27 +67,37 @@ function Dashboard() {
         aria-label={labels.tree}
         className="my-6 flex flex-wrap gap-5 border-b border-current/20 font-sans"
       >
-        {trees.map((treeId) => (
-          <Link
-            key={treeId}
-            to="/dashboard"
-            search={{ treeId, questionId: 'ownership' }}
-            preload={false}
-            className="py-3"
-            activeOptions={{ exact: true }}
-            activeProps={{
-              className: 'font-semibold underline underline-offset-8',
-            }}
-          >
-            {treeId === 'reed' ? labels.reedTree : labels.controlTree}
+        {trees.map(
+          ({ treeId, questionId }) =>
+            questionId && (
+              <Link
+                key={treeId}
+                to="/dashboard"
+                search={{ treeId, questionId }}
+                preload={false}
+                className="py-3"
+                activeOptions={{ exact: true }}
+                activeProps={{
+                  className: 'font-semibold underline underline-offset-8',
+                }}
+              >
+                {treeId === 'reed' ? labels.reedTree : labels.controlTree}
+              </Link>
+            ),
+        )}
+        {canOpen && reference && (
+          <Link className="py-3 underline" to="/dashboard" search={{}}>
+            {labels.newQuestion}
           </Link>
-        ))}
+        )}
       </nav>
       {reference ? (
         <Question
           key={reference.treeId + ':' + reference.questionId}
           {...reference}
         />
+      ) : canOpen ? (
+        <OpenQuestion />
       ) : (
         <p>{labels.selectTree}</p>
       )}
@@ -138,22 +150,28 @@ function Question({
         {labels.revision} {question.revision} ·{' '}
         {labels.sourceCount({ count: question.evidence.length })}
       </p>
-      <h2 className="font-serif text-3xl leading-tight">{question.text}</h2>
+      <h2 className="font-serif text-3xl leading-tight wrap-anywhere">
+        {question.text}
+      </h2>
       <h3 className="mt-3 font-sans font-semibold">
         {question.nextAction === 'reviewEvidence'
           ? labels.reviewEvidence
-          : labels.evidence}
+          : question.nextAction === 'attachEvidence'
+            ? labels.attachEvidence
+            : labels.evidence}
       </h3>
-      <ul className="divide-y divide-current/15 rounded-xl border border-current/20 bg-white/50">
-        {question.evidence.map((item) => (
-          <li key={item.fragmentId} className="p-4">
-            <p className="text-lg">{item.locator}</p>
-            <p className="mt-2 font-sans text-sm">
-              {labels.sourceReading} · {item.reading}
-            </p>
-          </li>
-        ))}
-      </ul>
+      {question.evidence.length > 0 && (
+        <ul className="divide-y divide-current/15 rounded-xl border border-current/20 bg-white/50">
+          {question.evidence.map((item) => (
+            <li key={item.fragmentId} className="p-4">
+              <p className="text-lg">{item.locator}</p>
+              <p className="mt-2 font-sans text-sm">
+                {labels.sourceReading} · {item.reading}
+              </p>
+            </li>
+          ))}
+        </ul>
+      )}
     </article>
   );
 }

@@ -1,9 +1,12 @@
 import { drizzleAdapter } from '@better-auth/drizzle-adapter/relations-v2';
 import {
   authTables,
+  appendQuestion,
+  savedQuestion,
+  questionReceipt,
   currentGrant,
   previewQuestion,
-  previewTreeIds,
+  deskTrees,
   insertReedOwner,
   verifyOwnerStore,
   type AuthDatabase,
@@ -74,7 +77,7 @@ export function reedAccess(
         query: { disableCookieCache: true },
       });
       if (!session) return null;
-      return previewTreeIds(db, session.user.id);
+      return deskTrees(db, session.user.id);
     },
     async signIn(password: string) {
       const result = await auth.api.signInEmail({
@@ -90,10 +93,53 @@ export function reedAccess(
     forRequest(
       headers: Headers,
       resources: Omit<ResearchStore, 'authorize'> = {
-        question: (grant, id) => previewQuestion(db, grant.treeId, id),
+        question: async (grant, id) =>
+          (await savedQuestion(
+            db,
+            grant.treeId,
+            id,
+            grant.canWrite === true,
+          )) ?? previewQuestion(db, grant.treeId, id),
         reading: async () => undefined,
-        receipt: async () => undefined,
-        commit: async () => ({ status: 'denied' }),
+        receipt: (grant, operationId) =>
+          questionReceipt(db, grant, operationId),
+        async commit(grant, intent, at) {
+          if (
+            intent.kind !== 'createQuestion' ||
+            !grant.sessionId ||
+            intent.treeId !== grant.treeId
+          )
+            return { status: 'denied' };
+          const resultId = crypto.randomUUID();
+          try {
+            await appendQuestion(
+              db,
+              { ...grant, sessionId: grant.sessionId },
+              {
+                questionId: resultId,
+                base: 0,
+                text: intent.text,
+                operationId: intent.operationId,
+                at,
+              },
+            );
+          } catch {
+            const prior = await questionReceipt(db, grant, intent.operationId);
+            if (prior === 'denied') return { status: 'denied' };
+            if (prior === 'expired') return { status: 'stale' };
+            if (prior) return { status: 'alreadyApplied', receipt: prior };
+            return { status: 'unavailable' };
+          }
+          return {
+            status: 'applied',
+            receipt: {
+              accountId: grant.accountId,
+              actorId: grant.actorId,
+              intent,
+              resultId,
+            },
+          };
+        },
       },
     ): ResearchStore {
       return {
@@ -112,6 +158,8 @@ export function reedAccess(
           if (!canRead && grant.permission !== 'write') return;
           return {
             accountId,
+            sessionId: session.session.id,
+            canWrite: grant.permission === 'write',
             treeId: input.treeId,
             actorId: grant.actorId,
             grantRevision: grant.grantRevision,
