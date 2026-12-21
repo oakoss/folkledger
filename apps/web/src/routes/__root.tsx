@@ -5,7 +5,7 @@ import {
   createRootRoute,
 } from '@tanstack/react-router';
 import favicon from '../../../../docs/design/identity/oak-small.svg';
-import stylesheet from '../style.css?url';
+import stylesheet from '#/styles/global.css?url';
 import { initialDisplay } from '#/i18n/display';
 
 export const Route = createRootRoute({
