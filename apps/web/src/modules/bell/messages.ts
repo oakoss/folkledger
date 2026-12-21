@@ -43,6 +43,7 @@ export const bell = {
   excluded: () => m['bell.excluded'](),
   unchanged: () => m['bell.unchanged'](),
   stale: () => m['bell.stale'](),
+  dismiss: () => m['bell.dismiss'](),
   error: () => m['bell.error'](),
   retry: () => m['bell.retry'](),
   hotkey: () => m['bell.hotkey'](),

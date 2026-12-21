@@ -41,6 +41,7 @@
     "excluded": "Neither candidate selected",
     "unchanged": "Left pending. The disputed attribution is unchanged.",
     "stale": "The record or your access changed. Review the current evidence before continuing.",
+    "dismiss": "Dismiss notice",
     "error": "This review is unavailable. Reopen it to check the latest saved state.",
     "retry": "Reopen review",
     "hotkey": "Census shortcut",

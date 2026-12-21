@@ -55,6 +55,7 @@ function focusTitle(node: HTMLHeadingElement | null) {
 
 function Workspace({ record, ...actions }: BellActions & { record: BellCase }) {
   const [view, setView] = useState<View>('research');
+  const [dismissed, setDismissed] = useState<BellCase>();
   const [panel, setPanel] = useState<Panel | null>(null);
   function closePanel(node: HTMLDialogElement | null) {
     node?.close();
@@ -130,10 +131,21 @@ function Workspace({ record, ...actions }: BellActions & { record: BellCase }) {
           </button>
         ))}
       </nav>
-      {record.stale && (
-        <p role="alert" className="mb-5 border-s-2 ps-3 font-semibold">
-          {bell.stale()}
-        </p>
+      {record.stale && dismissed !== record && (
+        <div className="mb-5 flex flex-wrap items-center gap-3 border-s-2 ps-3 print:hidden">
+          <p role="alert" className="font-semibold">
+            {bell.stale()}
+          </p>
+          <Button
+            variant="outline"
+            onPress={() => {
+              setDismissed(record);
+              document.getElementById('bell-title')?.focus();
+            }}
+          >
+            {bell.dismiss()}
+          </Button>
+        </div>
       )}
       <div className="grid min-w-0 gap-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
@@ -143,6 +155,7 @@ function Workspace({ record, ...actions }: BellActions & { record: BellCase }) {
             </p>
             <h1
               key={view}
+              id="bell-title"
               ref={focusTitle}
               tabIndex={-1}
               className="font-serif text-3xl @xl:text-4xl"

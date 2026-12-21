@@ -140,6 +140,9 @@ test('inspect the Bell entry and reverse only its attribution', async ({
   await button('Confirm withdrawal').click();
   await expect(page.getByRole('alert')).toContainText('changed');
   await expect(button('Confirm withdrawal')).toHaveCount(0);
+  await button('Dismiss notice').press('Enter');
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
   await expect(
     page.getByRole('heading', { name: long, exact: true }),
   ).toBeVisible();
