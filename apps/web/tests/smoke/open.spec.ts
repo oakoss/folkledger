@@ -96,6 +96,21 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
   expect(writes).toEqual([]);
   expect(errors).toEqual([]);
   await page.unroute(scripts);
+  await page.evaluate(() => {
+    const original = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (key.startsWith('reed.question.')) {
+        Storage.prototype.setItem = original;
+        throw new DOMException('Full', 'QuotaExceededError');
+      }
+      original.call(this, key, value);
+    };
+  });
+  await submit.click();
+  await expect(page.getByRole('status')).toContainText('Question not sent');
+  await expect(field).toBeFocused();
+  await expect(field).toHaveValue(title);
+  expect(writes).toEqual([]);
   let first: string | undefined;
   await page.route('**/*_serverFn*/*', async (route) => {
     if (!route.request().postData()?.includes('createQuestion'))

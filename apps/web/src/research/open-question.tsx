@@ -81,7 +81,7 @@ export function OpenQuestion() {
   async function persist(value: string, id: string | null) {
     const current = ++sequence.current;
     setProtectedText(false);
-    if (!store.current) return;
+    if (!store.current) return true;
     setNotice('');
     try {
       await store.current.save(value, id);
@@ -89,9 +89,19 @@ export function OpenQuestion() {
       setProtectedText(true);
       if (!id && field.current?.value === value)
         setNotice(value ? labels.draftReady : '');
+      return true;
     } catch {
       if (sequence.current !== current) return;
+      if (id) {
+        // A saved, editable copy must never outlive a submission without its retry ID.
+        const previous = await store.current.read().catch(() => undefined);
+        if (previous !== null && previous?.operation !== id) {
+          setNotice(labels.draftFull);
+          return false;
+        }
+      }
       setNotice(labels.memoryOnly);
+      return true;
     }
   }
   return (
@@ -129,9 +139,16 @@ export function OpenQuestion() {
           setState('denied');
           return;
         }
-        operation.current ??= crypto.randomUUID();
-        await persist(text, operation.current);
+        const id = operation.current ?? crypto.randomUUID();
+        const safeToSend = await persist(text, id);
         if (controller.signal.aborted) return;
+        if (!safeToSend) {
+          pending.current = null;
+          setState(operation.current ? 'retry' : 'idle');
+          field.current?.focus();
+          return;
+        }
+        operation.current = id;
         const result = await submitResearch({
           data: {
             kind: 'createQuestion',

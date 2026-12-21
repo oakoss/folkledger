@@ -19,6 +19,7 @@
   "memoryOnly": "Recovery is unavailable. Keep this page open until your question is saved.",
   "draftReady": "Draft available for recovery in this tab.",
   "updatedPage": "Part of the page couldn’t load. Reload to recover your draft.",
+  "draftFull": "Question not sent. Free some browser storage and try again. Keep this page open.",
   "questionLabel": "Research question for the Reed tree",
   "savingQuestion": "Saving question…",
   "retryQuestion": "We couldn’t confirm the save. Try again here to check the same request.",
