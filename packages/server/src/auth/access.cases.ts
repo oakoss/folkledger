@@ -1,5 +1,5 @@
 import { deploy } from '@folkledger/database/deployment';
-import type { AuthDatabase } from '@folkledger/database/auth';
+import { appendQuestion, type AuthDatabase } from '@folkledger/database/auth';
 import { expect, test } from 'vitest';
 import { research, type ResearchStore } from '../research.server.ts';
 import { bootstrapReedOwner, reedAccess } from './access.server.ts';
@@ -29,6 +29,215 @@ export function verifyAccess(
     connect: () => AuthDatabase;
   },
 ) {
+  async function blank() {
+    const { store, connect } = open();
+    await deploy(store);
+    const password = crypto.randomUUID();
+    await bootstrapReedOwner(store, settings, password);
+    const db = connect();
+    const access = reedAccess(db, settings, origin);
+    const headers = cookie(await access.signIn(password));
+    const request = access.forRequest(headers);
+    const counts = () =>
+      store.read(`SELECT (SELECT count(*) FROM question_revision) AS revisions,
+      (SELECT count(*) FROM question_audit) AS audits,
+      (SELECT count(*) FROM question_receipt) AS receipts,
+      (SELECT count(*) FROM question_work) AS pending`);
+    return { store, db, access, headers, request, password, counts };
+  }
+
+  test('a lost acknowledgment reconciles once across sessions and expiry requires review', async () => {
+    const { store, access, request, headers, password, counts } = await blank();
+    const command = {
+      ...write,
+      text: 'Did M. Reed own a Nashville store in 1904?',
+    };
+    expect(await research(access.forRequest(new Headers()), command)).toEqual({
+      status: 'denied',
+    });
+    expect(await research(request, { ...command, treeId: 'foreign' })).toEqual({
+      status: 'denied',
+    });
+    const lost = await research(
+      {
+        ...request,
+        async commit(...args) {
+          await request.commit(...args);
+          throw new Error('lost acknowledgment');
+        },
+      },
+      command,
+    );
+    expect(lost).toEqual({ status: 'unavailable' });
+    await access.signOut(headers);
+    const next = access.forRequest(cookie(await access.signIn(password)));
+    const replay = await research(next, command);
+    expect(replay).toMatchObject({
+      status: 'alreadyApplied',
+      question: {
+        revision: 1,
+        text: command.text,
+        state: 'open',
+        evidence: [],
+        nextAction: 'attachEvidence',
+      },
+    });
+    if (!('question' in replay)) throw Error('Missing question');
+    expect(
+      await research(next, { ...read, questionId: replay.question.questionId }),
+    ).toEqual({ status: 'read', question: replay.question });
+    expect(await research(next, write)).toEqual({
+      status: 'invalid',
+      issue: 'operationConflict',
+    });
+    expect(await counts()).toEqual([
+      { revisions: 1, audits: 1, receipts: 1, pending: 1 },
+    ]);
+    await store.commit([{ sql: 'UPDATE question_receipt SET expires_at=0' }]);
+    expect(await research(next, command)).toEqual({ status: 'stale' });
+    await store.commit([{ sql: 'DELETE FROM question_receipt' }]);
+    expect(await research(next, command)).toEqual({ status: 'stale' });
+    expect(await counts()).toEqual([
+      { revisions: 1, audits: 1, receipts: 0, pending: 1 },
+    ]);
+  });
+
+  test('a failed pending insert rolls back provenance, revision, audit and receipt before concurrent retries', async () => {
+    const { store, request, counts } = await blank();
+    await store.commit([
+      {
+        sql: "CREATE TRIGGER interrupt BEFORE INSERT ON question_work BEGIN SELECT RAISE(ABORT,'interrupt'); END",
+      },
+    ]);
+    expect(await research(request, write)).toEqual({ status: 'unavailable' });
+    expect(await counts()).toEqual([
+      { revisions: 0, audits: 0, receipts: 0, pending: 0 },
+    ]);
+    await store.commit([{ sql: 'DROP TRIGGER interrupt' }]);
+    const results = await Promise.all([
+      research(request, write),
+      research(request, write),
+    ]);
+    expect(results.map((r) => r.status).sort()).toEqual([
+      'alreadyApplied',
+      'applied',
+    ]);
+    const ids = results.map((r) =>
+      'question' in r ? r.question.questionId : null,
+    );
+    expect(ids[0]).toEqual(expect.any(String));
+    expect(ids[1]).toBe(ids[0]);
+    expect(await counts()).toEqual([
+      { revisions: 1, audits: 1, receipts: 1, pending: 1 },
+    ]);
+  });
+
+  test('a different actor or writable tree cannot reuse a receipt', async () => {
+    const { store, request, counts } = await blank();
+    const result = await research(request, write);
+    if (!('question' in result)) throw Error('Missing initial result');
+    await store.commit([
+      {
+        sql: "INSERT INTO tree_grant SELECT user_id,'other',actor_id,revision,permission FROM tree_grant WHERE tree_id='reed'",
+      },
+    ]);
+    expect(await research(request, { ...write, treeId: 'other' })).toEqual({
+      status: 'denied',
+    });
+    await store.commit([
+      {
+        sql: "UPDATE tree_grant SET actor_id='replacement', revision=revision+1 WHERE tree_id='reed'",
+      },
+    ]);
+    expect(await research(request, write)).toEqual({ status: 'denied' });
+    await store.commit([
+      { sql: "UPDATE tree_grant SET permission='read' WHERE tree_id='reed'" },
+    ]);
+    expect(
+      await research(request, {
+        ...read,
+        questionId: result.question.questionId,
+      }),
+    ).toMatchObject({ status: 'read', question: { nextAction: 'none' } });
+    expect(await counts()).toEqual([
+      { revisions: 1, audits: 1, receipts: 1, pending: 1 },
+    ]);
+  });
+
+  test('only the winner based on revision six leaves dependent rows', async () => {
+    const { store, request, db } = await blank();
+    const grant = await request.authorize(write);
+    if (!grant?.sessionId) throw Error('Missing authority');
+    const authority = { ...grant, sessionId: grant.sessionId };
+    await store.commit([
+      {
+        sql: "INSERT INTO question_revision VALUES('reed','Q',6,'Prior','author','2026-01-01')",
+      },
+    ]);
+    const attempt = (id: string, base = 6) =>
+      appendQuestion(db, authority, {
+        operationId: id,
+        text: id,
+        questionId: 'Q',
+        base,
+        at: new Date().toISOString(),
+      });
+    await expect(attempt('skipped', 8)).rejects.toThrow();
+    const race = await Promise.allSettled([attempt('one'), attempt('two')]);
+    expect(race.filter((r) => r.status === 'fulfilled')).toHaveLength(1);
+    const winner = race[0]?.status === 'fulfilled' ? 'one' : 'two';
+    expect(
+      await store.read(`SELECT q.title, q.revision,q.actor_id,w.operation_id FROM question_revision q
+      JOIN question_audit a USING(tree_id,question_id,revision)
+      JOIN question_receipt r USING(operation_id) JOIN question_work w USING(operation_id)`),
+    ).toEqual([
+      {
+        title: winner,
+        revision: 7,
+        actor_id: grant.actorId,
+        operation_id: winner,
+      },
+    ]);
+  });
+
+  test('revocation at commit and after commit prevents writing or returning a saved result', async () => {
+    const { store, request, counts, access, headers } = await blank();
+    const grant = await request.authorize(write);
+    if (!grant) throw Error('Missing grant');
+    await store.commit([{ sql: 'UPDATE tree_grant SET revision=revision+1' }]);
+    await request.commit(grant, write, new Date().toISOString());
+    expect(await counts()).toEqual([
+      { revisions: 0, audits: 0, receipts: 0, pending: 0 },
+    ]);
+    const changed = await request.authorize(write);
+    if (!changed) throw Error('Missing changed grant');
+    const result = await research(
+      {
+        ...request,
+        async commit(...args) {
+          const saved = await request.commit(...args);
+          await store.commit([
+            { sql: "UPDATE tree_grant SET permission='read'" },
+          ]);
+          return saved;
+        },
+      },
+      write,
+    );
+    expect(result).toEqual({ status: 'denied' });
+    expect(await research(request, write)).toEqual({ status: 'denied' });
+    await store.commit([{ sql: "UPDATE tree_grant SET permission='write'" }]);
+    await access.signOut(headers);
+    await request.commit(
+      changed,
+      { ...write, operationId: 'late' },
+      new Date().toISOString(),
+    );
+    expect(await counts()).toEqual([
+      { revisions: 1, audits: 1, receipts: 1, pending: 1 },
+    ]);
+  });
+
   test('preview requires an empty store and isolates overlapping question IDs', async () => {
     const { store, connect } = open();
     await deploy(store);
@@ -59,7 +268,10 @@ export function verifyAccess(
     const headers = cookie(await access.signIn(password));
     const scoped = access.forRequest(headers);
     expect(await access.previewTrees(new Headers())).toBeNull();
-    expect(await access.previewTrees(headers)).toEqual(['reed', 'control']);
+    expect(await access.previewTrees(headers)).toEqual([
+      { treeId: 'reed', canWrite: true, questionId: 'ownership' },
+      { treeId: 'control', canWrite: false, questionId: 'ownership' },
+    ]);
     const question = (treeId: string) =>
       research(scoped, { ...read, treeId, questionId: 'ownership' });
     const result = await question('reed');
@@ -82,7 +294,9 @@ export function verifyAccess(
       },
     ]);
     expect(await question('reed')).toEqual({ status: 'denied' });
-    expect(await access.previewTrees(headers)).toEqual(['control']);
+    expect(await access.previewTrees(headers)).toEqual([
+      { treeId: 'control', canWrite: false, questionId: 'ownership' },
+    ]);
   });
 
   test('owner setup distinguishes an unmigrated store from a refused commit', async () => {

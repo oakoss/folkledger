@@ -20,6 +20,38 @@ const upgrade = {
 };
 
 export function verifyMigrations(open: () => Parameters<typeof migrate>[0]) {
+  test('an interrupted question upgrade preserves the seeded preview and can retry', async () => {
+    const store = open();
+    await migrate(store, release.slice(0, 4), expectedHistory.slice(0, 4));
+    await store.commit([
+      {
+        sql: "INSERT INTO preview_question VALUES('reed','ownership','Prior',1)",
+      },
+    ]);
+    const interrupted = {
+      ...store,
+      commit: (commands: Parameters<typeof store.commit>[0]) =>
+        store.commit([...commands, { sql: 'INSERT INTO reed_host VALUES(0)' }]),
+    };
+    await expect(deploy(interrupted)).rejects.toThrow();
+    expect(
+      await store.read(
+        "SELECT name FROM sqlite_schema WHERE name='question_revision'",
+      ),
+    ).toEqual([]);
+    expect(
+      await store.read(
+        'SELECT name FROM folkledger_migrations WHERE position=4',
+      ),
+    ).toEqual([]);
+    await deploy(store);
+    await deploy(store);
+    expect(await store.read('SELECT title FROM preview_question')).toEqual([
+      { title: 'Prior' },
+    ]);
+    expect(await store.read('SELECT title FROM question_revision')).toEqual([]);
+  });
+
   test('upgrades the auth schema without assigning owner access to existing accounts', async () => {
     const store = open();
     await migrate(store, release.slice(0, 2), expectedHistory.slice(0, 2));

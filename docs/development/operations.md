@@ -33,6 +33,13 @@ uses the server request context. Bind a fresh
 authenticated request when connecting the private workspace. Without that
 binding valid inputs return `denied`. Never pass a grant from the browser.
 
+For durable question creation, run
+`pnpm exec vitest run packages/server/src/auth/store packages/database/src/migrations`.
+The [access cases](../../packages/server/src/auth/access.cases.ts) and
+[upgrade cases](../../packages/database/src/migrations.cases.ts) use real
+SQLite and local D1. Follow with the
+[blank-tree walkthrough](testing.md#scaffold-smoke-tests) on both hosts.
+
 ## Complete the review
 
 Use a separate command for the decision. Show the exact diff against the

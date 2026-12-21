@@ -31,6 +31,16 @@ Classify each operation by what it does under
 
 ## Handle an uncertain result
 
+For [Open question](../../packages/database/src/questions.server.ts),
+the first revision records the author's text and provenance. The audit,
+receipt and pending index entry commit with it. The session and write
+grant must still hold inside the transaction. The
+[30-day trial](../adrs/0048-product-defaults.md) applies to receipts.
+If the receipt expires or is removed, the audit still reserves the ID.
+Require review. An in-page retry keeps the original operation ID and
+text. After a reload, check the latest question before resubmitting.
+Durable offline retries and processing pending index work are separate.
+
 | What happened | Expected behavior |
 | --- | --- |
 | A dependent insert failed | Roll back the [whole operation](../specs/foundation.md#s45). |
@@ -41,6 +51,22 @@ Classify each operation by what it does under
 | Indexing failed after commit | Show the saved revision and pending refresh. Retry only the failed follow-up. |
 
 ## Organize a Drizzle query
+
+Keep Drizzle and Better Auth. Prepare hot reads when measurements justify
+reuse. Keep SQLite transactions and guarded D1 batches for multi-row writes.
+Retain runtime validation and authorization tests for both hosts.
+
+In the GEN-17 trial, prepared Drizzle and Reylo each took a median 22 ms
+per 100 scoped reads on local D1. SQLite took 0.66 and 0.52 ms respectively
+(25 samples, two fictional questions). Adding Reylo reads to Drizzle writes
+added about 19 kB gzip to the Worker fixture. These are local comparisons,
+not production latency or app bundle sizes. Removing the active grant filter
+still type-checked with both tools and broke both revocation tests.
+
+Revisit [Reylo](https://reylo.dev/docs/d1/) for complex handwritten SQL or
+reports. It caught a renamed column against a migrated SQLite file. Keep
+external code execution off in ordinary type checks. Isolate any future
+mapper trial with a disposable schema and explicit `--runExternalCode`.
 
 Keep feature tables and relations in `packages/database`. Assemble the
 typed relations for the selected adapter at one boundary. Keep generated

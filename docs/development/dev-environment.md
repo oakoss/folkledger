@@ -6,7 +6,7 @@ Keep real data out.
 ## Bootstrap the fictional Reed owner
 
 Stop the local host and migrate the selected store through
-`004-reed-preview`. Set `FOLKLEDGER_MODE=fictional` and supply a fresh
+`005-question-revisions`. Set `FOLKLEDGER_MODE=fictional` and supply a fresh
 synthetic `FOLKLEDGER_OWNER_PASSWORD` (16–128 characters) through the
 command's private environment. Keep it out of shell history and Git.
 For SQLite set `FOLKLEDGER_SQLITE_PATH` to the existing absolute file.
@@ -41,11 +41,16 @@ password from the environment. Keep the signing secret server-side.
 Supply the secret to the local server process before launch. The root
 `pnpm dev` task passes `FOLKLEDGER_AUTH_SECRET` through to the server.
 Keep `FOLKLEDGER_OWNER_PASSWORD` confined to bootstrap and smoke tests.
-Use the same loopback hostname throughout the session. Open
-`/dashboard?treeId=reed&questionId=ownership` and enter the synthetic
-password when prompted. With a missing or too-short secret the public page remains available
-and sign-in is disabled. The preview has no registration, invitations or
-research writes. GEN-17 must recheck authority in the write transaction.
+Use the same loopback hostname throughout the session. With a missing or
+too-short secret only the public page is available. Registration and
+invitations are disabled.
+
+For ordinary bootstrap, sign in at `/dashboard`, enter the
+[Reed question](../specs/reed.md#question-and-fixture) and choose **Open
+question**. Keep the resulting link to reopen this question. The Reed tree
+link opens the latest saved question. No research starts automatically.
+For the seeded isolation test only, use
+`/dashboard?treeId=reed&questionId=ownership`.
 
 ## Work on documentation today
 

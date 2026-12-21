@@ -9,6 +9,8 @@ import {
 import { matchesReading, type ReadingRevision } from '@folkledger/core';
 
 type Grant = {
+  sessionId?: string;
+  canWrite?: boolean;
   accountId: string;
   actorId: string;
   treeId: string;
@@ -52,7 +54,7 @@ export interface ResearchStore {
   receipt(
     grant: Grant,
     operationId: string,
-  ): Promise<Receipt | 'expired' | undefined>;
+  ): Promise<Receipt | 'expired' | 'denied' | undefined>;
   commit(
     grant: Grant,
     intent: ResearchCommand,
@@ -111,6 +113,7 @@ async function apply(
   intent: ResearchCommand,
 ): Promise<Decision> {
   const receipt = await store.receipt(grant, intent.operationId);
+  if (receipt === 'denied') return { status: 'denied' };
   if (receipt === 'expired') return { status: 'stale' };
   if (receipt) return { status: 'alreadyApplied', receipt };
   if (intent.kind === 'proposeCorrection') {
@@ -166,6 +169,8 @@ async function execute(
   const current = await store.authorize(input);
   if (
     !current ||
+    current.sessionId !== grant.sessionId ||
+    current.canWrite !== grant.canWrite ||
     current.accountId !== grant.accountId ||
     current.actorId !== grant.actorId ||
     current.treeId !== grant.treeId ||
