@@ -26,6 +26,7 @@
     "@cloudflare/vitest-plugin": "1.13.0",
     "@commitlint/cli": "21.2.3",
     "@commitlint/config-conventional": "21.2.3",
+    "@tanstack/intent": "0.5.7",
     "@types/markdown-it": "14.2.0",
     "@types/node": "catalog:",
     "@vitest/coverage-v8": "5.1.2",
