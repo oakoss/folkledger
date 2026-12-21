@@ -75,8 +75,13 @@ and TS2883 when emitting declarations with exact checking off. Keep the
 exception scoped to the registry declaration project. In
 [report-value-missing.tsx](../../apps/web/src/components/ui/inputs/report-value-missing.tsx),
 preserve the annotation `const own: T | null | undefined` so the inferred
-return type of `useFieldRequirement` can be named. Retest both exceptions
-when upgrading.
+return type of `useFieldRequirement` can be named.
+
+On each upgrade, test the unmodified registry files directly under the
+web app's strict settings. Once the app and its tools pass without the
+workaround, remove the local annotation, declaration project, both project
+references, declaration build step and Turbo output for `dist/oakoss`.
+Verify a clean build and both hosts before retiring the exception.
 
 #### Original v0.10.0 trial
 
