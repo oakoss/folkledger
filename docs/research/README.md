@@ -4,6 +4,9 @@ These notes preserve the evidence available at the time of each study.
 For current choices, follow the [decision records](../adrs/README.md).
 For remaining checks, see the [verification register](../verification/README.md).
 
+The [identifier and logging comparison](comparisons/ids-logging.md)
+records local SQLite, D1 and application probes for GEN-47.
+
 The [Freshbos comparison](comparisons/freshbos.md#adopted-contributor-practices)
 explains the contributor practices selected for Folkledger. The
 [development guides](../development/README.md) describe how to apply them.

@@ -1,0 +1,181 @@
+# Identifiers and structured logging
+
+21 December 2026 · GEN-47 · Open recommendations on `4c62472`.
+All probes used synthetic inputs in disposable copies. No change to
+the [Reed cases](../../specs/reed.md#walkthrough-and-acceptance),
+production dependencies or release gates. These results supplement
+[R49](../0049-database-architecture.md) and [R15](../0015-logging.md).
+
+## Identifiers
+
+### 1. Actual keys and workload
+
+[Bell](../../../packages/database/src/research/bell.ts) is A.7, a
+fictional census comparison of two Alex Bells. The candidates use
+`a` and `b`. Edits use a UUIDv4 operation key, the previous operation
+as a concurrency check and an integer sequence for history. The nil
+UUID denotes an empty history. It is valid only as the predecessor.
+
+[Research input](../../../packages/contracts/src/research/operations.ts)
+accepts a wider set of tokens. The browser generates v4 operation IDs.
+Question and fragment creation also use v4. The two identities in
+[link review](../../../packages/database/src/research/identity.ts) can
+use 16 random bytes rendered as hex. Do not impose a UUID validator
+on all existing identifiers or override Better Auth internals.
+
+### 2. Text and binary storage
+
+Recreated the [Bell event table](../../../packages/database/src/migrations/deployment.ts)
+with its sequence and two unique indexes, one synthetic user and constant
+rename payload. Compared the existing TEXT columns to 16-byte BLOBs for
+both operation and prior. Pre-generated 5,000 IDs per version with
+`crypto.randomUUID()` and `uuid@14.0.3` v7. Used 50 batches of 100
+prepared inserts, three fills separated by deletes. Medians exclude ID
+generation and encoding. SQLite used in-memory transactions on Node
+26.15.1. Local D1 used Miniflare 5.20261216.0 batches from Node.
+
+| Format | SQLite ms | Local D1 ms | SQLite KiB | D1 rows written / lookup rows read |
+| --- | ---: | ---: | ---: | ---: |
+| v4 text | 24 | 1701 | 1132 | 15000 / 1 |
+| v7 text | 20 | 1624 | 1140 | 15000 / 1 |
+| v4 binary | 22 | 1731 | 708 | 15000 / 1 |
+| v7 binary | 19 | 1715 | 708 | 15000 / 1 |
+
+SQLite size is allocated pages times page size for the small database.
+D1 refused a size pragma. Each lookup by operation key returned the
+expected detail. D1 counts are for one full fill and a single point
+lookup, excluding cleanup. See [D1 pricing](https://developers.cloudflare.com/d1/platform/pricing/).
+Local D1 includes simulator overhead. The v4 and v7 timings overlapped.
+There is no hosted latency, invoice or whole-tree storage result here.
+
+Keep v4 text. Binary saved about 37% here but introduces conversion
+on every reference and a migration across indexed histories. Revisit
+only if representative storage pressure warrants a full Drizzle trial.
+
+### 3. Type safety
+
+A temporary TypeScript 7 check using ArkType `type("string.uuid").brand("OperationId")`
+accepted the parsed operation and rejected a raw UUID and a distinct
+correlation brand with TS2345. Prefer purpose-specific constructors and
+validated boundary types where two values can be mixed up. Brands alone
+cannot enforce version, tree permission, freshness or uniqueness.
+
+### 4. Retry, offline recovery and clocks
+
+The [draft store](../../../apps/web/src/modules/research/lib/question-draft.ts)
+saved and reopened v4 and v7 with the original operation intact after
+recreating the store over the same key and in-memory storage. Nano ID
+6.0.2, ULID 3.0.2 and CUID2 3.3.0 passed the general creation parser
+but failed draft recovery. This was a serialization test, without a
+real offline queue. Reuse one operation ID across retries. Give each
+request a new diagnostic reference. Order changes by sequence and
+revision, including after reconnect or clock rollback.
+
+### 5. Bell compatibility and privacy
+
+In an isolated copy, added a mixed-history case to the
+[shared access suite](../../../packages/server/src/auth/access.cases.ts).
+The original [parser](../../../packages/contracts/src/research/bell.ts)
+rejected v7 on both hosts. Changing only the version nibble to `[47]`
+for operation and prior passed 85 selected tests across three suites
+(`pnpm test store.test.ts store.worker.test.ts`). The sequence v4,
+v7, earlier v7, v4 left four edits. An identical retry succeeded
+without another edit. A changed reason and stale predecessor were
+refused. This exercised parsing and authenticated Drizzle writes.
+
+No Bell DDL change was needed. An old client or server that only
+accepts v4 can still reject the next edit after a v7 predecessor.
+If adopted, widen readers first, test rollback and cached clients,
+then switch writers. Preserve prior values and the nil sentinel.
+[UUIDv7](https://www.rfc-editor.org/rfc/rfc9562.html#section-5.7)
+reveals milliseconds. The explicit clock probe recovered the supplied
+timestamp from the first 12 hex digits. Avoid time-bearing public or
+support IDs. Keep credentials and access tokens separate.
+
+## Operational logging
+
+### 6. Output under load
+
+The [shared handler](../../../apps/web/src/server/handle.server.ts)
+returns a generic failure. Better Auth logging is disabled in
+[access setup](../../../packages/server/src/auth/access.ts).
+Audit rows and research history already have separate purposes.
+Start with the [A12 event policy](../../adrs/0012-operational-diagnostics.md)
+and [logging guide](../../development/logging.md).
+
+Measured median elapsed milliseconds over seven batches of 2,000
+synthetic stale corrections after 500 warmups. Each event projected
+six fields including a new v4 reference. Captured JSON in memory.
+Worker timings include one local dispatch per batch. Used esbuild
+with browser and Worker resolution, workerd with Node compatibility
+and the project compatibility date. These are comparative formatting
+costs without network, disk, collector or actual console throughput.
+
+| Path | Node ms | Worker ms | Configuration |
+| --- | ---: | ---: | --- |
+| Native | 1.21 | 1.80 | JSON serialization |
+| [Pino](https://github.com/pinojs/pino/blob/main/docs/browser.md) 10.4.0 | 2.30 | 1.86 | Node stream without base fields, browser writer on Worker |
+| [LogTape](https://logtape.org/manual/config) 2.4.3 | 5.15 | 5.59 | Configure once per isolate, serialize properties |
+| [evlog](https://www.evlog.dev/) 2.41.0 | 10.17 | 10.19 | Silent, redaction on, serialize returned event |
+
+All paths captured 2,000 records per measured batch. LogTape rejected
+configuration on a second request until moved to module scope. evlog
+warned about silent mode without a drain. An earlier Worker probe
+failed on Winston 3.19.0 dynamic require and Bunyan 1.8.15 DTrace
+bundling. Those are setup-specific failures.
+
+Prefer native output initially. Reconsider LogTape for multiple sinks
+or category routing, Pino for measured Node throughput needs and
+evlog for a demonstrated request aggregation gap.
+
+### 7. Correlation
+
+In disposable Nitro and Worker preview builds, generated a fresh ID
+inside the shared render function and returned it in X-Request-ID.
+On each host 20 concurrent requests gave ten 200s and ten 403s.
+All 20 IDs were unique and each matched exactly one log event.
+No injected query, cookie, body or inbound ID marker appeared in
+captured process output. Ignore client-supplied correlation IDs.
+Pass the reference through [server context](https://tanstack.com/start/latest/docs/framework/react/guide/middleware)
+where needed. Cover host startup and store checks separately because
+they can fail before render. Streaming failures remain untested.
+
+### 8. Disclosure controls
+
+Passing raw input leaked a synthetic marker on every path, including
+evlog with redaction enabled. Constructing a new object from constants,
+a generated correlation value and a bounded outcome excluded the
+markers in query, nested name, cookie and exception inputs. Never
+spread a request, arbitrary metadata or an error into an event.
+Check actual emitted bytes, including logger defaults and fallback
+channels. Keep required audit writes transactional.
+
+### 9. Failures and budgets
+
+A forced synchronous capture failure reached the caller for native
+output, Pino and the manual evlog serialization step. LogTape did
+not propagate it. Count losses inside the sink. Bound buffering,
+avoid recursive diagnostics and preserve operation results. Test
+asynchronous failures and shutdown before relying on delivery.
+Keep audit evidence outside sampling. At 171 bytes per native Node
+sample, 100,000 events would use about 17.1 MB before framing,
+timestamps or platform metadata. Measure actual volume before
+choosing retention or enabling paid collection.
+
+### 10. Deployment
+
+Local Docker reported json-file. A throwaway container using the
+[local driver](https://docs.docker.com/engine/logging/configure/)
+with 10k rotation and two files retained events 1842–1999 of 2,000.
+These were test limits. Verify proxy logs and rotation on the target.
+Keep [Coolify log drains](https://coolify.io/docs/core/observability/log-drains/overview)
+off unless separately approved. For Workers start with aggregate
+metrics. Inspect [invocation logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/),
+which can include query strings after platform redaction. Test with
+invocation logging disabled before enabling custom collection.
+
+Before protected use repeat [S12](../../specs/operations.md#s12) with
+a failed import, an interrupted write, unavailable sinks, a safe
+support reference and opt-out. Hosted Cloudflare, Coolify, proxy,
+CI, traces, crash delivery and support exports remain unverified.
+No live services or private data were used in the probes.

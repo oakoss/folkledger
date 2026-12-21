@@ -103,6 +103,9 @@ are tests, not five additional releases. [A48](../adrs/0048-product-defaults.md)
 
 ## Checks repeated
 
+[GEN-47](../research/comparisons/ids-logging.md) supplements R15 and R49
+with local controls. Hosted log disclosure and retention remain unverified.
+
 - **Search privacy.** In Python SQLite 3.55.0, create two in-memory FTS5
   indexes with an unindexed visibility flag. Insert “Veldin Veldin”, “Landry”
   and ten “Other” rows in each. Query `Veldin OR Landry`, filter visible
