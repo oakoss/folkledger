@@ -25,6 +25,12 @@
       "loadQuestion": "Opening question…"
     },
     "search": {
+      "resume": "Where you left off",
+      "finding": "The directory supports employment as a clerk. Full identity and store ownership remain unresolved.",
+      "unsearched": "No search recorded",
+      "jump": "Review search history",
+      "filter": "Filter search history",
+      "empty": "No searches match this filter.",
       "logAttempt": "Log a search or inspection",
       "attemptLabel": "Reed exercise attempt",
       "saveAttempt": "Save attempt",

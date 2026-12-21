@@ -159,6 +159,13 @@ form, physical devices and screen reader output separately.
   checks keyboard return links, long text, print isolation and a multipage
   Chromium PDF. It substitutes the native print dialog. The owner still
   checks the printed references against the originals.
+- For [Reed resumption](operations.md#resume-the-reed-question), sign
+  out after losing a submission response. Verify a single retry restores
+  the same question. Reopen the reviewed question by keyboard, filter
+  the directory log and confirm the URL is unchanged. Restore an unsent
+  draft with Forward. Withdraw the directory in another tab, navigate
+  Back and try undo. Neither the leads nor the dependent review may return.
+  In the two-tree fixture delay the Reed read until after opening Mill.
 - Keep Bell separate. Use a second synthetic tree with a recognizable
   private marker. Check nested output, errors, HTML, preload data,
   lazy chunks, caches and print. Assert permitted evidence remains

@@ -2,6 +2,12 @@ import { research } from '#/modules/research/messages';
 import { common } from '#/i18n/common';
 import { useQuestion } from '../hooks/use-question';
 import { SourceDesk } from './source-desk';
+import { ResumeQuestion } from './resume-question';
+
+function focusQuestion(heading: HTMLHeadingElement | null) {
+  const active = document.activeElement;
+  if (active === document.body || active?.matches('nav a')) heading?.focus();
+}
 
 export function Question({
   treeId,
@@ -34,9 +40,14 @@ export function Question({
         {research.question.revision()} {question.revision} ·{' '}
         {research.source.count({ count: question.evidence.length })}
       </p>
-      <h2 className="font-serif text-3xl leading-tight wrap-anywhere">
+      <h2
+        ref={focusQuestion}
+        tabIndex={-1}
+        className="font-serif text-3xl leading-tight wrap-anywhere"
+      >
         {question.text}
       </h2>
+      <ResumeQuestion question={question} />
       <h3 className="mt-3 font-sans font-semibold">
         {question.nextAction === 'reviewEvidence'
           ? research.question.reviewEvidence()
