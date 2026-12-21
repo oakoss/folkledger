@@ -7,7 +7,9 @@ Keep real data out.
 
 Run from the repository root. Stop the server with Ctrl+C before any
 database command. Each checkout has separate local stores. No database
-daemon needs a shutdown command.
+daemon needs a shutdown command. The managed Vite hosts and database
+commands lock each store independently. A leftover sibling `.lock` file
+is safe to leave in place. Other SQLite clients do not take this lock.
 
 | Task | Node and SQLite | Worker and local D1 |
 | --- | --- | --- |

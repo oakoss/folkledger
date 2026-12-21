@@ -39,21 +39,8 @@ export default defineConfig(({ mode, command }) => ({
   },
   build: mode === 'production' ? { outDir: 'dist/worker' } : {},
   plugins: [
-    {
-      name: 'folkledger-local-store',
-      apply: 'serve',
-      async config(_, { mode, isPreview }) {
-        if (
-          mode !== 'development' ||
-          isPreview ||
-          process.env.FOLKLEDGER_SQLITE_PATH !== undefined
-        )
-          return;
-        const { prepareSQLite } = await import('./scripts/local-db.ts');
-        process.env.FOLKLEDGER_SQLITE_PATH = await prepareSQLite();
-        process.env.FOLKLEDGER_MODE ??= 'fictional';
-      },
-    },
+    command === 'serve' &&
+      import('./scripts/local-db.ts').then(({ localStore }) => localStore()),
     tailwindcss(),
     paraglideVitePlugin({
       project: './project.inlang',
