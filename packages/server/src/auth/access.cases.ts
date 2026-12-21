@@ -28,6 +28,7 @@ export function verifyAccess(
     store: Parameters<typeof deploy>[0];
     connect: () => AuthDatabase;
   },
+  directory: () => string,
 ) {
   async function blank() {
     const { store, connect } = open();
@@ -45,6 +46,208 @@ export function verifyAccess(
       (SELECT count(*) FROM question_work) AS pending`);
     return { store, db, access, headers, request, password, counts };
   }
+
+  test('verified acquisitions keep distinct credits, scope, retries and withdrawal', async () => {
+    const { request, store, access } = await blank();
+    const created = await research(request, write);
+    if (!('question' in created)) throw Error('Expected question');
+    const questionId = created.question.questionId;
+    const input = {
+      kind: 'attachSource',
+      treeId: 'reed',
+      questionId,
+      questionRevision: 1,
+      sourceRevision: 1,
+      operationId: 'import1',
+      content: directory(),
+      acquisition: 'Reed study copy',
+      rights: 'private',
+    } as const;
+    const send = (data: unknown) => research(request, data);
+    expect(await research(access.forRequest(new Headers()), input)).toEqual({
+      status: 'denied',
+    });
+    expect(
+      await send({ ...input, content: 'AAAA' + input.content.slice(4) }),
+    ).toMatchObject({ status: 'invalid' });
+    expect(await send({ ...input, actorId: 'other' })).toMatchObject({
+      status: 'invalid',
+    });
+    expect(await send({ ...input, questionRevision: 2 })).toEqual({
+      status: 'stale',
+    });
+    expect(await send({ ...input, treeId: 'control' })).toEqual({
+      status: 'denied',
+    });
+    expect(await store.read('SELECT * FROM source_event')).toEqual([]);
+    const changed = await research(
+      {
+        ...request,
+        async source(grant, command, at) {
+          await store.commit([
+            {
+              sql: "UPDATE tree_grant SET revision=revision+1 WHERE tree_id='reed'",
+            },
+          ]);
+          return request.source!(grant, command, at);
+        },
+      },
+      input,
+    );
+    expect(changed).toEqual({ status: 'stale' });
+    expect(await store.read('SELECT * FROM source_event')).toEqual([]);
+    const first = await send(input);
+    expect(first).toMatchObject({
+      status: 'applied',
+      question: {
+        evidence: [
+          {
+            reading: 'M. Reed, clerk',
+            source: { history: [{ action: 'imported' }] },
+          },
+        ],
+      },
+    });
+    if (!('question' in first)) throw Error('Missing source');
+    const fragmentId = first.question.evidence[0]!.fragmentId;
+    expect(await send(input)).toMatchObject({ status: 'alreadyApplied' });
+    expect(await send({ ...input, acquisition: 'Other' })).toMatchObject({
+      issue: 'operationConflict',
+    });
+    const credit = (action: string) =>
+      send({
+        kind: 'recordActivity',
+        action,
+        treeId: 'reed',
+        operationId: action,
+        questionId,
+        questionRevision: 1,
+        sourceRevision: 1,
+        fragmentId,
+      });
+    expect(await credit('checked')).toEqual({ status: 'stale' });
+    for (const action of ['located', 'inspected', 'checked'])
+      expect(await credit(action)).toMatchObject({ status: 'applied' });
+    expect(await credit('reviewed')).toEqual({ status: 'stale' });
+    const history = await store.read(
+      'SELECT action,actor_id,recorded_at FROM source_event ORDER BY rowid',
+    );
+    expect(history.map((entry) => entry.action)).toEqual([
+      'imported',
+      'located',
+      'inspected',
+      'checked',
+    ]);
+    for (const event of history) {
+      expect(event.actor_id).toBe((await request.authorize(read))?.actorId);
+      expect(Date.parse(String(event.recorded_at))).toBeGreaterThan(0);
+    }
+    await store.commit([
+      {
+        sql: "UPDATE source_event SET expires_at=0 WHERE operation_id='import1'",
+      },
+    ]);
+    expect(await send(input)).toEqual({ status: 'stale' });
+    expect(await credit('withdrawn')).toMatchObject({
+      status: 'applied',
+      question: { evidence: [], nextAction: 'attachEvidence' },
+    });
+    expect(await send(input)).toEqual({ status: 'denied' });
+    expect(await credit('checked')).toEqual({ status: 'denied' });
+    const duplicate = {
+      ...input,
+      operationId: 'import2',
+      acquisition: 'Second copy',
+    };
+    expect(await send(duplicate)).toMatchObject({
+      status: 'applied',
+      question: {
+        evidence: [
+          {
+            source: {
+              acquisition: 'Second copy',
+              history: [{ action: 'imported' }],
+            },
+          },
+        ],
+      },
+    });
+    expect(
+      await store.read(
+        "SELECT COUNT(DISTINCT fragment_id) fragments,COUNT(DISTINCT digest) hashes FROM source_event WHERE action='imported'",
+      ),
+    ).toEqual([{ fragments: 2, hashes: 1 }]);
+    await store.commit([
+      {
+        sql: "UPDATE source_event SET content='AAAA' WHERE operation_id='import2'",
+      },
+    ]);
+    expect(await send({ ...read, questionId })).toMatchObject({
+      question: { evidence: [] },
+    });
+  });
+
+  test('private copies disappear on actor change and revoked rights win over an in-flight read', async () => {
+    const { request, store } = await blank();
+    const created = await research(request, write);
+    if (!('question' in created)) throw Error('Missing question');
+    const questionId = created.question.questionId;
+    const target = { ...read, questionId };
+    const input = {
+      kind: 'attachSource',
+      questionId,
+      treeId: 'reed',
+      operationId: 'one',
+      sourceRevision: 1,
+      questionRevision: 1,
+      rights: 'private',
+      content: directory(),
+      acquisition: 'Private note',
+    } as const;
+    expect(await research(request, input)).toMatchObject({ status: 'applied' });
+    const shared = {
+      ...input,
+      rights: 'tree',
+      operationId: 'two',
+      acquisition: 'Permitted note',
+    } as const;
+    expect(await research(request, shared)).toMatchObject({
+      status: 'applied',
+    });
+    await store.commit([
+      {
+        sql: "UPDATE tree_grant SET actor_id='reader',revision=revision+1,permission='read' WHERE tree_id='reed'",
+      },
+    ]);
+    const allowed = await research(request, target);
+    expect(allowed).toMatchObject({
+      status: 'read',
+      question: {
+        evidence: [{ source: { owned: false, acquisition: 'Permitted note' } }],
+      },
+    });
+    expect(JSON.stringify(allowed)).not.toContain('Private note');
+    expect(await research(request, shared)).toEqual({ status: 'denied' });
+    const revoked = await research(
+      {
+        ...request,
+        async question(grant, id) {
+          const result = await request.question(grant, id);
+          await store.commit([
+            {
+              sql: "UPDATE source_event SET rights='private' WHERE operation_id='two'",
+            },
+          ]);
+          return result;
+        },
+      },
+      target,
+    );
+    expect(revoked).toEqual({ status: 'denied' });
+    expect(await research(request, target)).toMatchObject({
+      question: { evidence: [], nextAction: 'none' },
+    });
+  });
 
   test('a lost acknowledgment reconciles once across sessions and expiry requires review', async () => {
     const { store, access, request, headers, password, counts } = await blank();

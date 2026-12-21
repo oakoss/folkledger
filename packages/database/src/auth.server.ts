@@ -6,6 +6,11 @@ import type { Store } from './store.ts';
 import { previewSeed } from './preview.server.ts';
 export { previewQuestion } from './preview.server.ts';
 export {
+  recordSource,
+  sourceFragments,
+  sourcesVisible,
+} from './sources.server.ts';
+export {
   appendQuestion,
   savedQuestion,
   questionReceipt,

@@ -41,6 +41,20 @@ Require review. An in-page retry keeps the original operation ID and
 text. After a reload, check the latest question before resubmitting.
 Durable offline retries and processing pending index work are separate.
 
+For [Reed sources](../../packages/database/src/sources.server.ts), one
+guarded insert records the acquisition or action, actor, server time,
+intent digest and receipt. No background processing starts. The fictional
+files fit within the existing request limit (3 KiB before base64). Match
+the exact bytes to a reviewed SHA-256 digest before assigning the
+locator, version and verbatim wording. Verify again on read. The grant
+and copy rights apply to the entire history, citation and image.
+
+Each import has its own fragment ID, even for identical bytes. Retry
+an uncertain request in the open editor. After a reload, inspect the
+saved history before importing another copy. The image is a fictional
+facsimile. General file intake, recognition and cross-device retries
+are outside this demonstration.
+
 | What happened | Expected behavior |
 | --- | --- |
 | A dependent insert failed | Roll back the [whole operation](../specs/foundation.md#s45). |

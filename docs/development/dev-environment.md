@@ -6,7 +6,7 @@ Keep real data out.
 ## Bootstrap the fictional Reed owner
 
 Stop the local host and migrate the selected store through
-`005-question-revisions`. Set `FOLKLEDGER_MODE=fictional` and supply a fresh
+`006-reed-sources`. Set `FOLKLEDGER_MODE=fictional` and supply a fresh
 synthetic `FOLKLEDGER_OWNER_PASSWORD` (16–128 characters) through the
 command's private environment. Keep it out of shell history and Git.
 For SQLite set `FOLKLEDGER_SQLITE_PATH` to the existing absolute file.
@@ -23,6 +23,14 @@ This creates the owner, a Reed question and an unrelated mill question
 in a single transaction. Both use the local ID `ownership`. The preview
 refuses existing data. Ordinary bootstrap leaves the questions empty.
 Keep the walkthrough separate so the researcher creates its question.
+
+On a saved question, attach the fictional [directory page](../specs/fixtures/reed-directory.svg)
+and [index entry](../specs/fixtures/reed-index.svg) from the checkout.
+Describe where each copy came from and choose its audience. Only the
+exact files pass verification. Record the index lookup and directory
+inspection separately. Check the transcription against the visible copy.
+The single researcher cannot claim independent review. Withdrawing
+access hides that copy and preserves its private acquisition history.
 
 Remove the password from the server environment after setup. If the store is
 not ready, confirm the selected file or binding and migration history

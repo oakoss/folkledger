@@ -13,6 +13,7 @@ import { messages } from '#/i18n/messages';
 import { Button } from '#/oakoss/components/ui/inputs/button';
 import { changeSession, questionSearch } from '#/research/session';
 import { readOutcome } from '#/research/outcome';
+import { SourceDesk } from '#/research/source-desk';
 import { OpenQuestion } from '#/research/open-question';
 import { previewTrees, submitResearch } from '#/research/research.functions';
 
@@ -160,17 +161,29 @@ function Question({
             ? labels.attachEvidence
             : labels.evidence}
       </h3>
-      {question.evidence.length > 0 && (
-        <ul className="divide-y divide-current/15 rounded-xl border border-current/20 bg-white/50">
-          {question.evidence.map((item) => (
-            <li key={item.fragmentId} className="p-4">
-              <p className="text-lg">{item.locator}</p>
-              <p className="mt-2 font-sans text-sm">
-                {labels.sourceReading} · {item.reading}
-              </p>
-            </li>
-          ))}
-        </ul>
+      {question.manageSources ||
+      question.evidence.some((item) => item.source) ? (
+        <SourceDesk
+          treeId={treeId}
+          question={question}
+          onChange={(updated) =>
+            setResult({ status: 'read', question: updated })
+          }
+          onDenied={() => setResult({ status: 'denied' })}
+        />
+      ) : (
+        question.evidence.length > 0 && (
+          <ul className="divide-y divide-current/15 rounded-xl border border-current/20 bg-white/50">
+            {question.evidence.map((item) => (
+              <li key={item.fragmentId} className="p-4">
+                <p className="text-lg">{item.locator}</p>
+                <p className="mt-2 font-sans text-sm">
+                  {labels.sourceReading} · {item.reading}
+                </p>
+              </li>
+            ))}
+          </ul>
+        )
       )}
     </article>
   );
