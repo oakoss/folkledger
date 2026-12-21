@@ -184,10 +184,14 @@ export async function identityStatement(
       return 'stale' as const;
     const plan = impact(link);
     if (plan.remainingPath) return 'stale' as const;
-    const effects = plan.effects.map((effect, index) => ({
-      ...effect,
-      revision: link.records[index]?.revision,
-    }));
+    const byNode = new Map(plan.effects.map((effect) => [effect.node, effect]));
+    if (plan.effects.length !== link.records.length)
+      throw Error('Incomplete withdrawal plan');
+    const effects = link.records.map(({ node, revision }) => {
+      const effect = byNode.get(node);
+      if (!effect) throw Error('Missing withdrawal effect');
+      return { ...effect, revision };
+    });
     return sql`INSERT INTO reed_withdrawal(operation_id,link_id,tree_id,question_id,question_revision,fragment_id,origin_id,
       reading_revision,user_id,actor_id,grant_revision,recorded_at,expires_at,intent_digest,snapshot,basis,effects)
       SELECT ${operationId},i.operation_id,g.tree_id,${questionId},${questionRevision},${fragmentId},${originId},
