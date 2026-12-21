@@ -70,10 +70,14 @@ run `git fetch origin`, inspect `tm git scan --dry-run`, then run
 `tm git scan` to apply the expected closures. Keep GEN-32 for the owner's verdict.
 
 Switch to `main`, fast-forward it and clean up the merged branch locally.
-For a squash merge, confirm the local tip matches the reviewed PR head,
-the squash commit is on `main` and both trees match before deleting it.
-Keep branches with additional work or another active worktree. Confirm
-GitHub removed the remote branch and prune stale tracking references.
+For a squash merge, confirm the local tip matches the reviewed PR head
+and the squash commit is on `main`. Compare the tree from
+`git merge-tree --write-tree <squash>^ <head>` with
+`git rev-parse <squash>^{tree}`. Using the squash parent accounts for
+other changes merged while the PR was open. Keep the branch if either
+command fails, the trees differ, another worktree uses it or it contains
+additional work. Confirm GitHub removed the remote branch and prune stale
+tracking references.
 
 ## Update a dependency
 
