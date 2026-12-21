@@ -6,7 +6,7 @@ import react from '@vitejs/plugin-react';
 import { nitro } from 'nitro/vite';
 import { defineConfig, type Plugin } from 'vite';
 
-import { verifyGraph } from './vite-boundaries.ts';
+import { developmentFiles, verifyGraph } from './vite-boundaries.ts';
 
 async function browserValidators(): Promise<Plugin[]> {
   const { precompile } = await import('@ark/aot/unplugin');
@@ -18,6 +18,7 @@ async function browserValidators(): Promise<Plugin[]> {
 
 export default defineConfig(({ mode, command }) => ({
   resolve: { tsconfigPaths: true },
+  server: { fs: developmentFiles },
   environments: {
     client: {
       build: {
@@ -38,6 +39,8 @@ export default defineConfig(({ mode, command }) => ({
   },
   build: mode === 'production' ? { outDir: 'dist/worker' } : {},
   plugins: [
+    command === 'serve' &&
+      import('./scripts/local-db.ts').then(({ localStore }) => localStore()),
     tailwindcss(),
     paraglideVitePlugin({
       project: './project.inlang',

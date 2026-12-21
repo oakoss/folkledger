@@ -1,7 +1,37 @@
 import { resolve } from 'node:path';
-import { createServer } from 'vite';
+import { createServer, isFileServingAllowed } from 'vite';
 import { expect, test } from 'vitest';
-import { verifyGraph } from '../../vite-boundaries';
+import { developmentFiles, verifyGraph } from '../../vite-boundaries';
+
+test('development file serving excludes local stores and credentials', async () => {
+  const server = await createServer({
+    configFile: false,
+    server: {
+      middlewareMode: true,
+      watch: null,
+      hmr: false,
+      fs: developmentFiles,
+    },
+    optimizeDeps: { noDiscovery: true },
+  });
+  try {
+    const allowed = (file: string) =>
+      isFileServingAllowed(
+        '/@fs/' + resolve('apps/web', file).replaceAll('\\', '/'),
+        server,
+      );
+    expect(allowed('src/styles/global.css')).toBe(true);
+    for (const path of [
+      '.local/sqlite/reed.sqlite',
+      '.cloudflare/state/v3/d1/probe.txt',
+      '.env.local',
+      '.npmrc',
+    ])
+      expect(allowed(path), path).toBe(false);
+  } finally {
+    await server.close();
+  }
+});
 
 test('Vite denies direct client loads of private modules even without a server suffix', async () => {
   const server = await createServer({

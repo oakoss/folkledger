@@ -3,6 +3,42 @@
 The preview starts with a fictional Reed store and empty auth tables.
 Keep real data out.
 
+## Manage local databases
+
+Run from the repository root. Stop the server with Ctrl+C before any
+database command. Each checkout has separate local stores. No database
+daemon needs a shutdown command. The managed Vite hosts and database
+commands lock each store independently. A leftover sibling `.lock` file
+is safe to leave in place. Other SQLite clients do not take this lock.
+
+| Task | Node and SQLite | Worker and local D1 |
+| --- | --- | --- |
+| Apply pending migrations and start | `pnpm dev` | `pnpm dev:worker` |
+| Apply migrations without serving | `pnpm db:up` | `pnpm db:up d1` |
+| Create the preview owner and questions | `pnpm db:seed` | `pnpm db:seed d1` |
+| Start over with empty migrated tables | `pnpm db:reset sqlite --confirm` | `pnpm db:reset d1 --confirm` |
+
+SQLite uses `apps/web/.local/sqlite/reed.sqlite`. The single local D1
+binding uses `apps/web/.cloudflare/state/v3/d1`. Both locations are
+ignored by Git. These commands leave hosted D1 and Compose volumes alone.
+For an explicit `FOLKLEDGER_SQLITE_PATH`, follow the manual migration
+steps below and set `FOLKLEDGER_MODE=fictional` before `pnpm dev`.
+Unset the path to return to managed SQLite.
+
+Seeding runs migrations first. Supply `FOLKLEDGER_OWNER_PASSWORD` only
+to the seed command, then supply a separate `FOLKLEDGER_AUTH_SECRET`
+to the server as described [below](#bootstrap-the-fictional-reed-owner).
+Use the seed for the isolation preview. For the Reed walkthrough, use
+ordinary owner bootstrap on an empty migrated store instead.
+
+If a local database predates migration history, startup refuses it.
+Check the target before resetting. Reset moves the entire selected
+directory into a sibling backup and prints its location before migrating
+a blank store. It preserves the other host and does not seed. With the
+server stopped, you can move the new directory aside and restore the
+saved directory to its original path. Remove old backups when no longer
+needed. Never reset to work around unexpected migration drift.
+
 ## Bootstrap the fictional Reed owner
 
 Stop the local host and migrate the selected store through
@@ -85,20 +121,27 @@ These checks need no running database or external service account.
    changes the global Node version. Use it only if you want that global change.
 2. Use the [pinned pnpm release](../dependencies/README.md#reed-versions-and-ownership)
    locally and in CI. Check `pnpm --version` against the root `packageManager`.
-3. From the repository root, create a disposable local SQLite file.
+3. From the repository root, start the managed SQLite preview.
 
    ```sh
    pnpm install
    pnpm check
-   export FOLKLEDGER_SQLITE_PATH="$(mktemp -d)/reed.sqlite"
-   node apps/web/scripts/migrate-sqlite.ts
-   FOLKLEDGER_MODE=fictional pnpm dev
+   pnpm dev
    ```
 
 Local installs allow only Lefthook's dependency build to install the
 pre-commit and commit-msg hooks. CI uses a frozen lockfile and skips
 install scripts. To repair missing hooks in an existing checkout, run
 `pnpm exec lefthook install`.
+
+To use a separate disposable SQLite file, run the following instead of
+the final command above.
+
+```sh
+export FOLKLEDGER_SQLITE_PATH="$(mktemp -d)/reed.sqlite"
+node apps/web/scripts/migrate-sqlite.ts
+FOLKLEDGER_MODE=fictional pnpm dev
+```
 
 Open the loopback URL printed by Vite. Expect the Folkledger preview.
 Stop it with Ctrl+C. Migrate with the server stopped. Retrying the same
@@ -151,8 +194,8 @@ Insert the optional preview bootstrap after migration and before serving.
 Stop development with Ctrl+C before building the preview.
 
 ```sh
-pnpm --filter @folkledger/web run migrate:d1
-pnpm --filter @folkledger/web dev:worker --port 5178 --strictPort
+pnpm db:up d1
+pnpm dev:worker --port 5178 --strictPort
 pnpm build:worker
 pnpm --filter @folkledger/web preview:worker --port 4178 --strictPort
 ```

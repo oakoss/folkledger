@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "vite dev --host 127.0.0.1",
-    "dev:worker": "vite dev --mode worker --host 127.0.0.1",
+    "dev:worker": "node scripts/local-db.ts up d1 && vite dev --mode worker --host 127.0.0.1",
     "preview:worker": "vite preview --host 127.0.0.1",
     "migrate:d1": "node scripts/migrate-d1.ts",
     "bootstrap:owner": "node scripts/bootstrap-owner.ts",
