@@ -16,6 +16,13 @@ const upgrade = {
 };
 
 export function verifyMigrations(open: () => Parameters<typeof migrate>[0]) {
+  test('upgrade a withdrawal store without inventing an argument', async () => {
+    const store = open();
+    await migrate(store, release.slice(0, 11), expectedHistory.slice(0, 11));
+    await deploy(store);
+    await deploy(store);
+    expect(await store.read('SELECT * FROM reed_argument')).toEqual([]);
+  });
   test('upgrade linked stores without assuming a withdrawal', async () => {
     const store = open();
     await migrate(store, release.slice(0, 10), expectedHistory.slice(0, 10));

@@ -9,6 +9,11 @@ import {
   type SearchAttempt,
 } from './searches.ts';
 import { visible, type Reader } from './visibility.ts';
+import {
+  argumentStatement,
+  argumentView,
+  type ArgumentChange,
+} from './arguments.ts';
 import { correctionStatement, type Correction } from './corrections.ts';
 import { correctionHistory, refreshDrafts } from './drafts.ts';
 import {
@@ -39,6 +44,7 @@ type Change = {
   | { kind: 'recordSearch'; fragmentId: string; attempt: SearchAttempt }
   | Correction
   | IdentityReview
+  | ArgumentChange
   | { kind: 'refreshSupport'; fragmentId: string }
 );
 
@@ -179,11 +185,23 @@ export async function sourceFragments(
       origin.source.directory?.observation &&
       !origin.source.directory.anchorReview
     ) {
+      const identity = await compare(item.fragmentId, origin.readingRevision);
+      const argument =
+        'link' in identity && identity.link.withdrawal
+          ? await argumentView(db, grant, {
+              questionId: id,
+              questionRevision: revision,
+              fragmentId: item.fragmentId,
+              originId: origin.fragmentId,
+              readingRevision: origin.readingRevision,
+            })
+          : undefined;
       projected.push({
         ...item,
         source: {
           ...item.source,
-          identity: await compare(item.fragmentId, origin.readingRevision),
+          identity,
+          ...(argument ? { argument } : {}),
         },
       });
     } else projected.push(item);
@@ -254,6 +272,7 @@ export async function recordSource(
       UNION ALL SELECT * FROM (
         SELECT user_id,actor_id,tree_id,'identity',fragment_id,origin_id,intent_digest,expires_at FROM reed_identity WHERE operation_id=${operationId}
         UNION ALL SELECT user_id,actor_id,tree_id,'withdrawal',fragment_id,origin_id,intent_digest,expires_at FROM reed_withdrawal WHERE operation_id=${operationId}
+        UNION ALL SELECT user_id,actor_id,tree_id,'argument',fragment_id,origin_id,intent_digest,expires_at FROM reed_argument WHERE operation_id=${operationId}
       )
     ) e`,
     );
@@ -291,7 +310,20 @@ export async function recordSource(
  AND NOT EXISTS(SELECT 1 FROM reed_search WHERE operation_id=${operationId})
  AND NOT EXISTS(SELECT 1 FROM reed_correction WHERE operation_id=${operationId})
  AND NOT EXISTS(SELECT 1 FROM reed_identity WHERE operation_id=${operationId})
+ AND NOT EXISTS(SELECT 1 FROM reed_argument WHERE operation_id=${operationId})
  AND NOT EXISTS(SELECT 1 FROM reed_withdrawal WHERE operation_id=${operationId})`;
+  if (input.kind === 'draftArgument' || input.kind === 'decideArgument') {
+    const statement = await argumentStatement(
+      db,
+      grant,
+      input,
+      at,
+      fingerprint,
+      authority,
+    );
+    if (statement === 'stale') return (await prior()) ?? statement;
+    return typeof statement === 'string' ? statement : insert(statement);
+  }
   if (input.kind === 'reviewIdentity' || input.kind === 'withdrawIdentity') {
     const statement = await identityStatement(
       db,

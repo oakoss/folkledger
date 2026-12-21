@@ -108,3 +108,23 @@ Residence and the household edit survive. Only the private hold appears
 for the ambiguous annotation. A combined reference requires a choice of
 person. Local undo cannot reverse the decision. Reassignment and editing
 the story are outside this walkthrough.
+
+## Review a private Reed argument
+
+Apply `012-reed-arguments` on both hosts before starting the new build.
+Keep existing data. The upgrade creates an empty argument history.
+After withdrawing the link, log the inaccessible license register on
+the inspected directory if it is missing. Open the private argument
+on the linked index copy.
+
+Compare the page, index, household and residence register. Explain the
+occupation and the conflicting names, then save the draft. Reload it,
+give a reason and choose **Accept clerk only**, **Reject occupation**
+or **Defer occupation**. Identity and ownership stay deferred in all
+three cases. Only the author with current write access and both copies
+can review the argument. No decision updates people or publishes data.
+
+Log another search while the draft is open. Review the changed evidence
+and choose **Revise argument** before deciding. A new draft supersedes
+the previous review without deleting it. A lost response can be retried
+with **Try again**. Withdrawing a copy hides the dependent argument.

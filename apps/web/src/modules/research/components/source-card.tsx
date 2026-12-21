@@ -3,6 +3,7 @@ import { Button } from '#/components/ui/inputs/button';
 import { messages } from '#/i18n/messages';
 import { timestamp } from '../lib/timestamp';
 import type { useSourceDesk } from '../hooks/use-source-desk';
+import { ResearchArgument } from './research-argument';
 import { SearchHistory } from './search-history';
 import { IdentityReview } from './identity-review';
 import { CitationDetails } from './citation-details';
@@ -37,6 +38,7 @@ export function SourceCard({
   const { treeId } = target;
   const source = item.source;
   if (!source) return null;
+  const { argument } = source;
   const origin = source.originId && copies.get(source.originId);
   const done = new Set(source.history.map((entry) => entry.action));
   return (
@@ -144,6 +146,28 @@ export function SourceCard({
             }
           />
         )}
+      {origin && argument && source.identity && question.manageSources && (
+        <ResearchArgument
+          key={argument.version}
+          directory={origin}
+          index={item}
+          argument={argument}
+          comparison={source.identity}
+          disabled={disabled}
+          submit={(change) =>
+            void send({
+              ...target,
+              fragmentId: item.fragmentId,
+              originId: origin.fragmentId,
+              readingRevision: origin.readingRevision,
+              operationId: crypto.randomUUID(),
+              snapshot: argument.snapshot,
+              version: argument.version,
+              ...change,
+            })
+          }
+        />
+      )}
       <SearchHistory
         source={source}
         disabled={disabled}

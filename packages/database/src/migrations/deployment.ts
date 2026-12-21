@@ -193,6 +193,24 @@ export const release = [
         END`,
     ],
   },
+  {
+    name: '012-reed-arguments',
+    statements: [
+      `CREATE TABLE reed_argument (
+        operation_id TEXT PRIMARY KEY NOT NULL, tree_id TEXT NOT NULL, question_id TEXT NOT NULL,
+        question_revision INTEGER NOT NULL, fragment_id TEXT NOT NULL, origin_id TEXT NOT NULL,
+        user_id TEXT NOT NULL, actor_id TEXT NOT NULL, grant_revision INTEGER NOT NULL,
+        recorded_at TEXT NOT NULL, expires_at INTEGER NOT NULL, intent_digest TEXT NOT NULL,
+        version INTEGER NOT NULL CHECK(version>0), reading_revision INTEGER NOT NULL, evidence TEXT NOT NULL CHECK(json_valid(evidence)),
+        reasoning TEXT, conflict TEXT, draft_id TEXT UNIQUE REFERENCES reed_argument(operation_id),
+        decision TEXT CHECK(decision IN ('accept','reject','defer')), rationale TEXT,
+        CHECK((draft_id IS NULL AND reasoning IS NOT NULL AND conflict IS NOT NULL AND decision IS NULL AND rationale IS NULL)
+          OR (draft_id IS NOT NULL AND decision IS NOT NULL AND rationale IS NOT NULL AND reasoning IS NULL AND conflict IS NULL)),
+        UNIQUE(tree_id,question_id,user_id,actor_id,fragment_id,version),
+        FOREIGN KEY(tree_id,question_id,question_revision) REFERENCES question_revision(tree_id,question_id,revision)
+      )`,
+    ],
+  },
 ] as const;
 
 export async function deploy(store: Store) {

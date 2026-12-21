@@ -576,6 +576,91 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     ).toBe(true);
+    await test.step('review a private argument, recover a lost decision and defer the other claims', async () => {
+      const privateText = 'Only the directory directly lists employment.';
+      await page.getByLabel('Why does the evidence').fill(privateText);
+      await expect(button('Save private draft')).toBeDisabled();
+      await page
+        .getByLabel('Explain the name conflict')
+        .fill(
+          'The index expands an initial. The household may be someone else.',
+        );
+      await button('Save private draft').click();
+      await expect(button('Accept clerk only')).toBeDisabled();
+      await page.reload();
+      await expect(page.getByText(privateText)).toBeVisible();
+      await expect(
+        page.locator('dd').filter({ hasText: 'Business license register' }),
+      ).toHaveCount(1);
+      await expect(
+        page.getByText(/Derived index · not independent/),
+      ).toBeVisible();
+      await expect(
+        page.getByText(
+          /An inaccessible register supplies no negative evidence/,
+        ),
+      ).toBeVisible();
+      await page.setViewportSize({ width: 320, height: 750 });
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      ).toBe(true);
+      await page
+        .getByText('Log a search or inspection', { exact: true })
+        .first()
+        .click();
+      await page
+        .getByLabel('Reed exercise attempt')
+        .first()
+        .selectOption('license');
+      await button('Save attempt').first().click();
+      await expect(
+        page.getByText(/Evidence changed. Review the current sources/),
+      ).toBeVisible();
+      await expect(button('Accept clerk only')).toHaveCount(0);
+      await button('Revise argument').click();
+      await expect(page.getByLabel('Why does the evidence')).toHaveValue(
+        privateText,
+      );
+      await button('Save private draft').click();
+      await expect(button('Accept clerk only')).toBeDisabled();
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await page
+        .getByLabel('Reason for your decision')
+        .fill('The occupation is explicit on page 118.');
+      let lostDecision = false;
+      await page.route('**/*_serverFn*/*', async (route) => {
+        if (
+          lostDecision ||
+          !route.request().postData()?.includes('decideArgument')
+        )
+          return route.fallback();
+        const response = await route.fetch();
+        expect(await response.json()).toMatchObject({ status: 'applied' });
+        lostDecision = true;
+        return route.abort();
+      });
+      await button('Accept clerk only').press('Enter');
+      await expect(button('Try again')).toBeVisible();
+      await button('Try again').click();
+      await expect(
+        page.getByText('Clerk supported', { exact: true }),
+      ).toBeVisible();
+      await page.reload();
+      await expect(
+        page.getByText('The occupation is explicit on page 118.'),
+      ).toBeVisible();
+      await expect(
+        page.getByText(/Identity and ownership stay deferred/),
+      ).toBeVisible();
+      await expect(button('Accept clerk only')).toHaveCount(0);
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      ).toBe(true);
+    });
     await button('Withdraw access').first().click();
     await expect(page.getByRole('alert')).toContainText('Remove this copy');
     let withdrew = false;
@@ -596,6 +681,10 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
       'Source history updated',
     );
     await expect(directory).toHaveCount(0);
+    await expect(page.getByText('Private research argument')).toHaveCount(0);
+    expect(await page.content()).not.toContain(
+      'Only the directory directly lists employment.',
+    );
     await page.reload();
     await expect(index).toBeVisible();
     await expect(page.getByText(/Independence unknown/)).toBeVisible();

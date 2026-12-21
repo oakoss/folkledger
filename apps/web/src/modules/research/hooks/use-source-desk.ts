@@ -101,7 +101,10 @@ export function useSourceDesk({
           : command.kind === 'checkWithdrawal' ||
               command.kind === 'withdrawIdentity'
             ? labels.identityStale
-            : labels.sourceRefreshed,
+            : command.kind === 'draftArgument' ||
+                command.kind === 'decideArgument'
+              ? labels.argumentStale
+              : labels.sourceRefreshed,
       );
       return;
     }
@@ -153,7 +156,11 @@ export function useSourceDesk({
           ? labels.searchSaved
           : command.kind === 'withdrawIdentity'
             ? labels.identitySaved
-            : labels.sourceSaved,
+            : command.kind === 'draftArgument'
+              ? labels.argumentSaved
+              : command.kind === 'decideArgument'
+                ? labels.argumentDecided
+                : labels.sourceSaved,
       );
       return;
     }
