@@ -15,13 +15,11 @@ const people = [
 ] as const;
 
 type Event = {
-  id: string;
   subject: 'entry' | 'a' | 'b';
   kind: 'rename' | 'restrict' | 'withdraw' | 'neither';
   detail: string;
-  prior: string;
 };
-type Change = Omit<Event, 'id'> & { operationId: string; grant: number };
+type Change = Event & { operationId: string; prior: string; grant: number };
 
 export async function bellReview(
   db: AuthDatabase,
@@ -48,12 +46,22 @@ export async function bellReview(
       ON CONFLICT DO NOTHING RETURNING operation_id`,
     );
   }
-  const [record] = await rows<{ grant: number; history: string }>(
+  const matched = change
+    ? sql`EXISTS(SELECT 1 FROM bell_event WHERE operation_id=${change.operationId}
+    AND prior=${change.prior} AND kind=${change.kind} AND subject=${change.subject} AND detail=${change.detail})`
+    : sql`1`;
+  const [record] = await rows<{
+    grant: number;
+    history: string;
+    latest: string | null;
+    matched: number;
+  }>(
     db,
     sql`
-    SELECT g.revision AS "grant", (SELECT json_group_array(json_object(
-      'id',operation_id,'prior',prior,'kind',kind,'subject',subject,'detail',detail))
-      FROM (SELECT * FROM bell_event ORDER BY sequence)) AS history ${scope}`,
+    SELECT g.revision AS "grant", ${matched} AS matched,
+      (SELECT operation_id FROM bell_event ORDER BY sequence DESC LIMIT 1) AS latest,
+      (SELECT json_group_array(json_object('kind',kind,'subject',subject,'detail',detail))
+      FROM (SELECT kind,subject,detail FROM bell_event ORDER BY sequence)) AS history ${scope}`,
   );
   if (!record) return null;
   const events = JSON.parse(record.history) as Event[];
@@ -69,22 +77,12 @@ export async function bellReview(
     decision?.kind === 'neither' || decision?.kind === 'withdraw'
       ? decision.kind
       : null;
-  const stale =
-    !!change &&
-    (change.grant !== record.grant ||
-      !events.some(
-        (e) =>
-          e.id === change.operationId &&
-          e.prior === change.prior &&
-          e.kind === change.kind &&
-          e.subject === change.subject &&
-          e.detail === change.detail,
-      ));
+  const stale = !!change && (change.grant !== record.grant || !record.matched);
   return {
     household,
     profiles,
     grant: record.grant,
-    prior: events.at(-1)?.id ?? seed,
+    prior: record.latest ?? seed,
     stale,
     reviewed,
     comparison:

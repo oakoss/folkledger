@@ -243,8 +243,9 @@ or hosted D1 parity.
    checks the full relations map, Better Auth sessions and a cross-tree
    join control on Node and inside a local Worker.
    The [session revocation control](../research/0048-authentication-integration.md#session-revocation-with-joins)
-   distinguishes joined queries from cookie caching. Repeat it with
-   actual tree permissions before relying on joined reads.
+   distinguishes joined queries from cookie caching. GEN-29 verified
+   [joined reads with tree permissions](../development/performance.md#optimized-application-reads)
+   on both local hosts. Repeat on each deployment target.
    Start with the generated Better Auth schema. Use the
    [read and session measurements](../research/0051-database-performance-and-privacy.md#reed-performance-follow-up)
    to guide later tuning and verify changes survive regeneration.

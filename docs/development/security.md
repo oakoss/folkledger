@@ -28,8 +28,9 @@ repeat the read and write. Check the stored revision and every rendered
 surface. Independently permitted material must remain usable.
 
 Repeat after revoking a session on another instance. Run without Redis.
-Keep Better Auth joins off until the same checks pass with joins on the
-target host. See [S34](../specs/platform.md#s34) and
+Better Auth joins passed the [local host checks](performance.md#optimized-application-reads)
+with cookie caching off. Repeat on each deployment target before relying
+on joined reads. See [S34](../specs/platform.md#s34) and
 [S08](../specs/collaboration.md#s08).
 
 For disclosure failures, inspect [diagnostic output](logging.md) alongside

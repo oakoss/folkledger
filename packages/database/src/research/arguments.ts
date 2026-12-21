@@ -55,10 +55,13 @@ export function evidence(grant: Reviewer, pair: Pair) {
 function scope(g: Reviewer, p: Pair) {
   return sql`tree_id=${g.treeId} AND question_id=${p.questionId} AND user_id=${g.accountId} AND actor_id=${g.actorId} AND fragment_id=${p.fragmentId}`;
 }
+function basisQuery(g: Reviewer, p: Pair) {
+  return sql`SELECT ${evidence(g, p)} manifest, coalesce(max(version),0) version FROM reed_argument WHERE ${scope(g, p)}`;
+}
 async function basis(db: AuthDatabase, g: Reviewer, p: Pair) {
   const [row] = await rows<{ manifest: string | null; version: number }>(
     db,
-    sql`SELECT ${evidence(g, p)} manifest, coalesce(max(version),0) version FROM reed_argument WHERE ${scope(g, p)}`,
+    basisQuery(g, p),
   );
   if (!row?.manifest) return;
   return {
@@ -69,11 +72,10 @@ async function basis(db: AuthDatabase, g: Reviewer, p: Pair) {
 }
 
 export async function argumentView(db: AuthDatabase, g: Reviewer, p: Pair) {
-  const current = await basis(db, g, p);
-  if (!current) return;
-  const { version, snapshot, manifest } = current;
   const [draft] = await rows<{
-    draftId: string;
+    manifest: string | null;
+    version: number;
+    draftId: string | null;
     reasoning: string;
     conflict: string;
     readingRevision: number;
@@ -85,12 +87,17 @@ export async function argumentView(db: AuthDatabase, g: Reviewer, p: Pair) {
   }>(
     db,
     sql`
- SELECT d.operation_id draftId,d.reasoning,d.conflict,d.reading_revision readingRevision,d.evidence basis,
+ SELECT b.manifest,b.version,d.operation_id draftId,d.reasoning,d.conflict,d.reading_revision readingRevision,d.evidence basis,
  r.decision,r.rationale,r.recorded_at at,r.actor_id actorId
- FROM (SELECT * FROM reed_argument WHERE ${scope(g, p)} AND draft_id IS NULL AND version<=${version} ORDER BY version DESC LIMIT 1) d
- LEFT JOIN reed_argument r ON r.draft_id=d.operation_id AND r.version<=${version}`,
+ FROM (${basisQuery(g, p)}) b
+ LEFT JOIN (SELECT operation_id,reasoning,conflict,reading_revision,evidence FROM reed_argument
+ WHERE ${scope(g, p)} AND draft_id IS NULL ORDER BY version DESC LIMIT 1) d ON b.manifest IS NOT NULL
+ LEFT JOIN reed_argument r ON r.draft_id=d.operation_id AND r.version<=b.version`,
   );
-  if (!draft) return { version, snapshot };
+  if (!draft?.manifest) return;
+  const { version, manifest } = draft;
+  const snapshot = await digest(new TextEncoder().encode(manifest));
+  if (draft.draftId === null) return { version, snapshot };
   const {
     draftId,
     reasoning,

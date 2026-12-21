@@ -46,7 +46,7 @@ function testAuth(db: Store, secret: string, cached = false, joins = false) {
   const options = authOptions();
   return betterAuth({
     ...options,
-    advanced: joins ? { database: { joins: true } } : options.advanced,
+    advanced: { database: { joins } },
     session: cached
       ? { cookieCache: { enabled: true, maxAge: 300 } }
       : options.session,

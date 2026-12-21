@@ -62,8 +62,9 @@ population. Connections and OS caches survive. A Worker zero is below
 the observed millisecond resolution. Background load varied substantially.
 Use the counts for decisions and treat latency differences as inconclusive.
 
-Both tables report first call / warm p95 in milliseconds from the
-second of two consecutive runs after background activity subsided.
+The application and scaled probe tables give the baseline first call /
+warm p95 in milliseconds from the second of two consecutive runs after
+background activity subsided.
 
 | Path | SELECTs | D1 rows read | SQLite | Local D1 |
 | --- | ---: | ---: | ---: | ---: |
@@ -72,13 +73,48 @@ second of two consecutive runs after background activity subsided.
 | Reed preview question with access checks | 8 | 10 | 5.255 / 0.688 | 9 / 4 |
 | Bell list or tree with access checks | 3 | 6 | 0.941 / 0.298 | 2 / 2 |
 
-Both session modes used the unique token and user ID indexes. Keep
-separate reads until the complete authorization matrix passes with joins.
-Reed checks the grant again after reading. Removing that check to save
-queries would change the behavior. Bell reads the entire event history
-for two cousins. After restricting one, only the other profile remains
-and the comparison is unavailable. Repeat with long histories before
-generalizing this design.
+### Optimized application reads
+
+Compare `a304ac8` with the same measurement cases added against the
+optimized service. Run `pnpm test packages/server/src/auth --no-file-parallelism --silent=false`
+for the authorization matrix and both adapters. The [Reed workflow](../../packages/server/src/auth/access.cases.ts)
+uses two source copies and four activity entries. Measure after withdrawal,
+after issuing the reviewed report and after a correction makes it stale.
+
+| Path | SELECTs before → after | Local D1 rows before → after |
+| --- | ---: | ---: |
+| Session | 2 → 1 | 2 → 2 |
+| Reed preview | 8 → 6 | 10 → 10 |
+| Reed withdrawn | 17 → 13 | 120 → 120 |
+| Reed issued | 17 → 13 | 123 → 123 |
+| Reed corrected | 17 → 13 | 120 → 120 |
+| Bell list or tree, empty history | 3 → 2 | 6 → 7 |
+
+- Joined sessions retained both unique lookups and passed revocation and
+  tree checks with cookie caching off. Reed still checks access after
+  reading. Joining sessions alone took the full workflow to 15 SELECTs.
+- Reuse the prepared grant statement per database handle. Bind account
+  and tree on every execution and never reuse an authorization result.
+  A temporary comparison alternated 50 warm samples of 20 Reed lookups
+  after five warmups per variant. Rebuilding the same projection versus
+  reusing it took 0.202 versus 0.034 ms median per sample on SQLite.
+  Local D1 had the same median (3 ms) and p95 (5 ms) for both.
+- Group ordered activity per fragment. Two source bodies appeared twice
+  each before and once each after. Serialized source rows fell from
+  4,851 to 3,018 UTF-8 bytes on both hosts.
+- Read argument evidence, draft and review together. Combine the current
+  report and issued editions in a second statement. These saved two
+  SELECTs but offset the two local D1 row reads saved by grouping sources.
+- Bell returns one latest operation ID and checks retries in SQL. For a
+  restriction followed by 1,000 renames the serialized history fell from
+  163,077 to 64,038 bytes. The latest ID lookup raised local D1 reads
+  for that statement from 1,004 to 1,005. History still grows linearly.
+
+Byte counts measure serialized query results, excluding transport overhead.
+These changes reduce statements and repeated data. They establish neither
+a lower total D1 bill nor a deployed latency improvement. In disposable
+copies both hosts rejected a fixed tree binding, duplicated source rows,
+an ignored retry reason and the return to separate session and edition reads.
 
 ### Scaled database probes
 

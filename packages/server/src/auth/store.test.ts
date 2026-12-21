@@ -16,7 +16,10 @@ verifyAccess(() => {
   onTestFinished(() => client.close());
   return {
     store: sqliteDeployment(client),
-    connect: () => drizzle({ client, relations }),
+    connect: (logger) => drizzle({ client, relations, logger }),
+    inspect: async (query, args) => ({
+      rows: client.prepare(query).all(...args),
+    }),
   };
 }, directory);
 

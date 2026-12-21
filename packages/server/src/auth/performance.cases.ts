@@ -1,5 +1,9 @@
 import { drizzleAdapter } from '@better-auth/drizzle-adapter/relations-v2';
-import { authTables, type AuthDatabase } from '@folkledger/database/auth';
+import {
+  authTables,
+  currentGrant,
+  type AuthDatabase,
+} from '@folkledger/database/auth';
 import { deploy } from '@folkledger/database/deployment';
 import { betterAuth } from 'better-auth';
 import { defineRelations } from 'drizzle-orm';
@@ -45,7 +49,7 @@ type Open = (logger: {
   logQuery: (query: string, params: unknown[]) => void;
 }) => Lab;
 
-async function measure(
+export async function measure(
   host: string,
   cases: Record<string, () => Promise<unknown>>,
   check: (key: string, value: unknown) => void,
@@ -79,20 +83,26 @@ async function measure(
   }
 }
 
+export function captureReads() {
+  const log: { query: string; args: Value[] }[] = [];
+  const logger = {
+    logQuery(query: string, params: unknown[]) {
+      if (!/^select/i.test(query.trim())) return;
+      const args = params.map((value) => {
+        if (typeof value === 'string' || typeof value === 'number')
+          return value;
+        throw Error('Unexpected read parameter type');
+      });
+      log.push({ query, args });
+    },
+  };
+  return { log, logger };
+}
+
 export function verifyPerformance(host: 'SQLite' | 'D1', open: Open) {
   test('session plans and authorized Bell list and tree projections', async () => {
-    const log: { query: string; args: Value[] }[] = [];
-    const { db, store, prepare } = open({
-      logQuery(query, params) {
-        if (!/^select/i.test(query.trim())) return;
-        const args = params.map((value) => {
-          if (typeof value === 'string' || typeof value === 'number')
-            return value;
-          throw Error('Unexpected read parameter type');
-        });
-        log.push({ query, args });
-      },
-    });
+    const { log, logger } = captureReads();
+    const { db, store, prepare } = open(logger);
     await deploy(store);
     const secret = crypto.randomUUID() + crypto.randomUUID();
     const settings = {
@@ -141,12 +151,12 @@ export function verifyPerformance(host: 'SQLite' | 'D1', open: Open) {
     };
     const owner = (await store.read('SELECT user_id FROM reed_owner'))[0]
       ?.user_id;
-    expect(typeof owner).toBe('string');
+    if (typeof owner !== 'string') throw Error('Missing fictional owner');
     const counts: Record<string, number> = {
       separate: 2,
       joined: 1,
-      bell: 3,
-      reed: 8,
+      bell: 2,
+      reed: 6,
     };
     const cases = { separate, joined, bell, reed };
     await measure(host, cases, (name, result) => {
@@ -197,6 +207,40 @@ export function verifyPerformance(host: 'SQLite' | 'D1', open: Open) {
       { id: 'b', parent: 'Henry Bell', birth: 1893, names: ['Alex Bell'] },
     ]);
     expect(hidden?.comparison).toBeNull();
+    if (!hidden) throw Error('Missing restricted Bell case');
+    const grant = await currentGrant(db, owner, 'reed');
+    expect(grant?.permission).toBe('write');
+    expect((await currentGrant(db, owner, 'control'))?.permission).toBe('read');
+    expect(await currentGrant(db, 'other', 'reed')).toBeUndefined();
+    expect(await currentGrant(db, owner, 'reed')).toEqual(grant);
+    await store.commit([
+      {
+        sql: `WITH RECURSIVE n(i) AS (VALUES(1) UNION ALL SELECT i+1 FROM n WHERE i<1000)
+      INSERT INTO bell_event(operation_id,user_id,actor_id,grant_revision,recorded_at,prior,kind,subject,detail)
+      SELECT printf('%08d-0000-0000-0000-000000000000',i),?,actor_id,revision,'2026-01-01',
+      CASE WHEN i=1 THEN ? ELSE printf('%08d-0000-0000-0000-000000000000',i-1) END,'rename','b','Name '||i FROM n,tree_grant WHERE tree_id='bell' ORDER BY i`,
+        args: [owner, hidden.prior],
+      },
+    ]);
+    await measure(host, { longBell: bell }, (_, value) => {
+      const result = value as typeof hidden;
+      expect(result?.prior).toBe('00001000-0000-0000-0000-000000000000');
+      expect(result?.profiles).toHaveLength(1);
+      expect(result?.profiles[0]?.names).toHaveLength(1001);
+      expect(result?.profiles[0]?.names.at(-1)).toBe('Name 1000');
+    });
+    const history = log.at(-1)!;
+    const records = await prepare(history.query)(...history.args);
+    expect(records.rows[0]?.history).not.toContain(hidden.prior);
+    expect(records.rows[0]?.history).not.toContain(
+      '00001000-0000-0000-0000-000000000000',
+    );
+    console.info(
+      host,
+      'Bell history bytes/reads',
+      new TextEncoder().encode(JSON.stringify(records.rows)).length,
+      records.reads ?? 'n/a',
+    );
   }, 30000);
 
   test('hidden documents change shared BM25 but leave scoped order and count intact', async () => {

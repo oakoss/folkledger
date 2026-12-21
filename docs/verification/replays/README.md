@@ -95,8 +95,9 @@ GEN-15 replaced the [R48 session replay](../../research/0048-authentication-inte
 last present at `902d1ec`. The shared suites compare cookie caching on
 and off with both join settings. Only the cache-enabled control reused a
 revoked session. A fresh read denied it. Allowing a revoked grant in a
-disposable copy failed both host suites. Keep joins disabled in the
-service pending the full authorization matrix with joins enabled.
+disposable copy failed both host suites. GEN-29 enabled joins after the
+[authorization matrix](../../development/performance.md#optimized-application-reads)
+passed on Node SQLite and local Worker D1. Cookie caching remains off.
 
 GEN-29 replaced the remaining R51 family, enrollment and session
 fixtures and R17 ranking reconstruction last present at `20e08b8`.
