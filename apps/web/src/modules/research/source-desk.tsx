@@ -9,11 +9,16 @@ import { Button } from '#/components/ui/inputs/button';
 import { messages } from '#/i18n/messages';
 import { timestamp } from './timestamp';
 import { SearchHistory } from './search-history';
+import { IdentityReview } from './identity-review';
 import { readOutcome } from './outcome';
 import { CitationDetails } from './citation-details';
 import { CorrectionReview, type Edit } from './correction-review';
 import { submitResearch } from './research.functions';
 
+type Action =
+  | SourceCommand
+  | Edit
+  | Extract<ResearchInput, { kind: 'checkWithdrawal' }>;
 type Props = {
   treeId: string;
   question: Question;
@@ -28,7 +33,7 @@ export function SourceDesk({ treeId, question, onChange, onDenied }: Props) {
   const feedback = useRef<HTMLParagraphElement>(null);
   const reviewTarget = useRef<string | null>(null);
   const active = useRef<AbortController | null>(null);
-  const [retry, setRetry] = useState<SourceCommand | Edit | null>(null);
+  const [retry, setRetry] = useState<Action | null>(null);
   const [notice, setNotice] = useState('');
   const [confirm, setConfirm] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -58,7 +63,7 @@ export function SourceDesk({ treeId, question, onChange, onDenied }: Props) {
     )?.focus();
   }, [notice]);
 
-  async function send(command: SourceCommand | Edit) {
+  async function send(command: Action) {
     if (active.current) return;
     const controller = new AbortController();
     active.current = controller;
@@ -102,7 +107,9 @@ export function SourceDesk({ treeId, question, onChange, onDenied }: Props) {
       setNotice(
         proposed && outcome.status === 'applied'
           ? labels.proposalSaved
-          : labels.sourceRefreshed,
+          : command.kind === 'checkWithdrawal'
+            ? labels.identityStale
+            : labels.sourceRefreshed,
       );
       return;
     }
@@ -114,7 +121,7 @@ export function SourceDesk({ treeId, question, onChange, onDenied }: Props) {
     }
     if (outcome.status === 'invalid') {
       setRetry(null);
-      const invalid: Partial<Record<(SourceCommand | Edit)['kind'], string>> = {
+      const invalid: Partial<Record<Action['kind'], string>> = {
         proposeCorrection: labels.invalidCorrection,
         recordReading: labels.wrongName,
         attachSource: labels.badCopy,
@@ -124,6 +131,20 @@ export function SourceDesk({ treeId, question, onChange, onDenied }: Props) {
           ? (invalid[command.kind] ?? labels.sourceChanged)
           : labels.sourceChanged,
       );
+      return;
+    }
+    if (command.kind === 'checkWithdrawal') {
+      if (
+        outcome.status === 'read' &&
+        outcome.question.questionId === question.questionId
+      ) {
+        setRetry(null);
+        onChange(outcome.question);
+        setNotice(labels.identityCurrent);
+      } else {
+        setRetry(command);
+        setNotice(labels.sourceRetry);
+      }
       return;
     }
     if (
@@ -251,6 +272,7 @@ export function SourceDesk({ treeId, question, onChange, onDenied }: Props) {
       {question.evidence.map((item) => {
         const source = item.source;
         if (!source) return null;
+        const origin = source.originId && copies.get(source.originId);
         const done = new Set(source.history.map((entry) => entry.action));
         function record(
           action: 'located' | 'inspected' | 'checked' | 'withdrawn',
@@ -277,6 +299,8 @@ export function SourceDesk({ treeId, question, onChange, onDenied }: Props) {
         }
         return (
           <article
+            id={'copy-' + item.fragmentId}
+            tabIndex={-1}
             key={item.fragmentId}
             className="grid min-w-0 gap-4 border-t border-current/20 pt-5 wrap-anywhere"
           >
@@ -334,6 +358,36 @@ export function SourceDesk({ treeId, question, onChange, onDenied }: Props) {
                 disabled={disabled}
                 choices={inspectedPages}
                 send={(command) => void send(command)}
+              />
+            )}
+            {origin && source.identity && question.manageSources && (
+              <IdentityReview
+                key={source.identity.dismissed ? 'dismissed' : 'initial'}
+                directory={origin}
+                index={item}
+                comparison={source.identity}
+                disabled={disabled}
+                decide={(decision, basis) =>
+                  void send({
+                    ...target,
+                    kind: 'reviewIdentity',
+                    operationId: crypto.randomUUID(),
+                    fragmentId: item.fragmentId,
+                    originId: origin.fragmentId,
+                    readingRevision: origin.readingRevision,
+                    decision,
+                    basis,
+                  })
+                }
+                check={(snapshot) =>
+                  void send({
+                    kind: 'checkWithdrawal',
+                    treeId,
+                    questionId: question.questionId,
+                    fragmentId: item.fragmentId,
+                    snapshot,
+                  })
+                }
               />
             )}
             <SearchHistory

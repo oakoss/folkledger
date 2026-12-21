@@ -16,6 +16,17 @@ const upgrade = {
 };
 
 export function verifyMigrations(open: () => Parameters<typeof migrate>[0]) {
+  test('upgrade existing Reed stores without inventing identity decisions', async () => {
+    const store = open();
+    await migrate(store, release.slice(0, 9), expectedHistory.slice(0, 9));
+    await deploy(store);
+    await deploy(store);
+    expect(await store.read('SELECT * FROM reed_identity')).toEqual([]);
+    expect(await store.read('SELECT * FROM reed_dependency')).toEqual([]);
+    expect(
+      await store.read("SELECT origin FROM reed_references WHERE id='U'"),
+    ).toEqual([{ origin: 'P' }]);
+  });
   test('correction history and refresh work upgrade together or retry together', async () => {
     const store = open();
     await migrate(store, release.slice(0, 8), expectedHistory.slice(0, 8));

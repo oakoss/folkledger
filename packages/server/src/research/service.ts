@@ -161,9 +161,16 @@ async function execute(
   const grant = await store.authorize(input);
   if (!grant || grant.treeId !== input.treeId) return { status: 'denied' };
   let result: ResearchResult;
-  if (input.kind === 'readQuestion') {
+  if (input.kind === 'readQuestion' || input.kind === 'checkWithdrawal') {
     const question = await permittedQuestion(store, grant, input.questionId);
     if (!question) return { status: 'denied' };
+    if (input.kind === 'checkWithdrawal') {
+      const link = question.evidence.find(
+        (item) => item.fragmentId === input.fragmentId,
+      )?.source?.identity?.link;
+      if (!grant.canWrite || !link) return { status: 'denied' };
+      if (link.snapshot !== input.snapshot) return { status: 'stale' };
+    }
     result = { status: 'read', question };
   } else if (
     input.kind !== 'createQuestion' &&

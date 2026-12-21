@@ -125,6 +125,48 @@ export const release = [
       )`,
     ],
   },
+  {
+    name: '010-reed-identity',
+    statements: [
+      `CREATE VIEW reed_references(id,revision,locator,wording,origin) AS VALUES
+        ('H',1,'Household list, row 8','Martha Reid household, 7 Sample Lane',NULL),
+        ('P',1,'Residence register, entry 42','Martha Reid, 7 Sample Lane, Nashville',NULL),
+        ('U',1,NULL,'Martha Reid lived at 7 Sample Lane.','P')`,
+      `CREATE TABLE reed_identity (
+        operation_id TEXT PRIMARY KEY NOT NULL, tree_id TEXT NOT NULL, question_id TEXT NOT NULL,
+        question_revision INTEGER NOT NULL, fragment_id TEXT NOT NULL, origin_id TEXT NOT NULL,
+        source_revision INTEGER NOT NULL, reading_revision INTEGER NOT NULL,
+        actor_id TEXT NOT NULL, user_id TEXT NOT NULL, grant_revision INTEGER NOT NULL,
+        recorded_at TEXT NOT NULL, expires_at INTEGER NOT NULL, intent_digest TEXT NOT NULL,
+        left_id TEXT NOT NULL, right_id TEXT NOT NULL, basis TEXT NOT NULL, dependencies TEXT NOT NULL,
+        decision TEXT NOT NULL CHECK(decision IN ('link','neither')),
+        FOREIGN KEY(tree_id,question_id,question_revision) REFERENCES question_revision(tree_id,question_id,revision),
+        UNIQUE(tree_id,question_id,fragment_id,actor_id,user_id,decision)
+      )`,
+      `CREATE TABLE reed_dependency (
+        link_id TEXT NOT NULL REFERENCES reed_identity(operation_id),
+        node TEXT NOT NULL, revision INTEGER NOT NULL CHECK(revision>0),
+        inputs TEXT NOT NULL CHECK(json_valid(inputs)), subject TEXT, wording TEXT NOT NULL,
+        PRIMARY KEY(link_id,node,revision)
+      )`,
+      `CREATE TABLE reed_connection (
+        link_id TEXT NOT NULL REFERENCES reed_identity(operation_id),
+        left_id TEXT NOT NULL, right_id TEXT NOT NULL,
+        PRIMARY KEY(link_id,left_id,right_id), CHECK(left_id<>right_id)
+      )`,
+      `CREATE TRIGGER reed_link_exercise AFTER INSERT ON reed_identity WHEN NEW.decision='link'
+        BEGIN
+          INSERT INTO reed_dependency VALUES
+            (NEW.operation_id,'J',1,'["O","L"]',NEW.right_id,'Martha Reid worked as a clerk.'),
+            (NEW.operation_id,'K',1,'["L","H"]',NEW.right_id,'Proposed member of the Reid household'),
+            (NEW.operation_id,'S',1,'["J"]',NEW.right_id,'Martha worked as a clerk in Nashville.'),
+            (NEW.operation_id,'T',1,'["J","U"]',NEW.right_id,'Martha lived at 7 Sample Lane and worked as a clerk.');
+          INSERT INTO reed_dependency VALUES
+            (NEW.operation_id,'X',1,'["L"]',NULL,'Which name belongs on this note?'),
+            (NEW.operation_id,'Y',1,'["H"]',NEW.right_id,'Clarify the household locator as row 8.');
+        END`,
+    ],
+  },
 ] as const;
 
 export async function deploy(store: Store) {
