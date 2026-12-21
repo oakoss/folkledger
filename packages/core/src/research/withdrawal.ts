@@ -34,14 +34,22 @@ export function withdrawalImpact(link: {
   }
   return {
     remainingPath: paths.get(link.right),
-    effects: link.records.map((record) => ({
-      node: record.node,
-      outcome: !affected.has(record.node)
-        ? 'keep'
-        : record.subject === null
-          ? 'private'
-          : 'review',
-      surviving: record.inputs.filter((id) => !affected.has(id)),
-    })),
+    effects: link.records.map(
+      (
+        record,
+      ): {
+        node: string;
+        outcome: 'review' | 'private' | 'keep';
+        surviving: string[];
+      } => ({
+        node: record.node,
+        outcome: !affected.has(record.node)
+          ? 'keep'
+          : record.subject === null
+            ? 'private'
+            : 'review',
+        surviving: record.inputs.filter((id) => !affected.has(id)),
+      }),
+    ),
   };
 }

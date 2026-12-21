@@ -1,4 +1,5 @@
 import { drizzleAdapter } from '@better-auth/drizzle-adapter/relations-v2';
+import { withdrawalImpact } from '@folkledger/core';
 import {
   appendQuestion,
   currentReading,
@@ -167,6 +168,7 @@ export function reedAccess(
             { ...grant, sessionId: grant.sessionId },
             input,
             at,
+            withdrawalImpact,
           );
         },
         reading: (grant, id) => currentReading(db, grant, id),

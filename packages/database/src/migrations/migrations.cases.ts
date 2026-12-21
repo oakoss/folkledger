@@ -16,6 +16,14 @@ const upgrade = {
 };
 
 export function verifyMigrations(open: () => Parameters<typeof migrate>[0]) {
+  test('upgrade linked stores without assuming a withdrawal', async () => {
+    const store = open();
+    await migrate(store, release.slice(0, 10), expectedHistory.slice(0, 10));
+    await deploy(store);
+    await deploy(store);
+    expect(await store.read('SELECT * FROM reed_withdrawal')).toEqual([]);
+    expect(await store.read('SELECT * FROM reed_impact')).toEqual([]);
+  });
   test('upgrade existing Reed stores without inventing identity decisions', async () => {
     const store = open();
     await migrate(store, release.slice(0, 9), expectedHistory.slice(0, 9));

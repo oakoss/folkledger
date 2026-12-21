@@ -6,13 +6,14 @@ import { rows, type Authority } from './questions.ts';
 import type { Reader } from './visibility.ts';
 
 export type IdentityReview = {
-  kind: 'reviewIdentity';
   fragmentId: string;
   originId: string;
   readingRevision: number;
-  decision: 'link' | 'neither';
   basis: string;
-};
+} & (
+  | { kind: 'withdrawIdentity'; snapshot: string }
+  | { kind: 'reviewIdentity'; decision: 'link' | 'neither' }
+);
 
 type Dependency = {
   wording: string;
@@ -22,9 +23,28 @@ type Dependency = {
   subject: string | null;
 };
 
+type Effect = {
+  node: string;
+  outcome: 'review' | 'private' | 'keep';
+  surviving: string[];
+};
+export type Impact = (link: {
+  left: string;
+  right: string;
+  records: Dependency[];
+  connections: { left: string; right: string }[];
+}) => { remainingPath?: string[] | undefined; effects: Effect[] };
+
+const connections = sql`(SELECT json_group_array(json_object('left',left_id,'right',right_id) ORDER BY left_id,right_id)
+       FROM reed_connection WHERE link_id=i.operation_id)`;
+const records = sql`(SELECT json_group_array(json_object('node',d.node,'revision',d.revision,'inputs',json(d.inputs),'subject',d.subject,'wording',d.wording) ORDER BY d.node)
+     FROM reed_dependency d WHERE d.link_id=i.operation_id AND d.revision=COALESCE(
+       (SELECT revision FROM reed_impact WHERE link_id=d.link_id AND node=d.node),
+       (SELECT MAX(revision) FROM reed_dependency WHERE link_id=d.link_id AND node=d.node)))`;
+
 export async function identityHistory(
   db: AuthDatabase,
-  grant: Reader,
+  grant: Reader & Pick<Authority, 'grantRevision'>,
   question: string,
   revision: number,
 ) {
@@ -50,18 +70,17 @@ export async function identityHistory(
     rightId: string;
     reviewed: number;
     dependencies: string;
+    withdrawal: string | null;
+    effects: string;
     records: string;
     connections: string;
   }>(
     db,
     sql`SELECT i.fragment_id fragment,i.operation_id operation,i.decision,i.basis,
     i.left_id leftId,i.right_id rightId,i.reading_revision reviewed,i.dependencies,
-    (SELECT json_group_array(json_object('left',left_id,'right',right_id) ORDER BY left_id,right_id)
-       FROM reed_connection WHERE link_id=i.operation_id) connections,
-    (SELECT json_group_array(json_object('node',d.node,'revision',d.revision,'inputs',json(d.inputs),'subject',d.subject,'wording',d.wording) ORDER BY d.node)
-     FROM reed_dependency d WHERE d.link_id=i.operation_id AND d.revision=(
-       SELECT MAX(revision) FROM reed_dependency WHERE link_id=d.link_id AND node=d.node)) records
-    FROM reed_identity i WHERE i.tree_id=${grant.treeId} AND i.question_id=${question}
+    ${connections} connections, ${records} records,w.basis withdrawal,
+    (SELECT json_group_array(json_object('node',node,'outcome',outcome,'surviving',json(surviving)) ORDER BY node) FROM reed_impact WHERE link_id=i.operation_id) effects
+    FROM reed_identity i LEFT JOIN reed_withdrawal w ON w.link_id=i.operation_id WHERE i.tree_id=${grant.treeId} AND i.question_id=${question}
     AND i.actor_id=${grant.actorId} AND i.user_id=${grant.accountId}`,
   );
   return async (fragment: string, readingRevision: number) => {
@@ -76,9 +95,18 @@ export async function identityHistory(
     };
     const link = decisions.find((row) => row.decision === 'link');
     if (!link) return comparison;
+    const effects = JSON.parse(link.effects) as Effect[];
+    const dependencies = JSON.parse(link.records) as Dependency[];
     const snapshot = await digest(
       new TextEncoder().encode(
-        JSON.stringify([question, revision, readingRevision, references, link]),
+        JSON.stringify([
+          grant.grantRevision,
+          question,
+          revision,
+          readingRevision,
+          references,
+          link,
+        ]),
       ),
     );
     return {
@@ -93,7 +121,17 @@ export async function identityHistory(
           left: string;
           right: string;
         }[],
-        records: JSON.parse(link.records) as Dependency[],
+        records: link.withdrawal
+          ? dependencies.filter((record) =>
+              effects.some(
+                (effect) =>
+                  effect.node === record.node && effect.outcome !== 'private',
+              ),
+            )
+          : dependencies,
+        ...(link.withdrawal
+          ? { withdrawal: { basis: link.withdrawal, effects } }
+          : {}),
       },
     };
   };
@@ -111,6 +149,7 @@ export async function identityStatement(
   at: string,
   fingerprint: string,
   authority: SQL,
+  impact?: Impact,
 ) {
   const {
     questionId,
@@ -131,6 +170,36 @@ export async function identityStatement(
     false,
   );
   if (typeof copies === 'string') return copies;
+  if (input.kind === 'withdrawIdentity') {
+    if (!impact) throw Error('Missing impact resolver');
+    const compare = await identityHistory(
+      db,
+      grant,
+      questionId,
+      questionRevision,
+    );
+    const result = await compare(fragmentId, readingRevision);
+    const link = 'link' in result ? result.link : undefined;
+    if (!link || link.withdrawal || link.snapshot !== input.snapshot)
+      return 'stale' as const;
+    const plan = impact(link);
+    if (plan.remainingPath) return 'stale' as const;
+    const effects = plan.effects.map((effect, index) => ({
+      ...effect,
+      revision: link.records[index]?.revision,
+    }));
+    return sql`INSERT INTO reed_withdrawal(operation_id,link_id,tree_id,question_id,question_revision,fragment_id,origin_id,
+      reading_revision,user_id,actor_id,grant_revision,recorded_at,expires_at,intent_digest,snapshot,basis,effects)
+      SELECT ${operationId},i.operation_id,g.tree_id,${questionId},${questionRevision},${fragmentId},${originId},
+        ${readingRevision},g.user_id,g.actor_id,g.revision,${at},${Date.parse(at) + 30 * 86400000},${fingerprint},${input.snapshot},${input.basis},${JSON.stringify(effects)}
+      ${authority} AND i.tree_id=g.tree_id AND i.actor_id=g.actor_id AND i.user_id=g.user_id AND i.question_id=${questionId}
+      AND i.fragment_id=${fragmentId} AND i.origin_id=${originId} AND i.decision='link' AND i.left_id=${link.left} AND i.right_id=${link.right} AND ${sql.join(copies.checks, sql` AND `)}
+      AND NOT EXISTS(SELECT 1 FROM source_event WHERE operation_id=${operationId})
+      AND NOT EXISTS(SELECT 1 FROM reed_correction WHERE fragment_id=${originId} AND action='replace')
+      AND (SELECT COALESCE(MAX(base)+1,1) FROM reed_correction WHERE fragment_id=${originId} AND action='accept')=${readingRevision}
+      AND ${records}=${JSON.stringify(link.records)} AND ${connections}=${JSON.stringify(link.connections)}
+      ON CONFLICT DO NOTHING RETURNING operation_id`;
+  }
   return sql`INSERT INTO reed_identity(operation_id,tree_id,question_id,question_revision,fragment_id,origin_id,
     source_revision,reading_revision,actor_id,user_id,grant_revision,recorded_at,expires_at,intent_digest,
     left_id,right_id,basis,dependencies,decision)

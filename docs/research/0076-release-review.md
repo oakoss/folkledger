@@ -68,8 +68,10 @@ views and exclude derived snippets, counts, paths and export metadata.
 A different authorized viewer keeps access under their own grant.
 Revocation changes visibility. Erasure follows its own retention rules.
 
-**Disposable check.** The [21-node fixture](../verification/replays/README.md#four-runnable-checks)
-reconstructs the scenario. The original check reported one root for D
+**Disposable check.** The 21-node fixture at `d910e43` covered both branches.
+[Host tests](../../packages/server/src/auth/access.cases.ts) now cover Reed
+withdrawal. The [remaining replay](../verification/replays/README.md#four-runnable-checks)
+covers Brooks reachability. The original check reported one root for D
 and I, the affected set J, K, L, S, T, X, surviving support U for T,
 and Q alone from the restricted branch. Four deliberately incorrect
 variants failed. Counting copies added I, one-hop traversal missed S

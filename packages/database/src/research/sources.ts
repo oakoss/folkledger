@@ -15,6 +15,7 @@ import {
   identityHistory,
   identityStatement,
   type IdentityReview,
+  type Impact,
 } from './identity.ts';
 
 type Activity = 'located' | 'inspected' | 'checked' | 'reviewed' | 'withdrawn';
@@ -43,7 +44,7 @@ type Change = {
 
 export async function sourceFragments(
   db: AuthDatabase,
-  grant: Reader & { canWrite?: boolean },
+  grant: Reader & Pick<Authority, 'grantRevision'> & { canWrite?: boolean },
   id: string,
   revision: number,
 ) {
@@ -195,6 +196,7 @@ export async function recordSource(
   grant: Authority,
   input: Change,
   at: string,
+  impact?: Impact,
 ) {
   const { treeId, accountId, actorId, sessionId, grantRevision } = grant;
   const { questionId, operationId, questionRevision, sourceRevision } = input;
@@ -249,7 +251,10 @@ export async function recordSource(
       UNION ALL SELECT user_id,actor_id,tree_id,'citation',fragment_id,origin_id,intent_digest,expires_at FROM reed_citation WHERE operation_id=${operationId}
       UNION ALL SELECT user_id,actor_id,tree_id,'search',fragment_id,NULL,intent_digest,expires_at FROM reed_search WHERE operation_id=${operationId}
       UNION ALL SELECT user_id,actor_id,tree_id,'correction',fragment_id,NULL,intent_digest,expires_at FROM reed_correction WHERE operation_id=${operationId}
-      UNION ALL SELECT user_id,actor_id,tree_id,'identity',fragment_id,origin_id,intent_digest,expires_at FROM reed_identity WHERE operation_id=${operationId}
+      UNION ALL SELECT * FROM (
+        SELECT user_id,actor_id,tree_id,'identity',fragment_id,origin_id,intent_digest,expires_at FROM reed_identity WHERE operation_id=${operationId}
+        UNION ALL SELECT user_id,actor_id,tree_id,'withdrawal',fragment_id,origin_id,intent_digest,expires_at FROM reed_withdrawal WHERE operation_id=${operationId}
+      )
     ) e`,
     );
     if (!row) return;
@@ -277,6 +282,7 @@ export async function recordSource(
   if (!head) return 'denied';
   if (head.revision !== questionRevision) return 'stale';
   const authority = sql`FROM tree_grant g JOIN session s ON s.user_id=g.user_id
+ ${input.kind === 'withdrawIdentity' ? sql`JOIN reed_identity i ON i.tree_id=g.tree_id` : sql.empty()}
  WHERE g.user_id=${accountId} AND g.tree_id=${treeId} AND g.actor_id=${actorId} AND g.permission='write' AND g.revision=${grantRevision}
  AND s.id=${sessionId} AND s.expires_at>unixepoch('subsecond')*1000
  AND (SELECT MAX(revision) FROM question_revision WHERE tree_id=g.tree_id AND question_id=${questionId})=${questionRevision}
@@ -284,8 +290,9 @@ export async function recordSource(
  AND NOT EXISTS(SELECT 1 FROM reed_citation WHERE operation_id=${operationId})
  AND NOT EXISTS(SELECT 1 FROM reed_search WHERE operation_id=${operationId})
  AND NOT EXISTS(SELECT 1 FROM reed_correction WHERE operation_id=${operationId})
- AND NOT EXISTS(SELECT 1 FROM reed_identity WHERE operation_id=${operationId})`;
-  if (input.kind === 'reviewIdentity') {
+ AND NOT EXISTS(SELECT 1 FROM reed_identity WHERE operation_id=${operationId})
+ AND NOT EXISTS(SELECT 1 FROM reed_withdrawal WHERE operation_id=${operationId})`;
+  if (input.kind === 'reviewIdentity' || input.kind === 'withdrawIdentity') {
     const statement = await identityStatement(
       db,
       grant,
@@ -293,7 +300,10 @@ export async function recordSource(
       at,
       fingerprint,
       authority,
+      impact,
     );
+    if (statement === 'stale' && input.kind === 'withdrawIdentity')
+      return (await prior()) ?? statement;
     return typeof statement === 'string' ? statement : insert(statement);
   }
   if (

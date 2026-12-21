@@ -107,7 +107,8 @@ export function SourceDesk({ treeId, question, onChange, onDenied }: Props) {
       setNotice(
         proposed && outcome.status === 'applied'
           ? labels.proposalSaved
-          : command.kind === 'checkWithdrawal'
+          : command.kind === 'checkWithdrawal' ||
+              command.kind === 'withdrawIdentity'
             ? labels.identityStale
             : labels.sourceRefreshed,
       );
@@ -159,7 +160,9 @@ export function SourceDesk({ treeId, question, onChange, onDenied }: Props) {
       setNotice(
         command.kind === 'recordSearch'
           ? labels.searchSaved
-          : labels.sourceSaved,
+          : command.kind === 'withdrawIdentity'
+            ? labels.identitySaved
+            : labels.sourceSaved,
       );
       return;
     }
@@ -360,36 +363,51 @@ export function SourceDesk({ treeId, question, onChange, onDenied }: Props) {
                 send={(command) => void send(command)}
               />
             )}
-            {origin && source.identity && question.manageSources && (
-              <IdentityReview
-                key={source.identity.dismissed ? 'dismissed' : 'initial'}
-                directory={origin}
-                index={item}
-                comparison={source.identity}
-                disabled={disabled}
-                decide={(decision, basis) =>
-                  void send({
-                    ...target,
-                    kind: 'reviewIdentity',
-                    operationId: crypto.randomUUID(),
-                    fragmentId: item.fragmentId,
-                    originId: origin.fragmentId,
-                    readingRevision: origin.readingRevision,
-                    decision,
-                    basis,
-                  })
-                }
-                check={(snapshot) =>
-                  void send({
-                    kind: 'checkWithdrawal',
-                    treeId,
-                    questionId: question.questionId,
-                    fragmentId: item.fragmentId,
-                    snapshot,
-                  })
-                }
-              />
-            )}
+            {origin &&
+              source.identity &&
+              question.manageSources &&
+              retry?.kind !== 'withdrawIdentity' && (
+                <IdentityReview
+                  key={source.identity.dismissed ? 'dismissed' : 'initial'}
+                  directory={origin}
+                  index={item}
+                  comparison={source.identity}
+                  withdraw={(snapshot, basis) =>
+                    void send({
+                      ...target,
+                      kind: 'withdrawIdentity',
+                      operationId: crypto.randomUUID(),
+                      fragmentId: item.fragmentId,
+                      originId: origin.fragmentId,
+                      readingRevision: origin.readingRevision,
+                      snapshot,
+                      basis,
+                    })
+                  }
+                  disabled={disabled}
+                  decide={(decision, basis) =>
+                    void send({
+                      ...target,
+                      kind: 'reviewIdentity',
+                      operationId: crypto.randomUUID(),
+                      fragmentId: item.fragmentId,
+                      originId: origin.fragmentId,
+                      readingRevision: origin.readingRevision,
+                      decision,
+                      basis,
+                    })
+                  }
+                  check={(snapshot) =>
+                    void send({
+                      kind: 'checkWithdrawal',
+                      treeId,
+                      questionId: question.questionId,
+                      fragmentId: item.fragmentId,
+                      snapshot,
+                    })
+                  }
+                />
+              )}
             <SearchHistory
               source={source}
               disabled={disabled}
