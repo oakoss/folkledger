@@ -80,7 +80,7 @@ not repository tests.
 
 ### Relational queries on RC.6
 
-[Repeat the workspace checks and remaining trials](../verification/replays/README.md#reed-database-replay).
+[Run the replacement workspace checks](../verification/replays/README.md#reed-database-replay).
 
 20 December 2026 UTC · Follow-up to [A35](../adrs/0035-drizzle.md).
 Use the [Relations v2 builder](https://orm.drizzle.team/docs/rqb).

@@ -36,6 +36,124 @@ workloads when the views exist. Record baseline, candidate, difference,
 host and explanation in the review. Leave unavailable paths unverified.
 See [S36.3](../specs/platform.md#s36) and [S46.3](../specs/operations.md#s46).
 
+## GEN-29 scoped reads
+
+Run `pnpm test performance --no-file-parallelism --reporter=verbose --silent=false`
+for the [shared cases](../../packages/server/src/auth/performance.cases.ts).
+The [Node adapter](../../packages/server/src/auth/performance.test.ts)
+uses in-memory SQLite. The [Worker adapter](../../packages/server/src/auth/performance.worker.test.ts)
+uses disposable local D1 inside workerd. No remote service or paid fallback
+is involved. Keep timings informational.
+
+### Application paths
+
+Fictional preview owner on `20e08b8` plus these tests, lockfile blob
+`3445d1c`, macOS arm64 desktop, 12 logical CPUs, Node 26.15.1, pnpm
+12.30.1. Each call checks the same signed-in account or projection.
+The read totals come from replaying the captured SELECTs with the same
+parameters outside the timer on local D1. Only query plans, counts and
+durations are printed. SQLite provides plans here without row telemetry.
+
+Rotate execution order. Record the first call, discard the next four
+and take the median and nearest-rank p95 of 50 warm calls. Time through
+result materialization, excluding assertions, browser and network.
+Cold here means the first invocation after setup or increasing the
+population. Connections and OS caches survive. A Worker zero is below
+the observed millisecond resolution. Background load varied substantially.
+Use the counts for decisions and treat latency differences as inconclusive.
+
+Both tables report first call / warm p95 in milliseconds from the
+second of two consecutive runs after background activity subsided.
+
+| Path | SELECTs | D1 rows read | SQLite | Local D1 |
+| --- | ---: | ---: | ---: | ---: |
+| Session alone, separate | 2 | 2 | 2.092 / 0.282 | 2 / 1 |
+| Session alone, joined | 1 | 2 | 2.068 / 0.331 | 10 / 1 |
+| Reed preview question with access checks | 8 | 10 | 5.255 / 0.688 | 9 / 4 |
+| Bell list or tree with access checks | 3 | 6 | 0.941 / 0.298 | 2 / 2 |
+
+Both session modes used the unique token and user ID indexes. Keep
+separate reads until the complete authorization matrix passes with joins.
+Reed checks the grant again after reading. Removing that check to save
+queries would change the behavior. Bell reads the entire event history
+for two cousins. After restricting one, only the other profile remains
+and the comparison is unavailable. Repeat with long histories before
+generalizing this design.
+
+### Scaled database probes
+
+These are fictional database measurements, separate from the two-person
+Bell UI. The filtered query asks for up to 20 names after ID 1. Only
+19 match, forcing a scan to the end of the scoped range. Repeat after
+adding matching names in a second tree with identical IDs. The ordered
+result and count must stay fixed. Reuse the profile statement across
+trees A, B and A. The page has 20 parents with ten events each from
+10,000 events per tree. Compare ordered fields including child ownership.
+
+| Store | People | Filter | Profile | Nested page | Bulk page |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| SQLite | 1,000 | 0.11 / 0.109 | 0.016 / 0.006 | 0.428 / 0.264 | 0.246 / 0.159 |
+| SQLite | 10,000 | 0.614 / 0.607 | 0.003 / 0.005 | 0.196 / 0.213 | 0.13 / 0.141 |
+| SQLite | 50,000 | 3.353 / 4.943 | 0.009 / 0.01 | 0.351 / 0.302 | 0.149 / 0.159 |
+| D1 | 1,000 | 0 / 1 | 1 / 1 | 1 / 1 | 1 / 1 |
+| D1 | 10,000 | 1 / 1 | 0 / 1 | 1 / 1 | 1 / 2 |
+| D1 | 50,000 | 3 / 4 | 1 / 1 | 0 / 1 | 1 / 1 |
+
+At 10k, the two quieter runs gave warm filtered p95 of 0.606 and
+0.607 ms on SQLite and 1 ms on local D1 both times. Under heavy CPU
+contention the previous two runs ranged from 18.489 to 44.278 ms on
+SQLite and 58 to 71 ms on local D1. All four database probes were
+below 1,000 ms. The application target remains unverified.
+
+| Strategy | Statements | D1 rows read without lookup | With lookup |
+| --- | ---: | ---: | ---: |
+| Per person, control only | 21 | 200,240 | 240 |
+| Bulk range with overflow check | 2 | 10,221 | 221 |
+| Drizzle nested | 1 | 180,230 | 220 |
+
+Dropping the fixture index changed the nested plan from a tree and
+person seek to a tree-only seek. Recreating it restored the counts.
+One event insert cost three D1 writes with the index and two without.
+No application schema change. Two auth regenerations matched Git.
+One profile read cost one row. Filtered search read the full population
+at every scale. For a simulated month of 1,000 searches at 10k, 1,000
+profile reads, 1,000 nested pages and 100 indexed event inserts, those
+reads total 10,221,000 rows plus 300 writes. This model excludes insert
+reads, authentication, CPU, storage and transfer. It is not a bill.
+
+In the separate FTS5 case, ten hidden inserts reversed shared BM25
+ranking even after filtering. Deleting them restored the order. The
+permitted corpus preserved both hits in order throughout. Keep scoring
+scoped before ranking. Repeat through production search when available.
+The actual Bell list and tree share one read. Neither provides scalable
+person search, profile loading or recursive expansion. Those end-to-end
+targets, mixed reviewer and agent access, phone, media and fan-out
+variation, deployed D1 and consenting field p75 remain unverified.
+
+### Build deltas
+
+One cold Chromium context per route over loopback on the Nitro and
+Worker production builds. Both returned the same totals. Sum per-file
+Node gzip sizes excluding HTML, maps and protocol overhead. The last
+column counts JavaScript served under changed URLs after the heading
+edit described below. Restoring the heading restored all initial JS URLs
+on both hosts.
+
+| Route | JS requests | Decoded JS bytes | Gzip JS bytes | Changed gzip JS bytes |
+| --- | ---: | ---: | ---: | ---: |
+| Home | 9 | 399,232 | 127,543 | 34,934 |
+| Sign-in | 9 | 530,276 | 162,946 | 35,625 |
+| Reed dashboard | 11 | 609,706 | 184,160 | 55,115 |
+| Bell | 9 | 577,371 | 178,577 | 49,973 |
+
+Compared with GEN-9, the Worker bundle directory grew from 260,779
+to 1,126,271 gzip bytes (+865,492, 5,148,693 raw). Home assets including
+CSS and the mark grew from 114,141 to 144,628 gzip bytes (+30,487,
+507,447 raw, eleven requests). These cumulative differences include
+sign-in, validation and research features. They do not isolate a single
+dependency. Keep new budgets open. The GEN-9 Linux RSS, throughput
+and marker-only timings have no like-for-like measurement here.
+
 ## GEN-16 browser bundles
 
 Keep TanStack Start's automatic route splitting. Precompile ArkType contracts
