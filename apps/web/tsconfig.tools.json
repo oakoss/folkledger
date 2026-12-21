@@ -6,8 +6,8 @@
   },
   "include": [
     "*.ts",
-    "src/server.ts",
-    "src/worker.ts",
+    "src/server/node.server.ts",
+    "src/server/worker.server.ts",
     "runtime/**/*.ts",
     "scripts/**/*.ts",
     "tests/**/*.ts"

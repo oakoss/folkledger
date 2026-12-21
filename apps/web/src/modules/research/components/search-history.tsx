@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { Question } from '@folkledger/contracts';
 import { Button } from '#/components/ui/inputs/button';
 import { messages } from '#/i18n/messages';
-import { timestamp } from './timestamp';
+import { timestamp } from '../lib/timestamp';
 
 type Source = NonNullable<Question['evidence'][number]['source']>;
 type Choice = NonNullable<Source['choices']>[number];

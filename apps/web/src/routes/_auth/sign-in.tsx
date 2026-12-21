@@ -2,7 +2,8 @@ import { createFileRoute, useHydrated } from '@tanstack/react-router';
 import { useState } from 'react';
 import { messages } from '#/i18n/messages';
 import { Button } from '#/components/ui/inputs/button';
-import { changeSession, questionSearch } from '#/modules/research/session';
+import { changeSession } from '#/modules/auth/api/change-session';
+import { questionSearch } from '#/modules/research/validators';
 
 export const Route = createFileRoute('/_auth/sign-in')({
   validateSearch: questionSearch,

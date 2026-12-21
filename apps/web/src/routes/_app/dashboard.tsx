@@ -6,11 +6,12 @@ import {
 } from '@folkledger/contracts';
 import { messages } from '#/i18n/messages';
 import { Button } from '#/components/ui/inputs/button';
-import { changeSession, questionSearch } from '#/modules/research/session';
-import { readOutcome } from '#/modules/research/outcome';
-import { SourceDesk } from '#/modules/research/source-desk';
-import { OpenQuestion } from '#/modules/research/open-question';
-import { submitResearch } from '#/modules/research/research.functions';
+import { changeSession } from '#/modules/auth/api/change-session';
+import { questionSearch } from '#/modules/research/validators';
+import { readOutcome } from '#/modules/research/lib/outcome';
+import { SourceDesk } from '#/modules/research/components/source-desk';
+import { OpenQuestion } from '#/modules/research/components/open-question';
+import { submitResearch } from '#/modules/research/api/submit-research.functions';
 
 export const Route = createFileRoute('/_app/dashboard')({
   validateSearch: questionSearch,

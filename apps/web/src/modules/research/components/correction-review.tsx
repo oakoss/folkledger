@@ -5,9 +5,9 @@ import type {
 } from '@folkledger/contracts';
 import { Button } from '#/components/ui/inputs/button';
 import { messages } from '#/i18n/messages';
-import { timestamp } from './timestamp';
+import { timestamp } from '../lib/timestamp';
 
-export type Edit = Extract<ResearchCommand, { kind: 'proposeCorrection' }>;
+type Edit = Extract<ResearchCommand, { kind: 'proposeCorrection' }>;
 type Copy = Question['evidence'][number];
 
 export function CorrectionReview({

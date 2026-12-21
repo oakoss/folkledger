@@ -8,5 +8,5 @@
   },
   "include": ["src"],
   "references": [{ "path": "./tsconfig.oakoss.json" }],
-  "exclude": ["src/server.ts", "src/worker.ts"]
+  "exclude": ["src/server/node.server.ts", "src/server/worker.server.ts"]
 }

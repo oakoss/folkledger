@@ -45,7 +45,10 @@ test('Vite denies direct client loads of private modules even without a server s
     for (const path of [
       'packages/database/src/migrations/readiness.ts',
       'packages/server/src/config.ts',
-      'apps/web/src/modules/research/research.server.ts',
+      'apps/web/src/modules/research/api/research.server.ts',
+      'apps/web/src/server/node.server.ts',
+      'apps/web/src/server/worker.server.ts',
+      'apps/web/src/server/handle.server.ts',
     ]) {
       const id = '/@fs/' + resolve(path).replaceAll('\\', '/');
       await expect(client.transformRequest(id)).rejects.toThrow(
