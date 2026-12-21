@@ -155,7 +155,11 @@ export function OpenQuestion() {
             previous?.discard();
           } catch {
             if (controller.signal.aborted) return;
-            setNotice(labels.memoryOnly);
+            if (scope.current.secret !== key.secret) {
+              scope.current = key;
+              store.current = null;
+              setNotice(labels.memoryOnly);
+            }
           }
           pending.current = null;
           setState(operation.current ? 'retry' : 'idle');
