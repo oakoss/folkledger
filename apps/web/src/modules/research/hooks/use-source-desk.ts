@@ -228,13 +228,17 @@ export function useSourceDesk({
     feedback,
     notice,
     disabled,
-    retry,
+    retry: retry ? () => void send(retry) : undefined,
     pending,
-    confirm,
-    setConfirm,
-    send,
     attach,
-    record,
-    target,
+    actions: {
+      confirm,
+      setConfirm,
+      send,
+      record,
+      target,
+      disabled,
+      withdrawalPending: retry?.kind === 'withdrawIdentity',
+    },
   };
 }

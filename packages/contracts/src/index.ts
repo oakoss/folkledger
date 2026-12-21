@@ -1,6 +1,7 @@
 export {
   parseQuestionReference,
   parseResearchInput,
+  researchTextLimit,
   safeResearchResult,
   type Question,
   type ResearchCommand,

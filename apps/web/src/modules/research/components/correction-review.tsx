@@ -1,7 +1,8 @@
-import type {
-  Question,
-  ResearchCommand,
-  SourceCommand,
+import {
+  researchTextLimit,
+  type Question,
+  type ResearchCommand,
+  type SourceCommand,
 } from '@folkledger/contracts';
 import { Button } from '#/components/ui/inputs/button';
 import { messages } from '#/i18n/messages';
@@ -172,7 +173,7 @@ export function CorrectionReview({
                   name="reason"
                   required
                   disabled={disabled}
-                  maxLength={4096}
+                  maxLength={researchTextLimit}
                 />
               </label>
               <Button

@@ -1,3 +1,4 @@
+import { researchTextLimit } from '@folkledger/contracts';
 import { Button } from '#/components/ui/inputs/button';
 import { messages } from '#/i18n/messages';
 import { useOpenQuestion } from '../hooks/use-open-question';
@@ -36,7 +37,7 @@ export function OpenQuestion() {
           className="rounded-lg border bg-white p-3"
           value={text}
           required
-          maxLength={4096}
+          maxLength={researchTextLimit}
           readOnly={!ready || outdated || state !== 'idle'}
           onChange={(event) => edit(event.target.value)}
         />

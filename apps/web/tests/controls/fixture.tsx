@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { Question } from '../../src/modules/research/components/question';
+import { OpenQuestion } from '../../src/modules/research/components/open-question';
 import { useHydrated } from '@tanstack/react-router';
 import { I18nProvider } from 'react-aria-components';
 import {
@@ -15,6 +17,8 @@ export function Fixture({ query }: { query: string }) {
   const labels = messages(region);
   const [action, setAction] = useState('');
   const rtl = params.has('rtl');
+  if (params.has('draft')) return <OpenQuestion />;
+  if (params.has('question')) return <Question treeId="reed" questionId="Q" />;
   if (params.has('immediate'))
     return (
       <form method="post" action="/submit">

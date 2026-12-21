@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { Question } from '@folkledger/contracts';
+import { researchTextLimit, type Question } from '@folkledger/contracts';
 import { withdrawalImpact } from '@folkledger/core';
 import { Button } from '#/components/ui/inputs/button';
 import { messages } from '#/i18n/messages';
@@ -105,7 +105,7 @@ export function IdentityReview({
               className="min-w-0 rounded-lg border bg-white p-3"
               required
               disabled={disabled}
-              maxLength={4096}
+              maxLength={researchTextLimit}
               value={basis}
               onChange={(event) => setBasis(event.target.value)}
             />
@@ -272,7 +272,7 @@ function WithdrawalPreview({
                       className="min-w-0 rounded-lg border bg-white p-3"
                       required
                       disabled={disabled}
-                      maxLength={4096}
+                      maxLength={researchTextLimit}
                       value={reason}
                       onChange={(event) => setReason(event.target.value)}
                     />

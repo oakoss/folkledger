@@ -62,6 +62,13 @@ these locations.
 | `lib/` | Module helpers independent of React, such as response decoding and draft storage. |
 | `validators.ts` | Adapt shared contracts to route search parameters. Keep the schemas in contracts. |
 
+The dashboard keys `Question` by tree and question so changing either
+discards the old view and cancels its read in `useQuestion`. `SourceDesk`
+shares one pending operation and retry through `useSourceDesk` across
+`SourceAttachment` and every `SourceCard`. Keep draft recovery in
+`useOpenQuestion`. Use `researchTextLimit` from `@folkledger/contracts`
+for the matching fields and draft validation.
+
 The [auth module](../../apps/web/src/modules/auth/api/change-session.ts)
 owns session changes. Keep shared product controls in
 [components/folkledger](../../apps/web/src/components/folkledger/) and

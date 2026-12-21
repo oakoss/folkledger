@@ -1,0 +1,223 @@
+import type { Question } from '@folkledger/contracts';
+import { Button } from '#/components/ui/inputs/button';
+import { messages } from '#/i18n/messages';
+import { timestamp } from '../lib/timestamp';
+import type { useSourceDesk } from '../hooks/use-source-desk';
+import { SearchHistory } from './search-history';
+import { IdentityReview } from './identity-review';
+import { CitationDetails } from './citation-details';
+import { CorrectionReview } from './correction-review';
+
+type Copy = Question['evidence'][number];
+type Props = {
+  item: Copy;
+  question: Question;
+  copies: ReadonlyMap<string, Copy>;
+  inspectedPages: Copy[];
+  actions: ReturnType<typeof useSourceDesk>['actions'];
+};
+
+export function SourceCard({
+  item,
+  question,
+  copies,
+  inspectedPages,
+  actions,
+}: Props) {
+  const {
+    withdrawalPending,
+    disabled,
+    send,
+    record,
+    target,
+    confirm,
+    setConfirm,
+  } = actions;
+  const labels = messages();
+  const { treeId } = target;
+  const source = item.source;
+  if (!source) return null;
+  const origin = source.originId && copies.get(source.originId);
+  const done = new Set(source.history.map((entry) => entry.action));
+  return (
+    <article
+      id={'copy-' + item.fragmentId}
+      tabIndex={-1}
+      className="grid min-w-0 gap-4 border-t border-current/20 pt-5 wrap-anywhere"
+    >
+      <h4 className="font-serif text-2xl">{item.locator}</h4>
+      <p>
+        {labels.sourceCitation} · {labels.sourceVersion} {item.sourceRevision} ·{' '}
+        {item.reading}
+      </p>
+      <img
+        className="w-full"
+        src={'data:image/svg+xml;base64,' + source.content}
+        alt={item.locator + ' · ' + item.reading}
+      />
+      <div className="grid gap-2">
+        <h5 className="font-semibold">{labels.sourceHistory}</h5>
+        <p>
+          {source.acquisition} ·{' '}
+          {source.rights === 'private' ? labels.privateCopy : labels.treeCopy}
+        </p>
+        <ol className="grid gap-2">
+          {source.history.map((entry) => (
+            <li key={entry.action}>
+              {labels[entry.action]} ·{' '}
+              {entry.self ? labels.currentResearcher : entry.actorId} ·{' '}
+              <time dateTime={entry.at}>
+                {timestamp.format(new Date(entry.at))}
+              </time>
+            </li>
+          ))}
+        </ol>
+        {!done.has('reviewed') && <p>{labels.noReview}</p>}
+      </div>
+      <CitationDetails
+        item={item}
+        canWrite={!!question.manageSources}
+        copies={copies}
+        choices={inspectedPages}
+        disabled={disabled}
+        save={(change) =>
+          void send({
+            ...target,
+            fragmentId: item.fragmentId,
+            operationId: crypto.randomUUID(),
+            ...change,
+          })
+        }
+      />
+      {source.directory?.observation && (
+        <CorrectionReview
+          item={item}
+          question={question}
+          treeId={treeId}
+          disabled={disabled}
+          choices={inspectedPages}
+          send={(command) => void send(command)}
+        />
+      )}
+      {origin &&
+        source.identity &&
+        question.manageSources &&
+        !withdrawalPending && (
+          <IdentityReview
+            key={source.identity.dismissed ? 'dismissed' : 'initial'}
+            directory={origin}
+            index={item}
+            comparison={source.identity}
+            withdraw={(snapshot, basis) =>
+              void send({
+                ...target,
+                kind: 'withdrawIdentity',
+                operationId: crypto.randomUUID(),
+                fragmentId: item.fragmentId,
+                originId: origin.fragmentId,
+                readingRevision: origin.readingRevision,
+                snapshot,
+                basis,
+              })
+            }
+            disabled={disabled}
+            decide={(decision, basis) =>
+              void send({
+                ...target,
+                kind: 'reviewIdentity',
+                operationId: crypto.randomUUID(),
+                fragmentId: item.fragmentId,
+                originId: origin.fragmentId,
+                readingRevision: origin.readingRevision,
+                decision,
+                basis,
+              })
+            }
+            check={(snapshot) =>
+              void send({
+                kind: 'checkWithdrawal',
+                treeId,
+                questionId: question.questionId,
+                fragmentId: item.fragmentId,
+                snapshot,
+              })
+            }
+          />
+        )}
+      <SearchHistory
+        source={source}
+        disabled={disabled}
+        save={(attempt) =>
+          void send({
+            ...target,
+            kind: 'recordSearch',
+            fragmentId: item.fragmentId,
+            operationId: crypto.randomUUID(),
+            attempt,
+          })
+        }
+      />
+      {question.manageSources && (
+        <div className="flex flex-wrap gap-3">
+          {!done.has('located') && (
+            <Button
+              variant="outline"
+              isDisabled={disabled}
+              onPress={() => record(item, 'located')}
+            >
+              {labels.markLocated}
+            </Button>
+          )}
+          {!done.has('inspected') ? (
+            <Button
+              variant="outline"
+              isDisabled={disabled}
+              onPress={() => record(item, 'inspected')}
+            >
+              {labels.markInspected}
+            </Button>
+          ) : (
+            !done.has('checked') && (
+              <Button
+                variant="outline"
+                isDisabled={disabled}
+                onPress={() => record(item, 'checked')}
+              >
+                {labels.markChecked}
+              </Button>
+            )
+          )}
+          {source.owned &&
+            (confirm === item.fragmentId ? (
+              <>
+                <p role="alert" className="basis-full">
+                  {labels.confirmWithdraw}
+                </p>
+                <Button
+                  variant="outline"
+                  isDisabled={disabled}
+                  onPress={() => setConfirm(null)}
+                >
+                  {labels.keepCopy}
+                </Button>
+                <Button
+                  isDisabled={disabled}
+                  onPress={() => record(item, 'withdrawn')}
+                >
+                  {labels.withdrawCopy}
+                </Button>
+              </>
+            ) : (
+              <Button
+                variant="outline"
+                isDisabled={disabled}
+                onPress={() => setConfirm(item.fragmentId)}
+              >
+                {labels.withdrawCopy}
+              </Button>
+            ))}
+        </div>
+      )}
+    </article>
+  );
+}

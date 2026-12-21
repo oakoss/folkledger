@@ -1,10 +1,11 @@
 import { type } from 'arktype';
+import { researchTextLimit } from '@folkledger/contracts';
 
 const draft = type({
   '+': 'reject',
   version: '1',
   revision: '0',
-  text: 'string <= 4096',
+  text: type('string').atMostLength(researchTextLimit),
   operation: 'string.uuid | null',
 });
 
