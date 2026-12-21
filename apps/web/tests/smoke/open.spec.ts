@@ -577,7 +577,10 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
       ),
     ).toBe(true);
     await test.step('review a private argument, recover a lost decision and defer the other claims', async () => {
-      const privateText = 'Only the directory directly lists employment.';
+      const privateText =
+        'Only the directory directly lists employment. Check the long name ' +
+        'Reed'.repeat(48) +
+        '.';
       await page.getByLabel('Why does the evidence').fill(privateText);
       await expect(button('Save private draft')).toBeDisabled();
       await page
@@ -661,6 +664,80 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
         ),
       ).toBe(true);
     });
+    await test.step('preview privately, issue once and print the cited edition', async () => {
+      const panel = page.locator('.edition-panel');
+      await button('Preview edition').click();
+      const sheet = panel.locator('.edition-sheet');
+      await expect(sheet).toContainText('Business license register');
+      await expect(sheet).toContainText(
+        'Only the directory directly lists employment.',
+      );
+      await expect(sheet).toContainText('M. Reed, clerk');
+      await expect(sheet).toContainText('Reed'.repeat(48));
+      await expect(sheet).not.toContainText(
+        /Held privately|Who owned the mill|Mixed narrative|Dependent story/,
+      );
+      await expect(sheet).toContainText('Identity uncertain');
+      await expect(sheet).toContainText('Partnership filings', {
+        ignoreCase: true,
+      });
+      await expect(sheet.locator('footer li')).toHaveCount(4);
+      for (const width of [320, 1280]) {
+        await page.setViewportSize({ width, height: 800 });
+        expect(
+          await sheet.evaluate(
+            (node) =>
+              node.scrollWidth <= node.clientWidth &&
+              document.documentElement.scrollWidth <= innerWidth,
+          ),
+        ).toBe(true);
+      }
+      await sheet
+        .getByRole('link', { name: 'Reference 3', exact: true })
+        .press('Enter');
+      await expect(sheet.locator('footer li').nth(2)).toBeFocused();
+      await sheet
+        .getByRole('link', { name: 'Return to passage 3' })
+        .press('Enter');
+      await expect(
+        sheet.getByRole('link', { name: 'Reference 3', exact: true }),
+      ).toBeFocused();
+      await expect(button('Print issued edition')).toHaveCount(0);
+      await button('Approve and issue').click();
+      await expect(page.getByRole('status')).toContainText('Edition issued');
+      await page.reload();
+      await expect(panel.locator('details')).toHaveCount(1);
+      await panel.locator('summary').click();
+      await page.evaluate(() => {
+        window.print = () => {};
+      });
+      for (const format of ['Letter', 'A4']) {
+        await button('Print issued edition').click();
+        await expect(page.locator('.edition-print')).toHaveCount(1);
+        await page.emulateMedia({ media: 'print' });
+        await expect(panel).toBeHidden();
+        const paper = page.locator('.edition-print');
+        await expect(paper).toBeVisible();
+        await expect(paper).toContainText('Directory, page 118');
+        await expect(paper).toContainText('Index, entry 17');
+        await expect(paper).not.toContainText('Withdraw access');
+        await expect(paper).toContainText('Reviewed by Reed researcher');
+        await expect(paper).not.toContainText(
+          /[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}/i,
+        );
+        await expect(paper).toHaveCSS('page', 'reed-edition');
+        await expect(paper).toContainText('Private · Only you');
+        const marker = paper.locator('sup').first();
+        await expect(marker).toHaveCSS('position', 'static');
+        await expect(marker).toHaveCSS('vertical-align', 'baseline');
+        const pdf = await page.pdf({ format });
+        expect(
+          pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length,
+        ).toBeGreaterThan(1);
+        await page.emulateMedia({ media: 'screen' });
+        await expect(paper).toHaveCount(0);
+      }
+    });
     await button('Withdraw access').first().click();
     await expect(page.getByRole('alert')).toContainText('Remove this copy');
     let withdrew = false;
@@ -682,6 +759,7 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
     );
     await expect(directory).toHaveCount(0);
     await expect(page.getByText('Private research argument')).toHaveCount(0);
+    await expect(page.locator('.edition-panel')).toHaveCount(0);
     expect(await page.content()).not.toContain(
       'Only the directory directly lists employment.',
     );

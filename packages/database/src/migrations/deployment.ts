@@ -211,6 +211,18 @@ export const release = [
       )`,
     ],
   },
+  {
+    name: '013-reed-editions',
+    statements: [
+      `CREATE TABLE reed_edition (
+        operation_id TEXT PRIMARY KEY NOT NULL, tree_id TEXT NOT NULL, question_id TEXT NOT NULL,
+        fragment_id TEXT NOT NULL, origin_id TEXT NOT NULL, user_id TEXT NOT NULL, actor_id TEXT NOT NULL,
+        grant_revision INTEGER NOT NULL, recorded_at TEXT NOT NULL, expires_at INTEGER NOT NULL,
+        intent_digest TEXT NOT NULL, snapshot TEXT NOT NULL, report TEXT NOT NULL CHECK(json_valid(report)),
+        UNIQUE(tree_id,question_id,user_id,actor_id,fragment_id,snapshot)
+      )`,
+    ],
+  },
 ] as const;
 
 export async function deploy(store: Store) {

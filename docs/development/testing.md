@@ -151,6 +151,14 @@ form, physical devices and screen reader output separately.
   Require a stale result with only the draft stored. Check that a
   superseded draft cannot overwrite a newer review, and that withdrawal
   hides the argument even when retrying a previously accepted decision.
+- For [private editions](operations.md#issue-a-private-reed-edition),
+  change a right after preview and withdraw a copy during issuance.
+  Expect no edition row. Check the original snapshot after a correction,
+  then switch actors and check that its private text and metadata disappear.
+  The [browser walkthrough](../../apps/web/tests/smoke/open.spec.ts)
+  checks keyboard return links, long text, print isolation and a multipage
+  Chromium PDF. It substitutes the native print dialog. The owner still
+  checks the printed references against the originals.
 - Keep Bell separate. Use a second synthetic tree with a recognizable
   private marker. Check nested output, errors, HTML, preload data,
   lazy chunks, caches and print. Assert permitted evidence remains

@@ -102,6 +102,14 @@ const argumentTarget = {
 const verdict = type("'accept' | 'reject' | 'defer'");
 const sourceCommand = attach
   .or({
+    ...citation,
+    kind: "'issueEdition'",
+    originId: id,
+    readingRevision: revision,
+    audience: "'self'",
+    snapshot: /^[a-f0-9]{64}$/,
+  })
+  .or({
     ...argumentTarget,
     kind: "'draftArgument'",
     reasoning: text,
@@ -151,6 +159,73 @@ const searchDetails = {
   outcome:
     "'discovered' | 'examined' | 'inaccessible' | 'unexamined' | 'noResults'",
 } as const;
+const editionCopy = type({
+  '+': 'reject',
+  id,
+  revision,
+  locator: text,
+  wording: text,
+  rights: "'private' | 'tree'",
+  access: text,
+  digest: /^[a-f0-9]{64}$/,
+  credits: type({
+    '+': 'reject',
+    actor: id,
+    at: text,
+    action: "'imported' | 'located' | 'inspected' | 'checked' | 'reviewed'",
+  }).array(),
+});
+const report = type({
+  context: {
+    '+': 'reject',
+    name: text,
+    occupation: text,
+    language: text,
+    script: text,
+    place: text,
+    date: text,
+    precision: "'year'",
+    calendar: text,
+    identity: "'uncertain'",
+    leads: text.array(),
+  },
+  '+': 'reject',
+  template: "'reed-v1'",
+  format: "'en-US/Gregorian/UTC'",
+  audience: "'self'",
+  title: text,
+  revision,
+  reviewer: id,
+  reviewed: text,
+  decisionId: id,
+  decision: "'accept'",
+  reason: text,
+  argument: text,
+  conflict: text,
+  draftId: id,
+  reading: text,
+  readingRevision: revision,
+  page: editionCopy,
+  indexCopy: editionCopy,
+  contrary: type({
+    '+': 'reject',
+    id,
+    revision,
+    locator: text,
+    wording: text,
+  }).array(),
+  searches: type({
+    '+': 'reject',
+    id,
+    collection: text,
+    at: text,
+    coverage: text,
+    restriction: text,
+    outcome:
+      "'discovered' | 'examined' | 'inaccessible' | 'unexamined' | 'noResults'",
+    next: text,
+  }).array(),
+});
 const evidence = type({
   '+': 'reject',
   fragmentId: id,
@@ -202,6 +277,17 @@ const evidence = type({
       }).array(),
     },
     'originId?': id,
+    'editions?': {
+      '+': 'reject',
+      'preview?': { '+': 'reject', snapshot: /^[a-f0-9]{64}$/, report },
+      issued: type({
+        '+': 'reject',
+        id,
+        at: text,
+        stale: 'boolean',
+        report,
+      }).array(),
+    },
     'argument?': {
       '+': 'reject',
       snapshot: /^[a-f0-9]{64}$/,

@@ -483,6 +483,227 @@ export function verifyAccess(
     return { ...session, search, draft, decide, view };
   }
 
+  async function editionCase() {
+    const session = await argumentCase();
+    const { load, send, draft, decide, indexId, fragmentId, target } = session;
+    async function reports() {
+      const result = await load();
+      if (result.status !== 'read') throw Error('Cannot read question');
+      return result.question.evidence.find((e) => e.fragmentId === indexId)
+        ?.source?.editions;
+    }
+    await send(draft);
+    expect((await reports())?.preview).toBeUndefined();
+    expect(await send(decide)).toMatchObject({ status: 'applied' });
+    const preview = (await reports())?.preview;
+    if (!preview) throw Error('Missing edition preview');
+    const issue = {
+      ...target,
+      kind: 'issueEdition',
+      operationId: 'edition',
+      originId: fragmentId,
+      fragmentId: indexId,
+      readingRevision: 1,
+      snapshot: preview.snapshot,
+      audience: 'self',
+    };
+    return { ...session, preview, issue, reports };
+  }
+
+  test('issue only the reviewed private edition and preserve it after correction', async () => {
+    const { send, store, issue, preview, reports, proposal, accept } =
+      await editionCase();
+    expect(await store.read('SELECT * FROM reed_edition')).toEqual([]);
+    expect(preview.report).toMatchObject({
+      page: { locator: 'Directory, page 118' },
+      indexCopy: { locator: 'Index, entry 17' },
+      reading: 'Mary Reed',
+      audience: 'self',
+      decision: 'accept',
+      searches: [{ outcome: 'inaccessible' }],
+    });
+    for (const forged of [
+      { audience: 'tree' },
+      { actorId: 'owner' },
+      { decision: 'accept' },
+      { report: preview.report },
+    ])
+      expect(await send({ ...issue, ...forged })).toMatchObject({
+        status: 'invalid',
+      });
+    expect(await send({ ...issue, snapshot: '0'.repeat(64) })).toEqual({
+      status: 'stale',
+    });
+    expect(await send(issue)).toMatchObject({ status: 'applied' });
+    expect(await send(issue)).toMatchObject({ status: 'alreadyApplied' });
+    expect(await send({ ...issue, operationId: 'duplicate' })).toEqual({
+      status: 'stale',
+    });
+    expect((await reports())?.issued).toMatchObject([
+      { stale: false, report: preview.report },
+    ]);
+    await send(proposal);
+    expect(await send(accept)).toMatchObject({ status: 'applied' });
+    const updated = await reports();
+    expect(updated?.preview).toBeUndefined();
+    expect(updated?.issued).toEqual([
+      {
+        id: 'edition',
+        at: expect.any(String),
+        stale: true,
+        report: preview.report,
+      },
+    ]);
+    expect(
+      await store.read(
+        'SELECT decision FROM reed_argument WHERE decision IS NOT NULL',
+      ),
+    ).toEqual([{ decision: 'accept' }]);
+    await store.commit([
+      {
+        sql: "UPDATE tree_grant SET actor_id='other',revision=revision+1 WHERE tree_id='reed'",
+      },
+    ]);
+    expect(await reports()).toBeUndefined();
+    expect(await send(issue)).toEqual({ status: 'denied' });
+  });
+
+  test('restored write access requires fresh review and permits reissue', async () => {
+    const { send, issue, store, view, reports, draft, decide } =
+      await editionCase();
+    expect(await send(issue)).toMatchObject({ status: 'applied' });
+    for (const permission of ['read', 'write']) {
+      await store.commit([
+        {
+          sql: "UPDATE tree_grant SET permission=?,revision=revision+1 WHERE tree_id='reed'",
+          args: [permission],
+        },
+      ]);
+      if (permission === 'read') expect(await reports()).toBeUndefined();
+    }
+    expect((await reports())?.preview).toBeUndefined();
+    const reissue = { ...issue, operationId: 'reissue' };
+    expect(await send(reissue)).toEqual({ status: 'stale' });
+    const { snapshot, version } = await view();
+    expect(
+      await send({ ...draft, operationId: 'revised', snapshot, version }),
+    ).toMatchObject({ status: 'applied' });
+    expect(
+      await send({
+        ...decide,
+        operationId: 'review-again',
+        draftId: 'revised',
+        snapshot,
+        version: version + 1,
+      }),
+    ).toMatchObject({ status: 'applied' });
+    const current = await reports();
+    expect(current?.issued).toEqual([]);
+    const fresh = current?.preview?.snapshot;
+    expect(fresh).not.toBe(issue.snapshot);
+    expect(await send({ ...reissue, snapshot: fresh })).toMatchObject({
+      status: 'applied',
+    });
+    expect((await reports())?.issued).toMatchObject([
+      { id: 'reissue', stale: false },
+    ]);
+  });
+
+  test('withdrawal during issuance prevents printing and removes the private preview', async () => {
+    const {
+      db,
+      request,
+      issue,
+      send,
+      store,
+      load,
+      target,
+      fragmentId,
+      preview,
+    } = await editionCase();
+    let withdrew = false;
+    const racing = new Proxy(db, {
+      get(targetDb, key) {
+        if (key !== 'all') return Reflect.get(targetDb, key);
+        return async (query: Parameters<typeof db.all>[0]) => {
+          const result =
+            'batch' in targetDb
+              ? await targetDb.all<{ edition?: string }>(query)
+              : targetDb.all<{ edition?: string }>(query);
+          if (result[0]?.edition && !withdrew) {
+            withdrew = true;
+            expect(
+              await send({
+                ...target,
+                fragmentId,
+                kind: 'recordActivity',
+                action: 'withdrawn',
+                operationId: 'withdraw',
+              }),
+            ).toMatchObject({ status: 'applied' });
+          }
+          return result;
+        };
+      },
+    });
+    const outcome = await research(
+      {
+        ...request,
+        source(grant, input, at) {
+          if (!grant.sessionId) throw Error('Missing session');
+          return recordSource(
+            racing,
+            { ...grant, sessionId: grant.sessionId },
+            input,
+            at,
+          );
+        },
+      },
+      issue,
+    );
+    expect(withdrew).toBe(true);
+    expect(outcome).toEqual({ status: 'stale' });
+    expect(await send(issue)).toEqual({ status: 'denied' });
+    expect(await store.read('SELECT * FROM reed_edition')).toEqual([]);
+    const result = await load();
+    expect(result.status).toBe('read');
+    for (const hidden of [
+      'editions',
+      preview.report.page.locator,
+      preview.report.argument,
+      preview.snapshot,
+    ])
+      expect(JSON.stringify(result)).not.toContain(hidden);
+  });
+
+  test('edition approval needs current owner access even when both copies are tree-visible', async () => {
+    const { send, issue, store, load, preview } = await editionCase();
+    await store.commit([
+      {
+        sql: "UPDATE tree_grant SET permission='read',revision=revision+1 WHERE tree_id='reed'",
+      },
+    ]);
+    expect(await send(issue)).toEqual({ status: 'denied' });
+    const result = await load();
+    expect(result.status).toBe('read');
+    expect(JSON.stringify(result)).not.toContain(preview.report.argument);
+    expect(JSON.stringify(result)).not.toContain('editions');
+    expect(await store.read('SELECT * FROM reed_edition')).toEqual([]);
+  });
+
+  test('edition preview expires when rights change even if the owner can still read the copy', async () => {
+    const { send, issue, store, fragmentId, reports } = await editionCase();
+    await store.commit([
+      {
+        sql: "UPDATE source_event SET rights='private' WHERE fragment_id=? AND action='imported'",
+        args: [fragmentId],
+      },
+    ]);
+    expect((await reports())?.preview?.report.page.rights).toBe('private');
+    expect(await send(issue)).toEqual({ status: 'stale' });
+    expect(await store.read('SELECT * FROM reed_edition')).toEqual([]);
+  });
+
   test('review only the exact private draft and preserve both people and the original evidence', async () => {
     const { send, store, draft, decide, view, load } = await argumentCase();
     const history = () =>

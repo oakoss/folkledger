@@ -1,3 +1,4 @@
+import { editionStatement, editions, type IssueEdition } from './editions.ts';
 import { sql, type SQL } from 'drizzle-orm';
 import type { AuthDatabase } from '../auth/relations.ts';
 import { rows, type Authority } from './questions.ts';
@@ -45,6 +46,7 @@ type Change = {
   | Correction
   | IdentityReview
   | ArgumentChange
+  | IssueEdition
   | { kind: 'refreshSupport'; fragmentId: string }
 );
 
@@ -186,22 +188,25 @@ export async function sourceFragments(
       !origin.source.directory.anchorReview
     ) {
       const identity = await compare(item.fragmentId, origin.readingRevision);
+      const pair = {
+        questionId: id,
+        questionRevision: revision,
+        fragmentId: item.fragmentId,
+        originId: origin.fragmentId,
+        readingRevision: origin.readingRevision,
+      };
       const argument =
         'link' in identity && identity.link.withdrawal
-          ? await argumentView(db, grant, {
-              questionId: id,
-              questionRevision: revision,
-              fragmentId: item.fragmentId,
-              originId: origin.fragmentId,
-              readingRevision: origin.readingRevision,
-            })
+          ? await argumentView(db, grant, pair)
           : undefined;
+      const reports = argument ? await editions(db, grant, pair) : undefined;
       projected.push({
         ...item,
         source: {
           ...item.source,
           identity,
           ...(argument ? { argument } : {}),
+          ...(reports ? { editions: reports } : {}),
         },
       });
     } else projected.push(item);
@@ -272,6 +277,7 @@ export async function recordSource(
       UNION ALL SELECT * FROM (
         SELECT user_id,actor_id,tree_id,'identity',fragment_id,origin_id,intent_digest,expires_at FROM reed_identity WHERE operation_id=${operationId}
         UNION ALL SELECT user_id,actor_id,tree_id,'withdrawal',fragment_id,origin_id,intent_digest,expires_at FROM reed_withdrawal WHERE operation_id=${operationId}
+        UNION ALL SELECT user_id,actor_id,tree_id,'edition',fragment_id,origin_id,intent_digest,expires_at FROM reed_edition WHERE operation_id=${operationId}
         UNION ALL SELECT user_id,actor_id,tree_id,'argument',fragment_id,origin_id,intent_digest,expires_at FROM reed_argument WHERE operation_id=${operationId}
       )
     ) e`,
@@ -310,8 +316,21 @@ export async function recordSource(
  AND NOT EXISTS(SELECT 1 FROM reed_search WHERE operation_id=${operationId})
  AND NOT EXISTS(SELECT 1 FROM reed_correction WHERE operation_id=${operationId})
  AND NOT EXISTS(SELECT 1 FROM reed_identity WHERE operation_id=${operationId})
+ AND NOT EXISTS(SELECT 1 FROM reed_edition WHERE operation_id=${operationId})
  AND NOT EXISTS(SELECT 1 FROM reed_argument WHERE operation_id=${operationId})
  AND NOT EXISTS(SELECT 1 FROM reed_withdrawal WHERE operation_id=${operationId})`;
+  if (input.kind === 'issueEdition') {
+    const statement = await editionStatement(
+      db,
+      grant,
+      input,
+      at,
+      fingerprint,
+      authority,
+    );
+    if (statement === 'stale') return (await prior()) ?? statement;
+    return typeof statement === 'string' ? statement : insert(statement);
+  }
   if (input.kind === 'draftArgument' || input.kind === 'decideArgument') {
     const statement = await argumentStatement(
       db,

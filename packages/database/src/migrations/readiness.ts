@@ -59,6 +59,11 @@ export const expectedHistory = [
     name: '012-reed-arguments',
     digest: '103e294dfd7e80b5ac10842e9990a55b2f57f92e9c8b8d542fb5b156359624f8',
   },
+  {
+    position: 12,
+    name: '013-reed-editions',
+    digest: '5d1a405b3f37dc3a0505915f693bd07e75f43d59aff7a24b2ef628cf06999411',
+  },
 ] as const;
 
 export function checkHistory(
@@ -83,12 +88,12 @@ WHERE (SELECT count(*) FROM reed_host) = 1 AND (SELECT marker FROM reed_host) = 
   AND (SELECT count(*) FROM sqlite_schema WHERE
     (type = 'table' AND name IN ('account','passkey','session','two_factor','user','verification','reed_owner','tree_grant','preview_question','preview_fragment',
       'question_revision','question_audit','question_receipt','question_work','source_event','reed_citation','reed_search','reed_correction','reed_refresh'))
-    OR (type = 'table' AND name IN ('reed_identity','reed_dependency','reed_connection','reed_withdrawal','reed_impact','reed_argument'))
+    OR (type = 'table' AND name IN ('reed_identity','reed_dependency','reed_connection','reed_withdrawal','reed_impact','reed_argument','reed_edition'))
     OR (type = 'view' AND name='reed_references')
     OR (type = 'trigger' AND name IN ('reed_link_exercise','reed_apply_withdrawal'))
     OR (type = 'index' AND name IN ('account_userId_idx','passkey_userId_idx',
       'passkey_credentialID_idx','session_userId_idx','twoFactor_secret_idx',
-      'twoFactor_userId_idx','verification_identifier_idx','source_question_idx','reed_search_history','correction_history'))) = 38
+      'twoFactor_userId_idx','verification_identifier_idx','source_question_idx','reed_search_history','correction_history'))) = 39
 ORDER BY position`;
 
 export function requireReady(history: Record<string, unknown>[]) {

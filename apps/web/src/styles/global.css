@@ -498,3 +498,46 @@ a {
 }
 
 @custom-variant linked (&[aria-current]:not([aria-current=false]));
+
+@media print {
+  @page reed-edition {
+    margin: 16mm;
+    @bottom-center {
+      content: 'Private · ' counter(page) ' / ' counter(pages);
+      font:
+        9pt Georgia,
+        serif;
+      color: black;
+    }
+  }
+  body:has(.edition-panel) > :not(.edition-print) {
+    display: none !important;
+  }
+  .edition-print {
+    --spacing: 0.2rem;
+    page: reed-edition;
+    display: block;
+    color: black;
+    background: white;
+    font:
+      11pt/1.4 Georgia,
+      serif;
+    overflow-wrap: anywhere;
+  }
+  .edition-print :is(h5, h6) {
+    break-after: avoid;
+  }
+  /* Raised markers can be extracted separately from their cited passages. */
+  .edition-print sup {
+    position: static;
+    vertical-align: baseline;
+    font-size: 1em;
+  }
+  .edition-print li {
+    break-inside: avoid;
+  }
+  .edition-print p {
+    orphans: 3;
+    widows: 3;
+  }
+}

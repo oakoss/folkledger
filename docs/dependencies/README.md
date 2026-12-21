@@ -507,11 +507,22 @@ history. Use a table for coverage before considering Recharts.
 
 ### 5. Documents and citations
 
-Start with [print CSS](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_media_queries/Printing)
-and stable citation identifiers. Check the Reed edition with long notes,
-RTL text, an unavailable register, page breaks and shortened references.
-Compare pdf-lib and React PDF only if browser print fails the required
-output. Verify text selection, font embedding and independent reopening.
+Use [print CSS](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_media_queries/Printing)
+and stable citation identifiers for Reed. Keep the authorized HTML edition
+available alongside browser printing. Defer React PDF for GEN-26.
+
+The isolated React PDF 4.9.2 trial downloaded the two-page edition in
+Chromium, Firefox and WebKit from local Node and Worker builds. A browser
+worker kept the interface responsive on a longer sample, but needed a
+separate build. The tested font subsets lost characters in names and
+Arabic text extraction varied by reader. The downloads lacked a PDF
+structure tree. Browser output also needs independent accessibility checks.
+
+Revisit a renderer when a workflow requires a downloadable file independent
+of the print dialog. Check glyph coverage, embedded font licenses, RTL text,
+accessible reading order, long notes, the unavailable register, page breaks
+and shortened references. Reopen the file in independent readers and test
+text selection. Recheck permissions before releasing a generated file.
 
 Keep original source data independent of rendering. Compare Citation.js
 for interchange and citeproc for formatting. Review the processor,
