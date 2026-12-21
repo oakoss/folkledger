@@ -112,7 +112,7 @@ check used in CI. With all three Playwright browsers installed, run
 `pnpm --filter @folkledger/web exec playwright test --config tests/controls/playwright.config.ts --browser=all`
 after generating messages with the first command or the web type check.
 
-The same command runs `src/modules/*/hooks/*.spec.ts` in Chromium.
+Both commands include `src/modules/*/hooks/*.spec.ts`.
 The controls server substitutes [test functions](../../apps/web/tests/controls/research.ts)
 for the research endpoint and draft key. Exercise denied reads, draft
 recovery and retry identity in the browser. Use the host smoke tests
