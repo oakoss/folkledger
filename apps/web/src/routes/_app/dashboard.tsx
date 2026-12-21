@@ -1,9 +1,4 @@
-import {
-  createFileRoute,
-  Link,
-  redirect,
-  useHydrated,
-} from '@tanstack/react-router';
+import { createFileRoute, Link, useHydrated } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import {
   parseQuestionReference,
@@ -15,23 +10,10 @@ import { changeSession, questionSearch } from '#/modules/research/session';
 import { readOutcome } from '#/modules/research/outcome';
 import { SourceDesk } from '#/modules/research/source-desk';
 import { OpenQuestion } from '#/modules/research/open-question';
-import {
-  previewTrees,
-  submitResearch,
-} from '#/modules/research/research.functions';
+import { submitResearch } from '#/modules/research/research.functions';
 
 export const Route = createFileRoute('/_app/dashboard')({
   validateSearch: questionSearch,
-  beforeLoad: async ({ search }) => {
-    const trees = await previewTrees();
-    if (!trees)
-      throw redirect({
-        to: '/sign-in',
-        search: questionSearch(search),
-        replace: true,
-      });
-    return { trees };
-  },
   component: Dashboard,
 });
 
