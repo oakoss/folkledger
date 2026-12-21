@@ -60,8 +60,9 @@ hydration path. For a blocked script or stale page, explain how to
 recover without a reload loop. Follow the
 [six readiness decisions](../adrs/0043-validation-and-hydration.md#form-readiness).
 
-The fictional [Reed editor](../../apps/web/src/modules/research/open-question.tsx)
-keeps an encrypted [tab draft](../../apps/web/src/modules/research/question-draft.ts).
+The fictional [Reed editor](../../apps/web/src/modules/research/components/open-question.tsx)
+uses [useOpenQuestion](../../apps/web/src/modules/research/hooks/use-open-question.ts)
+to keep an encrypted [tab draft](../../apps/web/src/modules/research/lib/question-draft.ts).
 The server releases its key only after a fresh session and write check.
 The scope includes the account, Reed tree, actor, grant revision and
 creation base of zero. Other questions do not change that base. Changing

@@ -1,4 +1,5 @@
 import { createServer } from 'vite';
+import { resolve } from 'node:path';
 import tailwindcss from '@tailwindcss/vite';
 import { developmentFiles } from '../../vite-boundaries.ts';
 
@@ -8,7 +9,15 @@ const server = await createServer({
   plugins: [tailwindcss()],
   appType: 'custom',
   optimizeDeps: { entries: ['tests/controls/client.tsx'] },
-  resolve: { tsconfigPaths: true },
+  resolve: {
+    tsconfigPaths: true,
+    alias: [
+      {
+        find: /^\.\.\/api\/(submit-research|question-draft-key)\.functions$/,
+        replacement: resolve('tests/controls/research.ts'),
+      },
+    ],
+  },
   server: {
     host: '127.0.0.1',
     port: 4197,

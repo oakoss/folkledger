@@ -55,8 +55,8 @@ export default defineConfig(({ mode, command }) => ({
       server: {
         entry:
           mode === 'production' || mode === 'worker'
-            ? 'worker.ts'
-            : 'server.ts',
+            ? 'server/worker.server.ts'
+            : 'server/node.server.ts',
       },
       importProtection: {
         behavior: 'error',

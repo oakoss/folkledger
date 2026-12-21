@@ -47,6 +47,41 @@ start in [web](../../apps/web/src/modules/research/),
 Keep unit tests beside the implementation. Browser walkthroughs belong
 in [tests/smoke](../../apps/web/tests/smoke/).
 
+### Web modules
+
+Give each feature a directory under `apps/web/src/modules/`. Add folders
+as needed. Import files directly and keep tests beside the behavior they
+exercise. For example, [research](../../apps/web/src/modules/research/) uses
+these locations.
+
+| Location | Responsibility |
+| --- | --- |
+| `api/` | One Start wrapper per `.functions.ts` file, with privileged request adapters in `.server.ts` files. |
+| `components/` | Feature-specific controls, screen sections and accessible markup. |
+| `hooks/` | React orchestration such as draft recovery, cancellation, retries and focus after submission. |
+| `lib/` | Module helpers independent of React, such as response decoding and draft storage. |
+| `validators.ts` | Adapt shared contracts to route search parameters. Keep the schemas in contracts. |
+
+The dashboard keys `Question` by tree and question so changing either
+discards the old view and cancels its read in `useQuestion`. `SourceDesk`
+shares one pending operation and retry through `useSourceDesk` across
+`SourceAttachment` and every `SourceCard`. Keep draft recovery in
+`useOpenQuestion`. Use `researchTextLimit` from `@folkledger/contracts`
+for the matching fields and draft validation.
+
+The [auth module](../../apps/web/src/modules/auth/api/change-session.ts)
+owns session changes. Keep shared product controls in
+[components/folkledger](../../apps/web/src/components/folkledger/) and
+installed Oakoss components in [components/ui](../../apps/web/src/components/ui/).
+
+Use [src/server](../../apps/web/src/server/) for the shared Start handler
+and the Node and Worker entries. Keep the Nitro lifecycle plugin in
+[runtime](../../apps/web/runtime/). If an entry moves, update Start's
+`server.entry` relative to `src/`, Cloudflare's worker entry relative to
+the app, both TypeScript configurations and the client import checks.
+
+### Package imports
+
 Use explicit public exports between packages. Import research persistence
 from `@folkledger/database/research` and authentication and grant helpers
 from `@folkledger/database/auth`. Keep internal imports package-local.

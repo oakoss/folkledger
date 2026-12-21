@@ -11,8 +11,8 @@ import {
   type ResearchStore,
   type Receipt,
 } from '@folkledger/server/research';
-import type { submitResearch } from './research.functions';
-import { readOutcome } from './outcome';
+import type { submitResearch } from './submit-research.functions';
+import { readOutcome } from '../lib/outcome';
 import { researchResponse } from './research.server';
 
 const secret = 'FOLKLEDGER_PRIVATE_PROBE';

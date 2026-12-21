@@ -1,7 +1,8 @@
 import { type } from 'arktype';
 
 const id = type('0 < string <= 128').and(/^[a-zA-Z0-9_-]+$/);
-const text = type('0 < string <= 4096').and(/\S/);
+export const researchTextLimit = 4096;
+const text = type('string > 0').atMostLength(researchTextLimit).and(/\S/);
 const revision = type('number.integer > 0').narrow((value) =>
   Number.isSafeInteger(value),
 );

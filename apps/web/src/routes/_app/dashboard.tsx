@@ -1,16 +1,12 @@
 import { createFileRoute, Link, useHydrated } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
-import {
-  parseQuestionReference,
-  type ResearchResult,
-} from '@folkledger/contracts';
+import { parseQuestionReference } from '@folkledger/contracts';
 import { messages } from '#/i18n/messages';
 import { Button } from '#/components/ui/inputs/button';
-import { changeSession, questionSearch } from '#/modules/research/session';
-import { readOutcome } from '#/modules/research/outcome';
-import { SourceDesk } from '#/modules/research/source-desk';
-import { OpenQuestion } from '#/modules/research/open-question';
-import { submitResearch } from '#/modules/research/research.functions';
+import { changeSession } from '#/modules/auth/api/change-session';
+import { questionSearch } from '#/modules/research/validators';
+import { Question } from '#/modules/research/components/question';
+import { OpenQuestion } from '#/modules/research/components/open-question';
 
 export const Route = createFileRoute('/_app/dashboard')({
   validateSearch: questionSearch,
@@ -88,88 +84,5 @@ function Dashboard() {
         <p>{labels.selectTree}</p>
       )}
     </main>
-  );
-}
-
-function Question({
-  treeId,
-  questionId,
-}: {
-  treeId: string;
-  questionId: string;
-}) {
-  const labels = messages();
-  const [result, setResult] = useState<ResearchResult>();
-  useEffect(() => {
-    const controller = new AbortController();
-    void submitResearch({
-      data: { kind: 'readQuestion', treeId, questionId },
-      signal: controller.signal,
-    })
-      .then(readOutcome)
-      .catch(() => ({ status: 'unavailable' }) as const)
-      .then((value) => {
-        if (!controller.signal.aborted) setResult(value);
-      });
-    return () => controller.abort();
-  }, [treeId, questionId]);
-  if (!result) return <p role="status">{labels.loadQuestion}</p>;
-  if (result.status !== 'read')
-    return (
-      <div className="grid gap-4">
-        <p role="alert">{labels.unavailable}</p>
-        <a
-          className="underline"
-          href={
-            '/dashboard?' +
-            new URLSearchParams({ treeId, questionId }).toString()
-          }
-        >
-          {labels.retry}
-        </a>
-      </div>
-    );
-  const { question } = result;
-  return (
-    <article className="grid gap-5">
-      <p className="text-sm font-sans">
-        {labels.revision} {question.revision} ·{' '}
-        {labels.sourceCount({ count: question.evidence.length })}
-      </p>
-      <h2 className="font-serif text-3xl leading-tight wrap-anywhere">
-        {question.text}
-      </h2>
-      <h3 className="mt-3 font-sans font-semibold">
-        {question.nextAction === 'reviewEvidence'
-          ? labels.reviewEvidence
-          : question.nextAction === 'attachEvidence'
-            ? labels.attachEvidence
-            : labels.evidence}
-      </h3>
-      {question.manageSources ||
-      question.evidence.some((item) => item.source) ? (
-        <SourceDesk
-          treeId={treeId}
-          question={question}
-          onChange={(updated) =>
-            setResult({ status: 'read', question: updated })
-          }
-          onDenied={() => setResult({ status: 'denied' })}
-        />
-      ) : (
-        question.evidence.length > 0 && (
-          <ul className="divide-y divide-current/15 rounded-xl border border-current/20 bg-white/50">
-            {question.evidence.map((item) => (
-              <li key={item.fragmentId} className="p-4">
-                <p className="text-lg">{item.locator}</p>
-                <p className="mt-2 font-sans text-sm">
-                  {labels.sourceReading} · {item.reading}
-                </p>
-              </li>
-            ))}
-          </ul>
-        )
-      )}
-    </article>
   );
 }

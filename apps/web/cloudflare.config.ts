@@ -5,7 +5,7 @@ export default defineConfig({
     name: 'folkledger',
     compatibilityDate: '2026-12-16',
     compatibilityFlags: ['nodejs_compat'],
-    entrypoint: './src/worker.ts',
+    entrypoint: './src/server/worker.server.ts',
     env: {
       FOLKLEDGER_MODE: bindings.text('fictional'),
       FOLKLEDGER_AUTH_SECRET: bindings.secret(),

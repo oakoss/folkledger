@@ -22,12 +22,12 @@ The example specifies behavior without reserving a URL or adding a transport.
 ## Run the contract checks
 
 Run `pnpm exec vitest run apps/web/src/modules/research` from the workspace root.
-The [shared cases](../../apps/web/src/modules/research/research.cases.ts) exercise
+The [shared cases](../../apps/web/src/modules/research/api/research.cases.ts) exercise
 question creation, reading and correction proposals on Node and workerd
 with an in-memory receipt store. They check response bodies even on HTTP
 200. They do not establish database atomicity or test a signed-in route.
 
-The [Start function](../../apps/web/src/modules/research/research.functions.ts)
+The [Start function](../../apps/web/src/modules/research/api/submit-research.functions.ts)
 uses the server request context. Bind a fresh
 [ResearchStore](../../packages/server/src/research/service.ts) to the
 authenticated request when connecting the private workspace. Without that
@@ -99,7 +99,9 @@ Open the preview, review both records and the affected passage, then give
 a reason and choose **Confirm withdrawal**. A remaining identity path
 blocks confirmation. If evidence or authority changes, review again.
 
-After a lost response, choose **Try again** to reuse the submitted operation.
+After a lost response, choose **Try again**.
+[useSourceDesk](../../apps/web/src/modules/research/hooks/use-source-desk.ts)
+reuses the submitted operation.
 Reload and compare both IDs and the original citations. Employment, the
 household relationship, the story and the mixed passage need review.
 Residence and the household edit survive. Only the private hold appears

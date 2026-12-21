@@ -83,7 +83,7 @@ Retry that work by its existing operation ID. Each completed dependency
 has one ledger entry. Follow the [review walkthrough](operations.md#complete-the-review).
 
 Use the [isolated historical cases](../../tests/citations.test.ts) and
-[display test](../../apps/web/src/modules/research/citation-details.test.tsx)
+[display test](../../apps/web/src/modules/research/components/citation-details.test.tsx)
 for the GEN-26 print checks. Preserve the dual date, original parish
 and spelling beside the alternative search values.
 

@@ -49,22 +49,20 @@ test.describe('without scripts', () => {
 });
 
 async function expectStatusGap(page: Page) {
-  const bottom = await page
-    .getByRole('button')
-    .evaluateAll((buttons) =>
-      Math.max(
-        ...buttons.map((button) => button.getBoundingClientRect().bottom),
-      ),
-    );
-  const gap = await page
-    .locator('[data-slot="alert"]')
-    .evaluate((alert, bottom) => {
+  const gap = () =>
+    page.locator('[data-slot="alert"]').evaluate((alert) => {
+      const bottom = Math.max(
+        ...Array.from(
+          document.querySelectorAll('main button'),
+          (button) => button.getBoundingClientRect().bottom,
+        ),
+      );
       const rem = parseFloat(
         getComputedStyle(document.documentElement).fontSize,
       );
       return (alert.getBoundingClientRect().top - bottom) / rem;
-    }, bottom);
-  expect(gap).toBeCloseTo(1);
+    });
+  await expect.poll(gap).toBeCloseTo(1);
 }
 
 test('typed dates and plurals preserve calendar days and reject invalid inputs', () => {
