@@ -1,24 +1,26 @@
 import { drizzleAdapter } from '@better-auth/drizzle-adapter/relations-v2';
 import {
-  authTables,
   appendQuestion,
   recordSource,
   sourceFragments,
   sourcesVisible,
   savedQuestion,
   questionReceipt,
-  currentGrant,
   previewQuestion,
   deskTrees,
+} from '@folkledger/database/research';
+import {
+  authTables,
+  currentGrant,
   insertReedOwner,
   verifyOwnerStore,
   type AuthDatabase,
 } from '@folkledger/database/auth';
 import { betterAuth } from 'better-auth';
 import { hashPassword } from 'better-auth/crypto';
-import { validateRuntime } from '../config.server.ts';
-import type { ResearchStore } from '../research.server.ts';
-import { authOptions } from './options.server.ts';
+import { validateRuntime } from '../config.ts';
+import type { ResearchStore } from '../research/service.ts';
+import { authOptions } from './options.ts';
 
 const email = 'researcher@example.invalid';
 

@@ -31,7 +31,7 @@ Classify each operation by what it does under
 
 ## Handle an uncertain result
 
-For [Open question](../../packages/database/src/questions.server.ts),
+For [Open question](../../packages/database/src/research/questions.ts),
 the first revision records the author's text and provenance. The audit,
 receipt and pending index entry commit with it. The session and write
 grant must still hold inside the transaction. The
@@ -41,7 +41,7 @@ Require review. An in-page retry keeps the original operation ID and
 text. After a reload, check the latest question before resubmitting.
 Durable offline retries and processing pending index work are separate.
 
-For [Reed sources](../../packages/database/src/sources.server.ts), one
+For [Reed sources](../../packages/database/src/research/sources.ts), one
 guarded insert records the acquisition or action, actor, server time,
 intent digest and receipt. No background processing starts. The fictional
 files fit within the existing request limit (3 KiB before base64). Match
@@ -74,7 +74,7 @@ each return visit. An unavailable volume remains a gap even after an
 empty search of the partnership index. No external catalog is contacted.
 
 Use the [isolated historical cases](../../tests/citations.test.ts) and
-[display test](../../apps/web/src/research/citation-details.test.tsx)
+[display test](../../apps/web/src/modules/research/citation-details.test.tsx)
 for the GEN-26 print checks. Preserve the dual date, original parish
 and spelling beside the alternative search values.
 
@@ -119,7 +119,10 @@ as the page fills.
 
 ## Change the database
 
-Start with the generated Better Auth schema. Review generated SQL,
+Keep [generated Better Auth tables](../../packages/database/src/auth/auth.generated.ts)
+separate from the [application schema](../../packages/database/src/schema.ts)
+and [relation assembly](../../packages/database/src/auth/relations.ts).
+Review generated SQL,
 constraints and decoded values. Join tree-local records on both tree
 and local ID. Preserve required uniqueness independently of tuning.
 
@@ -129,7 +132,7 @@ tests. It does not apply a deployment migration.
 
 ```sh
 pnpm --filter @folkledger/server generate:auth
-pnpm --filter @folkledger/database exec drizzle-kit export --dialect sqlite --schema ./src/auth.generated.ts
+pnpm --filter @folkledger/database exec drizzle-kit export --dialect sqlite --schema ./src/auth/auth.generated.ts
 ```
 
 Run `pnpm check` to check the types and exercise enrollment on in-memory
@@ -137,9 +140,9 @@ SQLite and local D1. Confirm the application and
 migration use the intended store with the
 [connection control](../dependencies/README.md#host-and-database-checks).
 Apply migrations at [deployment](dev-environment.md#exercise-each-host-in-gen-9).
-Append reviewed statements to the [release](../../packages/database/src/deployment.server.ts).
+Append reviewed statements to the [release](../../packages/database/src/migrations/deployment.ts).
 Record their position, name and SHA-256 of the UTF-8 JSON statement array
-in the [readiness check](../../packages/database/src/readiness.server.ts).
+in the [readiness check](../../packages/database/src/migrations/readiness.ts).
 Keep prior steps immutable. Review statement order, constraints, indexes
 and the corresponding readiness query. The digest compares SQL with a
 trusted release. It cannot authenticate a replacement of both files.

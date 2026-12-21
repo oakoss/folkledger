@@ -1,5 +1,5 @@
 import { sql, type SQL } from 'drizzle-orm';
-import type { AuthDatabase } from './auth.server.ts';
+import type { AuthDatabase } from '../auth/relations.ts';
 
 export type Authority = {
   accountId: string;

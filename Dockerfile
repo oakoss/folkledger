@@ -29,5 +29,5 @@ COPY --from=build /app/apps/web/.output ./.output
 COPY --from=build /app/runtime/node_modules ./node_modules
 COPY --from=build /app/apps/web/scripts/migrate-sqlite.ts ./apps/web/scripts/
 COPY --from=build /app/packages/database/package.json ./packages/database/
-COPY --from=build /app/packages/database/src/deployment.server.ts /app/packages/database/src/migrations.server.ts /app/packages/database/src/readiness.server.ts ./packages/database/src/
+COPY --from=build /app/packages/database/src/migrations/deployment.ts /app/packages/database/src/migrations/migrations.ts /app/packages/database/src/migrations/readiness.ts ./packages/database/src/migrations/
 CMD [".output/server/index.mjs"]

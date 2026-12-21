@@ -6,29 +6,7 @@ import react from '@vitejs/plugin-react';
 import { nitro } from 'nitro/vite';
 import { defineConfig, type Plugin } from 'vite';
 
-function verifyGraph(): Plugin {
-  return {
-    name: 'folkledger:verify-graph',
-    apply: 'build',
-    generateBundle() {
-      for (const id of this.getModuleIds()) {
-        const path = id.replaceAll('\\', '/');
-        if (path.includes('/docs/verification/replays/')) {
-          this.error('Research fixture in application graph: ' + id);
-        }
-        if (
-          this.environment.name === 'client' &&
-          (/\/packages\/(?:database|server)\/|\.server\.[cm]?[jt]sx?/.test(
-            path,
-          ) ||
-            /^@folkledger\/(?:database|server)(?:\/|$)/.test(id))
-        ) {
-          this.error('Server module in browser graph: ' + id);
-        }
-      }
-    },
-  };
-}
+import { verifyGraph } from './vite-boundaries.ts';
 
 async function browserValidators(): Promise<Plugin[]> {
   const { precompile } = await import('@ark/aot/unplugin');

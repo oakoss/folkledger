@@ -1,12 +1,8 @@
-import { migrate } from './migrations.server.ts';
-import type { Store } from './store.ts';
-import {
-  expectedHistory,
-  readinessQuery,
-  requireReady,
-} from './readiness.server.ts';
+import { migrate } from './migrations.ts';
+import type { Store } from '../store.ts';
+import { expectedHistory, readinessQuery, requireReady } from './readiness.ts';
 
-export { sqliteDeployment, d1Deployment } from './migrations.server.ts';
+export { sqliteDeployment, d1Deployment } from './migrations.ts';
 
 export const release = [
   {

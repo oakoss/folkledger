@@ -1,8 +1,8 @@
-import { relations } from './auth.server.ts';
+import { relations } from '../auth/relations.ts';
 import type { D1Database } from '@cloudflare/workers-types';
 import { sql } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/d1';
-import { readinessQuery, requireReady } from './readiness.server.ts';
+import { readinessQuery, requireReady } from '../migrations/readiness.ts';
 
 export async function verifyD1(client: D1Database | undefined) {
   if (!client) throw new Error('Missing DB binding.');

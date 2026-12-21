@@ -1,47 +1,10 @@
-import { and, defineRelations, eq } from 'drizzle-orm';
-import { integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
-import type { DrizzleD1Database } from 'drizzle-orm/d1';
-import type { NodeSQLiteDatabase } from 'drizzle-orm/node-sqlite';
-import type { Store } from './store.ts';
-import { previewSeed } from './preview.server.ts';
-export { previewQuestion } from './preview.server.ts';
-export {
-  recordSource,
-  sourceFragments,
-  sourcesVisible,
-} from './sources.server.ts';
-export {
-  appendQuestion,
-  savedQuestion,
-  questionReceipt,
-  deskTrees,
-} from './questions.server.ts';
-import { readinessQuery, requireReady } from './readiness.server.ts';
-import {
-  account,
-  authRelations,
-  passkey,
-  session,
-  twoFactor,
-  user,
-  verification,
-} from './auth.generated.ts';
-
-export const authTables = {
-  account,
-  passkey,
-  session,
-  twoFactor,
-  user,
-  verification,
-};
-
-// The generated part omits tables without edges, including verification.
-export const relations = { ...defineRelations(authTables), ...authRelations };
-
-export type AuthDatabase =
-  | NodeSQLiteDatabase<typeof relations>
-  | DrizzleD1Database<typeof relations>;
+import { and, eq } from 'drizzle-orm';
+import type { Store } from '../store.ts';
+import { grants } from '../schema.ts';
+import { previewSeed } from '../research/preview.ts';
+import { readinessQuery, requireReady } from '../migrations/readiness.ts';
+import type { AuthDatabase } from './relations.ts';
+export { authTables, relations, type AuthDatabase } from './relations.ts';
 
 export async function verifyOwnerStore(store: Store) {
   requireReady(await store.read(readinessQuery));
@@ -83,14 +46,6 @@ export async function insertReedOwner(
       : []),
   ]);
 }
-
-const grants = sqliteTable('tree_grant', {
-  userId: text('user_id').notNull(),
-  treeId: text('tree_id').notNull(),
-  actorId: text('actor_id').notNull(),
-  grantRevision: integer('revision').notNull(),
-  permission: text('permission').notNull(),
-});
 
 export async function currentGrant(
   db: AuthDatabase,

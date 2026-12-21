@@ -2,7 +2,7 @@ import type { drizzle as d1 } from 'drizzle-orm/d1';
 import type { drizzle as sqlite } from 'drizzle-orm/node-sqlite';
 import { expect, expectTypeOf, test } from 'vitest';
 import { authRelations } from './auth.generated.ts';
-import { relations } from './auth.server.ts';
+import { relations } from './relations.ts';
 
 test('the generated part alone omits verification on both drivers', () => {
   type Part = typeof authRelations;

@@ -21,22 +21,22 @@ The example specifies behavior without reserving a URL or adding a transport.
 
 ## Run the contract checks
 
-Run `pnpm exec vitest run apps/web/src/research` from the workspace root.
-The [shared cases](../../apps/web/src/research/research.cases.ts) exercise
+Run `pnpm exec vitest run apps/web/src/modules/research` from the workspace root.
+The [shared cases](../../apps/web/src/modules/research/research.cases.ts) exercise
 question creation, reading and correction proposals on Node and workerd
 with an in-memory receipt store. They check response bodies even on HTTP
 200. They do not establish database atomicity or test a signed-in route.
 
-The [Start function](../../apps/web/src/research/research.functions.ts)
+The [Start function](../../apps/web/src/modules/research/research.functions.ts)
 uses the server request context. Bind a fresh
-[ResearchStore](../../packages/server/src/research.server.ts) to the
+[ResearchStore](../../packages/server/src/research/service.ts) to the
 authenticated request when connecting the private workspace. Without that
 binding valid inputs return `denied`. Never pass a grant from the browser.
 
 For durable question creation, run
 `pnpm exec vitest run packages/server/src/auth/store packages/database/src/migrations`.
 The [access cases](../../packages/server/src/auth/access.cases.ts) and
-[upgrade cases](../../packages/database/src/migrations.cases.ts) use real
+[upgrade cases](../../packages/database/src/migrations/migrations.cases.ts) use real
 SQLite and local D1. Follow with the
 [blank-tree walkthrough](testing.md#scaffold-smoke-tests) on both hosts.
 

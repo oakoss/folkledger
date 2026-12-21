@@ -5,8 +5,8 @@ import { DatabaseSync } from 'node:sqlite';
 import { sql } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/node-sqlite';
 import { expect, test } from 'vitest';
-import { openStore } from './sqlite.server';
-import { verifyD1 } from './d1.server';
+import { openStore } from './sqlite';
+import { verifyD1 } from './d1';
 
 test('only the explicit client retains the in-memory marker', () => {
   const client = new DatabaseSync(':memory:');

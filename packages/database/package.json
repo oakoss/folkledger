@@ -5,19 +5,23 @@
   "exports": {
     "./auth": {
       "browser": null,
-      "default": "./src/auth.server.ts"
+      "default": "./src/auth/access.ts"
+    },
+    "./research": {
+      "browser": null,
+      "default": "./src/research/index.ts"
     },
     "./deployment": {
       "browser": null,
-      "default": "./src/deployment.server.ts"
+      "default": "./src/migrations/deployment.ts"
     },
     "./sqlite": {
       "browser": null,
-      "default": "./src/sqlite.server.ts"
+      "default": "./src/drivers/sqlite.ts"
     },
     "./d1": {
       "browser": null,
-      "default": "./src/d1.server.ts"
+      "default": "./src/drivers/d1.ts"
     }
   },
   "scripts": {

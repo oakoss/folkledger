@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { validateRuntime } from '../packages/server/src/config.server.ts';
+import { validateRuntime } from '../packages/server/src/config.ts';
 
 test('development requires explicit fictional mode without echoing invalid input', () => {
   expect(() => validateRuntime({ FOLKLEDGER_MODE: 'fictional' })).not.toThrow();

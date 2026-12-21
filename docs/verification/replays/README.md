@@ -64,10 +64,10 @@ test discovery for accidental inclusion and empty runs. Follow the
 
 | Research check | Implementation owner | Evidence needed before removal |
 | --- | --- | --- |
-| [Relations and enrollment](#reed-database-replay) | GEN-11 · [S35](../../specs/platform.md#s35) | Replaced by [driver type checks](../../../packages/database/src/auth.test.ts) and [shared store tests](../../../packages/server/src/auth/store.cases.ts) on SQLite and local Workers/D1. |
+| [Relations and enrollment](#reed-database-replay) | GEN-11 · [S35](../../specs/platform.md#s35) | Replaced by [driver type checks](../../../packages/database/src/auth/auth.test.ts) and [shared store tests](../../../packages/server/src/auth/store.cases.ts) on SQLite and local Workers/D1. |
 | [Revoked sessions](#reed-database-replay) | GEN-15 · [S34](../../specs/platform.md#s34) | Replaced by [cross-instance sessions](../../../packages/server/src/auth/store.cases.ts) and [tree grant cases](../../../packages/server/src/auth/access.cases.ts) on SQLite and local Workers/D1. |
 | [Query and session measurements](#reed-database-replay) | GEN-29 · [S36.3](../../specs/platform.md#s36) | Compare equivalent results and work with and without the index, including joined session reads. Preserve historical timings as observations. |
-| [Migration prefix](#migration-history-control) | GEN-12 · [S36](../../specs/platform.md#s36) | Replaced by [both-store migration cases](../../../packages/database/src/migrations.cases.ts) and built host checks. GEN-4 stays separate. |
+| [Migration prefix](#migration-history-control) | GEN-12 · [S36](../../specs/platform.md#s36) | Replaced by [both-store migration cases](../../../packages/database/src/migrations/migrations.cases.ts) and built host checks. GEN-4 stays separate. |
 | [Early form input](#oakoss-consumer-replay) | GEN-18 · [S43](../../specs/foundation.md#s43) | Replaced by [native and guarded controls](../../../apps/web/tests/controls/controls.spec.ts) and the [Reed editor](../../../apps/web/tests/smoke/open.spec.ts). |
 | [Affected records](#four-runnable-checks) | GEN-24 · [S03](../../specs/genealogy.md#s03) | Detect a one-hop traversal and preserve independent support. Keep the Brooks revocation case until [S08](../../specs/collaboration.md#s08) covers it in B. |
 | [Search isolation](#four-runnable-checks) | GEN-29 · [S48](../../specs/operations.md#s48) | Hidden inserts must not change permitted ordering. Keep a control that detects ranking on the shared corpus. |
@@ -298,7 +298,7 @@ The [R49](../../research/0049-database-architecture.md) Python comparison
 last appears in `3e1cc82`. Its same-name control failed when the digest
 was omitted. Run `pnpm check` for its replacement.
 
-The [shared cases](../../../packages/database/src/migrations.cases.ts)
+The [shared cases](../../../packages/database/src/migrations/migrations.cases.ts)
 exercise SQLite transactions and local D1 batches. They reject SQL drift,
 rename, reorder and downgrade, then check rollback and retry after a lost
 acknowledgement. Removing digest comparison accepted altered SQL on both.

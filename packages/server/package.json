@@ -5,19 +5,19 @@
   "exports": {
     "./auth": {
       "browser": null,
-      "default": "./src/auth/access.server.ts"
+      "default": "./src/auth/access.ts"
     },
     "./research": {
       "browser": null,
-      "default": "./src/research.server.ts"
+      "default": "./src/research/service.ts"
     },
     "./config": {
       "browser": null,
-      "default": "./src/config.server.ts"
+      "default": "./src/config.ts"
     }
   },
   "scripts": {
-    "generate:auth": "auth generate --config ./src/auth/generate.server.ts --output ../database/src/auth.generated.ts -y && pnpm -w exec oxfmt packages/database/src/auth.generated.ts",
+    "generate:auth": "auth generate --config ./src/auth/generate.ts --output ../database/src/auth/auth.generated.ts -y && pnpm -w exec oxfmt packages/database/src/auth/auth.generated.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
