@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { researchTextLimit, type Question } from '@folkledger/contracts';
 import { withdrawalImpact } from '@folkledger/core';
 import { Button } from '#/components/ui/inputs/button';
-import { messages } from '#/i18n/messages';
+import { research } from '#/modules/research/messages';
 
 type Evidence = Question['evidence'][number];
 type Comparison = NonNullable<NonNullable<Evidence['source']>['identity']>;
@@ -25,7 +25,6 @@ export function IdentityReview({
   check,
   withdraw,
 }: Props) {
-  const labels = messages();
   const [basis, setBasis] = useState('');
   const { link } = comparison;
   const ready = !disabled && !!basis.trim();
@@ -33,10 +32,10 @@ export function IdentityReview({
     <section className="grid min-w-0 gap-4 border-y border-current/20 py-5">
       <h5 className="font-serif text-xl">
         {link?.withdrawal
-          ? labels.identityDone
+          ? research.identity.done()
           : link
-            ? labels.identityLinked
-            : labels.comparePeople}
+            ? research.identity.linked()
+            : research.identity.comparePeople()}
       </h5>
       <div className="grid grid-cols-2 gap-4">
         <div className="grid content-start gap-2">
@@ -68,24 +67,24 @@ export function IdentityReview({
       </p>
       {comparison.dismissed && !link && (
         <p>
-          {labels.identityDeclined} {comparison.dismissed}
+          {research.identity.declined()} {comparison.dismissed}
         </p>
       )}
       {link ? (
         <>
           <p>
-            <strong>{labels.identityApproved}</strong> · {link.basis}
+            <strong>{research.identity.approved()}</strong> · {link.basis}
           </p>
           {comparison.dismissed && (
             <details>
               <summary className="cursor-pointer">
-                {labels.identityEarlier}
+                {research.identity.earlier()}
               </summary>
               <p className="mt-2">{comparison.dismissed}</p>
             </details>
           )}
           {link.reviewedRevision !== comparison.readingRevision && (
-            <p>{labels.identityChanged}</p>
+            <p>{research.identity.changed()}</p>
           )}
           <WithdrawalPreview
             key={link.snapshot}
@@ -98,9 +97,9 @@ export function IdentityReview({
         </>
       ) : (
         <>
-          <p>{labels.identityHelp}</p>
+          <p>{research.identity.help()}</p>
           <label className="grid gap-2">
-            {labels.identityBasis}
+            {research.identity.basis()}
             <textarea
               className="min-w-0 rounded-lg border bg-white p-3"
               required
@@ -110,7 +109,7 @@ export function IdentityReview({
               onChange={(event) => setBasis(event.target.value)}
             />
           </label>
-          <p>{labels.identityWarning}</p>
+          <p>{research.identity.warning()}</p>
           <div className="flex flex-wrap gap-3">
             {!comparison.dismissed && (
               <Button
@@ -118,7 +117,7 @@ export function IdentityReview({
                 isDisabled={!ready}
                 onPress={() => decide('neither', basis)}
               >
-                {labels.identityNeither}
+                {research.identity.neither()}
               </Button>
             )}
             <Button
@@ -126,7 +125,7 @@ export function IdentityReview({
               isDisabled={!ready}
               onPress={() => decide('link', basis)}
             >
-              {labels.identityApprove}
+              {research.identity.approve()}
             </Button>
           </div>
         </>
@@ -144,22 +143,21 @@ function WithdrawalPreview({
 }: Pick<Props, 'comparison' | 'disabled' | 'check' | 'withdraw'> & {
   link: NonNullable<Comparison['link']>;
 }) {
-  const labels = messages();
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState('');
   const { withdrawal } = link;
   const names: Record<string, string> = {
-    J: labels.identityJ,
-    K: labels.identityK,
-    S: labels.identityS,
-    T: labels.identityT,
-    X: labels.identityX,
-    Y: labels.identityY,
+    J: research.identity.j(),
+    K: research.identity.k(),
+    S: research.identity.s(),
+    T: research.identity.t(),
+    X: research.identity.x(),
+    Y: research.identity.y(),
   };
   const support: Record<string, string> = {
-    O: labels.identityO,
-    H: labels.identityH,
-    U: labels.identityU,
+    O: research.identity.o(),
+    H: research.identity.h(),
+    U: research.identity.u(),
   };
   const { effects, remainingPath } = withdrawal
     ? { ...withdrawal, remainingPath: undefined }
@@ -169,9 +167,9 @@ function WithdrawalPreview({
       {withdrawal ? (
         <>
           <p className="wrap-anywhere">
-            <strong>{labels.identityReason}</strong> · {withdrawal.basis}
+            <strong>{research.identity.reason()}</strong> · {withdrawal.basis}
           </p>
-          <p>{labels.identityResolve}</p>
+          <p>{research.identity.resolve()}</p>
         </>
       ) : (
         <Button
@@ -183,18 +181,18 @@ function WithdrawalPreview({
             setOpen(!open);
           }}
         >
-          {open ? labels.identityCancel : labels.identityPreview}
+          {open ? research.identity.cancel() : research.identity.preview()}
         </Button>
       )}
       {(withdrawal || open) && (
         <>
           {!withdrawal && (
             <>
-              <p>{labels.identityNoWrite}</p>
+              <p>{research.identity.noWrite()}</p>
               <p>
                 {remainingPath
-                  ? labels.identityPath + ' ' + remainingPath.join(' → ')
-                  : labels.identitySeparate}
+                  ? research.identity.path() + ' ' + remainingPath.join(' → ')
+                  : research.identity.separate()}
               </p>
             </>
           )}
@@ -202,10 +200,14 @@ function WithdrawalPreview({
             <thead>
               <tr>
                 <th className="text-start">
-                  {withdrawal ? labels.identityRecord : labels.identityBefore}
+                  {withdrawal
+                    ? research.identity.record()
+                    : research.identity.before()}
                 </th>
                 <th className="text-start">
-                  {withdrawal ? labels.identityResult : labels.identityAfter}
+                  {withdrawal
+                    ? research.identity.result()
+                    : research.identity.after()}
                 </th>
               </tr>
             </thead>
@@ -224,20 +226,20 @@ function WithdrawalPreview({
                   <td className="py-3">
                     {outcome === 'private'
                       ? withdrawal
-                        ? labels.identityHeld
-                        : labels.identityPrivate
+                        ? research.identity.held()
+                        : research.identity.private()
                       : outcome === 'keep'
-                        ? labels.identityKept
+                        ? research.identity.kept()
                         : withdrawal
-                          ? labels.identityFlag
-                          : labels.identityReview}{' '}
+                          ? research.identity.flag()
+                          : research.identity.review()}{' '}
                     {withdrawal && outcome === 'review' && (
                       <>
                         {link.records
                           .find((record) => record.node === node)
                           ?.inputs.includes('L')
-                          ? labels.identityLost
-                          : labels.identityIndirect}{' '}
+                          ? research.identity.lost()
+                          : research.identity.indirect()}{' '}
                       </>
                     )}
                     {surviving.map((id) => support[id]).join(' ')}
@@ -249,7 +251,7 @@ function WithdrawalPreview({
                   {comparison.residence}
                 </th>
                 <td className="py-3">
-                  {labels.identityU} {comparison.registerLocator}
+                  {research.identity.u()} {comparison.registerLocator}
                 </td>
               </tr>
             </tbody>
@@ -262,12 +264,12 @@ function WithdrawalPreview({
                 isDisabled={disabled}
                 onPress={() => check(link.snapshot)}
               >
-                {labels.identityCheck}
+                {research.identity.check()}
               </Button>
               {!remainingPath && (
                 <>
                   <label className="grid gap-2">
-                    {labels.identityReason}
+                    {research.identity.reason()}
                     <textarea
                       className="min-w-0 rounded-lg border bg-white p-3"
                       required
@@ -282,7 +284,7 @@ function WithdrawalPreview({
                     isDisabled={disabled || !reason.trim()}
                     onPress={() => withdraw(link.snapshot, reason)}
                   >
-                    {labels.identityWithdraw}
+                    {research.identity.withdraw()}
                   </Button>
                 </>
               )}

@@ -1,10 +1,10 @@
 import { researchTextLimit } from '@folkledger/contracts';
 import { Button } from '#/components/ui/inputs/button';
-import { messages } from '#/i18n/messages';
+import { research } from '#/modules/research/messages';
+import { common } from '#/i18n/common';
 import { useOpenQuestion } from '../hooks/use-open-question';
 
 export function OpenQuestion() {
-  const labels = messages();
   const {
     field,
     text,
@@ -28,7 +28,7 @@ export function OpenQuestion() {
       }}
     >
       <label className="grid gap-2">
-        {labels.questionLabel}
+        {research.question.questionLabel()}
         <textarea
           ref={field}
           autoComplete="off"
@@ -44,14 +44,16 @@ export function OpenQuestion() {
       </label>
       <div id="question-status" role="status" className="empty:hidden">
         {state === 'checking'
-          ? labels.checkingDraft
+          ? research.question.checkingDraft()
           : state === 'locked'
-            ? labels.lockedDraft
+            ? research.question.lockedDraft()
             : notice}
       </div>
       {outdated && (
         <p role="alert">
-          {protectedText || !text ? labels.updatedPage : labels.memoryOnly}
+          {protectedText || !text
+            ? research.question.updatedPage()
+            : research.question.memoryOnly()}
         </p>
       )}
       {(state === 'checking' ||
@@ -59,27 +61,33 @@ export function OpenQuestion() {
         state === 'denied' ||
         (outdated && (protectedText || !text))) && (
         <a className="underline" href="/dashboard">
-          {labels.reloadForm}
+          {research.question.reloadForm()}
         </a>
       )}
       {(state === 'locked' || state === 'review') && (
         <Button type="button" onPress={discard}>
-          {labels.discardDraft}
+          {research.question.discardDraft()}
         </Button>
       )}
-      {state === 'retry' && <p role="alert">{labels.retryQuestion}</p>}
-      {state === 'review' && <p role="alert">{labels.reviewQuestion}</p>}
-      {state === 'denied' && <p role="alert">{labels.unavailable}</p>}
+      {state === 'retry' && (
+        <p role="alert">{research.question.retryQuestion()}</p>
+      )}
+      {state === 'review' && (
+        <p role="alert">{research.question.reviewQuestion()}</p>
+      )}
+      {state === 'denied' && (
+        <p role="alert">{research.question.unavailable()}</p>
+      )}
       <Button
         type="submit"
         className="justify-self-start"
         isDisabled={!canSubmit}
       >
         {state === 'pending'
-          ? labels.savingQuestion
+          ? research.question.savingQuestion()
           : state === 'retry'
-            ? labels.retry
-            : labels.openQuestion}
+            ? common.retry()
+            : research.question.openQuestion()}
       </Button>
     </form>
   );

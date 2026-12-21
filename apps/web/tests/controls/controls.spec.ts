@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { messages } from '../../src/i18n/messages';
+import { research } from '../../src/modules/research/messages';
 
 test('native submission preserves early typing and detects the unguarded reset', async ({
   page,
@@ -66,16 +66,17 @@ async function expectStatusGap(page: Page) {
 }
 
 test('typed dates and plurals preserve calendar days and reject invalid inputs', () => {
-  const en = messages('en-US');
-  expect(en.sourceDate({ date: '1904-01-01' })).toBe(
+  expect(research.source.date({ date: '1904-01-01' }, 'en-US')).toBe(
     'Source date · Jan 1, 1904',
   );
-  expect(en.sourceCount({ count: 1 })).toBe('1 source');
-  expect(en.sourceCount({ count: 2 })).toBe('2 sources');
-  expect(() => en.sourceDate({ date: '1904-02-31' })).toThrow(RangeError);
-  expect(() => en.sourceCount({ count: -1 })).toThrow(RangeError);
+  expect(research.source.count({ count: 1 })).toBe('1 source');
+  expect(research.source.count({ count: 2 })).toBe('2 sources');
+  expect(() => research.source.date({ date: '1904-02-31' })).toThrow(
+    RangeError,
+  );
+  expect(() => research.source.count({ count: -1 })).toThrow(RangeError);
   // @ts-expect-error A plural count must stay numeric.
-  expect(() => en.sourceCount({ count: '2' })).toThrow(RangeError);
+  expect(() => research.source.count({ count: '2' })).toThrow(RangeError);
 });
 
 test('Tree and Cite retain their names, focus and actions without icons', async ({

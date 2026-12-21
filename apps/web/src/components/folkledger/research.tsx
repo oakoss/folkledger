@@ -2,9 +2,6 @@ import { IconArrowLeft, IconQuote, IconSitemap } from '@tabler/icons-react';
 import { useHydrated } from '@tanstack/react-router';
 import { Button } from '#/components/ui/inputs/button';
 import { TextField } from '#/components/ui/inputs/text-field';
-import type { messages } from '#/i18n/messages';
-
-type Labels = ReturnType<typeof messages>;
 
 export function ResearchActions({
   labels,
@@ -12,7 +9,7 @@ export function ResearchActions({
   onCite,
   onBack,
 }: {
-  labels: Pick<Labels, 'tree' | 'cite' | 'back'>;
+  labels: { tree: string; cite: string; back: string };
   onTree: () => void;
   onCite: () => void;
   onBack: () => void;
@@ -57,7 +54,7 @@ export function ReadingField({
   labels,
   initialValue,
 }: {
-  labels: Pick<Labels, 'reading' | 'loading' | 'requiredReading'>;
+  labels: { reading: string; loading: string; requiredReading: string };
   initialValue: string;
 }) {
   const ready = useHydrated();

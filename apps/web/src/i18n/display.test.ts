@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { resolveDisplay } from './display';
-import { messages } from './messages';
+import { research } from '../modules/research/messages';
 
 test('each choice falls through independently and a report never rewrites evidence', () => {
   const evidence = { date: '1904-01-01' };
@@ -24,7 +24,7 @@ test('each choice falls through independently and a report never rewrites eviden
     expect(display.calendar).toBe(
       zone === 'Asia/Tokyo' ? 'buddhist' : 'gregory',
     );
-    expect(messages(display.region).sourceDate(evidence)).toMatch(/1904/);
+    expect(research.source.date(evidence, display.region)).toMatch(/1904/);
     layers.shift();
   }
   expect(evidence).toEqual({ date: '1904-01-01' });

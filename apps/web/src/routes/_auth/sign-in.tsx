@@ -1,6 +1,7 @@
 import { createFileRoute, useHydrated } from '@tanstack/react-router';
 import { useState } from 'react';
-import { messages } from '#/i18n/messages';
+import { common } from '#/i18n/common';
+import { auth } from '#/modules/auth/messages';
 import { Button } from '#/components/ui/inputs/button';
 import { changeSession } from '#/modules/auth/api/change-session';
 import { questionSearch } from '#/modules/research/validators';
@@ -10,15 +11,14 @@ export const Route = createFileRoute('/_auth/sign-in')({
   component: SignIn,
 });
 function SignIn() {
-  const labels = messages();
   const search = questionSearch(Route.useSearch());
   const ready = useHydrated();
   const [state, setState] = useState<'idle' | 'pending' | 'failed'>('idle');
   return (
     <main className="research-controls w-[min(26rem,92vw)] p-5">
-      <p className="font-sans text-sm">{labels.preview}</p>
-      <h1 className="mt-2 font-serif text-4xl">{labels.signIn}</h1>
-      {!ready && <p role="status">{labels.loading}</p>}
+      <p className="font-sans text-sm">{common.preview()}</p>
+      <h1 className="mt-2 font-serif text-4xl">{auth.signIn()}</h1>
+      {!ready && <p role="status">{common.loading()}</p>}
       <form
         method="post"
         className="mt-8 grid gap-4 font-sans"
@@ -37,7 +37,7 @@ function SignIn() {
         }}
       >
         <label className="grid gap-2">
-          {labels.password}
+          {auth.password()}
           <input
             className="rounded-lg border bg-white p-3"
             type="password"
@@ -48,9 +48,9 @@ function SignIn() {
             readOnly={!ready || state === 'pending'}
           />
         </label>
-        {state === 'failed' && <p role="alert">{labels.signInFailed}</p>}
+        {state === 'failed' && <p role="alert">{auth.signInFailed()}</p>}
         <Button type="submit" isDisabled={!ready || state === 'pending'}>
-          {state === 'pending' ? labels.signingIn : labels.signIn}
+          {state === 'pending' ? auth.signingIn() : auth.signIn()}
         </Button>
       </form>
     </main>

@@ -2,5 +2,12 @@
   "baseLocale": "en",
   "locales": ["en"],
   "modules": ["./node_modules/@inlang/plugin-message-format/dist/index.js"],
-  "plugin.inlang.messageFormat": { "pathPattern": "./messages/{locale}.json" }
+  "plugin.inlang.messageFormat": {
+    "pathPattern": [
+      "./messages/{locale}/common.json",
+      "./messages/{locale}/auth.json",
+      "./messages/{locale}/dashboard.json",
+      "./messages/{locale}/research.json"
+    ]
+  }
 }

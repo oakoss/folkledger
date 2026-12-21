@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { researchTextLimit, type Question } from '@folkledger/contracts';
 import { Button } from '#/components/ui/inputs/button';
-import { messages } from '#/i18n/messages';
+import { research } from '#/modules/research/messages';
 import { timestamp } from '../lib/timestamp';
 
 type Copy = Question['evidence'][number];
@@ -33,7 +33,6 @@ export function ResearchArgument({
   disabled,
   submit,
 }: Props) {
-  const l = messages();
   const { draft } = argument;
   const [editing, setEditing] = useState(!draft);
   const [reasoning, setReasoning] = useState(draft?.reasoning ?? '');
@@ -48,27 +47,27 @@ export function ResearchArgument({
     ].map((attempt) =>
       [
         attempt.collection,
-        l[attempt.outcome],
+        research.search.outcome[attempt.outcome](),
         attempt.coverage,
         attempt.restriction,
       ].join(' · '),
     ),
   );
   const outcome = {
-    accept: l.argumentAccepted,
-    reject: l.argumentRejected,
-    defer: l.argumentDeferred,
+    accept: research.argument.accepted(),
+    reject: research.argument.rejected(),
+    defer: research.argument.deferred(),
   };
   return (
     <section className="grid min-w-0 gap-5 rounded-xl border border-current/20 p-4">
       <header className="grid gap-2">
-        <h5 className="font-serif text-2xl">{l.argumentTitle}</h5>
-        <p>{l.argumentPrivate}</p>
-        <p className="font-semibold">{l.argumentAim}</p>
+        <h5 className="font-serif text-2xl">{research.argument.title()}</h5>
+        <p>{research.argument.private()}</p>
+        <p className="font-semibold">{research.argument.aim()}</p>
       </header>
       <dl className="grid min-w-0 gap-4">
         <div>
-          <dt className="font-semibold">{l.argumentDirect}</dt>
+          <dt className="font-semibold">{research.argument.direct()}</dt>
           <dd>
             <a className="underline" href={'#copy-' + directory.fragmentId}>
               {directory.locator}
@@ -76,19 +75,19 @@ export function ResearchArgument({
             · {directory.reading}
           </dd>
           <dd>
-            {l.argumentVersion} {directory.readingRevision} ·{' '}
+            {research.argument.version()} {directory.readingRevision} ·{' '}
             {directory.source?.directory?.observation}
           </dd>
-          <dd>{l.argumentKnowledge}</dd>
+          <dd>{research.argument.knowledge()}</dd>
         </div>
         <div>
-          <dt className="font-semibold">{l.argumentDerived}</dt>
+          <dt className="font-semibold">{research.argument.derived()}</dt>
           <dd>
             {index.locator} · {index.reading}
           </dd>
         </div>
         <div>
-          <dt className="font-semibold">{l.argumentContrary}</dt>
+          <dt className="font-semibold">{research.argument.contrary()}</dt>
           <dd>
             {comparison.householdLocator} · {comparison.household}
           </dd>
@@ -97,18 +96,20 @@ export function ResearchArgument({
           </dd>
         </div>
         <div>
-          <dt className="font-semibold">{l.argumentCoverage}</dt>
+          <dt className="font-semibold">{research.argument.coverage()}</dt>
           {Array.from(coverage, (entry) => (
             <dd key={entry}>{entry}</dd>
           ))}
-          <dd>{l.argumentGap}</dd>
+          <dd>{research.argument.gap()}</dd>
         </div>
       </dl>
-      {draft?.stale && <p className="font-semibold">{l.argumentStale}</p>}
+      {draft?.stale && (
+        <p className="font-semibold">{research.argument.stale()}</p>
+      )}
       {editing ? (
         <>
           <label className="grid gap-2">
-            {l.argumentReason}
+            {research.argument.reason()}
             <textarea
               className={field}
               required
@@ -119,7 +120,7 @@ export function ResearchArgument({
             />
           </label>
           <label className="grid gap-2">
-            {l.argumentConflict}
+            {research.argument.conflict()}
             <textarea
               className={field}
               required
@@ -137,7 +138,7 @@ export function ResearchArgument({
                 submit({ kind: 'draftArgument', reasoning, conflict })
               }
             >
-              {l.argumentSave}
+              {research.argument.save()}
             </Button>
             {draft && (
               <Button
@@ -150,7 +151,7 @@ export function ResearchArgument({
                   setEditing(false);
                 }}
               >
-                {l.argumentCancel}
+                {research.argument.cancel()}
               </Button>
             )}
           </div>
@@ -160,8 +161,10 @@ export function ResearchArgument({
           <>
             <div className="grid gap-2 whitespace-pre-wrap">
               <strong>
-                {draft.stale ? l.argumentPrior : l.argumentReview} ·{' '}
-                {l.argumentVersion} {draft.readingRevision}
+                {draft.stale
+                  ? research.argument.prior()
+                  : research.argument.review()}{' '}
+                · {research.argument.version()} {draft.readingRevision}
               </strong>
               <p>{draft.reasoning}</p>
               <p>{draft.conflict}</p>
@@ -175,10 +178,10 @@ export function ResearchArgument({
                 </time>
               </div>
             )}
-            <p>{l.argumentLimits}</p>
+            <p>{research.argument.limits()}</p>
             {!review && !draft.stale && (
               <label className="grid gap-2">
-                {l.argumentRationale}
+                {research.argument.rationale()}
                 <textarea
                   className={field}
                   required
@@ -209,9 +212,9 @@ export function ResearchArgument({
                   >
                     {
                       {
-                        accept: l.argumentAccept,
-                        reject: l.argumentReject,
-                        defer: l.argumentDefer,
+                        accept: research.argument.accept(),
+                        reject: research.argument.reject(),
+                        defer: research.argument.defer(),
                       }[decision]
                     }
                   </Button>
@@ -225,7 +228,7 @@ export function ResearchArgument({
                   setRationale('');
                 }}
               >
-                {l.argumentEdit}
+                {research.argument.edit()}
               </Button>
             </div>
           </>

@@ -1,6 +1,6 @@
 import type { Question } from '@folkledger/contracts';
 import { Button } from '#/components/ui/inputs/button';
-import { messages } from '#/i18n/messages';
+import { research } from '#/modules/research/messages';
 import { timestamp } from '../lib/timestamp';
 import type { useSourceDesk } from '../hooks/use-source-desk';
 import { ResearchArgument } from './research-argument';
@@ -34,7 +34,6 @@ export function SourceCard({
     confirm,
     setConfirm,
   } = actions;
-  const labels = messages();
   const { treeId } = target;
   const source = item.source;
   if (!source) return null;
@@ -49,8 +48,8 @@ export function SourceCard({
     >
       <h4 className="font-serif text-2xl">{item.locator}</h4>
       <p>
-        {labels.sourceCitation} · {labels.sourceVersion} {item.sourceRevision} ·{' '}
-        {item.reading}
+        {research.source.citation()} · {research.source.version()}{' '}
+        {item.sourceRevision} · {item.reading}
       </p>
       <img
         className="w-full"
@@ -58,23 +57,26 @@ export function SourceCard({
         alt={item.locator + ' · ' + item.reading}
       />
       <div className="grid gap-2">
-        <h5 className="font-semibold">{labels.sourceHistory}</h5>
+        <h5 className="font-semibold">{research.source.history()}</h5>
         <p>
           {source.acquisition} ·{' '}
-          {source.rights === 'private' ? labels.privateCopy : labels.treeCopy}
+          {source.rights === 'private'
+            ? research.source.privateCopy()
+            : research.source.treeCopy()}
         </p>
         <ol className="grid gap-2">
           {source.history.map((entry) => (
             <li key={entry.action}>
-              {labels[entry.action]} ·{' '}
-              {entry.self ? labels.currentResearcher : entry.actorId} ·{' '}
+              {research.source.activity[entry.action]()} ·{' '}
+              {entry.self ? research.source.currentResearcher() : entry.actorId}{' '}
+              ·{' '}
               <time dateTime={entry.at}>
                 {timestamp.format(new Date(entry.at))}
               </time>
             </li>
           ))}
         </ol>
-        {!done.has('reviewed') && <p>{labels.noReview}</p>}
+        {!done.has('reviewed') && <p>{research.source.noReview()}</p>}
       </div>
       <CitationDetails
         item={item}
@@ -189,7 +191,7 @@ export function SourceCard({
               isDisabled={disabled}
               onPress={() => record(item, 'located')}
             >
-              {labels.markLocated}
+              {research.source.markLocated()}
             </Button>
           )}
           {!done.has('inspected') ? (
@@ -198,7 +200,7 @@ export function SourceCard({
               isDisabled={disabled}
               onPress={() => record(item, 'inspected')}
             >
-              {labels.markInspected}
+              {research.source.markInspected()}
             </Button>
           ) : (
             !done.has('checked') && (
@@ -207,7 +209,7 @@ export function SourceCard({
                 isDisabled={disabled}
                 onPress={() => record(item, 'checked')}
               >
-                {labels.markChecked}
+                {research.source.markChecked()}
               </Button>
             )
           )}
@@ -215,20 +217,20 @@ export function SourceCard({
             (confirm === item.fragmentId ? (
               <>
                 <p role="alert" className="basis-full">
-                  {labels.confirmWithdraw}
+                  {research.source.confirmWithdraw()}
                 </p>
                 <Button
                   variant="outline"
                   isDisabled={disabled}
                   onPress={() => setConfirm(null)}
                 >
-                  {labels.keepCopy}
+                  {research.source.keepCopy()}
                 </Button>
                 <Button
                   isDisabled={disabled}
                   onPress={() => record(item, 'withdrawn')}
                 >
-                  {labels.withdrawCopy}
+                  {research.source.withdrawCopy()}
                 </Button>
               </>
             ) : (
@@ -237,7 +239,7 @@ export function SourceCard({
                 isDisabled={disabled}
                 onPress={() => setConfirm(item.fragmentId)}
               >
-                {labels.withdrawCopy}
+                {research.source.withdrawCopy()}
               </Button>
             ))}
         </div>

@@ -105,6 +105,16 @@ Use [S39.1](../specs/foundation.md#s39) for the host matrix and expected results
 Local production builds do not establish a hosted deployment. Keep
 the portable checkout checks independent of Docker and live credentials.
 
+## Message catalogs
+
+The [catalog tests](../../tests/architecture/catalogs.test.ts) compare each
+configured locale with the base locale. They check file coverage, duplicate
+keys, nested scopes and interpolation inputs. Plural categories may vary by
+language. Extend the checks when introducing a new message format.
+For the [typed adapters](forms.md#let-the-researcher-know-when-editing-is-safe),
+check invalid inputs, regional formatting and matching output across server
+rendering and hydration on both hosts.
+
 ## Isolated controls
 
 Run `pnpm --filter @folkledger/web run test:controls` for the Chromium

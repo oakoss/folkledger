@@ -1,4 +1,4 @@
-import { messages } from '#/i18n/messages';
+import { dashboard } from '#/modules/dashboard/messages';
 import { createFileRoute } from '@tanstack/react-router';
 import wordmark from '../../../../../docs/design/identity/folkledger.svg';
 import oak from '../../../../../docs/design/identity/open-oak.svg';
@@ -18,7 +18,7 @@ function Home() {
         className="mt-6 inline-block underline underline-offset-4"
         href="/dashboard"
       >
-        {messages('en').dashboard}
+        {dashboard.title()}
       </a>
     </main>
   );

@@ -11,6 +11,12 @@ const privateImports = [
   '@folkledger/*/src/**',
 ];
 
+const messageAdapters = [
+  'apps/web/src/i18n/catalog.ts',
+  'apps/web/src/i18n/common.ts',
+  'apps/web/src/modules/*/messages.ts',
+];
+
 function restrictImports(group: string[]) {
   return {
     patterns: [
@@ -29,8 +35,13 @@ export default defineConfig({
   rules: { 'import/no-cycle': 'error' },
   overrides: [
     {
+      files: messageAdapters,
+      // Nested Paraglide IDs require bracket access. Catalog checks the literal keys.
+      rules: { 'import/namespace': ['error', { allowComputed: true }] },
+    },
+    {
       files: ['apps/web/src/**/*'],
-      excludeFiles: ['apps/web/src/i18n/messages.ts'],
+      excludeFiles: messageAdapters,
       rules: {
         'no-restricted-imports': [
           'error',
@@ -47,7 +58,7 @@ export default defineConfig({
     {
       files: [
         'apps/web/{runtime,scripts}/**/*',
-        'apps/web/src/i18n/messages.ts',
+        ...messageAdapters,
         'packages/server/src/**/*',
       ],
       rules: {
