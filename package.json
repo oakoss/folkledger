@@ -26,6 +26,7 @@
     "@cloudflare/vitest-plugin": "1.13.0",
     "@commitlint/cli": "21.2.3",
     "@commitlint/config-conventional": "21.2.3",
+    "@tanstack/intent": "0.5.7",
     "@types/markdown-it": "14.2.0",
     "@types/node": "catalog:",
     "@vitest/coverage-v8": "5.1.2",
@@ -41,5 +42,18 @@
     "vitest": "5.1.2",
     "yaml": "2.9.1"
   },
-  "packageManager": "pnpm@12.30.1"
+  "packageManager": "pnpm@12.30.1",
+  "intent": {
+    "skills": [
+      "@tanstack/react-router",
+      "@tanstack/react-start",
+      "@tanstack/router-core",
+      "@tanstack/router-plugin",
+      "@tanstack/start-client-core",
+      "@tanstack/start-server-core",
+      "@tanstack/virtual-file-routes",
+      "arktype",
+      "drizzle-kit"
+    ]
+  }
 }
