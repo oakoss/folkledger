@@ -50,6 +50,10 @@ The server releases its key only after a fresh session and write check.
 The scope includes the account, Reed tree, actor, grant revision and
 creation base of zero. Other questions do not change that base. Changing
 the server secret or grant can make previous ciphertext inaccessible.
+If the same account and actor retain write access, the open editor can
+protect visible text under the new grant. Review it before submitting again.
+If an editable copy exists and recording its retry ID fails, the editor
+holds the request. Discarding a conflicted draft clears the local retry.
 Recovery needs the same tab, access and host. It offers no protection
 against scripts running in the authorized page. It is not an offline backup.
 

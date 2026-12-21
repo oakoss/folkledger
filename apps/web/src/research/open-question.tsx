@@ -23,7 +23,7 @@ export function OpenQuestion() {
   const [notice, setNotice] = useState('');
   const field = useRef<HTMLTextAreaElement>(null);
   const store = useRef<Awaited<ReturnType<typeof questionDraft>> | null>(null);
-  const scope = useRef<string | null>(null);
+  const scope = useRef<Awaited<ReturnType<typeof questionDraftKey>>>(null);
   const operation = useRef<string | null>(null);
   const pending = useRef<AbortController | null>(null);
   useEffect(() => {
@@ -37,7 +37,7 @@ export function OpenQuestion() {
       if (!key) return setState('denied');
       scope.current = key;
       try {
-        const draft = await questionDraft(key, window.sessionStorage);
+        const draft = await questionDraft(key.secret, window.sessionStorage);
         if (controller.signal.aborted) return;
         store.current = draft;
         const saved = await draft.read();
@@ -132,11 +132,34 @@ export function OpenQuestion() {
           field.current?.focus();
           return;
         }
-        if (!key || key !== scope.current) {
+        if (!key || key.owner !== scope.current?.owner) {
           pending.current = null;
           setText('');
           setNotice('');
           setState('denied');
+          return;
+        }
+        if (key.secret !== scope.current.secret) {
+          setProtectedText(false);
+          try {
+            const next = await questionDraft(key.secret, window.sessionStorage);
+            if (await next.read()) throw Error('Existing draft');
+            if (controller.signal.aborted) return;
+            await next.save(text, operation.current);
+            if (controller.signal.aborted) return;
+            const previous = store.current;
+            store.current = next;
+            scope.current = key;
+            setProtectedText(true);
+            setNotice(labels.accessChanged);
+            previous?.discard();
+          } catch {
+            if (controller.signal.aborted) return;
+            setNotice(labels.memoryOnly);
+          }
+          pending.current = null;
+          setState(operation.current ? 'retry' : 'idle');
+          field.current?.focus();
           return;
         }
         const id = operation.current ?? crypto.randomUUID();
@@ -242,12 +265,16 @@ export function OpenQuestion() {
           {labels.reloadForm}
         </a>
       )}
-      {state === 'locked' && (
+      {(state === 'locked' || state === 'review') && (
         <Button
           type="button"
           onPress={() => {
             try {
               store.current?.discard();
+              operation.current = null;
+              setText('');
+              setNotice('');
+              setProtectedText(false);
               setState('idle');
               field.current?.focus();
             } catch {

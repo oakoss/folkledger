@@ -11,7 +11,9 @@ declare module '@tanstack/react-start' {
     server: {
       requestContext: {
         research?: ResearchStore;
-        questionDraftKey?: () => Promise<string | null>;
+        questionDraftKey?: () => ReturnType<
+          ReturnType<typeof reedAccess>['questionDraftKey']
+        >;
         previewTrees?: () => ReturnType<
           ReturnType<typeof reedAccess>['previewTrees']
         >;

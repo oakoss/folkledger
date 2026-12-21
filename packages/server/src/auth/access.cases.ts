@@ -270,8 +270,11 @@ export function verifyAccess(
     expect(await access.previewTrees(new Headers())).toBeNull();
     expect(await access.questionDraftKey(new Headers())).toBeNull();
     const key = await access.questionDraftKey(headers);
-    expect(key).toEqual(expect.any(String));
-    expect(await access.questionDraftKey(headers)).toBe(key);
+    expect(key).toEqual({
+      owner: expect.any(String),
+      secret: expect.any(String),
+    });
+    expect(await access.questionDraftKey(headers)).toEqual(key);
     expect(await access.previewTrees(headers)).toEqual([
       { treeId: 'reed', canWrite: true, questionId: 'ownership' },
       { treeId: 'control', canWrite: false, questionId: 'ownership' },
@@ -294,7 +297,9 @@ export function verifyAccess(
     await store.commit([
       { sql: "UPDATE tree_grant SET revision=revision+1 WHERE tree_id='reed'" },
     ]);
-    expect(await access.questionDraftKey(headers)).not.toBe(key);
+    const rotated = await access.questionDraftKey(headers);
+    expect(rotated?.owner).toBe(key?.owner);
+    expect(rotated?.secret).not.toBe(key?.secret);
     expect(await question('other')).toEqual({ status: 'denied' });
     await store.commit([
       {

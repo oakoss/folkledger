@@ -56,6 +56,7 @@ export function messages(region: string = initialDisplay.region) {
     memoryOnly: m.memoryOnly(),
     draftReady: m.draftReady(),
     draftFull: m.draftFull(),
+    accessChanged: m.accessChanged(),
     questionLabel: m.questionLabel(),
     savingQuestion: m.savingQuestion(),
     retryQuestion: m.retryQuestion(),

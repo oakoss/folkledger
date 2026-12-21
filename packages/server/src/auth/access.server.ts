@@ -86,23 +86,33 @@ export function reedAccess(
         account,
         'reed',
         grant.actorId,
-        grant.grantRevision,
         0,
       ];
       const encoder = new TextEncoder();
       const key = await crypto.subtle.importKey(
         'raw',
         encoder.encode(secret),
-        { name: 'HMAC', hash: 'SHA-256' },
+        'HKDF',
         false,
-        ['sign'],
+        ['deriveBits'],
       );
-      const bytes = await crypto.subtle.sign(
-        'HMAC',
-        key,
-        encoder.encode(JSON.stringify(scope)),
-      );
-      return btoa(String.fromCharCode(...new Uint8Array(bytes)));
+      const derive = async (purpose: string) => {
+        const bytes = await crypto.subtle.deriveBits(
+          {
+            name: 'HKDF',
+            hash: 'SHA-256',
+            salt: encoder.encode('folkledger:draft:v1'),
+            info: encoder.encode(JSON.stringify([...scope, purpose])),
+          },
+          key,
+          256,
+        );
+        return btoa(String.fromCharCode(...new Uint8Array(bytes)));
+      };
+      return {
+        owner: await derive('owner'),
+        secret: await derive('grant:' + grant.grantRevision),
+      };
     },
     async previewTrees(headers: Headers) {
       const session = await auth.api.getSession({

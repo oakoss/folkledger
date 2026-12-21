@@ -168,6 +168,28 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
       ),
     ),
   ).toBe(false);
+  await page.getByRole('link', { name: 'New question' }).click();
+  await field.fill('Conflicting request');
+  await page.route('**/*_serverFn*/*', async (route) => {
+    if (!route.request().postData()?.includes('createQuestion'))
+      return route.fallback();
+    const response = await route.fetch({
+      postData: writes[0]!.replace(title, 'Conflicting request'),
+    });
+    expect(await response.json()).toMatchObject({
+      status: 'invalid',
+      issue: 'operationConflict',
+    });
+    return route.fulfill({ response });
+  });
+  await submit.click();
+  await expect(field).not.toBeEditable();
+  await page.getByRole('button', { name: 'Discard draft' }).click();
+  await expect(field).toBeFocused();
+  await expect(field).toHaveValue('');
+  await page.reload();
+  await expect(field).toBeEditable();
+  await expect(field).toHaveValue('');
   await page.getByRole('button', { name: 'Sign out' }).click();
   await expect(page.getByLabel('Fictional owner password')).toBeVisible();
   await page.setViewportSize({ width: 1280, height: 900 });
