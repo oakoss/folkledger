@@ -35,7 +35,8 @@ export function useSourceDesk({
   const [notice, setNotice] = useState('');
   const [confirm, setConfirm] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
-  const disabled = !hydrated || pending || !!retry;
+  const [refreshing, setRefreshing] = useState(false);
+  const disabled = !hydrated || pending || refreshing || !!retry;
   const target = {
     treeId,
     questionId: question.questionId,
@@ -169,15 +170,11 @@ export function useSourceDesk({
     setNotice(research.source.retry());
   }
 
-  async function printEdition(
-    fragmentId: string,
-    id: string,
-    print: () => void,
-  ) {
-    if (active.current) return;
+  async function refreshQuestion(purpose: 'image' | 'print' = 'image') {
+    if (disabled || active.current) return;
     const controller = new AbortController();
     active.current = controller;
-    setPending(true);
+    setRefreshing(true);
     const result = await submitResearch({
       data: { kind: 'readQuestion', treeId, questionId: question.questionId },
       signal: controller.signal,
@@ -186,7 +183,9 @@ export function useSourceDesk({
       .catch(() => null);
     if (controller.signal.aborted) return;
     active.current = null;
-    setPending(false);
+    setRefreshing(false);
+    if (purpose === 'image' && (!result || result.status === 'unavailable'))
+      return;
     if (
       result?.status !== 'read' ||
       result.question.questionId !== question.questionId
@@ -195,7 +194,17 @@ export function useSourceDesk({
       return;
     }
     onChange(result.question);
-    const current = result.question.evidence.find(
+    return result.question;
+  }
+
+  async function printEdition(
+    fragmentId: string,
+    id: string,
+    print: () => void,
+  ) {
+    const latest = await refreshQuestion('print');
+    if (!latest) return;
+    const current = latest.evidence.find(
       (item) => item.fragmentId === fragmentId,
     )?.source?.editions;
     if (current?.issued.some((edition) => edition.id === id && !edition.stale))
@@ -268,12 +277,13 @@ export function useSourceDesk({
   return {
     form,
     feedback,
-    notice,
+    notice: refreshing ? research.source.reloading() : notice,
     disabled,
     retry: retry ? () => void send(retry) : undefined,
     pending,
     attach,
     actions: {
+      refreshQuestion,
       printEdition,
       confirm,
       setConfirm,

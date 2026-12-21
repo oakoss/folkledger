@@ -27,6 +27,7 @@ export function ResumeQuestion({ question }: { question: Question }) {
         {research.search.resume()}
       </h3>
       <p>{research.search.finding()}</p>
+      <p className="text-sm">{research.search.manual()}</p>
       <p>
         {research.source.leads()} · {source.directory.leads.join(' · ')}
       </p>

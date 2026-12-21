@@ -288,3 +288,38 @@ an immediate transaction. Its write failed with SQLite code 5 and
 succeeded on retry after commit. A prepared marker lookup after 100
 warmups took 2.500 µs p50 and 3.167 µs p95 over 1,000 reads. These
 driver checks leave workload latency and full recovery unverified.
+
+## Reed monthly usage
+
+GEN-30 simulates 1,000 already signed-in reads of the issued Reed
+question and 100 clean installs of the public fallback. Use the
+[issued workload](#optimized-application-reads) on each host separately.
+This is a read-only scenario, excluding bootstrap, session rotation,
+editing, CPU, backups and other page assets.
+
+| Category | Compose and SQLite | Worker and local D1 |
+| --- | --- | --- |
+| Application | 1,000 question reads | 1,000 question reads |
+| Database | 13,000 SELECTs, row count unavailable | 13,000 SELECTs, 123,000 rows read |
+| Public fallback | 292,500 script bytes before compression | 292,500 script bytes before compression |
+| Browser storage | One 941-byte public body per install | Same |
+| External storage, email and notifications | Zero operations | Zero operations |
+| AI, catalog providers, remote tools and paid retries | Zero dispatches | Zero dispatches |
+
+The scenario adds no recurring commitment. Keep the [R76 allowance
+calculation](../verification/replays/README.md#four-runnable-checks)
+for rate and overage controls. Usage counts cannot establish a bill.
+
+The [browser walkthrough](../../apps/web/tests/smoke/open.spec.ts) blocks
+external HTTP, signs out and back in, checks both leads and filters the
+recorded search attempts. An invalid inline image tests metadata and
+retry separately. The [host cases](../../packages/server/src/auth/access.cases.ts)
+deny outbound fetches with zero allowance and expire a session separately.
+The checkpoint survives the first case. The second denies reads and
+writes without renewal. Existing approval tests change the evidence.
+
+Reed has no provider credentials, remote agent, semantic index, external
+media store or home infrastructure dependency. These checks exercise
+the manual path with those capabilities absent. Repeat independent
+disconnects and real budget enforcement when each integration exists.
+Local D1 does not demonstrate Cloudflare availability during a home outage.

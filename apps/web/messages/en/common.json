@@ -1,5 +1,6 @@
 {
   "common": {
+    "update": "You can keep working. The offline notice will update after you close all Folkledger tabs.",
     "retry": "Try again",
     "back": "Back",
     "loading": "The form will be available shortly.",

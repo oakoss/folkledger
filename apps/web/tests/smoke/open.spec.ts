@@ -1,11 +1,18 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
+import { inventory } from './cache';
 
 test('open a question on a blank Reed tree and reconcile a lost response across sessions', async ({
   page,
 }) => {
   const url = 'http://127.0.0.1:' + Number(process.env.FOLKLEDGER_PORT);
+  const outside: string[] = [];
+  await page.context().route(/^https?:\/\//, (route) => {
+    if (new URL(route.request().url()).origin === url) return route.fallback();
+    outside.push(route.request().resourceType());
+    return route.abort();
+  });
   const password = process.env.FOLKLEDGER_OWNER_PASSWORD;
   if (!password) throw Error('Supply the fictional owner password.');
   const title = 'Did M. Reed own a Nashville store in 1904?';
@@ -763,6 +770,8 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
         'Full identity and store ownership remain unresolved',
         'Cedar Quay Goods · 18 Example Row',
         'Business license register',
+        'Manual research only',
+        'semantic search are unavailable',
         'Access blocked',
         'Request the volume again',
         'Partnership filings',
@@ -813,6 +822,75 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
       await reed.press('Enter');
       await expect(resume).toBeVisible();
       await page.setViewportSize({ width: 1280, height: 800 });
+    });
+    await test.step('keep the checkpoint and citation when image decoding fails', async () => {
+      const heading = await page
+        .locator('article img')
+        .first()
+        .locator('..')
+        .getByRole('heading', { level: 4 })
+        .innerText();
+      let reads = 0;
+      await page.route('**/*_serverFn*/*', async (route) => {
+        if (!route.request().postData()?.includes('readQuestion'))
+          return route.fallback();
+        reads++;
+        if (reads === 2) return route.abort();
+        if (reads > 2) return route.fallback();
+        const response = await route.fetch();
+        const result = await response.json();
+        result.question.evidence.find(
+          (item: { source?: unknown }) => item.source,
+        ).source.content = btoa('invalid image');
+        return route.fulfill({ response, json: result });
+      });
+      await page.reload();
+      await expect(page.getByText(/The image couldn’t load/)).toBeVisible();
+      await expect(
+        page.getByRole('heading', { name: heading, exact: true }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole('region', { name: 'Where you left off' }),
+      ).toContainText('Partnership filings');
+      await button('Retry image').click();
+      await expect(button('Retry image')).toBeEnabled();
+      await expect(
+        page.getByRole('heading', { name: heading, exact: true }),
+      ).toBeVisible();
+      await button('Retry image').click();
+      await expect(page.locator('article img')).toHaveCount(2);
+      expect(reads).toBe(3);
+      const image = page.locator('article img').first();
+      await expect
+        .poll(() =>
+          image.evaluate((node) => (node as HTMLImageElement).naturalWidth),
+        )
+        .toBeGreaterThan(0);
+      expect(outside).toEqual([]);
+      expect(await inventory(page)).toEqual([url + '/offline.html']);
+    });
+    await test.step('resume manually in a clean browser without offline support', async () => {
+      const session = await browser.newContext({ serviceWorkers: 'block' });
+      try {
+        const manual = await session.newPage();
+        await manual.goto(url + '/dashboard');
+        await manual.getByLabel('Fictional owner password').fill(password);
+        await manual.getByRole('button', { name: 'Sign in' }).click();
+        await manual.getByRole('link', { name: 'Reed tree' }).click();
+        const checkpoint = manual.getByRole('region', {
+          name: 'Where you left off',
+        });
+        await expect(checkpoint).toContainText('Business license register');
+        await expect(checkpoint).toContainText('Partnership filings');
+        await expect(checkpoint).toContainText('Manual research only');
+        expect(await inventory(manual)).toEqual([]);
+        await manual.getByRole('button', { name: 'Sign out' }).click();
+        await expect(
+          manual.getByLabel('Fictional owner password'),
+        ).toBeVisible();
+      } finally {
+        await session.close();
+      }
     });
     const returning = await page.context().newPage();
     await returning.goto(page.url());

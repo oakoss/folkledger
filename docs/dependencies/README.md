@@ -273,7 +273,8 @@ or hosted D1 parity.
 - **Offline.** Use the [native public fallback](../verification/replays/service-worker.md).
   The unchanged replay passed Chromium 161.0.8219.4, Firefox 162.0.1
   and WebKit 27.2 with Playwright 1.66.1. Keep private research out
-  of the cache. Repeat in production builds before enabling it.
+  of the cache. [Both local builds](../verification/replays/service-worker.md#built-worker-verification)
+  now exercise the public fallback.
 - **Tests.** Run cloudflareTest with local DB, nodejs_compat and
   compatibility date 2026-12-16. With retries off, two edits at
   revision 6 produced only effect a. Removing the guard added b

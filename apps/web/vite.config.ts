@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { paraglideVitePlugin } from '@inlang/paraglide-js';
 import tailwindcss from '@tailwindcss/vite';
 import { cloudflare } from '@cloudflare/vite-plugin';
@@ -39,6 +41,19 @@ export default defineConfig(({ mode, command }) => ({
   },
   build: mode === 'production' ? { outDir: 'dist/worker' } : {},
   plugins: [
+    {
+      name: 'public-offline-page',
+      apply: 'build',
+      applyToEnvironment: (environment) => environment.name === 'client',
+      generateBundle() {
+        const page = readFileSync('src/offline/page.html', 'utf8');
+        const digest = createHash('sha256').update(page).digest('hex');
+        const source = readFileSync('src/offline/worker.js', 'utf8')
+          .replace('__PAGE_DIGEST__', digest)
+          .replace('__PUBLIC_PAGE__', () => JSON.stringify(page));
+        this.emitFile({ type: 'asset', fileName: 'offline-worker.js', source });
+      },
+    },
     command === 'serve' &&
       import('./scripts/local-db.ts').then(({ localStore }) => localStore()),
     tailwindcss(),

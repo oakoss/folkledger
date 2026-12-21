@@ -1,9 +1,51 @@
-# Native service worker trial
+# Native public fallback
 
-**Accepted for Reed.** Use the browser's registration, fetch
-and cache APIs for a small public offline page. Keep the build plugin
-on hold and defer workbox-window. Verify the combined Start build
-before enabling the fallback. This trial ran outside Folkledger.
+Reed ships a public connection notice in production. Keep the build plugin
+and workbox-window on hold. The [original trial](#observed-results) ran
+outside Folkledger.
+
+## Built worker verification
+
+The [client build](../../../apps/web/vite.config.ts) embeds one reviewed
+[page](../../../apps/web/src/offline/page.html) and its SHA-256 digest in
+`/offline-worker.js`. There is no second download, cookie or redirect to
+trust for the page. The [worker](../../../apps/web/src/offline/worker.js)
+checks the bytes on install and again before serving, reconstructing the
+response headers. The digest detects mismatched bytes, not a malicious
+release that replaces both the page and digest.
+
+Only same-origin, query-free GET navigations to `/`, `/dashboard`, `/bell`
+and `/sign-in` are eligible. Network errors can show the notice. An HTTP
+error stays an error. Question links with identifiers, mutations, media
+and API calls never receive a substitute. The browser controls activation.
+Online work can continue until all tabs close for an update. Evicting the
+cache removes offline access until a successful install. Online work continues.
+
+Run the [browser cases](../../../apps/web/tests/smoke/offline.spec.ts)
+from apps/web with FOLKLEDGER_PORT set to the running loopback production
+host and a bootstrapped fictional owner. Use
+`pnpm exec playwright test tests/smoke/offline.spec.ts --workers=1 --browser=all`
+after installing the three Playwright browsers. CI runs Chromium on both
+hosts. The [manual workflow](../../../apps/web/tests/smoke/open.spec.ts)
+needs a separate fresh tree. See [testing](../../development/testing.md#scaffold-smoke-tests).
+
+GEN-30 on `3a4759f` with Playwright 1.66.1 passed nine cases per local
+production host (Compose/SQLite and Worker/D1). Both emitted the same
+2,925-byte script. Each browser registered the production URL and opened
+the app without worker support. Chromium and WebKit also disconnected
+and retried on that origin. Firefox still reached sign-in with Playwright
+offline, so all three also used a loopback server that drops sockets
+while running the emitted script. It exercises POST, excluded URLs,
+401/403/503, reconnect, rejected updates, two tabs, cache isolation,
+tampering and eviction. Chromium additionally varies each filter alone.
+
+In disposable copies on both hosts, removing each filter admitted the
+wrong request. Bypassing the digest installed a bad update. Trusting
+cached bytes returned a substituted page. Caching a private response
+added an unexpected `/api/records` entry. All eight mutations failed.
+The original isolated script last appears at `3a4759f`. Keep physical
+device, storage pressure, rollback, multi-account and private offline
+pack checks separate from this public fallback.
 
 ## What a researcher experiences
 
@@ -48,7 +90,7 @@ fixture. Chromium 156.0.8078.4, Firefox 157.0 and WebKit 27.2 each printed
 unexplained WebKit failure in seven 1.64.1 runs. Treat repeatability on
 that version as unresolved.
 
-**Revised replay.** With Playwright Core 1.66.1 the block below passed
+**Revised replay.** With Playwright Core 1.66.1 the original fixture passed
 three times each in Chromium 161.0.8219.4, Firefox 162.0.1 and WebKit 27.2.
 Each server received two POSTs and handled one before the simulated outage.
 Five isolated predicate checks vary method, mode, origin, path and query
@@ -76,206 +118,4 @@ Both controls exited 1.
 real sign-in, grants, private drafts or CDN. Dropped sockets simulate
 network loss. The trial did not test airplane mode, back-forward cache,
 physical phones, installed mode or a complete offline researcher workspace.
-Before enabling, exercise the actual Worker and Compose builds, account
-switches, browser history, eviction, migration from an old registration,
-storage pressure, interrupted multi-file installation, rollback and
-[S37 recovery](../../specs/platform.md#s37). Confirm first visit and online work
-without worker support. No claim of mobile reliability follows.
-
-## Repeat the trial
-
-Use a disposable directory with Playwright Core 1.66.1 and matching
-Chromium, Firefox and WebKit binaries. Save this block as trial.cjs and
-run `node trial.cjs`. PW can point to the installed module by absolute
-path. The server binds only to loopback. The fixture uses one public
-page and a synthetic desk path. Neither is an application route decision.
-
-```javascript
-const assert = require('node:assert/strict')
-const { createServer } = require('node:http')
-const { createHash } = require('node:crypto')
-const { once } = require('node:events')
-const pw = require(process.env.PW || 'playwright-core')
-
-function eligible(r, origin) {
-  const u = new URL(r.url)
-  return r.method === 'GET' && r.mode === 'navigate' &&
-    u.origin === origin && u.pathname === '/desk' && !u.search
-}
-
-const site = 'https://fixture.invalid'
-const good = { method: 'GET', mode: 'navigate', url: site + '/desk' }
-assert(eligible(good, site))
-for (const change of [{ method: 'POST' }, { mode: 'cors' },
-  { url: 'https://other.invalid/desk' }, { url: site + '/media' },
-  { url: site + '/desk?tree=1' }]) {
-  assert.equal(eligible({ ...good, ...change }, site), false, JSON.stringify(change))
-}
-
-function worker(version, expected, eligible) {
-  const key = 'reed-public-' + version
-  const shell = new URL('/offline.html', self.location).href
-  self.oninstall = event => event.waitUntil((async () => {
-    const r = await fetch(shell, { credentials: 'omit', cache: 'no-store', redirect: 'error' })
-    if (r.status !== 200 || r.url !== shell || r.type !== 'basic' ||
-        r.headers.get('content-type') !== 'text/html') throw Error('Unexpected shell')
-    const digest = await crypto.subtle.digest('SHA-256', await r.clone().arrayBuffer())
-    const hex = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('')
-    if (hex !== expected) throw Error('Changed shell')
-    await (await caches.open(key)).put(shell, r)
-  })())
-  self.onactivate = event => event.waitUntil((async () => {
-    for (const k of await caches.keys()) {
-      if (k.startsWith('reed-public-') && k !== key) await caches.delete(k)
-    }
-  })())
-  self.onfetch = event => {
-    const r = event.request
-    if (!eligible(r, location.origin)) return
-    event.respondWith(fetch(r).catch(async () =>
-      (await caches.match(shell, { cacheName: key })) || Response.error()))
-  }
-}
-
-async function run(engine) {
-  const browser = await pw[engine].launch()
-  let version = 1, offline = false, status = 200, received = 0, handled = 0, cookie = false
-  const server = createServer((req, res) => {
-    if (req.method === 'POST') received++
-    if (offline) return req.socket.destroy()
-    const send = (code, type, body) => {
-      res.writeHead(code, { 'Content-Type': type, 'Cache-Control': req.url === '/offline.html' && version !== 2
-        ? 'public, max-age=0' : 'private, no-store' })
-      res.end(body)
-    }
-    const page = 'Public offline ' + version
-    if (req.url === '/sw.js') {
-      const hash = createHash('sha256').update(page).digest('hex')
-      return send(200, 'text/javascript', '(' + worker + ')(' + version + ',"' + hash + '",' + eligible + ')')
-    }
-    if (req.url === '/offline.html') {
-      cookie ||= Boolean(req.headers.cookie)
-      return send(200, 'text/html', version === 2 ? 'PRIVATE mismatch' : page)
-    }
-    if (req.method === 'POST') handled++
-    send(status, 'text/html', status === 200 ? 'PRIVATE ' + req.url : 'Denied')
-  })
-  try {
-    server.listen(0, '127.0.0.1')
-    await once(server, 'listening')
-    const url = 'http://127.0.0.1:' + server.address().port
-    const ctx = await browser.newContext()
-    ctx.setDefaultTimeout(8000)
-    await ctx.addCookies([{ url, name: 'test', value: 'synthetic' }])
-    const open = async () => {
-      const p = await ctx.newPage()
-      await p.goto(url + '/desk')
-      return p
-    }
-    const a = await open()
-    const originCheck = async p => {
-      assert.equal(await p.textContent('body'), 'PRIVATE /desk')
-    }
-    await a.evaluate(async () => {
-      await navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' })
-      await navigator.serviceWorker.ready
-      await caches.open('unrelated')
-    })
-    await a.reload()
-    const b = await open()
-    const inspect = async (p, versions) => {
-      const entries = await p.evaluate(async () => {
-        const all = []
-        for (const name of (await caches.keys()).sort()) {
-          const cache = await caches.open(name)
-          all.push(name)
-          for (const r of await cache.keys()) {
-            all.push(new URL(r.url).pathname, await (await cache.match(r)).text())
-          }
-        }
-        return all
-      })
-      assert.deepEqual(entries, [...versions.flatMap(v =>
-        ['reed-public-' + v, '/offline.html', 'Public offline ' + v]), 'unrelated'])
-    }
-    for (const p of [a,b]) assert(await p.evaluate(() => !!navigator.serviceWorker.controller))
-    const probe = async p => p.evaluate(async () => {
-      const results = []
-      for (const path of ['/api/records', '/media', '/desk?tree=1', '/approval']) {
-        try {
-          const r = await fetch(path, { method: path === '/approval' ? 'POST' : 'GET' })
-          results.push(r.status)
-        } catch { results.push(0) }
-      }
-      return results
-    })
-    assert.deepEqual(await probe(a), [200,200,200,200])
-    await originCheck(a)
-    await inspect(a,[1])
-    await ctx.clearCookies()
-    for (status of [401,403,503]) assert.equal((await a.reload()).status(), status)
-    status = 200
-    offline = true
-    await a.reload()
-    assert.equal(await a.textContent('body'), 'Public offline 1')
-    assert.deepEqual(await probe(a), [0,0,0,0])
-    for (const path of ['/desk?tree=1', '/media', '/api/records']) {
-      const tab = await ctx.newPage()
-      try {
-        const response = await tab.goto(url + path).catch(() => null)
-        assert(!response || !response.ok(), path + ' received an offline page')
-      } finally { await tab.close() }
-    }
-    await inspect(a,[1])
-    offline = false
-    const update = p => p.evaluate(async () => {
-      const reg = await navigator.serviceWorker.getRegistration()
-      const result = new Promise(resolve => reg.addEventListener('updatefound', () => {
-        const w = reg.installing
-        w.addEventListener('statechange', () => {
-          if (['installed','redundant'].includes(w.state)) resolve(w.state)
-        })
-      }, { once: true }))
-      await reg.update()
-      return Promise.race([result, new Promise(resolve =>
-        setTimeout(() => resolve('timeout'), 8000))])
-    })
-    version = 2
-    assert.equal(await update(b), 'redundant')
-    await inspect(b,[1])
-    version = 3
-    assert.equal(await update(b), 'installed')
-    await a.close()
-    assert(await b.evaluate(async () => !!(await navigator.serviceWorker.getRegistration()).waiting))
-    await inspect(b,[1,3])
-    await b.close()
-    const c = await open()
-    assert(await c.evaluate(() => !!navigator.serviceWorker.controller))
-    await inspect(c,[3])
-    offline = true
-    await c.reload()
-    assert.equal(await c.textContent('body'), 'Public offline 3')
-    await c.evaluate(() => caches.delete('reed-public-3'))
-    const missing = await c.reload().catch(() => null)
-    assert(!missing || !missing.ok())
-    offline = false
-    const d = await open()
-    await originCheck(d)
-    assert.equal(cookie,false)
-    assert.equal(received,2)
-    assert.equal(handled,1)
-    console.log(engine, { received, handled })
-    console.log(engine, browser.version(), 'PASS')
-  } finally {
-    server.close()
-    server.closeAllConnections()
-    await browser.close()
-  }
-}
-Promise.allSettled(['chromium','firefox','webkit'].map(run)).then(results => {
-  for (const r of results) if (r.status === 'rejected') {
-    console.error(r.reason)
-    process.exitCode = 1
-  }
-})
-```
+No claim of mobile reliability follows.

@@ -104,6 +104,7 @@ jobs:
               pnpm run migrate:d1
               FOLKLEDGER_MODE=fictional FOLKLEDGER_OWNER_PASSWORD="$password" pnpm run bootstrap:owner d1
               smoke_worker open
+              smoke_worker offline
               smoke_worker bell
             fi
           done
@@ -143,6 +144,7 @@ jobs:
               docker compose run --rm --no-deps web "${args[@]}"
               docker run --rm -v "${COMPOSE_PROJECT_NAME}_database:/data" -e FOLKLEDGER_OWNER_PASSWORD "$setup_image" node apps/web/scripts/bootstrap-owner.ts sqlite
               smoke_compose open
+              smoke_compose offline
               smoke_compose bell
               docker compose down -v
             fi

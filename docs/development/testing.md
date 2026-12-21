@@ -97,7 +97,12 @@ Use [S39.1](../specs/foundation.md#s39) for the host matrix and expected results
    bootstrap on a separate blank tree for each local production build.
    Drop the first response after commit. Retry from the same form, check
    the original ID and reopen the question after signing out and back in.
-4. The [CI workflow](../../.github/workflows/ci.yml) initializes independent
+   Block outbound browser requests and corrupt the image in a read response.
+   Interrupt the first retry and require a fresh authorized read on the next.
+   Check that both manual leads, the citation and access boundaries survive.
+4. Run [offline checks](../verification/replays/service-worker.md#built-worker-verification)
+   against each production build. Use a fresh browser context per case.
+5. The [CI workflow](../../.github/workflows/ci.yml) initializes independent
    local D1 stores and Compose volumes for development and production.
    GEN-31 repeats the checks on
    the reviewed build. Record unimplemented steps as unverified.
