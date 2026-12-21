@@ -179,3 +179,77 @@ a failed import, an interrupted write, unavailable sinks, a safe
 support reference and opt-out. Hosted Cloudflare, Coolify, proxy,
 CI, traces, crash delivery and support exports remain unverified.
 No live services or private data were used in the probes.
+
+## Migration and failure rehearsal
+
+The [Bell input parser](../../../packages/contracts/src/research/bell.ts)
+and [client](../../../apps/web/src/modules/bell/hooks/use-bell.ts) were
+changed only in a disposable checkout. Both tests used the original
+profile keys. A.7 is fictional, but its operation IDs still identify
+earlier writes to clients that retry after a lost response.
+
+### Rewriting existing edits
+
+On each fresh SQLite and local D1 store, save two renames as v4 events
+with the second pointing to the first. Snapshot all columns and the
+authorized view. In one store commit, replace the first ID and then
+replace the second ID and its predecessor together, matching old values.
+
+- A forced null predecessor halfway through rolled back both changes.
+- A successful rewrite followed by the same update again preserved
+  sequence, timestamps, details, actor and the visible history. Only
+  the keys and the latest reference changed.
+- Replaying the translated second edit worked. Replaying the original
+  second edit returned stale, as did an edit based on the old head.
+  Neither appended a row.
+- Applying the inverse map before further writes restored the exact rows
+  and the original retry. That does not prove rollback after new writes.
+- Leaving the first two keys intact, appending v7, replaying the old v4
+  operation and then appending v4 with the v7 predecessor left four
+  rows with no duplicate. The selected Vitest run passed 85 tests.
+
+This two-row probe used fixed v7 examples. It establishes reference
+behavior, not a general migration algorithm. Rewriting existing IDs
+would require retaining aliases or invalidating pending clients.
+Resetting a disposable test store discards the history being tested.
+
+### Switching only new writes
+
+The temporary client generated v7 with uuid 14.0.3 through a single
+ArkType-branded constructor. The parser accepted v4 and v7 while
+reserving nil for the initial predecessor. Web typechecking passed.
+The built Bell browser test passed on Nitro/SQLite and Worker preview/D1.
+Each browser run observed five distinct v7 values in submitted requests.
+Each store retained exactly rename, withdrawal and restriction in order.
+All three operation IDs were v7, with predecessor versions nil, v7, v7.
+
+If a switch is wanted, first deploy compatible readers and keep them
+during rollback. Then change the writer alone. On rollback resume v4
+generation without narrowing validation. A pre-change reader still
+rejects a v7 predecessor. Do not infer chronology from the timestamp,
+regenerate an ID on transport retry or alter a signed migration.
+This does not add durable offline retries to Bell. The current save
+handler generates a new ID for each user submission.
+
+### Logging during failed delivery
+
+A disposable shared handler generated an independent v4 response
+reference and serialized a fixed event. A test-only header forced a
+synchronous throw before output. Never let a production caller control
+logging. The Bell walkthrough above ran with the failure active.
+
+For each of a Nitro build mounted in a local Node Docker container and
+a local Worker preview, send 20 batches of ten denied session requests.
+Include synthetic query, cookie, body and incoming reference markers.
+Interrupt one log per batch. Each host returned 200 distinct references
+and 200 HTTP 403 responses. All 180 normal references appeared once,
+all 20 interrupted references were absent and no marker appeared in
+captured output. A separate warmup event was excluded. The Docker
+trial used the local driver with two 1 MB files and did not reach
+rotation. The earlier small-file trial covers rotation separately.
+
+A missing event cannot be diagnosed from a reference alone. Before
+adoption, count dropped diagnostics without recursively logging them.
+Exercise asynchronous backpressure and startup failures independently.
+Keep security audit persistence outside this best-effort path.
+These trials did not change deployed logging or inspect hosted sinks.
