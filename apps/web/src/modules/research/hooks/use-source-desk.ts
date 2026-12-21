@@ -151,20 +151,56 @@ export function useSourceDesk({
       if (command.kind === 'attachSource') form.current?.reset();
       onChange(outcome.question);
       setNotice(
-        command.kind === 'recordSearch'
-          ? research.search.saved()
-          : command.kind === 'withdrawIdentity'
-            ? research.identity.saved()
-            : command.kind === 'draftArgument'
-              ? research.argument.saved()
-              : command.kind === 'decideArgument'
-                ? research.argument.decided()
-                : research.source.saved(),
+        command.kind === 'issueEdition'
+          ? research.edition.issued()
+          : command.kind === 'recordSearch'
+            ? research.search.saved()
+            : command.kind === 'withdrawIdentity'
+              ? research.identity.saved()
+              : command.kind === 'draftArgument'
+                ? research.argument.saved()
+                : command.kind === 'decideArgument'
+                  ? research.argument.decided()
+                  : research.source.saved(),
       );
       return;
     }
     setRetry(command);
     setNotice(research.source.retry());
+  }
+
+  async function printEdition(
+    fragmentId: string,
+    id: string,
+    print: () => void,
+  ) {
+    if (active.current) return;
+    const controller = new AbortController();
+    active.current = controller;
+    setPending(true);
+    const result = await submitResearch({
+      data: { kind: 'readQuestion', treeId, questionId: question.questionId },
+      signal: controller.signal,
+    })
+      .then(readOutcome)
+      .catch(() => null);
+    if (controller.signal.aborted) return;
+    active.current = null;
+    setPending(false);
+    if (
+      result?.status !== 'read' ||
+      result.question.questionId !== question.questionId
+    ) {
+      onDenied();
+      return;
+    }
+    onChange(result.question);
+    const current = result.question.evidence.find(
+      (item) => item.fragmentId === fragmentId,
+    )?.source?.editions;
+    if (current?.issued.some((edition) => edition.id === id && !edition.stale))
+      print();
+    else setNotice(research.edition.unavailable());
   }
 
   async function attach(values: FormData) {
@@ -238,6 +274,7 @@ export function useSourceDesk({
     pending,
     attach,
     actions: {
+      printEdition,
       confirm,
       setConfirm,
       send,

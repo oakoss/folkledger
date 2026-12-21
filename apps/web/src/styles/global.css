@@ -498,3 +498,28 @@ a {
 }
 
 @custom-variant linked (&[aria-current]:not([aria-current=false]));
+
+@media print {
+  body:has(.edition-panel) > :not(.edition-print) {
+    display: none !important;
+  }
+  .edition-print {
+    display: block;
+    color: black;
+    background: white;
+    font:
+      11pt/1.5 Georgia,
+      serif;
+    overflow-wrap: anywhere;
+  }
+  .edition-print :is(h5, h6) {
+    break-after: avoid;
+  }
+  .edition-print li {
+    break-inside: avoid;
+  }
+  .edition-print p {
+    orphans: 3;
+    widows: 3;
+  }
+}

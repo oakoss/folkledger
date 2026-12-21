@@ -24,7 +24,7 @@ export type ArgumentChange = Pair & { snapshot: string; version: number } & (
   );
 
 // The same evidence expression guards the insert after the review snapshot is read.
-function evidence(grant: Reviewer, pair: Pair) {
+export function evidence(grant: Reviewer, pair: Pair) {
   const {
     questionId,
     questionRevision,

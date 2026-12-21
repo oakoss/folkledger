@@ -3,6 +3,8 @@ import { Button } from '#/components/ui/inputs/button';
 import { research } from '#/modules/research/messages';
 import { timestamp } from '../lib/timestamp';
 import type { useSourceDesk } from '../hooks/use-source-desk';
+import { copyFindings } from '../lib/edition';
+import { PrintEdition } from './print-edition';
 import { ResearchArgument } from './research-argument';
 import { SearchHistory } from './search-history';
 import { IdentityReview } from './identity-review';
@@ -78,21 +80,34 @@ export function SourceCard({
         </ol>
         {!done.has('reviewed') && <p>{research.source.noReview()}</p>}
       </div>
-      <CitationDetails
-        item={item}
-        canWrite={!!question.manageSources}
-        copies={copies}
-        choices={inspectedPages}
-        disabled={disabled}
-        save={(change) =>
-          void send({
-            ...target,
-            fragmentId: item.fragmentId,
-            operationId: crypto.randomUUID(),
-            ...change,
-          })
-        }
-      />
+      {!source.editions &&
+        question.manageSources &&
+        copyFindings(item, copies).map((kind) => (
+          <a
+            key={kind}
+            className="underline"
+            href={'#details-' + item.fragmentId}
+          >
+            {research.edition[kind]()}
+          </a>
+        ))}
+      <div id={'details-' + item.fragmentId} tabIndex={-1}>
+        <CitationDetails
+          item={item}
+          canWrite={!!question.manageSources}
+          copies={copies}
+          choices={inspectedPages}
+          disabled={disabled}
+          save={(change) =>
+            void send({
+              ...target,
+              fragmentId: item.fragmentId,
+              operationId: crypto.randomUUID(),
+              ...change,
+            })
+          }
+        />
+      </div>
       {source.directory?.observation && (
         <CorrectionReview
           item={item}
@@ -166,6 +181,31 @@ export function SourceCard({
               snapshot: argument.snapshot,
               version: argument.version,
               ...change,
+            })
+          }
+        />
+      )}
+      {origin && argument && source.editions && question.manageSources && (
+        <PrintEdition
+          key={source.editions.preview?.snapshot ?? 'archive'}
+          index={item}
+          directory={origin}
+          copies={copies}
+          editions={source.editions}
+          disabled={disabled}
+          print={(id, run) =>
+            void actions.printEdition(item.fragmentId, id, run)
+          }
+          issue={(snapshot) =>
+            void send({
+              ...target,
+              kind: 'issueEdition',
+              operationId: crypto.randomUUID(),
+              fragmentId: item.fragmentId,
+              originId: origin.fragmentId,
+              readingRevision: origin.readingRevision,
+              audience: 'self',
+              snapshot,
             })
           }
         />

@@ -128,3 +128,30 @@ Log another search while the draft is open. Review the changed evidence
 and choose **Revise argument** before deciding. A new draft supersedes
 the previous review without deleting it. A lost response can be retried
 with **Try again**. Withdrawing a copy hides the dependent argument.
+
+## Issue a private Reed edition
+
+Apply `013-reed-editions` before starting either host. The upgrade
+creates an empty edition history and preserves the existing decisions.
+In the [Reed walkthrough](../specs/reed.md#walkthrough-and-acceptance),
+accept the supported occupation first. Only the reviewing owner with
+write access and both permitted copies can issue this private report.
+
+Choose **Preview edition** on the index copy. Follow the numbered notes
+to page 118 and entry 17, then use their return links. Check the name
+conflict, competing evidence, inaccessible register and next search.
+The report includes private reasoning. Unreviewed narratives, other trees
+and material outside the owner's access are excluded. The link warning
+checks malformed web addresses and reserved `.invalid` names locally.
+No external link is fetched.
+
+Choose **Approve and issue** to record the edition. Expand its timestamp
+under **Issued editions** and choose **Print issued edition**. Printing
+checks access and freshness again. Keep the printout private. The app
+cannot recall a paper copy or a saved PDF.
+
+After a correction, open the earlier edition under the same permissions
+to see its original wording. Review a revised argument and preview the
+changes before issuing again. Withdrawing either source removes access
+to the dependent edition. No issue or print action publishes, changes
+a conclusion or contacts a provider.

@@ -1,3 +1,16 @@
+export const directoryContext = {
+  name: 'M. Reed',
+  occupation: 'clerk',
+  language: 'en',
+  script: 'Latn',
+  place: 'Nashville',
+  date: '1904',
+  precision: 'year' as const,
+  calendar: 'Gregorian',
+  identity: 'uncertain' as const,
+  leads: ['Cedar Quay Goods', '18 Example Row'],
+};
+
 const originals = new Map([
   [
     '76e347ab016fdca9dcb970b5eb53080c939ccd41f34e77c35202edfc78f77458',
@@ -5,18 +18,7 @@ const originals = new Map([
       locator: 'Directory, page 118',
       wording: 'M. Reed, clerk',
       kind: 'directory' as const,
-      context: {
-        name: 'M. Reed',
-        occupation: 'clerk',
-        language: 'en',
-        script: 'Latn',
-        place: 'Nashville',
-        date: '1904',
-        precision: 'year' as const,
-        calendar: 'Gregorian',
-        identity: 'uncertain' as const,
-        leads: ['Cedar Quay Goods', '18 Example Row'],
-      },
+      context: directoryContext,
     },
   ],
   [
