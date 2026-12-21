@@ -64,6 +64,15 @@ lookup and an inspected directory on the same question. Resolve links
 only among visible, verified copies. Missing links leave independence
 unknown. Circular links require review.
 
+Migration `008-reed-searches` adds the [Reed search log](../specs/research.md#s17).
+Record a lookup or inspection first, then choose the fictional attempt
+under the verified copy. The server snapshots the scope, terms, access
+limits, outcome and next step with the save time. Only the same account
+and actor can read those attempts while the copy remains accessible.
+Retry an uncertain save with its original ID. Save a new attempt for
+each return visit. An unavailable volume remains a gap even after an
+empty search of the partnership index. No external catalog is contacted.
+
 Use the [isolated historical cases](../../tests/citations.test.ts) and
 [display test](../../apps/web/src/research/citation-details.test.tsx)
 for the GEN-26 print checks. Preserve the dual date, original parish

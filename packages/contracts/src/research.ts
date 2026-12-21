@@ -53,12 +53,32 @@ const credit = type({
 const citation = { ...sourceTarget, fragmentId: id };
 const observe = type({ ...citation, kind: "'recordReading'", name: text });
 const derive = type({ ...citation, kind: "'relateIndex'", originId: id });
-const sourceCommand = attach.or(credit).or(observe).or(derive);
+const searchCase = type(
+  "'indexQuery' | 'pageInspection' | 'license' | 'partnership' | 'partnershipEmpty'",
+);
+const search = type({
+  ...citation,
+  kind: "'recordSearch'",
+  attempt: searchCase,
+});
+const sourceCommand = attach.or(credit).or(observe).or(derive).or(search);
 export type SourceCommand = typeof sourceCommand.infer;
 const operation = create.or(read).or(propose).or(sourceCommand);
 export type ResearchInput = typeof operation.infer;
 export type ResearchCommand = typeof create.infer | typeof propose.infer;
 
+const searchDetails = {
+  '+': 'reject',
+  repository: text,
+  collection: text,
+  jurisdiction: text,
+  terms: text,
+  coverage: text,
+  restriction: text,
+  nextStep: text,
+  outcome:
+    "'discovered' | 'examined' | 'inaccessible' | 'unexamined' | 'noResults'",
+} as const;
 const evidence = type({
   '+': 'reject',
   fragmentId: id,
@@ -89,6 +109,11 @@ const evidence = type({
     },
     'originId?': id,
     'canLink?': 'true',
+    'attempts?': type({
+      ...searchDetails,
+      at: type('string').narrow((value) => Number.isFinite(Date.parse(value))),
+    }).array(),
+    'choices?': type({ ...searchDetails, attempt: searchCase }).array(),
     history: type({
       '+': 'reject',
       action: activity.or("'imported'"),

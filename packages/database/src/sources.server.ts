@@ -20,6 +20,7 @@ type Change = {
   | { kind: 'recordActivity'; fragmentId: string; action: Activity }
   | { kind: 'recordReading'; fragmentId: string; name: string }
   | { kind: 'relateIndex'; fragmentId: string; originId: string }
+  | { kind: 'recordSearch'; fragmentId: string; attempt: keyof typeof searches }
 );
 
 const exerciseName = 'Mary Reed';
@@ -49,6 +50,65 @@ const originals = new Map([
     { locator: 'Index, entry 17', wording: 'Mary', kind: 'index' as const },
   ],
 ]);
+
+const catalog = {
+  repository: 'Reed study archive',
+  jurisdiction: 'Nashville, Tennessee',
+};
+const filings = {
+  ...catalog,
+  collection: 'Partnership filings',
+  coverage: '1904 · catalog index only',
+  restriction: 'Originals available in the reading room only',
+};
+const searches = {
+  indexQuery: {
+    ...catalog,
+    collection: 'Directory index',
+    coverage: '1904 · Reed entries',
+    restriction: 'Index only',
+    outcome: 'discovered',
+    nextStep: 'Inspect directory page 118.',
+  },
+  pageInspection: {
+    ...catalog,
+    collection: 'City directory',
+    coverage: '1904 · page 118 only',
+    restriction: 'Study copy',
+    outcome: 'examined',
+    nextStep: 'Check the license register and partnership filings.',
+  },
+  license: {
+    ...catalog,
+    collection: 'Business license register',
+    coverage: '1904 · volume requested, no pages examined',
+    restriction: 'Volume unavailable for consultation',
+    outcome: 'inaccessible',
+    nextStep:
+      'Request the volume again. Check partnership filings in parallel.',
+  },
+  partnership: {
+    ...filings,
+    outcome: 'unexamined',
+    nextStep: 'Request the original filing for inspection.',
+  },
+  partnershipEmpty: {
+    ...filings,
+    outcome: 'noResults',
+    nextStep: 'Check alternate spellings and the unindexed volumes.',
+  },
+} as const;
+
+function searchDetails(attempt: keyof typeof searches, leads?: string[]) {
+  const terms =
+    attempt === 'indexQuery'
+      ? 'Reed'
+      : attempt === 'pageInspection'
+        ? 'M. Reed'
+        : leads?.join(' / ');
+  if (!terms) throw Error('Missing search leads');
+  return { ...searches[attempt], terms };
+}
 
 async function digest(bytes: Uint8Array<ArrayBuffer>) {
   const hash = await crypto.subtle.digest('SHA-256', bytes);
@@ -129,6 +189,34 @@ export async function sourceFragments(
     if (existing) existing.push(row);
     else groups.set(row.fragmentId, [row]);
   }
+  const attempts = records.length
+    ? await rows<{
+        fragmentId: string;
+        at: string;
+        repository: string;
+        collection: string;
+        jurisdiction: string;
+        terms: string;
+        coverage: string;
+        restriction: string;
+        outcome: (typeof searches)[keyof typeof searches]['outcome'];
+        nextStep: string;
+      }>(
+        db,
+        sql`SELECT fragment_id fragmentId,recorded_at at,repository,collection,jurisdiction,terms,coverage,restriction,outcome,next_step nextStep
+    FROM reed_search WHERE tree_id=${grant.treeId} AND question_id=${id}
+    AND user_id=${grant.accountId} AND actor_id=${grant.actorId} ORDER BY rowid`,
+      )
+    : [];
+  const byCopy = new Map<
+    string,
+    Omit<(typeof attempts)[number], 'fragmentId'>[]
+  >();
+  for (const { fragmentId, ...attempt } of attempts) {
+    const list = byCopy.get(fragmentId);
+    if (list) list.push(attempt);
+    else byCopy.set(fragmentId, [attempt]);
+  }
   const evidence = [];
   for (const history of groups.values()) {
     const first = history[0]!;
@@ -140,6 +228,20 @@ export async function sourceFragments(
       original.wording !== first.wording
     )
       continue;
+    const choices =
+      original.kind === 'directory'
+        ? ([
+            'pageInspection',
+            'license',
+            'partnership',
+            'partnershipEmpty',
+          ] as const)
+        : (['indexQuery'] as const);
+    const ready = history.some(
+      (entry) =>
+        entry.action ===
+        (original.kind === 'directory' ? 'inspected' : 'located'),
+    );
     evidence.push({
       treeId: grant.treeId,
       permitted: true,
@@ -149,6 +251,15 @@ export async function sourceFragments(
       locator: first.locator,
       reading: first.wording,
       source: {
+        attempts: byCopy.get(first.fragmentId) ?? [],
+        ...(grant.canWrite && ready
+          ? {
+              choices: choices.map((attempt) => ({
+                attempt,
+                ...searchDetails(attempt, original.context?.leads),
+              })),
+            }
+          : {}),
         ...(original.kind === 'directory'
           ? {
               directory: {
@@ -226,6 +337,7 @@ export async function recordSource(
     FROM (
       SELECT user_id,actor_id,tree_id,action,fragment_id,NULL origin_id,intent_digest,expires_at FROM source_event WHERE operation_id=${operationId}
       UNION ALL SELECT user_id,actor_id,tree_id,'citation',fragment_id,origin_id,intent_digest,expires_at FROM reed_citation WHERE operation_id=${operationId}
+      UNION ALL SELECT user_id,actor_id,tree_id,'search',fragment_id,NULL,intent_digest,expires_at FROM reed_search WHERE operation_id=${operationId}
     ) e`,
     );
     if (!row) return;
@@ -257,10 +369,12 @@ export async function recordSource(
  AND s.id=${sessionId} AND s.expires_at>unixepoch('subsecond')*1000
  AND (SELECT MAX(revision) FROM question_revision WHERE tree_id=g.tree_id AND question_id=${questionId})=${questionRevision}
  AND NOT EXISTS(SELECT 1 FROM question_audit WHERE operation_id=${operationId})
- AND NOT EXISTS(SELECT 1 FROM reed_citation WHERE operation_id=${operationId})`;
-  if (citation) {
-    const originId = citation.kind === 'relateIndex' ? citation.originId : null;
-    const name = citation.kind === 'recordReading' ? citation.name : null;
+ AND NOT EXISTS(SELECT 1 FROM reed_citation WHERE operation_id=${operationId})
+ AND NOT EXISTS(SELECT 1 FROM reed_search WHERE operation_id=${operationId})`;
+  if (citation || input.kind === 'recordSearch') {
+    const originId =
+      citation?.kind === 'relateIndex' ? citation.originId : null;
+    const name = citation?.kind === 'recordReading' ? citation.name : null;
     if ((name !== null && name !== exerciseName) || originId === fragment)
       return 'invalidInput';
     const copies = await rows<{
@@ -275,7 +389,10 @@ export async function recordSource(
       WHERE ${visible(grant, questionId)} AND a.fragment_id IN (${fragment},${originId})`,
     );
     if (copies.length !== (originId ? 2 : 1)) return 'denied';
-    const checks = [];
+    const checks = [
+      sql`NOT EXISTS(SELECT 1 FROM source_event WHERE operation_id=${operationId})`,
+    ];
+    let leads: string[] | undefined;
     for (const copy of copies) {
       const original = await verify(copy.content);
       if (
@@ -285,7 +402,11 @@ export async function recordSource(
         original.wording !== copy.wording
       )
         return 'denied';
-      const index = originId !== null && copy.fragment === fragment;
+      const index =
+        input.kind === 'recordSearch'
+          ? input.attempt === 'indexQuery'
+          : originId !== null && copy.fragment === fragment;
+      leads = original.context?.leads;
       if (original.kind !== (index ? 'index' : 'directory'))
         return 'invalidInput';
       checks.push(sql`EXISTS(SELECT 1 FROM source_event a WHERE ${visible(grant, questionId)}
@@ -294,12 +415,20 @@ export async function recordSource(
         AND EXISTS(SELECT 1 FROM source_event p WHERE p.tree_id=a.tree_id AND p.question_id=a.question_id
         AND p.fragment_id=a.fragment_id AND p.action=${index ? 'located' : 'inspected'}))`);
     }
+    if (input.kind === 'recordSearch') {
+      const entry = searchDetails(input.attempt, leads);
+      return insert(sql`INSERT INTO reed_search(operation_id,tree_id,question_id,question_revision,fragment_id,source_revision,
+        actor_id,user_id,grant_revision,recorded_at,expires_at,intent_digest,repository,collection,jurisdiction,terms,coverage,restriction,next_step,outcome)
+        SELECT ${operationId},g.tree_id,${questionId},${questionRevision},${fragment},${sourceRevision},g.actor_id,g.user_id,g.revision,
+        ${at},${Date.parse(at) + 30 * 86400000},${fingerprint},${entry.repository},${entry.collection},${entry.jurisdiction},${entry.terms},
+        ${entry.coverage},${entry.restriction},${entry.nextStep},${entry.outcome} ${authority}
+        AND ${sql.join(checks, sql` AND `)} ON CONFLICT DO NOTHING RETURNING operation_id`);
+    }
     return insert(
       sql`INSERT INTO reed_citation(operation_id,tree_id,question_id,question_revision,fragment_id,source_revision,
       actor_id,user_id,grant_revision,recorded_at,expires_at,intent_digest,reading,origin_id)
       SELECT ${operationId},g.tree_id,${questionId},${questionRevision},${fragment},${sourceRevision},g.actor_id,g.user_id,g.revision,
       ${at},${Date.parse(at) + 30 * 86400000},${fingerprint},${name},${originId} ${authority}
-      AND NOT EXISTS(SELECT 1 FROM source_event WHERE operation_id=${operationId})
       AND ${sql.join(checks, sql` AND `)} ON CONFLICT DO NOTHING RETURNING operation_id`,
     );
   }

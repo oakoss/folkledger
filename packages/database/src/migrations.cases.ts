@@ -20,6 +20,28 @@ const upgrade = {
 };
 
 export function verifyMigrations(open: () => Parameters<typeof migrate>[0]) {
+  test('a failed search history upgrade rolls back and can be retried', async () => {
+    const store = open();
+    await migrate(store, release.slice(0, 7), expectedHistory.slice(0, 7));
+    await expect(
+      deploy({
+        ...store,
+        commit: (commands) =>
+          store.commit([
+            ...commands,
+            { sql: 'INSERT INTO reed_host VALUES(0)' },
+          ]),
+      }),
+    ).rejects.toThrow();
+    expect(
+      await store.read(
+        "SELECT name FROM sqlite_schema WHERE name='reed_search'",
+      ),
+    ).toEqual([]);
+    await deploy(store);
+    await deploy(store);
+    expect(await store.read('SELECT * FROM reed_search')).toEqual([]);
+  });
   test('an interrupted citation upgrade leaves the source schema ready to retry', async () => {
     const store = open();
     await migrate(store, release.slice(0, 6), expectedHistory.slice(0, 6));

@@ -89,6 +89,22 @@ export const release = [
       )`,
     ],
   },
+  {
+    name: '008-reed-searches',
+    statements: [
+      `CREATE TABLE reed_search (
+        operation_id TEXT PRIMARY KEY NOT NULL, tree_id TEXT NOT NULL, question_id TEXT NOT NULL,
+        question_revision INTEGER NOT NULL, fragment_id TEXT NOT NULL, source_revision INTEGER NOT NULL CHECK(source_revision=1),
+        actor_id TEXT NOT NULL, user_id TEXT NOT NULL, grant_revision INTEGER NOT NULL,
+        recorded_at TEXT NOT NULL, expires_at INTEGER NOT NULL, intent_digest TEXT NOT NULL,
+        repository TEXT NOT NULL, collection TEXT NOT NULL, jurisdiction TEXT NOT NULL,
+        terms TEXT NOT NULL, coverage TEXT NOT NULL, restriction TEXT NOT NULL, next_step TEXT NOT NULL,
+        outcome TEXT NOT NULL CHECK(outcome IN ('discovered','examined','inaccessible','unexamined','noResults')),
+        FOREIGN KEY(tree_id,question_id,question_revision) REFERENCES question_revision(tree_id,question_id,revision)
+      )`,
+      'CREATE INDEX reed_search_history ON reed_search(tree_id,question_id,user_id,actor_id)',
+    ],
+  },
 ] as const;
 
 export async function deploy(store: Store) {
