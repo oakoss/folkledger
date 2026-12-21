@@ -10,6 +10,21 @@ Hide decorative SVGs from assistive technology and give icon-only
 actions localized names. Hide the icon in a test and check the action
 still makes sense.
 
+## Place a component
+
+Install Oakoss items with the [web registry aliases](../../apps/web/components.json).
+Keep generated components in `src/components/ui`, the icon files in
+`src/components`, and registry helpers in `src/hooks` and `src/lib`.
+Keep the [MIT notice](../../apps/web/OAKOSS-LICENSE) with the web app.
+Build shared Folkledger controls in [components/folkledger](../../apps/web/src/components/folkledger/).
+Keep feature-specific views with their module.
+
+On upgrades, compare a clean install with the [consumer check](../design/oakoss-ui.md#tabler-consumer-check).
+Review the files before overwriting, remove obsolete helpers after checking
+imports and keep only registry files in [the declaration project](../../apps/web/tsconfig.oakoss.json).
+Include new component locations in [Tailwind discovery](../../apps/web/src/style.css).
+Check computed styles in the built application as well as isolated controls.
+
 ## Space related controls
 
 Use relative spacing so gaps grow with the reader's text size. The pixel

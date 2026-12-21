@@ -10,7 +10,7 @@ import {
   type ResearchResult,
 } from '@folkledger/contracts';
 import { messages } from '#/i18n/messages';
-import { Button } from '#/oakoss/components/ui/inputs/button';
+import { Button } from '#/components/ui/inputs/button';
 import { changeSession, questionSearch } from '#/modules/research/session';
 import { readOutcome } from '#/modules/research/outcome';
 import { SourceDesk } from '#/modules/research/source-desk';

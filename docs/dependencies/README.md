@@ -166,9 +166,9 @@ consumer without packing or assigning release versions.
 
 ### Oakoss consumer dependencies
 
-The [v0.10.0 consumer trial](../design/oakoss-ui.md#tabler-consumer-check) identified
+The [original v0.10.0 trial](../design/oakoss-ui.md#tabler-consumer-check) identified
 four additional packages outside the original 46 pins. The web workspace
-pins these versions for the generated controls and their styles.
+keeps these pins for the v0.11.0 registry controls and their styles.
 
 | Consumer | Package | Tested version | Use |
 | --- | --- | --- | --- |

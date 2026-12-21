@@ -5,7 +5,7 @@ import type {
   ResearchInput,
   SourceCommand,
 } from '@folkledger/contracts';
-import { Button } from '#/oakoss/components/ui/inputs/button';
+import { Button } from '#/components/ui/inputs/button';
 import { messages } from '#/i18n/messages';
 import { timestamp } from './timestamp';
 import { SearchHistory } from './search-history';

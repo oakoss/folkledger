@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useHydrated } from '@tanstack/react-router';
-import { Button } from '#/oakoss/components/ui/inputs/button';
+import { Button } from '#/components/ui/inputs/button';
 import { messages } from '#/i18n/messages';
 import { questionDraftKey, submitResearch } from './research.functions';
 import { questionDraft } from './question-draft';

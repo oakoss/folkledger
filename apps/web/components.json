@@ -11,11 +11,11 @@
   },
   "iconLibrary": "tabler",
   "aliases": {
-    "components": "#/oakoss/components",
-    "ui": "#/oakoss/components/ui",
-    "hooks": "#/oakoss/hooks",
-    "lib": "#/oakoss/lib",
-    "utils": "#/oakoss/lib/utils"
+    "components": "#/components",
+    "ui": "#/components/ui",
+    "hooks": "#/hooks",
+    "lib": "#/lib",
+    "utils": "#/lib/utils"
   },
-  "registries": { "@oakoss": "https://ui.oakoss.dev/v0.10.0/r/{name}.json" }
+  "registries": { "@oakoss": "https://ui.oakoss.dev/v0.11.0/r/{name}.json" }
 }
