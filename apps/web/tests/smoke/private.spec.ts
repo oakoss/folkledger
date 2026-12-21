@@ -28,16 +28,17 @@ test('a private link resumes only authorized evidence and drops late results', a
     data: password,
   });
   expect(blocked.status()).toBe(403);
-  for (const path of [
-    target,
-    '/dashboard',
-    '/dashboard?redirect=https://example.org',
+  const resume = target.replace('dashboard', 'sign-in');
+  for (const [path, destination] of [
+    [target, resume],
+    [target + '&redirect=https://example.org', '/sign-in'],
+    ['/dashboard', '/sign-in'],
+    ['/dashboard?treeId=reed', '/sign-in'],
+    ['/dashboard?redirect=https://example.org', '/sign-in'],
   ]) {
     const response = await request.get(url + path, { maxRedirects: 0 });
     expect(response.status()).toBe(307);
-    expect(response.headers().location).toBe(
-      path === target ? target.replace('dashboard', 'sign-in') : '/sign-in',
-    );
+    expect(response.headers().location).toBe(destination);
     expect(response.headers()['cache-control']).toContain('no-store');
     expect(await response.text()).not.toContain(title);
   }

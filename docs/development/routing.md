@@ -20,15 +20,22 @@ research behavior in the feature. Keep route generation owned by web.
 
 ## Organize a route
 
-Use the following as a starting convention for the first route review.
-The generated tree maps `_public/index.tsx` to `/`. The preview uses
-`_auth/sign-in.tsx` and `_app/dashboard.tsx`. Only validated tree and
-question references survive sign-in. The route guard checks the session
-and permitted navigation. The keyed question view reads evidence after
-hydration through the authorized server function and cancels on unmount.
+Keep each layout inside its directory. Pathless groups add no URL segment.
 
-- Use a short page name for a leaf such as `dashboard.tsx`. Group nested
-  segments in a directory and keep the layout in `route.tsx`. Keep
+- `_public/route.tsx` renders the public outlet. `_public/index.tsx` owns
+  `/` and stays independent of session checks.
+- `_auth/sign-in.tsx` owns `/sign-in`. Add `_auth/route.tsx` when guest
+  pages share a layout or guard.
+- `_app/route.tsx` checks the session in `beforeLoad` and supplies permitted
+  trees to its children through route context. Only a validated tree and
+  question pair survives the redirect to sign-in. Incomplete pairs and
+  extra parameters return to plain `/sign-in`. Never forward a raw URL.
+- `_app/dashboard.tsx` owns `/dashboard` and validates its own search state.
+  The keyed question view reads evidence after hydration through the
+  authorized server function and cancels on unmount. Every server operation
+  checks access independently of the layout.
+
+- Keep leaf pages flat until they need nested routes. Keep
   reusable components and service logic in the owning feature.
 - Return only what the page needs. A change to a display-only choice
   should not trigger a new evidence query. A tree or access change must
