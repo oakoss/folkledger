@@ -295,6 +295,51 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
     await expect(dialog).toContainText('Directory, page 118');
     await button('Back to reading').click();
     await expect(cited.last()).toBeFocused();
+    await test.step('resume a blocked register search without losing the first attempt', async () => {
+      const logs = page.getByText('Log a search or inspection', {
+        exact: true,
+      });
+      await logs.last().click();
+      await button('Save attempt').click();
+      await expect(
+        page.locator('li strong').filter({ hasText: 'Index entry found' }),
+      ).toHaveCount(1);
+      await logs.last().click();
+      await logs.first().focus();
+      await page.keyboard.press('Enter');
+      await button('Save attempt').click();
+      await expect(
+        page.locator('li strong').filter({ hasText: 'Page inspected' }),
+      ).toHaveCount(1);
+      const options = page.getByLabel('Reed exercise attempt').first();
+      await options.selectOption('license');
+      await button('Save attempt').click();
+      const gaps = page.getByText(/Coverage gap remains open/);
+      await expect(gaps).toHaveCount(1);
+      await button('Sign out').click();
+      await signIn();
+      await page.getByRole('link', { name: 'Reed tree' }).click();
+      await expect(gaps).toHaveCount(1);
+      await page.setViewportSize({ width: 320, height: 812 });
+      await logs.first().click();
+      await options.selectOption('license');
+      await button('Save attempt').click();
+      await expect(gaps).toHaveCount(2);
+      await options.selectOption('partnershipEmpty');
+      await button('Save attempt').click();
+      await expect(page.getByText(/Partial coverage only/)).toBeVisible();
+      await expect(
+        page
+          .locator('li')
+          .filter({ hasText: 'Cedar Quay Goods / 18 Example Row' })
+          .locator('time'),
+      ).toHaveCount(3);
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      ).toBe(true);
+    });
     await page.setViewportSize({ width: 320, height: 812 });
     await page.reload();
     await expect(page.getByText('Revision 1 · 2 sources')).toBeVisible();
@@ -319,6 +364,23 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
     try {
       const local = await alternate.newPage();
       await local.goto(page.url());
+      await local
+        .getByText('Log a search or inspection', { exact: true })
+        .first()
+        .tap();
+      const attempts = local.getByRole('combobox', {
+        name: 'Reed exercise attempt',
+      });
+      await expect(attempts).toHaveAccessibleName('Reed exercise attempt');
+      await attempts.selectOption('partnership');
+      await expect(
+        local.getByRole('button', { name: 'Save attempt' }),
+      ).toBeEnabled();
+      await expect(local.getByText(/Coverage gap remains open/)).toHaveCount(2);
+      await local
+        .getByText('Log a search or inspection', { exact: true })
+        .first()
+        .tap();
       await local.getByRole('button', { name: 'View cited page' }).last().tap();
       await expect(local.getByRole('dialog')).toContainText('M. Reed, clerk');
       await local.getByRole('button', { name: 'Back to reading' }).tap();

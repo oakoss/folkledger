@@ -51,6 +51,145 @@ export function verifyAccess(
     return { store, db, access, headers, request, password, counts };
   }
 
+  test('manual searches resume with both leads and preserve every unavailable attempt', async () => {
+    const { request, access, password, headers, store } = await blank();
+    const send = (data: unknown) => research(request, data);
+    const opened = await send(write);
+    if (!('question' in opened)) throw Error('Missing question');
+    const target = {
+      treeId: 'reed',
+      questionId: opened.question.questionId,
+      questionRevision: 1,
+      sourceRevision: 1,
+    };
+    const upload = {
+      ...target,
+      kind: 'attachSource',
+      acquisition: 'Study',
+      rights: 'private',
+    };
+    await send({ ...upload, content: directory(true), operationId: 'I' });
+    const saved = await send({
+      ...upload,
+      content: directory(),
+      operationId: 'D',
+    });
+    if (!('question' in saved)) throw Error('Missing copies');
+    const [index, page] = saved.question.evidence;
+    if (!index || !page) throw Error('Missing copies');
+    const search = {
+      ...target,
+      kind: 'recordSearch',
+      fragmentId: page.fragmentId,
+      attempt: 'license',
+      operationId: 'first',
+    };
+    expect(await send(search)).toEqual({ status: 'stale' });
+    for (const [copy, action] of [
+      [index, 'located'],
+      [page, 'inspected'],
+    ] as const) {
+      await send({
+        ...target,
+        kind: 'recordActivity',
+        fragmentId: copy.fragmentId,
+        operationId: action,
+        action,
+      });
+    }
+    for (const forged of [
+      { outcome: 'noResults' },
+      { exhaustive: 'true' },
+      { attempt: 'absence' },
+      { attempt: 'indexQuery' },
+    ]) {
+      expect(await send({ ...search, ...forged })).toMatchObject({
+        status: 'invalid',
+      });
+    }
+    expect(await send({ ...search, questionRevision: 2 })).toEqual({
+      status: 'stale',
+    });
+    expect(await send({ ...search, fragmentId: 'missing' })).toEqual({
+      status: 'denied',
+    });
+    expect(
+      await send({
+        ...search,
+        fragmentId: index.fragmentId,
+        attempt: 'indexQuery',
+        operationId: 'query',
+      }),
+    ).toMatchObject({ status: 'applied' });
+    expect(
+      await send({ ...search, attempt: 'pageInspection', operationId: 'page' }),
+    ).toMatchObject({ status: 'applied' });
+    expect(await send(search)).toMatchObject({ status: 'applied' });
+    expect(await send(search)).toMatchObject({ status: 'alreadyApplied' });
+    expect(await send({ ...search, attempt: 'partnership' })).toEqual({
+      status: 'invalid',
+      issue: 'operationConflict',
+    });
+    for (const attempt of ['partnership', 'partnershipEmpty', 'license']) {
+      expect(
+        await send({ ...search, attempt, operationId: attempt }),
+      ).toMatchObject({ status: 'applied' });
+    }
+    await access.signOut(headers);
+    const readBack = { ...read, questionId: target.questionId };
+    expect(await send(readBack)).toEqual({ status: 'denied' });
+    const fresh = access.forRequest(cookie(await access.signIn(password)));
+    const leads = {
+      terms: 'Cedar Quay Goods / 18 Example Row',
+      jurisdiction: 'Nashville, Tennessee',
+    };
+    const gap = {
+      ...leads,
+      outcome: 'inaccessible',
+      restriction: expect.stringContaining('unavailable'),
+      nextStep: expect.stringContaining('again'),
+      at: expect.stringMatching(/^\d{4}-.*Z$/),
+    };
+    expect(await research(fresh, readBack)).toMatchObject({
+      question: {
+        evidence: [
+          { source: { attempts: [{ terms: 'Reed', outcome: 'discovered' }] } },
+          {
+            source: {
+              attempts: [
+                { coverage: '1904 · page 118 only', outcome: 'examined' },
+                gap,
+                { ...leads, outcome: 'unexamined' },
+                {
+                  ...leads,
+                  outcome: 'noResults',
+                  coverage: '1904 · catalog index only',
+                },
+                gap,
+              ],
+            },
+          },
+        ],
+      },
+    });
+    expect(
+      await research(fresh, {
+        ...target,
+        kind: 'recordActivity',
+        fragmentId: page.fragmentId,
+        operationId: 'withdraw',
+        action: 'withdrawn',
+      }),
+    ).toMatchObject({ status: 'applied' });
+    expect(await research(fresh, search)).toEqual({ status: 'denied' });
+    expect(JSON.stringify(await research(fresh, readBack))).not.toContain(
+      'Cedar Quay',
+    );
+    expect(await store.read('SELECT COUNT(*) total FROM reed_search')).toEqual([
+      { total: 6 },
+    ]);
+  });
+
   test('the inspected directory anchors a reading and a separate, revocable index citation', async () => {
     const { request, store, db } = await blank();
     const send = (data: unknown) => research(request, data);

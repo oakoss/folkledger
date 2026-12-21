@@ -6,7 +6,7 @@ Keep real data out.
 ## Bootstrap the fictional Reed owner
 
 Stop the local host and migrate the selected store through
-`007-reed-citations`. Set `FOLKLEDGER_MODE=fictional` and supply a fresh
+`008-reed-searches`. Set `FOLKLEDGER_MODE=fictional` and supply a fresh
 synthetic `FOLKLEDGER_OWNER_PASSWORD` (16–128 characters) through the
 command's private environment. Keep it out of shell history and Git.
 For SQLite set `FOLKLEDGER_SQLITE_PATH` to the existing absolute file.
