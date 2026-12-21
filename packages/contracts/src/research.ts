@@ -2,7 +2,9 @@ import { type } from 'arktype';
 
 const id = type('0 < string <= 128').and(/^[a-zA-Z0-9_-]+$/);
 const text = type('0 < string <= 4096').and(/\S/);
-const revision = type('number.integer > 0').narrow(Number.isSafeInteger);
+const revision = type('number.integer > 0').narrow((value) =>
+  Number.isSafeInteger(value),
+);
 const target = { '+': 'reject', treeId: id } as const;
 
 const create = type({
@@ -11,11 +13,9 @@ const create = type({
   operationId: id,
   text,
 });
-const read = type({
-  ...target,
-  kind: "'readQuestion'",
-  questionId: id,
-});
+const reference = { ...target, questionId: id } as const;
+const questionReference = type(reference);
+const read = type({ ...reference, kind: "'readQuestion'" });
 const propose = type({
   ...target,
   kind: "'proposeCorrection'",
@@ -81,11 +81,12 @@ const result = failure
   });
 export type ResearchResult = typeof result.infer;
 
-function boundedRequest(value: unknown) {
+function boundedRequest(value: unknown, allowNullPrototype = false) {
+  if (!value || typeof value !== 'object') return false;
+  const prototype: unknown = Object.getPrototypeOf(value);
   if (
-    !value ||
-    typeof value !== 'object' ||
-    Object.getPrototypeOf(value) !== Object.prototype
+    prototype !== Object.prototype &&
+    !(allowNullPrototype && prototype === null)
   )
     return false;
   // Bound flat requests before validation, including unrecognized fields.
@@ -108,6 +109,12 @@ function boundedRequest(value: unknown) {
       return false;
   }
   return true;
+}
+
+export function parseQuestionReference(value: unknown) {
+  // TanStack Router decodes search into a null-prototype object.
+  if (!boundedRequest(value, true) || !questionReference.allows(value)) return;
+  return { treeId: value.treeId, questionId: value.questionId };
 }
 
 export function parseResearchInput(value: unknown) {

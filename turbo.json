@@ -16,7 +16,11 @@
     "dev": {
       "persistent": true,
       "cache": false,
-      "passThroughEnv": ["FOLKLEDGER_MODE", "FOLKLEDGER_SQLITE_PATH"]
+      "passThroughEnv": [
+        "FOLKLEDGER_MODE",
+        "FOLKLEDGER_SQLITE_PATH",
+        "FOLKLEDGER_AUTH_SECRET"
+      ]
     },
     "build:node": {
       "cache": false

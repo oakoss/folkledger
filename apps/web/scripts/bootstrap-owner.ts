@@ -5,11 +5,12 @@ import { sqliteDeployment } from '@folkledger/database/deployment';
 import { bootstrapReedOwner } from '@folkledger/server/auth';
 
 const target = process.argv[2];
+const preview = process.argv[3] === 'preview';
 const password = process.env.FOLKLEDGER_OWNER_PASSWORD;
 delete process.env.FOLKLEDGER_OWNER_PASSWORD;
 if (
   !password ||
-  process.argv.length !== 3 ||
+  process.argv.length !== (preview ? 4 : 3) ||
   (target !== 'sqlite' && target !== 'd1')
 )
   throw new Error(
@@ -19,7 +20,7 @@ if (
 if (target === 'd1') {
   const { withLocalD1 } = await import('./migrate-d1.ts');
   await withLocalD1((store) =>
-    bootstrapReedOwner(store, process.env, password),
+    bootstrapReedOwner(store, process.env, password, preview),
   );
 } else {
   const path = process.env.FOLKLEDGER_SQLITE_PATH;
@@ -31,7 +32,12 @@ if (target === 'd1') {
     throw new Error('Select an existing migrated SQLite store.');
   const client = new DatabaseSync(path);
   try {
-    await bootstrapReedOwner(sqliteDeployment(client), process.env, password);
+    await bootstrapReedOwner(
+      sqliteDeployment(client),
+      process.env,
+      password,
+      preview,
+    );
   } finally {
     client.close();
   }

@@ -14,6 +14,11 @@ export const expectedHistory = [
     name: '003-reed-access',
     digest: '570dba0021f0135d81683db482070736cd5e72d601450d6a23b54857b6055123',
   },
+  {
+    position: 3,
+    name: '004-reed-preview',
+    digest: 'fc9bcbe2bba33f567389d6591ce0fdad1a39febad28d063ed8674e95a1835f09',
+  },
 ] as const;
 
 export function checkHistory(
@@ -36,10 +41,10 @@ export function checkHistory(
 export const readinessQuery = `SELECT position, name, digest FROM folkledger_migrations
 WHERE (SELECT count(*) FROM reed_host) = 1 AND (SELECT marker FROM reed_host) = 77
   AND (SELECT count(*) FROM sqlite_schema WHERE
-    (type = 'table' AND name IN ('account','passkey','session','two_factor','user','verification','reed_owner','tree_grant'))
+    (type = 'table' AND name IN ('account','passkey','session','two_factor','user','verification','reed_owner','tree_grant','preview_question','preview_fragment'))
     OR (type = 'index' AND name IN ('account_userId_idx','passkey_userId_idx',
       'passkey_credentialID_idx','session_userId_idx','twoFactor_secret_idx',
-      'twoFactor_userId_idx','verification_identifier_idx'))) = 15
+      'twoFactor_userId_idx','verification_identifier_idx'))) = 17
 ORDER BY position`;
 
 export function requireReady(history: Record<string, unknown>[]) {

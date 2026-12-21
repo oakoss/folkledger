@@ -8,6 +8,7 @@ export default defineConfig({
     entrypoint: './src/worker.ts',
     env: {
       FOLKLEDGER_MODE: bindings.text('fictional'),
+      FOLKLEDGER_AUTH_SECRET: bindings.secret(),
       DB: bindings.d1({
         id: '00000000-0000-4000-8000-000000000077',
         name: 'folkledger-reed-local',

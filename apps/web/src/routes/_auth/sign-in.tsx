@@ -1,0 +1,57 @@
+import { createFileRoute, useHydrated } from '@tanstack/react-router';
+import { useState } from 'react';
+import { messages } from '#/i18n/messages';
+import { Button } from '#/oakoss/components/ui/inputs/button';
+import { changeSession, questionSearch } from '#/research/session';
+
+export const Route = createFileRoute('/_auth/sign-in')({
+  validateSearch: questionSearch,
+  component: SignIn,
+});
+function SignIn() {
+  const labels = messages('en');
+  const search = questionSearch(Route.useSearch());
+  const ready = useHydrated();
+  const [state, setState] = useState<'idle' | 'pending' | 'failed'>('idle');
+  return (
+    <main className="research-controls w-[min(26rem,92vw)] p-5">
+      <p className="font-sans text-sm">{labels.preview}</p>
+      <h1 className="mt-2 font-serif text-4xl">{labels.signIn}</h1>
+      {!ready && <p role="status">{labels.loading}</p>}
+      <form
+        method="post"
+        className="mt-8 grid gap-4 font-sans"
+        onSubmit={async (event) => {
+          event.preventDefault();
+          if (state === 'pending') return;
+          const password = new FormData(event.currentTarget).get('password');
+          if (typeof password !== 'string') return;
+          setState('pending');
+          if (await changeSession(password)) {
+            const query = new URLSearchParams(search).toString();
+            window.location.replace(
+              query ? '/dashboard?' + query : '/dashboard',
+            );
+          } else setState('failed');
+        }}
+      >
+        <label className="grid gap-2">
+          {labels.password}
+          <input
+            className="rounded-lg border bg-white p-3"
+            type="password"
+            name="password"
+            autoComplete="current-password"
+            required
+            maxLength={128}
+            disabled={!ready || state === 'pending'}
+          />
+        </label>
+        {state === 'failed' && <p role="alert">{labels.signInFailed}</p>}
+        <Button type="submit" isDisabled={!ready || state === 'pending'}>
+          {state === 'pending' ? labels.signingIn : labels.signIn}
+        </Button>
+      </form>
+    </main>
+  );
+}

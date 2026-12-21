@@ -1,4 +1,5 @@
-import { migrate, type Store } from './migrations.server.ts';
+import { migrate } from './migrations.server.ts';
+import type { Store } from './store.ts';
 import {
   expectedHistory,
   readinessQuery,
@@ -38,6 +39,13 @@ export const release = [
     statements: [
       'CREATE TABLE reed_owner (singleton INTEGER PRIMARY KEY CHECK(singleton = 1), user_id TEXT NOT NULL UNIQUE REFERENCES user(id))',
       "CREATE TABLE tree_grant (user_id TEXT NOT NULL REFERENCES user(id), tree_id TEXT NOT NULL, actor_id TEXT NOT NULL, revision INTEGER NOT NULL CHECK(revision > 0), permission TEXT NOT NULL CHECK(permission IN ('read','write','revoked')), PRIMARY KEY(user_id, tree_id))",
+    ],
+  },
+  {
+    name: '004-reed-preview',
+    statements: [
+      'CREATE TABLE preview_question (tree_id TEXT NOT NULL, id TEXT NOT NULL, title TEXT NOT NULL, revision INTEGER NOT NULL, PRIMARY KEY(tree_id,id))',
+      'CREATE TABLE preview_fragment (tree_id TEXT NOT NULL, question_id TEXT NOT NULL, id TEXT NOT NULL, locator TEXT NOT NULL, reading TEXT NOT NULL, permitted INTEGER NOT NULL CHECK(permitted IN (0,1)), attachment_key TEXT NOT NULL, PRIMARY KEY(tree_id,question_id,id), FOREIGN KEY(tree_id,question_id) REFERENCES preview_question(tree_id,id))',
     ],
   },
 ] as const;

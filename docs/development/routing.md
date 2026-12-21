@@ -21,7 +21,11 @@ research behavior in the feature. Keep route generation owned by web.
 ## Organize a route
 
 Use the following as a starting convention for the first route review.
-The generated tree maps `_public/index.tsx` to `/`. Check private routes in GEN-16.
+The generated tree maps `_public/index.tsx` to `/`. The preview uses
+`_auth/sign-in.tsx` and `_app/dashboard.tsx`. Only validated tree and
+question references survive sign-in. The route guard checks the session
+and permitted navigation. The keyed question view reads evidence after
+hydration through the authorized server function and cancels on unmount.
 
 - Use a short page name for a leaf such as `dashboard.tsx`. Group nested
   segments in a directory and keep the layout in `route.tsx`. Keep

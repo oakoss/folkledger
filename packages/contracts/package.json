@@ -10,5 +10,8 @@
   },
   "dependencies": {
     "arktype": "3.0.11"
+  },
+  "ark": {
+    "aot": true
   }
 }

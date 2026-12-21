@@ -29,6 +29,62 @@ export function verifyAccess(
     connect: () => AuthDatabase;
   },
 ) {
+  test('preview requires an empty store and isolates overlapping question IDs', async () => {
+    const { store, connect } = open();
+    await deploy(store);
+    const password = crypto.randomUUID();
+    const seed = () => bootstrapReedOwner(store, settings, password, true);
+    await store.commit([
+      {
+        sql: "INSERT INTO preview_question VALUES ('other','existing','Existing',7)",
+      },
+    ]);
+    await expect(seed()).rejects.toThrow('setup refused');
+    expect(await store.read('SELECT revision FROM preview_question')).toEqual([
+      { revision: 7 },
+    ]);
+    expect(await store.read('SELECT id FROM user')).toEqual([]);
+    await store.commit([
+      { sql: "DELETE FROM preview_question WHERE tree_id='other'" },
+    ]);
+    await seed();
+    const snapshot = () =>
+      store.read(
+        'SELECT tree_id,id,revision FROM preview_question ORDER BY tree_id',
+      );
+    const before = await snapshot();
+    await expect(seed()).rejects.toThrow('setup refused');
+    expect(await snapshot()).toEqual(before);
+    const access = reedAccess(connect(), settings, origin);
+    const headers = cookie(await access.signIn(password));
+    const scoped = access.forRequest(headers);
+    expect(await access.previewTrees(new Headers())).toBeNull();
+    expect(await access.previewTrees(headers)).toEqual(['reed', 'control']);
+    const question = (treeId: string) =>
+      research(scoped, { ...read, treeId, questionId: 'ownership' });
+    const result = await question('reed');
+    expect(result).toMatchObject({
+      status: 'read',
+      question: {
+        revision: 1,
+        nextAction: 'reviewEvidence',
+        evidence: [{ reading: 'Mary Reed' }, { reading: 'Mary' }],
+      },
+    });
+    expect(JSON.stringify(result)).not.toContain('FOLKLEDGER_PRIVATE_PROBE');
+    expect(await question('control')).toMatchObject({
+      question: { evidence: [{ reading: 'Mill operator' }] },
+    });
+    expect(await question('other')).toEqual({ status: 'denied' });
+    await store.commit([
+      {
+        sql: "UPDATE tree_grant SET permission='revoked' WHERE tree_id='reed'",
+      },
+    ]);
+    expect(await question('reed')).toEqual({ status: 'denied' });
+    expect(await access.previewTrees(headers)).toEqual(['control']);
+  });
+
   test('owner setup distinguishes an unmigrated store from a refused commit', async () => {
     const { store } = open();
     const password = crypto.randomUUID();

@@ -36,6 +36,46 @@ workloads when the views exist. Record baseline, candidate, difference,
 host and explanation in the review. Leave unavailable paths unverified.
 See [S36.3](../specs/platform.md#s36) and [S46.3](../specs/operations.md#s46).
 
+## GEN-16 browser bundles
+
+Keep TanStack Start's automatic route splitting. Precompile ArkType contracts
+with the `smallest` preset only for client builds. Keep normal validation in
+development and on the server. Group React, React DOM and scheduler together
+in the client output. Leave other dependencies to Rolldown. Keep Vite's
+500 kB warning for individual minified chunks. It prompted investigation
+of a 741,916-byte entry at `ae98e9f`. It is not a page budget.
+
+Local Chromium, one cold context per page, fictional Reed revision 1.
+The baseline used Node with runtime validators. The two precompiled builds
+used local Worker preview. The selected build also matched on Node.
+Cells show the sum of individually gzipped JavaScript files in bytes.
+
+| Page | Baseline | Precompiled, automatic | Precompiled, React group | React group after edit |
+| --- | ---: | ---: | ---: | ---: |
+| Public home | 242,565 | 124,086 | 125,541 | 36,369 |
+| Sign-in | 277,434 | 158,958 | 160,491 | 36,323 |
+| Signed-in dashboard | 278,079 | 159,606 | 161,143 | 36,976 |
+
+Precompilation accounted for the cold-load savings. Grouping React added
+three requests (seven instead of four) and about 1.5 kB compressed per page.
+It kept most files reusable after a dashboard edit. With automatic grouping
+alone all four URLs changed on each page. The last column counts only new
+URLs, assuming a fresh cache of the previous build. It models reuse without
+measuring CDN hits or load time.
+
+For GEN-29 and subsequent bundle changes, repeat on both production builds.
+
+1. Record the revision and lockfile. Serve Nitro and Worker preview locally.
+   Open each page separately in Chromium, signing in via the session endpoint
+   before loading `/dashboard?treeId=reed&questionId=ownership`.
+2. After network idle, record script URLs, request counts and decoded bytes.
+   Sum Node `gzipSync` lengths per script. The selected build served 383,061,
+   513,138 and 514,844 decoded bytes respectively.
+3. In a disposable copy, change the dashboard heading from `leading-tight`
+   to `leading-snug`, rebuild and count bytes at new URLs per page. Restore
+   the heading and compare hashes again. Check valid and malformed payloads
+   against the [validation guidance](arktype.md#translate-validation-results).
+
 ## GEN-9 host comparison
 
 Disposable builds from `261a2d3`, Node 26.15.1, Distroless Linux arm64,

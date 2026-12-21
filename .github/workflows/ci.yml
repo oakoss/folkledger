@@ -72,6 +72,16 @@ jobs:
       - name: Check local Workers and D1
         working-directory: apps/web
         run: |
+          smoke_worker() {
+            ./node_modules/.bin/vite "${args[@]}" --host 127.0.0.1 --port "$FOLKLEDGER_PORT" --strictPort &
+            pid=$!
+            trap 'kill "$pid" || true' EXIT
+            curl --retry 12 --retry-all-errors --retry-delay 1 -fsS -o /dev/null "http://127.0.0.1:$FOLKLEDGER_PORT/"
+            FOLKLEDGER_OWNER_PASSWORD="${password:-}" pnpm exec playwright test "tests/smoke/$1.spec.ts" --workers=1
+            kill "$pid"
+            wait "$pid" || true
+            trap - EXIT
+          }
           for mode in dev preview; do
             if [[ "$mode" == dev ]]; then
               args=(dev --mode worker)
@@ -81,15 +91,14 @@ jobs:
               export FOLKLEDGER_PORT=4178
             fi
             echo "Workers $mode"
+            unset FOLKLEDGER_AUTH_SECRET password
             pnpm run migrate:d1
-            ./node_modules/.bin/vite "${args[@]}" --host 127.0.0.1 --port "$FOLKLEDGER_PORT" --strictPort &
-            pid=$!
-            trap 'kill "$pid" || true' EXIT
-            curl --retry 12 --retry-all-errors --retry-delay 1 -fsS -o /dev/null "http://127.0.0.1:$FOLKLEDGER_PORT/"
-            pnpm run smoke
-            kill "$pid"
-            wait "$pid" || true
-            trap - EXIT
+            smoke_worker host
+            FOLKLEDGER_AUTH_SECRET="$(openssl rand -hex 32)"
+            export FOLKLEDGER_AUTH_SECRET
+            password="$(openssl rand -hex 24)"
+            FOLKLEDGER_MODE=fictional FOLKLEDGER_OWNER_PASSWORD="$password" pnpm run bootstrap:owner d1 preview
+            smoke_worker private
             if [[ "$mode" == dev ]]; then
               mv .cloudflare/state "$(mktemp -d)/state"
             fi
@@ -97,18 +106,34 @@ jobs:
       - name: Check Compose and SQLite
         run: |
           export FOLKLEDGER_PORT=3000
+          smoke_compose() {
+            docker compose up -d --no-build
+            curl --retry 12 --retry-all-errors --retry-delay 1 -fsS -o /dev/null "http://127.0.0.1:$FOLKLEDGER_PORT/"
+            pnpm --filter @folkledger/web exec playwright test "tests/smoke/$1.spec.ts" --workers=1
+            docker compose stop web
+          }
+          setup_image="reed-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-bootstrap"
+          docker build --target development --tag "$setup_image" .
           for target in development production; do
             export FOLKLEDGER_TARGET="$target"
             export COMPOSE_PROJECT_NAME="reed-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$target"
             echo "Compose $target"
+            unset FOLKLEDGER_AUTH_SECRET FOLKLEDGER_OWNER_PASSWORD
             trap 'docker compose down -v' EXIT
             docker compose build
             args=(apps/web/scripts/migrate-sqlite.ts)
-            if [[ "$target" == development ]]; then args=(node "${args[@]}"); fi
+            if [[ "$target" == development ]]; then
+              args=(node "${args[@]}")
+            else
+              export FOLKLEDGER_AUTH_SECRET=short
+            fi
             docker compose run --rm --no-deps web "${args[@]}"
-            docker compose up -d --no-build
-            curl --retry 12 --retry-all-errors --retry-delay 1 -fsS -o /dev/null "http://127.0.0.1:$FOLKLEDGER_PORT/"
-            pnpm --filter @folkledger/web smoke
+            smoke_compose host
+            FOLKLEDGER_AUTH_SECRET="$(openssl rand -hex 32)"
+            FOLKLEDGER_OWNER_PASSWORD="$(openssl rand -hex 24)"
+            export FOLKLEDGER_AUTH_SECRET FOLKLEDGER_OWNER_PASSWORD
+            docker run --rm -v "${COMPOSE_PROJECT_NAME}_database:/data" -e FOLKLEDGER_OWNER_PASSWORD "$setup_image" node apps/web/scripts/bootstrap-owner.ts sqlite preview
+            smoke_compose private
             docker compose down -v
             trap - EXIT
           done

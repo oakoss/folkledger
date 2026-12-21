@@ -30,8 +30,34 @@ function verifyGraph(): Plugin {
   };
 }
 
-export default defineConfig(({ mode }) => ({
+async function browserValidators(): Promise<Plugin[]> {
+  const { precompile } = await import('@ark/aot/unplugin');
+  return precompile.vite({ preset: 'smallest' }).map((plugin): Plugin => ({
+    ...plugin,
+    applyToEnvironment: (environment) => environment.name === 'client',
+  }));
+}
+
+export default defineConfig(({ mode, command }) => ({
   resolve: { tsconfigPaths: true },
+  environments: {
+    client: {
+      build: {
+        rolldownOptions: {
+          output: {
+            codeSplitting: {
+              groups: [
+                {
+                  name: 'react-runtime',
+                  test: /node_modules\/(?:react|react-dom|scheduler)\//,
+                },
+              ],
+            },
+          },
+        },
+      },
+    },
+  },
   build: mode === 'production' ? { outDir: 'dist/worker' } : {},
   plugins: [
     tailwindcss(),
@@ -60,6 +86,7 @@ export default defineConfig(({ mode }) => ({
         },
       },
     }),
+    command === 'build' && browserValidators(),
     (mode === 'node' || mode === 'development') &&
       nitro({ preset: 'node-server', plugins: ['./runtime/sqlite.ts'] }),
     react(),

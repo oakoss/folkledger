@@ -1,4 +1,5 @@
 import type { DatabaseSync } from 'node:sqlite';
+import type { Store } from './store.ts';
 import type { D1Database } from '@cloudflare/workers-types';
 import { checkHistory } from './readiness.server.ts';
 
@@ -6,13 +7,6 @@ export interface Migration {
   readonly name: string;
   readonly statements: readonly string[];
 }
-
-type Command = { sql: string; args?: (string | number)[] };
-export type Store = {
-  readonly kind: 'sqlite' | 'd1';
-  read: (sql: string) => Promise<Record<string, unknown>[]>;
-  commit: (commands: Command[]) => Promise<void>;
-};
 
 export function sqliteDeployment(client: DatabaseSync): Store {
   return {
