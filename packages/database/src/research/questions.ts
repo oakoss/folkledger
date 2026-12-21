@@ -1,3 +1,6 @@
+import { and, eq, desc } from 'drizzle-orm';
+import { questionRevision as q, workspaces as w } from '../schema.ts';
+
 import type { OperationId } from '@folkledger/core/ids';
 import { sql, type SQL } from 'drizzle-orm';
 import type { AuthDatabase } from '../auth/relations.ts';
@@ -20,22 +23,26 @@ export function rows<T extends Record<string, unknown>>(
 
 export async function deskTrees(db: AuthDatabase, accountId: string) {
   const trees = await rows<{
+    label: string;
+    comparison: number;
     treeId: string;
     permission: string;
     questionId: string | null;
   }>(
     db,
     sql`
-    SELECT g.tree_id AS treeId, g.permission, COALESCE(
+    SELECT w.label, w.comparison IS NOT NULL AS comparison,g.tree_id AS treeId, g.permission, COALESCE(
       (SELECT question_id FROM question_revision WHERE tree_id=g.tree_id ORDER BY rowid DESC LIMIT 1),
-      (SELECT id FROM preview_question WHERE tree_id=g.tree_id AND id='ownership')
+      (SELECT id FROM preview_question WHERE tree_id=g.tree_id ORDER BY id LIMIT 1)
     ) AS questionId
-    FROM tree_grant g WHERE g.user_id=${accountId} AND g.tree_id IN ('reed','control')
+    FROM tree_grant g JOIN workspace w ON w.tree_id=g.tree_id WHERE g.user_id=${accountId} AND (w.comparison IS NULL OR g.permission='write')
       AND g.permission IN ('read','write') ORDER BY g.tree_id DESC`,
   );
-  return trees.map(({ treeId, permission, questionId }) => ({
+  return trees.map(({ label, comparison, treeId, permission, questionId }) => ({
+    label,
+    comparison: !!comparison,
     treeId,
-    canWrite: permission === 'write',
+    canWrite: !comparison && permission === 'write',
     questionId,
   }));
 }
@@ -46,22 +53,25 @@ export async function savedQuestion(
   id: string,
   canAttach: boolean,
 ) {
-  const [row] = await rows<{ title: string; revision: number }>(
-    db,
-    sql`
-    SELECT title, revision FROM question_revision
-    WHERE tree_id=${treeId} AND question_id=${id}
-    ORDER BY revision DESC LIMIT 1`,
-  );
+  const fields = { title: q.title, revision: q.revision, study: w.study };
+  const [row] = await ('batch' in db ? db.select(fields) : db.select(fields))
+    .from(q)
+    .leftJoin(w, eq(w.treeId, q.treeId))
+    .where(and(eq(q.treeId, treeId), eq(q.questionId, id)))
+    .orderBy(desc(q.revision))
+    .limit(1);
   if (!row) return;
   return {
-    treeId,
-    questionId: id,
-    text: row.title,
-    revision: row.revision,
-    state: 'open' as const,
-    canAttach,
-    evidence: [],
+    study: row.study,
+    question: {
+      treeId,
+      questionId: id,
+      text: row.title,
+      revision: row.revision,
+      state: 'open' as const,
+      canAttach,
+      evidence: [],
+    },
   };
 }
 

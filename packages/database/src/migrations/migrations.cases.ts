@@ -16,6 +16,88 @@ const upgrade = {
 };
 
 export function verifyMigrations(open: () => Parameters<typeof migrate>[0]) {
+  test('detect a changed trigger even with a matching migration journal', async () => {
+    const store = open();
+    await deploy(store);
+    await store.commit([
+      { sql: 'DROP TRIGGER link_dependencies' },
+      {
+        sql: 'CREATE TRIGGER link_dependencies AFTER INSERT ON reed_identity BEGIN SELECT 1; END',
+      },
+    ]);
+    await expect(deploy(store)).rejects.toThrow(
+      'Unexpected deployed definition for link_dependencies',
+    );
+  });
+  test('comparison history survives a failed table replacement and retry', async () => {
+    const store = open();
+    await migrate(store, release.slice(0, 15), expectedHistory.slice(0, 15));
+    await store.commit([
+      {
+        sql: "INSERT INTO user(id,name,email) VALUES('owner','Test','owner@example.invalid')",
+      },
+      {
+        sql: "INSERT INTO workspace(tree_id,label,comparison) VALUES ('bell','Family','{}')",
+      },
+      {
+        sql: "INSERT INTO bell_event VALUES(7,'op','owner','actor',1,'date','prior','rename','a','Retained')",
+      },
+    ]);
+    await expect(
+      deploy({
+        ...store,
+        commit: (commands) =>
+          store.commit([
+            ...commands,
+            { sql: 'INSERT INTO reed_host VALUES(0)' },
+          ]),
+      }),
+    ).rejects.toThrow();
+    expect(await store.read('SELECT detail FROM bell_event')).toEqual([
+      { detail: 'Retained' },
+    ]);
+    await deploy(store);
+    expect(
+      await store.read('SELECT sequence,tree_id,detail FROM comparison_event'),
+    ).toEqual([{ sequence: 7, tree_id: 'bell', detail: 'Retained' }]);
+    expect(await store.read('PRAGMA foreign_key_check')).toEqual([]);
+  });
+  test('retry a populated upgrade after removing the old view and trigger', async () => {
+    const store = open();
+    await migrate(store, release.slice(0, 14), expectedHistory.slice(0, 14));
+    await store.commit([
+      {
+        sql: "INSERT INTO user(id,name,email) VALUES ('owner','Owner','owner@example.invalid')",
+      },
+      {
+        sql: "INSERT INTO tree_grant VALUES ('owner','reed','actor',1,'write')",
+      },
+      { sql: "INSERT INTO preview_question VALUES ('reed','Q','Original?',1)" },
+    ]);
+    await expect(
+      deploy({
+        ...store,
+        commit: (commands) =>
+          store.commit([
+            ...commands,
+            { sql: 'INSERT INTO reed_host VALUES(0)' },
+          ]),
+      }),
+    ).rejects.toThrow();
+    expect(
+      await store.read("SELECT origin FROM reed_references WHERE id='U'"),
+    ).toEqual([{ origin: 'P' }]);
+    await deploy(store);
+    expect(
+      await store.read(
+        "SELECT origin FROM study_reference WHERE tree_id='reed' AND id='U'",
+      ),
+    ).toEqual([{ origin: 'P' }]);
+    expect(await store.read('SELECT title FROM preview_question')).toEqual([
+      { title: 'Original?' },
+    ]);
+    expect(await store.read('PRAGMA foreign_key_check')).toEqual([]);
+  });
   test('upgrade the fictional owner without changing Reed access or seeding a Bell decision', async () => {
     const store = open();
     await migrate(store, release.slice(0, 13), expectedHistory.slice(0, 13));
@@ -38,7 +120,7 @@ export function verifyMigrations(open: () => Parameters<typeof migrate>[0]) {
       { tree_id: 'bell', revision: 1, permission: 'write' },
       { tree_id: 'reed', revision: 3, permission: 'revoked' },
     ]);
-    expect(await store.read('SELECT * FROM bell_event')).toEqual([]);
+    expect(await store.read('SELECT * FROM comparison_event')).toEqual([]);
   });
   test('upgrade reviewed arguments without issuing an edition', async () => {
     const store = open();
@@ -70,8 +152,8 @@ export function verifyMigrations(open: () => Parameters<typeof migrate>[0]) {
     expect(await store.read('SELECT * FROM reed_identity')).toEqual([]);
     expect(await store.read('SELECT * FROM reed_dependency')).toEqual([]);
     expect(
-      await store.read("SELECT origin FROM reed_references WHERE id='U'"),
-    ).toEqual([{ origin: 'P' }]);
+      await store.read("SELECT origin FROM study_reference WHERE id='U'"),
+    ).toEqual([]);
   });
   test('correction history and refresh work upgrade together or retry together', async () => {
     const store = open();

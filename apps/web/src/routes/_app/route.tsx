@@ -1,6 +1,9 @@
 import { createFileRoute, redirect } from '@tanstack/react-router';
 import { previewTrees } from '#/modules/research/api/preview-trees.functions';
-import { questionSearch } from '#/modules/research/validators';
+import {
+  comparisonSearch,
+  questionSearch,
+} from '#/modules/research/validators';
 
 export const Route = createFileRoute('/_app')({
   beforeLoad: async ({ location }) => {
@@ -10,7 +13,7 @@ export const Route = createFileRoute('/_app')({
         to: '/sign-in',
         search:
           location.pathname === '/bell'
-            ? { returnTo: 'bell' }
+            ? { returnTo: 'bell', ...comparisonSearch(location.search) }
             : questionSearch(location.search),
         replace: true,
       });

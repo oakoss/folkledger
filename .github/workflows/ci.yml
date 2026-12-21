@@ -102,7 +102,7 @@ jobs:
             mv .cloudflare/state "$(mktemp -d)/state"
             if [[ "$mode" == preview ]]; then
               pnpm run migrate:d1
-              FOLKLEDGER_MODE=fictional FOLKLEDGER_OWNER_PASSWORD="$password" pnpm run bootstrap:owner d1
+              FOLKLEDGER_MODE=fictional FOLKLEDGER_OWNER_PASSWORD="$password" pnpm run bootstrap:owner d1 all
               smoke_worker open
               smoke_worker offline
               smoke_worker bell
@@ -142,7 +142,7 @@ jobs:
             docker compose down -v
             if [[ "$target" == production ]]; then
               docker compose run --rm --no-deps web "${args[@]}"
-              docker run --rm -v "${COMPOSE_PROJECT_NAME}_database:/data" -e FOLKLEDGER_OWNER_PASSWORD "$setup_image" node apps/web/scripts/bootstrap-owner.ts sqlite
+              docker run --rm -v "${COMPOSE_PROJECT_NAME}_database:/data" -e FOLKLEDGER_OWNER_PASSWORD "$setup_image" node apps/web/scripts/bootstrap-owner.ts sqlite all
               smoke_compose open
               smoke_compose offline
               smoke_compose bell

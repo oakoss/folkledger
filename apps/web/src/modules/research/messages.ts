@@ -18,6 +18,13 @@ const dateInput = type({ '+': 'reject', date: /^\d{4}-\d{2}-\d{2}$/ }).narrow(
 type Count = typeof countInput.infer;
 type SourceDate = typeof dateInput.infer;
 type Inputs = {
+  'research.argument.accepted': { occupation: string };
+  'research.edition.accepted': { occupation: string };
+  'research.argument.accept': { occupation: string };
+  'research.argument.aim': { occupation: string };
+  'research.edition.archive': { place: string; year: string };
+  'research.search.finding': { occupation: string };
+  'research.question.questionLabel': { tree: string };
   'research.source.date': SourceDate;
   'research.source.count': Count;
 };
@@ -36,7 +43,8 @@ export const research = {
     updatedPage: () => m['research.question.updatedPage'](),
     draftFull: () => m['research.question.draftFull'](),
     accessChanged: () => m['research.question.accessChanged'](),
-    questionLabel: () => m['research.question.questionLabel'](),
+    questionLabel: (input: Inputs['research.question.questionLabel']) =>
+      m['research.question.questionLabel'](input),
     savingQuestion: () => m['research.question.savingQuestion'](),
     retryQuestion: () => m['research.question.retryQuestion'](),
     reviewQuestion: () => m['research.question.reviewQuestion'](),
@@ -50,7 +58,8 @@ export const research = {
   search: {
     manual: () => m['research.search.manual'](),
     resume: () => m['research.search.resume'](),
-    finding: () => m['research.search.finding'](),
+    finding: (input: Inputs['research.search.finding']) =>
+      m['research.search.finding'](input),
     unsearched: () => m['research.search.unsearched'](),
     jump: () => m['research.search.jump'](),
     filter: () => m['research.search.filter'](),
@@ -200,7 +209,8 @@ export const research = {
     print: () => m['research.edition.print'](),
     prior: () => m['research.edition.prior'](),
     unavailable: () => m['research.edition.unavailable'](),
-    accepted: () => m['research.edition.accepted'](),
+    accepted: (input: Inputs['research.edition.accepted']) =>
+      m['research.edition.accepted'](input),
     conflict: () => m['research.edition.conflict'](),
     oneOrigin: () => m['research.edition.oneOrigin'](),
     notes: () => m['research.edition.notes'](),
@@ -226,7 +236,8 @@ export const research = {
     reviewed: () => m['research.edition.reviewed'](),
     provenance: () => m['research.edition.provenance'](),
     format: () => m['research.edition.format'](),
-    archive: () => m['research.edition.archive'](),
+    archive: (input: Inputs['research.edition.archive']) =>
+      m['research.edition.archive'](input),
     index: () => m['research.edition.index'](),
     page: () => m['research.edition.page'](),
     lead: () => m['research.edition.lead'](),
@@ -235,7 +246,8 @@ export const research = {
   },
   argument: {
     title: () => m['research.argument.title'](),
-    aim: () => m['research.argument.aim'](),
+    aim: (input: Inputs['research.argument.aim']) =>
+      m['research.argument.aim'](input),
     direct: () => m['research.argument.direct'](),
     derived: () => m['research.argument.derived'](),
     knowledge: () => m['research.argument.knowledge'](),
@@ -247,10 +259,12 @@ export const research = {
     edit: () => m['research.argument.edit'](),
     review: () => m['research.argument.review'](),
     rationale: () => m['research.argument.rationale'](),
-    accept: () => m['research.argument.accept'](),
+    accept: (input: Inputs['research.argument.accept']) =>
+      m['research.argument.accept'](input),
     reject: () => m['research.argument.reject'](),
     defer: () => m['research.argument.defer'](),
-    accepted: () => m['research.argument.accepted'](),
+    accepted: (input: Inputs['research.argument.accepted']) =>
+      m['research.argument.accepted'](input),
     rejected: () => m['research.argument.rejected'](),
     deferred: () => m['research.argument.deferred'](),
     limits: () => m['research.argument.limits'](),

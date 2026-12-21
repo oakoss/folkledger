@@ -4,7 +4,7 @@ import { parseQuestionReference } from '@folkledger/contracts';
 import { common } from '#/i18n/common';
 import { auth } from '#/modules/auth/messages';
 import { dashboard } from '#/modules/dashboard/messages';
-import { bell } from '#/modules/bell/messages';
+import { bell } from '#/modules/comparison/messages';
 import { research } from '#/modules/research/messages';
 import { Button } from '#/components/ui/inputs/button';
 import { changeSession } from '#/modules/auth/api/change-session';
@@ -21,7 +21,7 @@ function Dashboard() {
   const { trees } = Route.useRouteContext();
   const ready = useHydrated();
   const reference = parseQuestionReference(Route.useSearch());
-  const canOpen = trees.some((tree) => tree.treeId === 'reed' && tree.canWrite);
+  const canOpen = trees.find((t) => t.canWrite);
   const [state, setState] = useState<'idle' | 'pending' | 'failed'>('idle');
   useEffect(() => {
     function restore(event: PageTransitionEvent) {
@@ -53,7 +53,7 @@ function Dashboard() {
         className="my-6 flex flex-wrap gap-5 border-b border-current/20 font-sans"
       >
         {trees.map(
-          ({ treeId, questionId }) =>
+          ({ label, treeId, questionId }) =>
             questionId && (
               <Link
                 key={treeId}
@@ -66,9 +66,7 @@ function Dashboard() {
                   className: 'font-semibold underline underline-offset-8',
                 }}
               >
-                {treeId === 'reed'
-                  ? dashboard.reedTree()
-                  : dashboard.controlTree()}
+                {label}
               </Link>
             ),
         )}
@@ -77,9 +75,19 @@ function Dashboard() {
             {research.question.newQuestion()}
           </Link>
         )}
-        <Link to="/bell" preload={false} className="py-3 underline">
-          {bell.entry()}
-        </Link>
+        {trees
+          .filter((t) => t.comparison)
+          .map(({ treeId, label }) => (
+            <Link
+              key={treeId}
+              to="/bell"
+              search={{ treeId }}
+              preload={false}
+              className="py-3 underline"
+            >
+              {bell.entry()} · {label}
+            </Link>
+          ))}
       </nav>
       {reference ? (
         <Question
@@ -87,7 +95,7 @@ function Dashboard() {
           {...reference}
         />
       ) : canOpen ? (
-        <OpenQuestion />
+        <OpenQuestion treeId={canOpen.treeId} label={canOpen.label} />
       ) : (
         <p>{dashboard.selectTree()}</p>
       )}

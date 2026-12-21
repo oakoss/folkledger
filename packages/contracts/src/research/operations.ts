@@ -319,6 +319,7 @@ const evidence = type({
       readingRevision: revision,
       'dismissed?': text,
       'link?': {
+        linkKey: id,
         '+': 'reject',
         left: id,
         right: id,

@@ -1,3 +1,4 @@
+import { scenarios } from '../../../fixtures/scenarios.ts';
 import { lstatSync } from 'node:fs';
 import { isAbsolute } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
@@ -5,7 +6,11 @@ import { sqliteDeployment } from '@folkledger/database/deployment';
 import { bootstrapReedOwner } from '@folkledger/server/auth';
 
 const target = process.argv[2];
-const preview = process.argv[3] === 'preview';
+const name = process.argv[3];
+const preview =
+  name && Object.hasOwn(scenarios, name)
+    ? scenarios[name as keyof typeof scenarios]
+    : undefined;
 const password = process.env.FOLKLEDGER_OWNER_PASSWORD;
 delete process.env.FOLKLEDGER_OWNER_PASSWORD;
 if (

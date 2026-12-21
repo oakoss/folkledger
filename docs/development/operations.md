@@ -186,10 +186,11 @@ the tab can discard local work.
 ## Compare the Bell cousins
 
 Use a disposable fictional store for [A.7](../specs/reed.md#walkthrough-and-acceptance).
-Apply migration `014-bell-review` before opening **Bell census review**
-from the dashboard or visiting `/bell`. Existing and newly bootstrapped
-owners receive a separate Bell grant. Reed question operations cannot
-use that grant.
+Apply migrations through `016-comparison-history` and choose `bell` or
+`all` on a fresh store. Open **Census review** from the dashboard.
+The legacy `/bell` path resolves a single comparison. A selected tree
+scopes its own predecessor chain, permissions and decision history.
+Research operations cannot use that grant.
 
 **Research** compares the profiles. **Tree** and **Family** provide
 branch and list views. **Inspect census** opens household 12 and its

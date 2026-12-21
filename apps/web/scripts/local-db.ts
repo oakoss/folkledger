@@ -105,6 +105,13 @@ export function localStore(): Plugin {
 }
 
 async function run([action, selected, ...options]: string[]) {
+  const named =
+    action === 'seed' &&
+    selected &&
+    ['all', 'reed', 'bell', 'isolation'].includes(selected)
+      ? selected
+      : undefined;
+  if (named) selected = options.shift();
   const target = selected ?? 'sqlite';
   if (
     action === 'reset' &&
@@ -117,7 +124,7 @@ async function run([action, selected, ...options]: string[]) {
       (options.length || (action !== 'up' && action !== 'seed')))
   )
     throw new Error(
-      'Use db:up [sqlite|d1], db:seed [sqlite|d1] or db:reset <sqlite|d1> --confirm.',
+      'Use db:up [sqlite|d1], db:seed [reed|bell|isolation|all] [sqlite|d1] or db:reset <sqlite|d1> --confirm.',
     );
 
   if (target === 'sqlite' && process.env.FOLKLEDGER_SQLITE_PATH !== undefined)
@@ -146,7 +153,11 @@ async function run([action, selected, ...options]: string[]) {
   if (action === 'seed') {
     execFileSync(
       process.execPath,
-      [join(import.meta.dirname, 'bootstrap-owner.ts'), target, 'preview'],
+      [
+        join(import.meta.dirname, 'bootstrap-owner.ts'),
+        target,
+        named ?? 'preview',
+      ],
       {
         stdio: 'inherit',
         env: { ...process.env, FOLKLEDGER_MODE: 'fictional' },

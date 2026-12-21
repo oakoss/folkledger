@@ -53,8 +53,10 @@ export function ResearchArgument({
       ].join(' · '),
     ),
   );
+  const occupation = directory.source?.directory?.occupation;
+  if (!occupation) return null;
   const outcome = {
-    accept: research.argument.accepted(),
+    accept: research.argument.accepted({ occupation }),
     reject: research.argument.rejected(),
     defer: research.argument.deferred(),
   };
@@ -63,7 +65,7 @@ export function ResearchArgument({
       <header className="grid gap-2">
         <h5 className="font-serif text-2xl">{research.argument.title()}</h5>
         <p>{research.argument.private()}</p>
-        <p className="font-semibold">{research.argument.aim()}</p>
+        <p className="font-semibold">{research.argument.aim({ occupation })}</p>
       </header>
       <dl className="grid min-w-0 gap-4">
         <div>
@@ -212,7 +214,7 @@ export function ResearchArgument({
                   >
                     {
                       {
-                        accept: research.argument.accept(),
+                        accept: research.argument.accept({ occupation }),
                         reject: research.argument.reject(),
                         defer: research.argument.defer(),
                       }[decision]

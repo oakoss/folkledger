@@ -29,4 +29,24 @@ scope in local keys and select only permitted fields at every level.
 Review subsequent upgrades together and rerun generation, value decoding,
 account and migration checks. [Database architecture](0036-database-architecture.md)
 defines backend support, migration timing and recovery requirements.
-The repository remains in the research phase.
+
+## Owner decision on 21 December 2026
+
+GEN-49 and GEN-50 established the following implementation rules.
+
+1. Model every application table, key and constraint in packages/database.
+2. Register Relations v2 centrally. Join local identifiers with their tree.
+3. Generate reviewed changes with the package's Drizzle Kit configuration.
+4. Prefer builders for routine reads and writes. Keep parameterized SQL where it preserves atomic authorization, revision checks or complex projections.
+5. Use synchronous SQLite transactions and D1 batches for grouped writes.
+6. Reserve Drizzle Seed for synthetic scale trials. Bound the inserts by host parameter limits.
+7. Use deterministic fictional inputs and resolve local references to fresh UUIDv7 identifiers.
+8. Seed prerequisites explicitly and perform researcher actions through application services.
+9. Replace exercise-specific database behavior through forward migrations.
+10. Separate schema, relations, drivers, persistence and migrations. Keep scenario recipes and test expectations outside runtime packages.
+11. Treat the first Kit snapshot as a comparison baseline for steps 001–014. Never replay it over a deployment.
+12. Check generated changes, deployed objects, keys and constraints in CI.
+13. Rehearse destructive changes with populated copies. Assert dependent data, behavior and rollback as well as foreign keys.
+14. Keep one deployment journal and recovery path. Never run Kit push or a second migration runner on an installation.
+
+See [database changes](../development/data-changes.md) for the workflow.

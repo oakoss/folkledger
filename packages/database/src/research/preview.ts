@@ -1,56 +1,65 @@
-import { and, eq } from 'drizzle-orm';
-import { questions, fragments } from '../schema.ts';
+import { getTableName } from 'drizzle-orm';
+import * as schema from '../schema.ts';
+import { authTables } from '../auth/relations.ts';
+import type { Comparison } from './comparison.ts';
+import type { Study } from './acquisition.ts';
 import type { AuthDatabase } from '../auth/relations.ts';
 
-export function previewSeed() {
+export type Workspace = {
+  treeId: string;
+  label: string;
+  readOnly?: boolean;
+  study?: Study;
+  comparison?: Comparison;
+  preview?: {
+    title: string;
+    id: string;
+    fragments: readonly (readonly [string, string, string, number, string])[];
+  };
+};
+
+export function prepareWorkspaces(trees: readonly Workspace[]) {
+  if (!trees.length) throw Error('Invalid workspaces');
   // Abort inside the bootstrap transaction if any application table is populated.
-  const tables = [
-    'user',
-    'account',
-    'passkey',
-    'session',
-    'two_factor',
-    'verification',
-    'reed_owner',
-    'tree_grant',
-    'preview_question',
-    'preview_fragment',
-    'question_revision',
-    'question_audit',
-    'question_receipt',
-    'question_work',
-    'source_event',
-    'reed_citation',
-    'reed_search',
-    'reed_correction',
-    'reed_refresh',
-    'reed_identity',
-    'reed_withdrawal',
-    'reed_impact',
-    'reed_edition',
-    'bell_event',
-    'reed_argument',
-    'reed_dependency',
-    'reed_connection',
-  ];
+  const tables = [...Object.values(schema), ...Object.values(authTables)]
+    .map((table) => getTableName(table))
+    .filter((name) => name !== 'reed_host');
   const occupied = tables
     .map((table) => `EXISTS(SELECT 1 FROM ${table})`)
     .join(' OR ');
-  return [
-    {
-      sql: `INSERT INTO preview_question VALUES (CASE WHEN ${occupied}
-        OR EXISTS(SELECT 1 FROM sqlite_schema WHERE type='table' AND name NOT GLOB 'sqlite_*'
-        AND name NOT IN ('reed_host','folkledger_migrations','_cf_KV',${tables.map((table) => `'${table}'`).join(',')}))
-        THEN NULL ELSE 'reed' END,'ownership','Did M. Reed own a Nashville store in 1904?',1),('control','ownership','Who owned the mill?',1)`,
-    },
-    {
-      sql: `INSERT INTO preview_fragment VALUES
-      ('reed','ownership','directory','Directory, page 118','Mary Reed',1,'FOLKLEDGER_PRIVATE_PROBE'),
-      ('reed','ownership','index','Index, entry 17 · Derived from directory page 118','Mary',1,'FOLKLEDGER_PRIVATE_PROBE'),
-      ('reed','ownership','restricted','Restricted','FOLKLEDGER_PRIVATE_PROBE',0,'FOLKLEDGER_PRIVATE_PROBE'),
-      ('control','ownership','directory','Mill register, page 3','Mill operator',1,'FOLKLEDGER_PRIVATE_PROBE')`,
-    },
-  ];
+
+  return trees.flatMap(
+    ({ treeId, label, study, comparison, preview }, index) => [
+      {
+        sql: `INSERT INTO workspace(tree_id,label,study,comparison) VALUES (${
+          index === 0
+            ? `CASE WHEN ${occupied}
+ OR EXISTS(SELECT 1 FROM sqlite_schema WHERE type='table' AND name NOT GLOB 'sqlite_*'
+ AND name NOT IN ('reed_host','folkledger_migrations','_cf_KV',${tables.map((t) => `'${t}'`).join(',')}))
+ THEN NULL ELSE ? END`
+            : '?'
+        }, ?,nullif(?,''),nullif(?,''))`,
+        args: [
+          treeId,
+          label,
+          study ? JSON.stringify(study) : '',
+          comparison ? JSON.stringify(comparison) : '',
+        ],
+      },
+      ...(preview
+        ? [
+            {
+              sql: 'INSERT INTO preview_question VALUES (?,?,?,1)',
+              args: [treeId, preview.id, preview.title],
+            },
+            ...preview.fragments.map((row) => ({
+              sql: 'INSERT INTO preview_fragment VALUES (?,?,?,?,?,?,?)',
+              args: [treeId, preview.id, ...row],
+            })),
+          ]
+        : []),
+    ],
+  );
 }
 
 export async function previewQuestion(
@@ -58,35 +67,34 @@ export async function previewQuestion(
   treeId: string,
   id: string,
 ) {
-  const rows = await db
-    .select()
-    .from(questions)
-    .leftJoin(
-      fragments,
-      and(
-        eq(fragments.treeId, questions.treeId),
-        eq(fragments.questionId, questions.questionId),
-        eq(fragments.permitted, 1),
-      ),
-    )
-    .where(and(eq(questions.treeId, treeId), eq(questions.questionId, id)))
-    .orderBy(fragments.fragmentId);
-  if (!rows[0]) return;
+  const row = await db.query.questions.findFirst({
+    where: { treeId, questionId: id },
+    with: {
+      fragments: {
+        columns: {
+          fragmentId: true,
+          questionId: true,
+          treeId: true,
+          reading: true,
+          locator: true,
+          permitted: true,
+        },
+        where: { permitted: 1 },
+        orderBy: { fragmentId: 'asc' },
+      },
+    },
+  });
+  if (!row) return;
+  const { fragments, ...question } = row;
   return {
-    ...rows[0].preview_question,
+    ...question,
     state: 'open' as const,
     canAttach: false,
-    evidence: rows.flatMap(({ preview_fragment: fragment }) =>
-      fragment
-        ? [
-            {
-              ...fragment,
-              permitted: fragment.permitted === 1,
-              sourceRevision: 1,
-              readingRevision: 1,
-            },
-          ]
-        : [],
-    ),
+    evidence: fragments.map((fragment) => ({
+      ...fragment,
+      permitted: fragment.permitted === 1,
+      sourceRevision: 1,
+      readingRevision: 1,
+    })),
   };
 }

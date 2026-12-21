@@ -26,7 +26,9 @@ export function ResumeQuestion({ question }: { question: Question }) {
       <h3 id="resume-title" className="font-serif text-2xl">
         {research.search.resume()}
       </h3>
-      <p>{research.search.finding()}</p>
+      <p>
+        {research.search.finding({ occupation: source.directory.occupation })}
+      </p>
       <p className="text-sm">{research.search.manual()}</p>
       <p>
         {research.source.leads()} · {source.directory.leads.join(' · ')}

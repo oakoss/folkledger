@@ -93,8 +93,8 @@ Use [S39.1](../specs/foundation.md#s39) for the host matrix and expected results
    Check redirects, wrong credentials, cross-origin refusal, authorized
    references, HTML, hydration and denial. Hold the Reed response until
    the mill tree opens. Replay the old cookie after signing out.
-3. [Open question](../../apps/web/tests/smoke/open.spec.ts) uses ordinary
-   bootstrap on a separate blank tree for each local production build.
+3. [Open question](../../apps/web/tests/smoke/open.spec.ts) uses the `all` scenario
+   on a separate blank research tree for each local production build.
    Drop the first response after commit. Retry from the same form, check
    the original ID and reopen the question after signing out and back in.
    Block outbound browser requests and corrupt the image in a read response.

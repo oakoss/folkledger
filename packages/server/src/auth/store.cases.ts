@@ -119,16 +119,9 @@ export function verifyStore(open: () => Store, ddl: () => string[]) {
 
   test('enrolls, decodes projected relations and signs out', async () => {
     const db = open();
-    expect(Object.keys(db.query).sort()).toEqual([
-      'account',
-      'link',
-      'passkey',
-      'person',
-      'session',
-      'twoFactor',
-      'user',
-      'verification',
-    ]);
+    expect(Object.keys(db.query).sort()).toEqual(
+      [...Object.keys(relations), 'link', 'person'].sort(),
+    );
     for (const statement of ddl()) await db.run(sql.raw(statement));
     const auth = testAuth(db, crypto.randomUUID() + crypto.randomUUID());
     const result = await auth.api.signUpEmail({

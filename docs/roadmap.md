@@ -15,7 +15,10 @@ The owner authorized scaffolding under GEN-7. Release remains a separate decisio
 
 [GEN-47](research/comparisons/ids-logging.md) evaluated identifiers and
 operational logging separately. GEN-48 adopts [UUIDv7 text](adrs/0039-developer-workflow.md#application-identifiers)
-for generated application IDs. Structured logging remains open.
+for generated application IDs. [GEN-49 and GEN-50](adrs/0035-drizzle.md#owner-decision-on-21-december-2026)
+cover the Drizzle and seed decisions. GEN-51 implements the
+[fictional workspaces](development/dev-environment.md#manage-local-databases).
+Structured logging remains open.
 
 The Reed backlog in tm starts at GEN-6. Use the [specification baseline](specs/README.md)
 and the issue's prerequisites when picking up work. GEN-7 covers the

@@ -70,10 +70,11 @@ test('renumbering the passages keeps the locator and short citation target stabl
     wording: page.reading,
   };
   const i = { ...d, id: 'i', locator: index.locator, wording: index.reading };
-  const before = references([d, i, d, i]);
-  const after = references([i, d, i, d]);
+  const report = { page: d, indexCopy: i };
+  const before = references(report, ['page', 'indexCopy', 'page', 'indexCopy']);
+  const after = references(report, ['indexCopy', 'page', 'indexCopy', 'page']);
   expect(before.map((ref) => ref.full)).toEqual([true, true, false, false]);
   expect(after[3]).toEqual({ ...before[2], number: 4 });
-  expect(after[1]?.anchor).toBe('d-full');
+  expect(after[1]?.anchor).toBe('page-full');
   expect(after[2]?.copy.locator).toBe(index.locator);
 });

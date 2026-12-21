@@ -166,3 +166,40 @@ Before adding an index, compare query plans and rows read and written for
 a bounded page. Check repeated queries with a different tree bound on
 each execution. Repeat after regeneration. Follow
 [S35](../specs/platform.md#s35) and [S36](../specs/platform.md#s36).
+
+## Check a schema change
+
+Follow [ADR 0035](../adrs/0035-drizzle.md). Kit reads the application and
+auth schemas from [one configuration](../../packages/database/drizzle.config.ts).
+From the repository root, inspect the proposed change before generating it.
+
+```sh
+pnpm --filter @folkledger/database exec drizzle-kit generate --explain --output json
+pnpm --filter @folkledger/database exec drizzle-kit check --output json
+pnpm test parity.test.ts migrations
+```
+
+The baseline models tables and indexes at 014 for comparison only.
+Never apply its SQL or use a second journal. Review each later SQL file,
+including constraints Kit omitted, then register each complete statement
+in the release above. Keep triggers whole. The parity test compares the
+reviewed SQL with those statements and checks the exported schema against
+a migrated store. Kit RC.6 drops explicit null restrictions from text
+primary keys. Only the disposable export normalizes them. Deployment
+compares actual object definitions before and after an upgrade. A matching
+journal alone cannot detect a replaced trigger.
+
+Step 015 preserves existing grants and supplies legacy inputs only for
+existing exercise trees. The scoped reference view reads stored material.
+An identity link materializes only dependencies listed in that study.
+Step 016 copies old Bell history with its sequence and predecessor intact
+before dropping the old table. For any table replacement, rehearse a
+populated upgrade and an interruption on both hosts. Compare child rows,
+indexes, views, trigger effects and foreign keys after retry.
+
+Keep [scenario inputs](../../fixtures/scenarios.ts) outside application
+imports. Tree slugs and local source labels identify fixture inputs.
+Allocate fresh UUIDv7 account, actor, operation and record IDs through
+the normal services. Keep expected outcomes in tests. Use Drizzle Seed
+only for disposable volume experiments. Keep ordinary reads typed and
+use guarded SQL for atomic permission and revision checks.

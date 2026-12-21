@@ -1,32 +1,51 @@
-export const directoryContext = {
-  name: 'M. Reed',
-  occupation: 'clerk',
-  language: 'en',
-  script: 'Latn',
-  place: 'Nashville',
-  date: '1904',
-  precision: 'year' as const,
-  calendar: 'Gregorian',
-  identity: 'uncertain' as const,
-  leads: ['Cedar Quay Goods', '18 Example Row'],
+import type { AuthDatabase } from '../auth/relations.ts';
+import type { SearchAttempt, SearchDetails } from './searches.ts';
+type Context = {
+  name: string;
+  occupation: string;
+  language: string;
+  script: string;
+  place: string;
+  date: string;
+  precision: 'year';
+  calendar: string;
+  identity: 'uncertain';
+  leads: string[];
 };
-
-const originals = new Map([
-  [
-    '76e347ab016fdca9dcb970b5eb53080c939ccd41f34e77c35202edfc78f77458',
-    {
-      locator: 'Directory, page 118',
-      wording: 'M. Reed, clerk',
-      kind: 'directory' as const,
-      context: directoryContext,
-    },
-  ],
-  [
-    '19f9dc4d29897fc1ddc42cdcc5fa16be957544e5158441cc58bc9d1c0b71eef3',
-    { locator: 'Index, entry 17', wording: 'Mary', kind: 'index' as const },
-  ],
-]);
-
+export type Study = {
+  linkKey: string;
+  dependencies: readonly (readonly [
+    string,
+    readonly string[],
+    boolean,
+    string,
+  ])[];
+  references: readonly (readonly [
+    string,
+    number,
+    string | null,
+    string,
+    string | null,
+  ])[];
+  directoryContext: Context;
+  reading: string;
+  indexTerms: string;
+  searches: Record<SearchAttempt, SearchDetails>;
+  originals: Record<
+    string,
+    { locator: string; wording: string } & (
+      | { kind: 'directory'; context: Context }
+      | { kind: 'index'; context?: never }
+    )
+  >;
+};
+export async function studyFor(db: AuthDatabase, treeId: string) {
+  const row = await db.query.workspaces.findFirst({
+    columns: { study: true },
+    where: { treeId },
+  });
+  return row?.study;
+}
 export async function digest(bytes: Uint8Array<ArrayBuffer>) {
   const hash = await crypto.subtle.digest('SHA-256', bytes);
   return Array.from(new Uint8Array(hash), (b) =>
@@ -34,13 +53,13 @@ export async function digest(bytes: Uint8Array<ArrayBuffer>) {
   ).join('');
 }
 
-export async function verify(content: string) {
+export async function verify(study: Study, content: string) {
   if (content.length > 4096) return;
   try {
     const raw = atob(content);
     if (btoa(raw) !== content) return;
     const hash = await digest(Uint8Array.from(raw, (c) => c.charCodeAt(0)));
-    const original = originals.get(hash);
+    const original = study.originals[hash];
     if (original) return { ...original, hash };
   } catch {
     return;

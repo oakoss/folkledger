@@ -1,3 +1,4 @@
+import { scenarios } from '../../../../fixtures/scenarios.ts';
 import { newOperationId, type OperationId } from '@folkledger/core/ids';
 import { deploy } from '@folkledger/database/deployment';
 import { withdrawalImpact } from '@folkledger/core';
@@ -54,11 +55,118 @@ export function verifyAccess(
   },
   directory: (index?: boolean) => string,
 ) {
+  test('ordinary bootstrap opens an empty desk without any exercise grants', async () => {
+    const { store, connect } = open();
+    await deploy(store);
+    const password = crypto.randomUUID();
+    await bootstrapReedOwner(store, settings, password);
+    const access = reedAccess(connect(), settings, origin);
+    const headers = cookie(await access.signIn(password));
+    expect(await access.previewTrees(headers)).toEqual([
+      {
+        treeId: 'workspace',
+        label: 'Research',
+        canWrite: true,
+        comparison: false,
+        questionId: null,
+      },
+    ]);
+    expect(await access.bell(headers, { kind: 'read' })).toBeNull();
+    expect(await store.read('SELECT * FROM study_reference')).toEqual([]);
+    expect(await research(access.forRequest(headers), write)).toMatchObject({
+      status: 'denied',
+    });
+    const result = await research(access.forRequest(headers), {
+      ...write,
+      treeId: 'workspace',
+    });
+    expect(result).toMatchObject({
+      status: 'applied',
+      question: { text: write.text, evidence: [] },
+    });
+    if (!('question' in result)) throw Error('No question');
+    expect(result.question.manageSources).toBeUndefined();
+    expect(await store.read('SELECT tree_id FROM question_revision')).toEqual([
+      { tree_id: 'workspace' },
+    ]);
+  });
+  test('unrelated trees can use the same comparison predecessor independently', async () => {
+    const { store, connect } = open();
+    await deploy(store);
+    const password = crypto.randomUUID();
+    const [original] = scenarios.bell;
+    const second = {
+      treeId: 'lake',
+      label: 'Lake tree',
+      comparison: {
+        ...original.comparison,
+        attributed: 'b',
+        people: original.comparison.people.map((person) => ({
+          ...person,
+          name: 'Lee Lake',
+          parent: 'Taylor Lake',
+        })),
+        household: {
+          citation: 'Lake household',
+          lines: ['Lee, boarder'],
+          copy: 'Copied claim',
+        },
+      },
+    } as const;
+    await bootstrapReedOwner(store, settings, password, [
+      original,
+      second,
+      { ...scenarios.reed[0], treeId: 'river', label: 'River tree' },
+    ]);
+    const access = reedAccess(connect(), settings, origin);
+    const headers = cookie(await access.signIn(password));
+    expect(await access.bell(headers, { kind: 'read' })).toBeNull();
+    expect(
+      await access.bell(headers, { kind: 'read', treeId: 'river' }),
+    ).toBeNull();
+    const first = await access.bell(headers, { kind: 'read', treeId: 'lake' });
+    if (!first) throw Error('Missing comparison');
+    expect(first.comparison?.attributed).toBe('b');
+    expect(JSON.stringify(first)).not.toContain('Bell');
+    const [lake, bell] = await Promise.all(
+      ['lake', 'bell'].map((treeId) =>
+        access.bell(headers, {
+          treeId,
+          kind: 'rename',
+          subject: 'b',
+          detail: treeId,
+          operationId: newOperationId(),
+          prior: first.prior,
+          grant: first.grant,
+        }),
+      ),
+    );
+    expect(lake?.profiles[1]?.names).toEqual(['Lee Lake', 'lake']);
+    expect(bell?.profiles[1]?.names).toEqual(['Alex Bell', 'bell']);
+    const opened = await research(access.forRequest(headers), {
+      ...write,
+      treeId: 'river',
+    });
+    if (!('question' in opened)) throw Error('Missing question');
+    expect(
+      await research(access.forRequest(headers), {
+        treeId: 'river',
+        questionId: opened.question.questionId,
+        questionRevision: 1,
+        sourceRevision: 1,
+        kind: 'attachSource',
+        operationId: newOperationId(),
+        content: directory(),
+        acquisition: 'Study',
+        rights: 'private',
+      }),
+    ).toMatchObject({ status: 'applied' });
+  });
   async function blank() {
     const { store, connect, inspect } = open();
     await deploy(store);
     const password = crypto.randomUUID();
-    await bootstrapReedOwner(store, settings, password);
+    await bootstrapReedOwner(store, settings, password, scenarios.all);
     const db = connect();
     const access = reedAccess(db, settings, origin);
     const headers = cookie(await access.signIn(password));
@@ -1006,7 +1114,7 @@ export function verifyAccess(
     ]);
   });
 
-  test('an edit between withdrawal planning and the write requires another review', async () => {
+  async function linkedCase() {
     const { store, db, request, target, send, indexId, fragmentId } =
       await correctionCase();
     const source = {
@@ -1026,6 +1134,35 @@ export function verifyAccess(
     const snapshot = linked.question.evidence.find(
       (item) => item.fragmentId === indexId,
     )?.source?.identity?.link?.snapshot;
+    if (!snapshot) throw Error('Missing link');
+    const withdraw = {
+      ...source,
+      kind: 'withdrawIdentity',
+      operationId: op('split'),
+      snapshot,
+    };
+    return { store, db, request, send, withdraw };
+  }
+
+  test('an interrupted withdrawal rolls back every impact before a single retry', async () => {
+    const { store, send, withdraw } = await linkedCase();
+    await store.commit([
+      {
+        sql: "CREATE TRIGGER stop_split BEFORE INSERT ON reed_impact WHEN NEW.node='Y' BEGIN SELECT RAISE(ABORT,'interrupt'); END",
+      },
+    ]);
+    expect(await send(withdraw)).toEqual({ status: 'unavailable' });
+    expect(await store.read('SELECT * FROM reed_withdrawal')).toEqual([]);
+    expect(await store.read('SELECT * FROM reed_impact')).toEqual([]);
+    await store.commit([{ sql: 'DROP TRIGGER stop_split' }]);
+    expect(await send(withdraw)).toMatchObject({ status: 'applied' });
+    expect(await send(withdraw)).toMatchObject({ status: 'alreadyApplied' });
+    expect(await store.read('SELECT * FROM reed_withdrawal')).toHaveLength(1);
+    expect(await store.read('SELECT * FROM reed_impact')).toHaveLength(6);
+  });
+
+  test('an edit between withdrawal planning and the write requires another review', async () => {
+    const { store, db, request, withdraw } = await linkedCase();
     const racing = new Proxy(db, {
       get(target, key) {
         if (key !== 'all') return Reflect.get(target, key);
@@ -1058,12 +1195,7 @@ export function verifyAccess(
           );
         },
       },
-      {
-        ...source,
-        kind: 'withdrawIdentity',
-        operationId: op('split'),
-        snapshot,
-      },
+      withdraw,
     );
     expect(result).toEqual({ status: 'stale' });
     expect(
@@ -1143,6 +1275,40 @@ export function verifyAccess(
     ]);
   });
 
+  test('removing the derivation leaves the index without a verified origin', async () => {
+    const { store, load, fragmentId, indexId } = await correctionCase();
+    const index = async () => {
+      const result = await load();
+      if (!('question' in result)) throw Error('Missing question');
+      return result.question.evidence.find(
+        (item) => item.fragmentId === indexId,
+      )?.source;
+    };
+    expect(await index()).toMatchObject({ originId: fragmentId });
+    await store.commit([
+      {
+        sql: 'DELETE FROM reed_citation WHERE operation_id=?',
+        args: [op('link')],
+      },
+    ]);
+    expect(await index()).toMatchObject({ canLink: true });
+    expect(await index()).not.toHaveProperty('originId');
+  });
+
+  test('an interrupted proposal leaves no decision, receipt or pending refresh', async () => {
+    const { store, send, proposal, counts } = await correctionCase();
+    const before = await counts();
+    await store.commit([
+      {
+        sql: "CREATE TRIGGER stop_proposal AFTER INSERT ON reed_correction BEGIN SELECT RAISE(ABORT,'interrupted'); END",
+      },
+    ]);
+    expect(await send(proposal)).toEqual({ status: 'unavailable' });
+    expect(await counts()).toEqual(before);
+    expect(await store.read('SELECT * FROM reed_correction')).toEqual([]);
+    expect(await store.read('SELECT * FROM reed_refresh')).toEqual([]);
+  });
+
   test('review appends one reading across sessions and invalidates both uses before refresh', async () => {
     const {
       send,
@@ -1155,13 +1321,6 @@ export function verifyAccess(
       refresh,
       request,
     } = await correctionCase();
-    await store.commit([
-      {
-        sql: "CREATE TRIGGER stop_proposal AFTER INSERT ON reed_correction BEGIN SELECT RAISE(ABORT,'interrupted'); END",
-      },
-    ]);
-    expect(await send(proposal)).toEqual({ status: 'unavailable' });
-    await store.commit([{ sql: 'DROP TRIGGER stop_proposal' }]);
     expect(await send({ ...proposal, locator: 'different' })).toEqual({
       status: 'stale',
     });
@@ -1321,7 +1480,21 @@ export function verifyAccess(
     });
   });
 
-  test('decline, replacement and withdrawal keep prior references without granting access', async () => {
+  test('declining a proposal prevents later acceptance and schedules no refresh', async () => {
+    const { send, proposal, accept, refresh } = await correctionCase();
+    expect(await send(proposal)).toMatchObject({ status: 'applied' });
+    expect(
+      await send({
+        ...accept,
+        decision: 'decline',
+        operationId: op('declined'),
+      }),
+    ).toMatchObject({ status: 'applied' });
+    expect(await send(accept)).toEqual({ status: 'stale' });
+    expect(await refresh('declined')).toEqual([]);
+  });
+
+  test('replacement and withdrawal keep prior references without granting access', async () => {
     const {
       send,
       load,
@@ -1332,17 +1505,7 @@ export function verifyAccess(
       fragmentId,
       refresh,
     } = await correctionCase();
-    await send(proposal);
-    expect(
-      await send({
-        ...accept,
-        decision: 'decline',
-        operationId: op('declined'),
-      }),
-    ).toMatchObject({ status: 'applied' });
-    expect(await send(accept)).toEqual({ status: 'stale' });
-    expect(await refresh('declined')).toEqual([]);
-    await send({ ...proposal, operationId: op('again') });
+    expect(await send(proposal)).toMatchObject({ status: 'applied' });
     const next = await attach('replacement');
     const replacement = {
       ...target,
@@ -1353,7 +1516,7 @@ export function verifyAccess(
       readingRevision: 1,
     };
     expect(await send(replacement)).toMatchObject({ status: 'applied' });
-    expect(await send({ ...accept, proposalId: op('again') })).toEqual({
+    expect(await send(accept)).toEqual({
       status: 'stale',
     });
     expect(await load()).toMatchObject({
@@ -1365,7 +1528,7 @@ export function verifyAccess(
               directory: {
                 anchorReview: true,
                 observation: 'Mary Reed',
-                corrections: [{ state: 'declined' }, { state: 'stale' }],
+                corrections: [{ state: 'stale' }],
               },
             },
           },
@@ -2063,7 +2226,7 @@ export function verifyAccess(
         operationId: newOperationId(),
       }),
     ).toMatchObject({ stale: true, reviewed: 'neither' });
-    expect(await store.read('SELECT kind FROM bell_event')).toEqual([
+    expect(await store.read('SELECT kind FROM comparison_event')).toEqual([
       { kind: 'neither' },
     ]);
     await store.commit([
@@ -2108,7 +2271,7 @@ export function verifyAccess(
       profiles: [state.profiles[0]],
     });
     expect(JSON.stringify(current)).not.toMatch(/Henry|1893/);
-    expect(await store.read('SELECT kind FROM bell_event')).toEqual([
+    expect(await store.read('SELECT kind FROM comparison_event')).toEqual([
       { kind: 'restrict' },
     ]);
   });
@@ -2191,7 +2354,8 @@ export function verifyAccess(
     const { store, connect } = open();
     await deploy(store);
     const password = crypto.randomUUID();
-    const seed = () => bootstrapReedOwner(store, settings, password, true);
+    const seed = () =>
+      bootstrapReedOwner(store, settings, password, scenarios.preview);
     await store.commit([
       {
         sql: "INSERT INTO preview_question VALUES ('other','existing','Existing',7)",
@@ -2225,8 +2389,27 @@ export function verifyAccess(
     });
     expect(await access.questionDraftKey(headers)).toEqual(key);
     expect(await access.previewTrees(headers)).toEqual([
-      { treeId: 'reed', canWrite: true, questionId: 'ownership' },
-      { treeId: 'control', canWrite: false, questionId: 'ownership' },
+      {
+        label: 'Reed tree',
+        comparison: false,
+        treeId: 'reed',
+        canWrite: true,
+        questionId: 'ownership',
+      },
+      {
+        label: 'Mill tree',
+        comparison: false,
+        treeId: 'control',
+        canWrite: false,
+        questionId: 'ownership',
+      },
+      {
+        label: 'Bell tree',
+        comparison: true,
+        treeId: 'bell',
+        canWrite: false,
+        questionId: null,
+      },
     ]);
     const question = (treeId: string) =>
       research(scoped, { ...read, treeId, questionId: 'ownership' });
@@ -2258,21 +2441,36 @@ export function verifyAccess(
     expect(await question('reed')).toEqual({ status: 'denied' });
     expect(await access.questionDraftKey(headers)).toBeNull();
     expect(await access.previewTrees(headers)).toEqual([
-      { treeId: 'control', canWrite: false, questionId: 'ownership' },
+      {
+        label: 'Mill tree',
+        comparison: false,
+        treeId: 'control',
+        canWrite: false,
+        questionId: 'ownership',
+      },
+      {
+        label: 'Bell tree',
+        comparison: true,
+        treeId: 'bell',
+        canWrite: false,
+        questionId: null,
+      },
     ]);
   });
 
   test('owner setup distinguishes an unmigrated store from a refused commit', async () => {
     const { store } = open();
     const password = crypto.randomUUID();
-    await expect(bootstrapReedOwner(store, settings, password)).rejects.toThrow(
+    await expect(
+      bootstrapReedOwner(store, settings, password, scenarios.all),
+    ).rejects.toThrow(
       'Reed store not ready. Check the selected store and run migrations before owner setup.',
     );
     await deploy(store);
-    await bootstrapReedOwner(store, settings, password);
-    await expect(bootstrapReedOwner(store, settings, password)).rejects.toThrow(
-      'setup refused',
-    );
+    await bootstrapReedOwner(store, settings, password, scenarios.all);
+    await expect(
+      bootstrapReedOwner(store, settings, password, scenarios.all),
+    ).rejects.toThrow('setup refused');
   });
 
   test('a single fictional owner survives competing setup attempts and cannot be replaced', async () => {
@@ -2294,7 +2492,8 @@ export function verifyAccess(
         ),
       ).toThrow('FOLKLEDGER_AUTH_SECRET');
     }
-    const setup = () => bootstrapReedOwner(store, settings, password);
+    const setup = () =>
+      bootstrapReedOwner(store, settings, password, scenarios.all);
     const attempts = await Promise.allSettled([setup(), setup()]);
     expect(attempts.map((r) => r.status).sort()).toEqual([
       'fulfilled',
@@ -2338,12 +2537,12 @@ export function verifyAccess(
         sql: "CREATE TRIGGER interrupt BEFORE INSERT ON tree_grant BEGIN SELECT RAISE(ABORT, 'interrupted'); END",
       },
     ]);
-    await expect(bootstrapReedOwner(store, settings, password)).rejects.toThrow(
-      'setup refused',
-    );
+    await expect(
+      bootstrapReedOwner(store, settings, password, scenarios.all),
+    ).rejects.toThrow('setup refused');
     expect(await store.read('SELECT id FROM user')).toEqual([]);
     await store.commit([{ sql: 'DROP TRIGGER interrupt' }]);
-    await bootstrapReedOwner(store, settings, password);
+    await bootstrapReedOwner(store, settings, password, scenarios.all);
   });
 
   test('resume the reviewed checkpoint with zero outbound requests available', async () => {
@@ -2398,7 +2597,7 @@ export function verifyAccess(
     const { store, connect } = open();
     await deploy(store);
     const password = crypto.randomUUID();
-    await bootstrapReedOwner(store, settings, password);
+    await bootstrapReedOwner(store, settings, password, scenarios.all);
     const first = reedAccess(connect(), settings, origin);
     const second = reedAccess(connect(), settings, origin);
     const headers = cookie(await first.signIn(password));

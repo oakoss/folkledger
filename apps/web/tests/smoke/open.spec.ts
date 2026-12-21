@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
 import { inventory } from './cache';
@@ -218,7 +218,7 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
           import.meta.url,
         ),
       );
-    const file = page.getByLabel('Reed study file');
+    const file = page.getByLabel('Study file');
     const context = page.getByLabel('Where did you get this copy?');
     const button = (name: string) =>
       page.getByRole('button', { name, exact: true });
@@ -307,7 +307,7 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
     await expect(dialog).toContainText('Directory, page 118');
     await button('Back to reading').click();
     await expect(cited.last()).toBeFocused();
-    await test.step('resume a blocked register search without losing the first attempt', async () => {
+    await test.step('record index search and page inspection separately', async () => {
       const logs = page.getByText('Log a search or inspection', {
         exact: true,
       });
@@ -323,38 +323,6 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
       await expect(
         page.locator('li strong').filter({ hasText: 'Page inspected' }),
       ).toHaveCount(1);
-      const options = page.getByLabel('Reed exercise attempt').first();
-      await options.selectOption('license');
-      await button('Save attempt').click();
-      const gaps = page.getByText(/Coverage gap remains open/);
-      await expect(gaps).toHaveCount(1);
-      await expect(page.getByRole('listitem').filter({ has: gaps })).toHaveCSS(
-        'border-inline-start-width',
-        '2px',
-      );
-      await button('Sign out').click();
-      await signIn();
-      await page.getByRole('link', { name: 'Reed tree' }).click();
-      await expect(gaps).toHaveCount(1);
-      await page.setViewportSize({ width: 320, height: 812 });
-      await logs.first().click();
-      await options.selectOption('license');
-      await button('Save attempt').click();
-      await expect(gaps).toHaveCount(2);
-      await options.selectOption('partnershipEmpty');
-      await button('Save attempt').click();
-      await expect(page.getByText(/Partial coverage only/)).toBeVisible();
-      await expect(
-        page
-          .locator('li')
-          .filter({ hasText: 'Cedar Quay Goods / 18 Example Row' })
-          .locator('time'),
-      ).toHaveCount(3);
-      expect(
-        await page.evaluate(
-          () => document.documentElement.scrollWidth <= innerWidth,
-        ),
-      ).toBe(true);
     });
     await page.setViewportSize({ width: 320, height: 812 });
     await page.reload();
@@ -370,47 +338,6 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
     await expect(page.getByText(/Identity uncertain/)).toBeVisible();
     const browser = page.context().browser();
     if (!browser) throw Error('Expected browser');
-    const alternate = await browser.newContext({
-      locale: 'fr-FR',
-      hasTouch: true,
-      viewport: { width: 375, height: 812 },
-      timezoneId: 'Pacific/Honolulu',
-      storageState: await page.context().storageState(),
-    });
-    try {
-      const local = await alternate.newPage();
-      await local.goto(page.url());
-      await local
-        .getByText('Log a search or inspection', { exact: true })
-        .first()
-        .tap();
-      const attempts = local.getByRole('combobox', {
-        name: 'Reed exercise attempt',
-      });
-      await expect(attempts).toHaveAccessibleName('Reed exercise attempt');
-      await attempts.selectOption('partnership');
-      await expect(
-        local.getByRole('button', { name: 'Save attempt' }),
-      ).toBeEnabled();
-      await expect(local.getByText(/Coverage gap remains open/)).toHaveCount(2);
-      await local
-        .getByText('Log a search or inspection', { exact: true })
-        .first()
-        .tap();
-      await local.getByRole('button', { name: 'View cited page' }).last().tap();
-      await expect(local.getByRole('dialog')).toContainText('M. Reed, clerk');
-      await local.getByRole('button', { name: 'Back to reading' }).tap();
-      await expect(local.getByRole('dialog')).toHaveCount(0);
-      await expect(
-        local.getByText(/1904 · Gregorian · Year only/),
-      ).toBeVisible();
-      await expect(local.getByText(/M\. Reed · English · Latin/)).toBeVisible();
-      await expect(
-        local.getByText(/Two citations share one origin/),
-      ).toBeVisible();
-    } finally {
-      await alternate.close();
-    }
     await test.step('correct only the transcription and recover a lost acceptance', async () => {
       const propose = async () => {
         await page.getByText('Propose a correction', { exact: true }).click();
@@ -589,6 +516,85 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     ).toBe(true);
+    await test.step('resume a blocked register search without losing the first attempt', async () => {
+      const logs = page.getByText('Log a search or inspection', {
+        exact: true,
+      });
+      await logs.first().click();
+      const options = page.getByLabel('Search attempt').first();
+      await options.selectOption('license');
+      await button('Save attempt').click();
+      const gaps = page.getByText(/Coverage gap remains open/);
+      await expect(gaps).toHaveCount(1);
+      await expect(page.getByRole('listitem').filter({ has: gaps })).toHaveCSS(
+        'border-inline-start-width',
+        '2px',
+      );
+      await button('Sign out').click();
+      await signIn();
+      await page.getByRole('link', { name: 'Reed tree' }).click();
+      await expect(gaps).toHaveCount(1);
+      await page.setViewportSize({ width: 320, height: 812 });
+      await logs.first().click();
+      await options.selectOption('license');
+      await button('Save attempt').click();
+      await expect(gaps).toHaveCount(2);
+      await options.selectOption('partnershipEmpty');
+      await button('Save attempt').click();
+      await expect(page.getByText(/Partial coverage only/)).toBeVisible();
+      await expect(
+        page
+          .locator('li')
+          .filter({ hasText: 'Cedar Quay Goods / 18 Example Row' })
+          .locator('time'),
+      ).toHaveCount(3);
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      ).toBe(true);
+    });
+    const alternate = await browser.newContext({
+      locale: 'fr-FR',
+      hasTouch: true,
+      viewport: { width: 375, height: 812 },
+      timezoneId: 'Pacific/Honolulu',
+      storageState: await page.context().storageState(),
+    });
+    try {
+      const local = await alternate.newPage();
+      await local.goto(page.url());
+      await local
+        .getByText('Log a search or inspection', { exact: true })
+        .first()
+        .tap();
+      const attempts = local.getByRole('combobox', {
+        name: 'Search attempt',
+      });
+      await expect(attempts).toHaveAccessibleName('Search attempt');
+      await attempts.selectOption('partnership');
+      await expect(
+        local.getByRole('button', { name: 'Save attempt' }),
+      ).toBeEnabled();
+      await expect(local.getByText(/Coverage gap remains open/)).toHaveCount(2);
+      await local
+        .getByText('Log a search or inspection', { exact: true })
+        .first()
+        .tap();
+      await local.getByRole('button', { name: 'View cited page' }).last().tap();
+      await expect(local.getByRole('dialog')).toContainText('M. Reed, clerk');
+      await local.getByRole('button', { name: 'Back to reading' }).tap();
+      await expect(local.getByRole('dialog')).toHaveCount(0);
+      await expect(
+        local.getByText(/1904 · Gregorian · Year only/),
+      ).toBeVisible();
+      await expect(local.getByText(/M\. Reed · English · Latin/)).toBeVisible();
+      await expect(
+        local.getByText(/Two citations share one origin/),
+      ).toBeVisible();
+    } finally {
+      await alternate.close();
+    }
     await test.step('review a private argument, recover a lost decision and defer the other claims', async () => {
       const privateText =
         'Only the directory directly lists employment. Check the long name ' +
@@ -629,10 +635,7 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
         .getByText('Log a search or inspection', { exact: true })
         .first()
         .click();
-      await page
-        .getByLabel('Reed exercise attempt')
-        .first()
-        .selectOption('license');
+      await page.getByLabel('Search attempt').first().selectOption('license');
       await button('Save attempt').first().click();
       await expect(
         page.getByText(/Evidence changed. Review the current sources/),
@@ -642,6 +645,11 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
       await expect(page.getByLabel('Why does the evidence')).toHaveValue(
         privateText,
       );
+      await page
+        .getByLabel('Why does the evidence')
+        .fill(
+          'Only the directory directly lists employment. The index derives from that page.',
+        );
       await button('Save private draft').click();
       await expect(button('Accept clerk only')).toBeDisabled();
       await page.setViewportSize({ width: 1280, height: 800 });
@@ -664,7 +672,7 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
       await expect(button('Try again')).toBeVisible();
       await button('Try again').click();
       await expect(
-        page.getByText('Clerk supported', { exact: true }),
+        page.getByText('Supported occupation · clerk', { exact: true }),
       ).toBeVisible();
       await page.reload();
       await expect(
@@ -689,7 +697,7 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
         'Only the directory directly lists employment.',
       );
       await expect(sheet).toContainText('M. Reed, clerk');
-      await expect(sheet).toContainText('Reed'.repeat(48));
+      await expect(sheet).not.toContainText('Reed'.repeat(48));
       await expect(sheet).not.toContainText(
         /Held privately|Who owned the mill|Mixed narrative|Dependent story/,
       );
@@ -737,8 +745,8 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
         await expect(paper).toContainText('Directory, page 118');
         await expect(paper).toContainText('Index, entry 17');
         await expect(paper).not.toContainText('Withdraw access');
-        await expect(paper).toContainText('Reviewed by Reed researcher');
-        await expect(paper).not.toContainText(
+        await expect(paper).toContainText('Reviewed by the researcher');
+        expect(await paper.innerHTML()).not.toMatch(
           /[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}/i,
         );
         await expect(paper).toHaveCSS('page', 'reed-edition');
@@ -750,6 +758,7 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
         expect(
           pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length,
         ).toBeGreaterThan(1);
+        writeFileSync(test.info().outputPath(`reed-${format}.pdf`), pdf);
         await page.emulateMedia({ media: 'screen' });
         await expect(paper).toHaveCount(0);
       }

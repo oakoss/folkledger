@@ -1,9 +1,9 @@
 import { sql } from 'drizzle-orm';
 import type { AuthDatabase } from '../auth/relations.ts';
 import { rows, type Authority } from './questions.ts';
-import { verify } from './acquisition.ts';
+import { verify, studyFor } from './acquisition.ts';
 import { visible } from './visibility.ts';
-export const exerciseName = 'Mary Reed';
+
 export async function citationChecks(
   db: AuthDatabase,
   grant: Authority,
@@ -13,6 +13,8 @@ export async function citationChecks(
   originId: string | null,
   indexQuery: boolean,
 ) {
+  const study = await studyFor(db, grant.treeId);
+  if (!study) return 'denied';
   const copies = await rows<{
     fragment: string;
     content: string;
@@ -28,7 +30,7 @@ export async function citationChecks(
   const checks: ReturnType<typeof sql>[] = [];
   let leads: string[] | undefined;
   for (const copy of copies) {
-    const original = await verify(copy.content);
+    const original = await verify(study, copy.content);
     if (
       !original ||
       original.hash !== copy.digest ||

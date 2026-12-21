@@ -37,9 +37,9 @@ export function evidence(grant: Reviewer, pair: Pair) {
  'question',${questionRevision},'grant',${grantRevision},'withdrawal',w.operation_id,
  'directory',o.fragment_id,'pageVersion',o.source_revision,'readingVersion',${readingRevision},
  'informant','unknown','identity','defer','ownership','defer','directoryRole','direct','indexRole','derived',
- 'occupation','clerk','indexCopy',i.fragment_id,'indexVersion',i.source_revision,'derivedFrom',i.origin_id,
+ 'occupation',(SELECT study->>'$.directoryContext.occupation' FROM workspace WHERE tree_id=w.tree_id),'indexCopy',i.fragment_id,'indexVersion',i.source_revision,'derivedFrom',i.origin_id,
  'original',o.reading,'reading',coalesce((SELECT proposed FROM reed_correction WHERE fragment_id=o.fragment_id AND action='accept' ORDER BY base DESC LIMIT 1),o.reading),
- 'contrary',(SELECT json_group_array(json_array(id,revision,wording) ORDER BY id) FROM reed_references WHERE id IN ('H','P')),
+ 'contrary',(SELECT json_group_array(json_array(id,revision,wording) ORDER BY id) FROM study_reference WHERE tree_id=w.tree_id AND id IN ('H','P')),
  'coverage',(SELECT json_group_array(s.operation_id ORDER BY s.rowid) FROM reed_search s WHERE s.tree_id=w.tree_id AND s.question_id=w.question_id
  AND s.user_id=w.user_id AND s.actor_id=w.actor_id AND s.fragment_id IN (i.fragment_id,o.fragment_id)))
  FROM reed_withdrawal w JOIN reed_citation i USING(tree_id,question_id,fragment_id,origin_id)

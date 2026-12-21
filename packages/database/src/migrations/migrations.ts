@@ -76,6 +76,27 @@ async function manifest(plan: readonly Migration[]) {
   );
 }
 
+async function checkObjects(store: Store, plan: readonly Migration[]) {
+  const expected = new Map<string, string>();
+  for (const { statements } of plan)
+    for (const statement of statements) {
+      const match =
+        /^(CREATE|DROP) (?:TABLE|INDEX|VIEW|TRIGGER) [`"]?(\w+)/.exec(
+          statement,
+        );
+      if (!match?.[2]) continue;
+      if (match[1] === 'DROP') expected.delete(match[2]);
+      else expected.set(match[2], statement.trim().replace(/;$/, ''));
+    }
+  const live = await store.read(
+    "SELECT name,sql FROM sqlite_schema WHERE sql IS NOT NULL AND name NOT GLOB 'sqlite_*'",
+  );
+  const objects = new Map(live.map((row) => [row.name, row.sql]));
+  for (const [name, sql] of expected)
+    if (objects.get(name) !== sql)
+      throw Error('Unexpected deployed definition for ' + name);
+}
+
 export async function migrate(
   store: Store,
   plan: readonly Migration[],
@@ -108,6 +129,7 @@ export async function migrate(
     throw new Error('Empty migration history.');
   checkHistory(applied, candidate);
   if (reviewed && applied.length) {
+    await checkObjects(store, plan.slice(0, applied.length));
     const markers = await store.read('SELECT marker FROM reed_host');
     if (markers.length !== 1 || markers[0]?.marker !== 77)
       throw new Error('Unrecognized database.');
@@ -125,4 +147,5 @@ export async function migrate(
       ...statements.map((sql) => ({ sql })),
     ]);
   }
+  if (reviewed && applied.length < plan.length) await checkObjects(store, plan);
 }

@@ -82,16 +82,19 @@ export function findings(
   return issues;
 }
 
-export function references(uses: Report['page'][]) {
+type Source = 'page' | 'indexCopy';
+
+export function references(report: Pick<Report, Source>, uses: Source[]) {
   const seen = new Set<string>();
-  return uses.map((copy, i) => {
-    const full = !seen.has(copy.id);
-    seen.add(copy.id);
+  return uses.map((source, i) => {
+    const full = !seen.has(source);
+    seen.add(source);
     return {
-      copy,
+      copy: report[source],
+      source,
       full,
       number: i + 1,
-      anchor: copy.id + (full ? '-full' : '-short'),
+      anchor: source + (full ? '-full' : '-short'),
     };
   });
 }

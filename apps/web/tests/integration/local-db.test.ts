@@ -18,9 +18,14 @@ import { expect, onTestFinished, test, vi } from 'vitest';
 import { localStore } from '../../scripts/local-db.ts';
 
 function sandbox() {
-  const cwd = mkdtempSync(join(tmpdir(), 'folkledger-dev-'));
-  onTestFinished(() => rmSync(cwd, { recursive: true, force: true }));
+  const root = mkdtempSync(join(tmpdir(), 'folkledger-dev-'));
+  const cwd = join(root, 'apps/web');
+  mkdirSync(cwd, { recursive: true });
+  onTestFinished(() => rmSync(root, { recursive: true, force: true }));
   const web = join(import.meta.dirname, '../..');
+  cpSync(join(web, '../../fixtures'), join(root, 'fixtures'), {
+    recursive: true,
+  });
   cpSync(join(web, 'scripts'), join(cwd, 'scripts'), { recursive: true });
   symlinkSync(join(web, 'node_modules'), join(cwd, 'node_modules'), 'junction');
   const password = randomUUID();

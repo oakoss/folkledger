@@ -69,6 +69,16 @@ export const expectedHistory = [
     name: '014-bell-review',
     digest: '64ce2be53964045b477f694b84b55d35990c87d6ab03ccff988a3cde2ff54af4',
   },
+  {
+    position: 14,
+    name: '015-workspaces',
+    digest: '64a3f0934c0aeef4c61e84d99ee9262f701c803d57a810f505a8aff88351e4f4',
+  },
+  {
+    position: 15,
+    name: '016-comparison-history',
+    digest: '8c524aaada3dcbf313a96b33eb5ce9e8382f6cc0a25cc93a61e9e96f29638d66',
+  },
 ] as const;
 
 export function checkHistory(
@@ -94,12 +104,12 @@ WHERE (SELECT count(*) FROM reed_host) = 1 AND (SELECT marker FROM reed_host) = 
     (type = 'table' AND name IN ('account','passkey','session','two_factor','user','verification','reed_owner','tree_grant','preview_question','preview_fragment',
       'question_revision','question_audit','question_receipt','question_work','source_event','reed_citation','reed_search','reed_correction','reed_refresh'))
     OR (type = 'table' AND name IN ('reed_identity','reed_dependency','reed_connection','reed_withdrawal','reed_impact','reed_argument','reed_edition'))
-    OR (type = 'view' AND name='reed_references')
-    OR (type = 'trigger' AND name IN ('reed_link_exercise','reed_apply_withdrawal'))
+    OR (type = 'view' AND name='study_reference')
+    OR (type = 'trigger' AND name IN ('link_dependencies','reed_apply_withdrawal'))
     OR (type = 'index' AND name IN ('account_userId_idx','passkey_userId_idx',
       'passkey_credentialID_idx','session_userId_idx','twoFactor_secret_idx',
-      'twoFactor_userId_idx','verification_identifier_idx','source_question_idx','reed_search_history','correction_history'))
-    OR (type = 'table' AND name='bell_event')) = 40
+      'twoFactor_userId_idx','verification_identifier_idx','source_question_idx','reed_search_history','correction_history','comparison_history'))
+    OR (type = 'table' AND name IN ('comparison_event','workspace'))) = 42
 ORDER BY position`;
 
 export function requireReady(history: Record<string, unknown>[]) {

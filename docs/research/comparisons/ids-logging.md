@@ -18,7 +18,7 @@ recreated fixtures without converting history in place.
 
 ### 1. Actual keys and workload
 
-[Bell](../../../packages/database/src/research/bell.ts) is A.7, a
+[Bell](../../../packages/database/src/research/comparison.ts) is A.7, a
 fictional census comparison of two Alex Bells. The candidates use
 `a` and `b`. Edits use a UUIDv4 operation key, the previous operation
 as a concurrency check and an integer sequence for history. The nil
@@ -191,7 +191,7 @@ No live services or private data were used in the probes.
 ## Migration and failure rehearsal
 
 The [Bell input parser](../../../packages/contracts/src/research/bell.ts)
-and [client](../../../apps/web/src/modules/bell/hooks/use-bell.ts) were
+and [client](../../../apps/web/src/modules/comparison/hooks/use-comparison.ts) were
 changed only in a disposable checkout. Both tests used the original
 profile keys. A.7 is fictional, but its operation IDs still identify
 earlier writes to clients that retry after a lost response.

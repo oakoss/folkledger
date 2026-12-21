@@ -64,7 +64,7 @@ test('inspect the Bell entry and reverse only its attribution', async ({
     await button('Close').click();
   }
   await page.getByRole('link', { name: 'Folkledger' }).click();
-  await page.getByRole('link', { name: 'Bell census review' }).click();
+  await page.getByRole('link', { name: 'Census review' }).click();
   await expect(inspect).toBeVisible();
   await page.keyboard.press('Alt+Shift+c');
   await expect(dialog).not.toBeVisible();

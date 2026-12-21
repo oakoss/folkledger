@@ -4,7 +4,13 @@ import { research } from '#/modules/research/messages';
 import { common } from '#/i18n/common';
 import { useOpenQuestion } from '../hooks/use-open-question';
 
-export function OpenQuestion() {
+export function OpenQuestion({
+  treeId,
+  label,
+}: {
+  treeId: string;
+  label: string;
+}) {
   const {
     field,
     text,
@@ -17,7 +23,7 @@ export function OpenQuestion() {
     edit,
     discard,
     submit,
-  } = useOpenQuestion();
+  } = useOpenQuestion(treeId);
   return (
     <form
       method="post"
@@ -28,7 +34,7 @@ export function OpenQuestion() {
       }}
     >
       <label className="grid gap-2">
-        {research.question.questionLabel()}
+        {research.question.questionLabel({ tree: label })}
         <textarea
           ref={field}
           autoComplete="off"
