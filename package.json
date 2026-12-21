@@ -4,6 +4,10 @@
   "type": "module",
   "scripts": {
     "dev": "turbo run dev",
+    "dev:worker": "pnpm --filter @folkledger/web run dev:worker",
+    "db:up": "pnpm --filter @folkledger/web exec node scripts/local-db.ts up",
+    "db:seed": "pnpm --filter @folkledger/web exec node scripts/local-db.ts seed",
+    "db:reset": "pnpm --filter @folkledger/web exec node scripts/local-db.ts reset",
     "build": "turbo run build",
     "build:node": "turbo run build:node",
     "build:worker": "turbo run build:worker",

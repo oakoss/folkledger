@@ -1,5 +1,6 @@
 import { createServer } from 'vite';
 import tailwindcss from '@tailwindcss/vite';
+import { developmentFiles } from '../../vite-boundaries.ts';
 
 process.chdir('../..');
 const server = await createServer({
@@ -8,7 +9,13 @@ const server = await createServer({
   appType: 'custom',
   optimizeDeps: { entries: ['tests/controls/client.tsx'] },
   resolve: { tsconfigPaths: true },
-  server: { host: '127.0.0.1', port: 4197, strictPort: true, hmr: false },
+  server: {
+    host: '127.0.0.1',
+    port: 4197,
+    strictPort: true,
+    hmr: false,
+    fs: developmentFiles,
+  },
 });
 server.middlewares.use(async (req, res, next) => {
   const url = new URL(req.url ?? '/', 'http://localhost');

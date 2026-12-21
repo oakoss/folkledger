@@ -24,5 +24,6 @@ dist/
 .dev.vars.*
 *.tsbuildinfo
 .cloudflare/
+apps/web/.local/
 apps/web/src/paraglide/
 apps/web/project.inlang/cache/

@@ -1,5 +1,19 @@
 import type { Plugin } from 'vite';
 
+// Vite replaces its default deny list when additional patterns are supplied.
+export const developmentFiles = {
+  deny: [
+    '.env',
+    '.env.*',
+    '*.{crt,pem,key,p12,pfx,cer,der}',
+    '.npmrc',
+    '.yarnrc.yml',
+    '**/.git/**',
+    '**/.local/**',
+    '**/.cloudflare/state/**',
+  ],
+};
+
 export function verifyGraph(): Plugin {
   const isPrivate = (path: string) =>
     /\/packages\/(?:database|server)\/|\.server\.[cm]?[jt]sx?/.test(path) ||

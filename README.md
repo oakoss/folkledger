@@ -21,16 +21,17 @@ affected, print a report and return to the investigation later.
 
 Use the Node version in [`.nvmrc`](.nvmrc) and the pnpm version in
 [`package.json`](package.json). From the repository root in a POSIX shell,
-create a disposable SQLite database and start the development server.
+start the development server with a local SQLite database.
 
 ```sh
 pnpm install
-export FOLKLEDGER_SQLITE_PATH="$(mktemp -d)/reed.sqlite"
-node apps/web/scripts/migrate-sqlite.ts
-FOLKLEDGER_MODE=fictional pnpm dev
+pnpm dev
 ```
 
-Open the local URL printed by Vite. Stop the server with Ctrl+C.
+Use `pnpm dev:worker` for local Workers and D1 instead. Both commands
+prepare their own database before serving. Ctrl+C stops the server and
+keeps the data. See [local databases](docs/development/dev-environment.md#manage-local-databases)
+for seeding, resetting and using an existing SQLite file.
 Run `pnpm check` to verify the workspace, tests and builds.
 The [environment guide](docs/development/dev-environment.md) covers
 setup and the alternative hosts.
