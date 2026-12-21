@@ -55,6 +55,20 @@ saved history before importing another copy. The image is a fictional
 facsimile. General file intake, recognition and cross-device retries
 are outside this demonstration.
 
+Migration `007-reed-citations` adds a separate reading or derivation per
+copy. A guarded insert pins the question and source versions, actor,
+time and retry receipt. Only the two verified fixtures qualify. Directory
+context comes from the versioned fixture metadata. The exercise reading
+does not replace the original text. An index link needs both a logged
+lookup and an inspected directory on the same question. Resolve links
+only among visible, verified copies. Missing links leave independence
+unknown. Circular links require review.
+
+Use the [isolated historical cases](../../tests/citations.test.ts) and
+[display test](../../apps/web/src/research/citation-details.test.tsx)
+for the GEN-26 print checks. Preserve the dual date, original parish
+and spelling beside the alternative search values.
+
 | What happened | Expected behavior |
 | --- | --- |
 | A dependent insert failed | Roll back the [whole operation](../specs/foundation.md#s45). |

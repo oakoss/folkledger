@@ -1,5 +1,9 @@
 import { deploy } from '@folkledger/database/deployment';
-import { appendQuestion, type AuthDatabase } from '@folkledger/database/auth';
+import {
+  appendQuestion,
+  recordSource,
+  type AuthDatabase,
+} from '@folkledger/database/auth';
 import { expect, test } from 'vitest';
 import { research, type ResearchStore } from '../research.server.ts';
 import { bootstrapReedOwner, reedAccess } from './access.server.ts';
@@ -28,7 +32,7 @@ export function verifyAccess(
     store: Parameters<typeof deploy>[0];
     connect: () => AuthDatabase;
   },
-  directory: () => string,
+  directory: (index?: boolean) => string,
 ) {
   async function blank() {
     const { store, connect } = open();
@@ -46,6 +50,157 @@ export function verifyAccess(
       (SELECT count(*) FROM question_work) AS pending`);
     return { store, db, access, headers, request, password, counts };
   }
+
+  test('the inspected directory anchors a reading and a separate, revocable index citation', async () => {
+    const { request, store, db } = await blank();
+    const send = (data: unknown) => research(request, data);
+    const opened = await send(write);
+    if (!('question' in opened)) throw Error('Missing question');
+    const target = {
+      treeId: 'reed',
+      questionId: opened.question.questionId,
+      questionRevision: 1,
+      sourceRevision: 1,
+    };
+    const upload = {
+      ...target,
+      kind: 'attachSource',
+      acquisition: 'Study',
+      rights: 'tree',
+    };
+    await send({ ...upload, content: directory(), operationId: 'D' });
+    const saved = await send({
+      ...upload,
+      content: directory(true),
+      operationId: 'I',
+    });
+    if (!('question' in saved)) throw Error('Missing sources');
+    const [d, i] = saved.question.evidence;
+    if (!d || !i) throw Error('Missing copies');
+    expect(i.source).not.toHaveProperty('originId');
+    expect(i.source?.canLink).toBe(true);
+    const observation = {
+      ...target,
+      kind: 'recordReading',
+      fragmentId: d.fragmentId,
+      name: 'Mary Reed',
+      operationId: 'O',
+    };
+    const link = {
+      ...target,
+      kind: 'relateIndex',
+      fragmentId: i.fragmentId,
+      originId: d.fragmentId,
+      operationId: 'link',
+    };
+    const activity = {
+      ...target,
+      kind: 'recordActivity',
+      fragmentId: d.fragmentId,
+    };
+    expect(await send(observation)).toEqual({ status: 'stale' });
+    expect(
+      await send({
+        ...activity,
+        fragmentId: i.fragmentId,
+        operationId: 'find',
+        action: 'located',
+      }),
+    ).toMatchObject({ status: 'applied' });
+    expect(await send(link)).toEqual({ status: 'stale' });
+    expect(
+      await send({ ...activity, operationId: 'inspect', action: 'inspected' }),
+    ).toMatchObject({ status: 'applied' });
+    for (const invalid of [
+      { ...observation, name: 'Owner' },
+      { ...observation, date: '1904-01-01' },
+      { ...link, independent: true },
+      { ...link, originId: i.fragmentId },
+      { ...link, originId: i.fragmentId, fragmentId: d.fragmentId },
+    ]) {
+      expect(await send(invalid)).toMatchObject({ status: 'invalid' });
+    }
+    expect(await send({ ...link, originId: 'missing' })).toEqual({
+      status: 'denied',
+    });
+    let lost = false;
+    const interrupted = new Proxy(db, {
+      get(target, key) {
+        if (key !== 'all') return Reflect.get(target, key);
+        return async (query: Parameters<typeof db.all>[0]) => {
+          const result =
+            'batch' in target
+              ? await target.all<{ operation_id?: string }>(query)
+              : target.all<{ operation_id?: string }>(query);
+          if (result[0]?.operation_id === observation.operationId) {
+            lost = true;
+            throw Error('Lost citation acknowledgment');
+          }
+          return result;
+        };
+      },
+    });
+    const recovered = await research(
+      {
+        ...request,
+        source(grant, input, at) {
+          if (!grant.sessionId) throw Error('Expected an active session');
+          return recordSource(
+            interrupted,
+            { ...grant, sessionId: grant.sessionId },
+            input,
+            at,
+          );
+        },
+      },
+      observation,
+    );
+    expect(lost).toBe(true);
+    expect(recovered).toMatchObject({ status: 'alreadyApplied' });
+    expect(await send(observation)).toMatchObject({ status: 'alreadyApplied' });
+    expect(await send(link)).toMatchObject({ status: 'applied' });
+    expect(await send(link)).toMatchObject({ status: 'alreadyApplied' });
+    expect(await send({ ...link, operationId: 'O' })).toMatchObject({
+      issue: 'operationConflict',
+    });
+    expect(
+      await store.read(
+        'SELECT reading,origin_id FROM reed_citation ORDER BY rowid',
+      ),
+    ).toEqual([
+      { reading: 'Mary Reed', origin_id: null },
+      { reading: null, origin_id: d.fragmentId },
+    ]);
+    const reload = () => send({ ...read, questionId: target.questionId });
+    expect(await reload()).toMatchObject({
+      question: {
+        evidence: [
+          {
+            reading: 'M. Reed, clerk',
+            source: {
+              directory: {
+                observation: 'Mary Reed',
+                date: '1904',
+                precision: 'year',
+                identity: 'uncertain',
+                leads: ['Cedar Quay Goods', '18 Example Row'],
+              },
+            },
+          },
+          { reading: 'Mary', source: { originId: d.fragmentId } },
+        ],
+      },
+    });
+    await send({ ...activity, operationId: 'withdraw', action: 'withdrawn' });
+    const restricted = await reload();
+    expect(restricted).toMatchObject({
+      question: { evidence: [{ reading: 'Mary' }] },
+    });
+    expect(JSON.stringify(restricted)).not.toContain(d.fragmentId);
+    expect(JSON.stringify(restricted)).not.toContain('canLink');
+    expect(JSON.stringify(restricted)).not.toContain('Cedar Quay');
+    expect(await send(link)).toEqual({ status: 'denied' });
+  });
 
   test('verified acquisitions keep distinct credits, scope, retries and withdrawal', async () => {
     const { request, store, access } = await blank();

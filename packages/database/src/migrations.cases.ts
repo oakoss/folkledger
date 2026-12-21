@@ -20,6 +20,28 @@ const upgrade = {
 };
 
 export function verifyMigrations(open: () => Parameters<typeof migrate>[0]) {
+  test('an interrupted citation upgrade leaves the source schema ready to retry', async () => {
+    const store = open();
+    await migrate(store, release.slice(0, 6), expectedHistory.slice(0, 6));
+    await expect(
+      deploy({
+        ...store,
+        commit: (commands) =>
+          store.commit([
+            ...commands,
+            { sql: 'INSERT INTO reed_host VALUES(0)' },
+          ]),
+      }),
+    ).rejects.toThrow();
+    expect(
+      await store.read(
+        "SELECT name FROM sqlite_schema WHERE name='reed_citation'",
+      ),
+    ).toEqual([]);
+    await deploy(store);
+    await deploy(store);
+    expect(await store.read('SELECT * FROM reed_citation')).toEqual([]);
+  });
   test('an interrupted source upgrade preserves the saved question and retries once', async () => {
     const store = open();
     await migrate(store, release.slice(0, 5), expectedHistory.slice(0, 5));

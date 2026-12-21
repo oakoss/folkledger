@@ -1,3 +1,5 @@
+export * from './citations.ts';
+
 export interface ReadingRevision {
   readingRevision: number;
   sourceRevision: number;

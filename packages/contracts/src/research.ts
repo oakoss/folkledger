@@ -50,8 +50,12 @@ const credit = type({
   fragmentId: id,
   action: activity,
 });
-export type SourceCommand = typeof attach.infer | typeof credit.infer;
-const operation = create.or(read).or(propose).or(attach).or(credit);
+const citation = { ...sourceTarget, fragmentId: id };
+const observe = type({ ...citation, kind: "'recordReading'", name: text });
+const derive = type({ ...citation, kind: "'relateIndex'", originId: id });
+const sourceCommand = attach.or(credit).or(observe).or(derive);
+export type SourceCommand = typeof sourceCommand.infer;
+const operation = create.or(read).or(propose).or(sourceCommand);
 export type ResearchInput = typeof operation.infer;
 export type ResearchCommand = typeof create.infer | typeof propose.infer;
 
@@ -68,6 +72,23 @@ const evidence = type({
     owned: 'boolean',
     acquisition: text,
     rights,
+    'directory?': {
+      '+': 'reject',
+      name: text,
+      occupation: text,
+      language: text,
+      script: text,
+      place: text,
+      date: text,
+      precision: "'year'",
+      calendar: text,
+      identity: "'uncertain'",
+      leads: text.array(),
+      exerciseName: text,
+      'observation?': text,
+    },
+    'originId?': id,
+    'canLink?': 'true',
     history: type({
       '+': 'reject',
       action: activity.or("'imported'"),
