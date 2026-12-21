@@ -5,8 +5,8 @@
 The register has 51 findings marked Experiment, Partial or Failed.
 The notes preserve outcomes. For the original register, the repository
 contains the wireframe HTML but lacks the original trial harnesses.
-The later [native worker comparison](service-worker.md#repeat-the-trial)
-includes its complete loopback fixture. The
+The [native fallback](service-worker.md#built-worker-verification)
+now runs against both production builds. The
 [dependency review](../../dependencies/README.md#testing-tool-follow-up) lists the
 inputs for separate disposable resolution trials.
 
@@ -71,8 +71,8 @@ test discovery for accidental inclusion and empty runs. Follow the
 | [Early form input](#oakoss-consumer-replay) | GEN-18 · [S43](../../specs/foundation.md#s43) | Replaced by [native and guarded controls](../../../apps/web/tests/controls/controls.spec.ts) and the [Reed editor](../../../apps/web/tests/smoke/open.spec.ts). |
 | [Affected records](#four-runnable-checks) | GEN-24 · [S03](../../specs/genealogy.md#s03) | Reed moved to the [shared host tests](../../../packages/server/src/auth/access.cases.ts) and [browser walkthrough](../../../apps/web/tests/smoke/open.spec.ts). Last combined replay at `d910e43`. Keep Brooks until [S08](../../specs/collaboration.md#s08) covers revocation in B. |
 | [Search isolation](#four-runnable-checks) | GEN-29 · [S48](../../specs/operations.md#s48) | [Shared performance cases](../../../packages/server/src/auth/performance.cases.ts) reproduce the shared BM25 failure on both stores. Keep tokenizer probes until application search exists. |
-| [Native fallback](service-worker.md#repeat-the-trial) | GEN-30 · [S37](../../specs/platform.md#s37) | Check request selection, cache contents, update lifecycle, offline behavior and both digest and private-response faults against the built worker. |
-| [Cost model](#four-runnable-checks) | GEN-30 · [S46.4](../../specs/operations.md#s46) | Preserve the rate assumptions. Check allowance boundaries separately from the manual path's usage report. |
+| [Native fallback](service-worker.md#built-worker-verification) | GEN-30 · [S37](../../specs/platform.md#s37) | Replaced by [browser checks](../../../apps/web/tests/smoke/offline.spec.ts) on both local builds. Last isolated script at `3a4759f`. |
+| [Cost model](#four-runnable-checks) | GEN-30 · [S46.4](../../specs/operations.md#s46) | Keep R76. The [usage report](../../development/performance.md#reed-monthly-usage) counts operations but cannot detect a broken allowance or rate formula. |
 | [Candidate matching](#four-runnable-checks) | Demonstration B · [S03](../../specs/genealogy.md#s03) | Recheck namesake candidate sets with a missing or conflicting parent. Reversing a seeded link alone cannot replace matching tests. |
 
 GEN-31 reviews the handoffs for Reed. Record remaining research-only

@@ -48,6 +48,7 @@ export const research = {
     loadQuestion: () => m['research.question.loadQuestion'](),
   },
   search: {
+    manual: () => m['research.search.manual'](),
     resume: () => m['research.search.resume'](),
     finding: () => m['research.search.finding'](),
     unsearched: () => m['research.search.unsearched'](),
@@ -72,6 +73,8 @@ export const research = {
     },
   },
   source: {
+    missingImage: () => m['research.source.missingImage'](),
+    retryImage: () => m['research.source.retryImage'](),
     activity: {
       imported: () => m['research.source.activity.imported'](),
       located: () => m['research.source.activity.located'](),

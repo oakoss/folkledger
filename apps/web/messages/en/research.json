@@ -26,6 +26,7 @@
     },
     "search": {
       "resume": "Where you left off",
+      "manual": "Manual research only. Search history covers your recorded attempts. AI, connected catalogs and semantic search are unavailable in this preview.",
       "finding": "The directory supports employment as a clerk. Full identity and store ownership remain unresolved.",
       "unsearched": "No search recorded",
       "jump": "Review search history",
@@ -49,6 +50,8 @@
       }
     },
     "source": {
+      "missingImage": "The image couldn’t load. The citation and reading are still available.",
+      "retryImage": "Retry image",
       "activity": {
         "imported": "Imported",
         "located": "Located",

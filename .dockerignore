@@ -14,7 +14,7 @@
 !apps/web/tsconfig*.json
 !apps/web/src/**
 apps/web/src/paraglide/**
-!apps/web/messages/*.json
+!apps/web/messages/en/*.json
 !apps/web/project.inlang/settings.json
 !packages/
 !packages/*/

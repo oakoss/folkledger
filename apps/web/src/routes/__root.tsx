@@ -7,6 +7,7 @@ import {
 import favicon from '../../../../docs/design/identity/oak-small.svg';
 import stylesheet from '#/styles/global.css?url';
 import { initialDisplay } from '#/i18n/display';
+import { UpdateNotice } from '#/offline/update-notice';
 
 export const Route = createRootRoute({
   head: () => ({
@@ -37,6 +38,7 @@ function Root() {
         <HeadContent />
       </head>
       <body>
+        {import.meta.env.PROD && <UpdateNotice />}
         <Outlet />
         <Scripts />
       </body>

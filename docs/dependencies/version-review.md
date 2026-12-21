@@ -175,7 +175,8 @@ markup changes.
 
 In a disposable copy of the combined sample, install with frozen lockfile
 and scripts disabled. Run `pnpm exec playwright install chromium firefox webkit`.
-Point PW at playwright-core 1.66.1 for the [worker replay](../verification/replays/service-worker.md).
+The [worker replay](../verification/replays/service-worker.md#observed-results)
+last at `3a4759f` used playwright-core 1.66.1 via PW.
 Node 26.15.1 on macOS arm64 printed PASS for Chromium 161.0.8219.4,
 Firefox 162.0.1 and WebKit 27.2. Repeat the two documented mutations in
 each engine. Removing digest verification accepted the bad update

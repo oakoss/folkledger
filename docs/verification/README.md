@@ -135,7 +135,7 @@ cover only the numbered notes.
 
 | Evidence | What the trial established | What remains to verify |
 | --- | --- | --- |
-| [Native service worker](replays/service-worker.md#observed-results) | Three desktop browser engines exercised the public fallback, updates and private-response controls on loopback. | Repeat on both production builds in GEN-30. The earlier WebKit failure on Playwright Core 1.64.1 remains unexplained. |
+| [Native service worker](replays/service-worker.md#built-worker-verification) | Chromium, Firefox and WebKit tested both local builds with a separate socket outage fixture. | Firefox's offline switch still allowed sign-in. Test physical devices separately. The earlier WebKit failure on Playwright Core 1.64.1 remains unexplained. |
 | [Icon study](../design/icon-study.md#tabler-and-nodo-linear) | The six-screen comparison informed the choice of Tabler as the sole library. | Check generated Oakoss controls in GEN-14 against [S28.3](../specs/experience.md#s28). |
 | [Pierre trials](../design/pierre-trials.md) | Isolated trials compared icons, transcript differences and large lists. Diffs and Trees remain proposals. | Before adopting either component, verify keyboard use, privacy and rendering in the application. |
 | [Dependency version review](../dependencies/version-review.md) | The review compared 25 version differences and exercised selected combinations in disposable projects. | GEN-7 verified the first-use subset of the [approved pins](../dependencies/README.md#reed-versions-and-ownership). |

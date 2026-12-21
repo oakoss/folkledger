@@ -6,7 +6,7 @@ import {
   refreshDrafts,
 } from '@folkledger/database/research';
 import type { AuthDatabase } from '@folkledger/database/auth';
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
 import { research, type ResearchStore } from '../research/service.ts';
 import { bootstrapReedOwner, reedAccess } from './access.ts';
 import { captureReads, measure } from './performance.cases.ts';
@@ -2270,6 +2270,51 @@ export function verifyAccess(
     expect(await store.read('SELECT id FROM user')).toEqual([]);
     await store.commit([{ sql: 'DROP TRIGGER interrupt' }]);
     await bootstrapReedOwner(store, settings, password);
+  });
+
+  test('resume the reviewed checkpoint with zero outbound requests available', async () => {
+    const { send, issue, load, access, headers, password, target, counts } =
+      await editionCase();
+    expect(await send(issue)).toMatchObject({ status: 'applied' });
+    const checkpoint = await load();
+    expect(checkpoint.status).toBe('read');
+    await access.signOut(headers);
+    const before = await counts();
+    const outbound = vi
+      .spyOn(globalThis, 'fetch')
+      .mockRejectedValue(Error('No outbound allowance'));
+    try {
+      const fresh = cookie(await access.signIn(password));
+      expect(
+        await research(access.forRequest(fresh), {
+          ...read,
+          questionId: target.questionId,
+        }),
+      ).toEqual(checkpoint);
+      expect(await counts()).toEqual(before);
+      expect(outbound).not.toHaveBeenCalled();
+    } finally {
+      outbound.mockRestore();
+    }
+  });
+
+  test('expired authority cannot resume, renew or submit a pending change', async () => {
+    const { store, access, headers, request, counts } = await blank();
+    const result = await research(request, write);
+    if (!('question' in result)) throw Error('Missing question');
+    const resume = { ...read, questionId: result.question.questionId };
+    expect((await research(request, resume)).status).toBe('read');
+    const before = await counts();
+    await store.commit([{ sql: 'UPDATE session SET expires_at=1' }]);
+    for (const input of [resume, { ...write, operationId: 'after-expiry' }]) {
+      expect(await research(access.forRequest(headers), input)).toEqual({
+        status: 'denied',
+      });
+    }
+    expect(
+      await store.read('SELECT id FROM session WHERE expires_at>1'),
+    ).toEqual([]);
+    expect(await counts()).toEqual(before);
   });
 
   test('revocation denies the next read and write independently for a session and a tree', async () => {

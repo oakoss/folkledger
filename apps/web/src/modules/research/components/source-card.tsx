@@ -1,4 +1,5 @@
 import type { Question } from '@folkledger/contracts';
+import { SourceImage } from './source-image';
 import { Button } from '#/components/ui/inputs/button';
 import { research } from '#/modules/research/messages';
 import { timestamp } from '../lib/timestamp';
@@ -53,9 +54,8 @@ export function SourceCard({
         {research.source.citation()} · {research.source.version()}{' '}
         {item.sourceRevision} · {item.reading}
       </p>
-      <img
-        className="w-full"
-        src={'data:image/svg+xml;base64,' + source.content}
+      <SourceImage
+        content={source.content}
         alt={item.locator + ' · ' + item.reading}
       />
       <div className="grid gap-2">

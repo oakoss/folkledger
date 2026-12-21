@@ -1,4 +1,5 @@
 import { useId, useRef, useState } from 'react';
+import { SourceImage } from './source-image';
 import { historicalView, traceOrigin } from '@folkledger/core';
 import type { Question } from '@folkledger/contracts';
 import { Button } from '#/components/ui/inputs/button';
@@ -93,11 +94,7 @@ function CitedPage({ copy }: { copy: Copy }) {
             {copy.locator} · {research.source.version()} {copy.sourceRevision}
           </h5>
           {open && (
-            <img
-              className="w-full"
-              src={'data:image/svg+xml;base64,' + copy.source.content}
-              alt={copy.reading}
-            />
+            <SourceImage content={copy.source.content} alt={copy.reading} />
           )}
           <p>{copy.reading}</p>
           <Button

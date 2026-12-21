@@ -2,6 +2,7 @@ import type { Catalog } from '#/i18n/catalog';
 import { m } from '../paraglide/messages.js';
 
 export const common = {
+  update: () => m['common.update'](),
   retry: () => m['common.retry'](),
   back: () => m['common.back'](),
   loading: () => m['common.loading'](),
