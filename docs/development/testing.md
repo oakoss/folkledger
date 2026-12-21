@@ -136,6 +136,11 @@ form, physical devices and screen reader output separately.
 - Follow the [Reed setup order](../specs/reed.md#question-and-fixture).
   On withdrawal, assert both the review flags
   and the survival of the independent residence and unrelated edit.
+- For [private arguments](operations.md#review-a-private-reed-argument),
+  change coverage between the snapshot read and the decision insert.
+  Require a stale result with only the draft stored. Check that a
+  superseded draft cannot overwrite a newer review, and that withdrawal
+  hides the argument even when retrying a previously accepted decision.
 - Keep Bell separate. Use a second synthetic tree with a recognizable
   private marker. Check nested output, errors, HTML, preload data,
   lazy chunks, caches and print. Assert permitted evidence remains

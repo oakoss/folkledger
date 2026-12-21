@@ -92,7 +92,28 @@ const replace = type({
   readingRevision: revision,
   replacementId: id,
 });
+const argumentTarget = {
+  ...citation,
+  originId: id,
+  readingRevision: revision,
+  snapshot: /^[a-f0-9]{64}$/,
+  version: type('number.integer >= 0'),
+} as const;
+const verdict = type("'accept' | 'reject' | 'defer'");
 const sourceCommand = attach
+  .or({
+    ...argumentTarget,
+    kind: "'draftArgument'",
+    reasoning: text,
+    conflict: text,
+  })
+  .or({
+    ...argumentTarget,
+    kind: "'decideArgument'",
+    draftId: id,
+    decision: verdict,
+    rationale: text,
+  })
   .or(reviewIdentity)
   .or({
     ...citation,
@@ -181,6 +202,26 @@ const evidence = type({
       }).array(),
     },
     'originId?': id,
+    'argument?': {
+      '+': 'reject',
+      snapshot: /^[a-f0-9]{64}$/,
+      version: 'number.integer >= 0',
+      'draft?': {
+        '+': 'reject',
+        draftId: id,
+        reasoning: text,
+        conflict: text,
+        stale: 'boolean',
+        readingRevision: revision,
+        'review?': {
+          '+': 'reject',
+          decision: verdict,
+          rationale: text,
+          at: text,
+          actorId: id,
+        },
+      },
+    },
     'identity?': {
       '+': 'reject',
       household: text,

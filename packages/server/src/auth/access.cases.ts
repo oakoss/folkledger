@@ -53,7 +53,7 @@ export function verifyAccess(
     return { store, db, access, headers, request, password, counts };
   }
 
-  async function correctionCase() {
+  async function correctionCase(rights: 'tree' | 'private' = 'private') {
     const session = await blank();
     const send = (data: unknown) => research(session.request, data);
     const opened = await send(write);
@@ -73,7 +73,7 @@ export function verifyAccess(
         operationId,
         content: directory(index),
         acquisition: operationId,
-        rights: 'private',
+        rights,
       });
       if (!('question' in result)) throw Error('Missing scan');
       const item = result.question.evidence.at(-1)!;
@@ -412,6 +412,255 @@ export function verifyAccess(
     expect(await send(check)).toEqual({ status: 'denied' });
     expect(await send(confirm)).toEqual({ status: 'denied' });
     expect(await send(approve)).toEqual({ status: 'denied' });
+  });
+
+  async function argumentCase() {
+    const session = await correctionCase('tree');
+    const { send, target, indexId, fragmentId, load } = session;
+    const pair = {
+      ...target,
+      fragmentId: indexId,
+      originId: fragmentId,
+      readingRevision: 1,
+    };
+    const linked = await send({
+      ...pair,
+      kind: 'reviewIdentity',
+      operationId: 'L',
+      decision: 'link',
+      basis: 'Compare these readings.',
+    });
+    if (!('question' in linked)) throw Error('Missing comparison');
+    const snapshot = linked.question.evidence.find(
+      (e) => e.fragmentId === indexId,
+    )?.source?.identity?.link?.snapshot;
+    expect(
+      await send({
+        ...pair,
+        kind: 'withdrawIdentity',
+        operationId: 'split',
+        snapshot,
+        basis: 'Different household.',
+      }),
+    ).toMatchObject({ status: 'applied' });
+    const search = {
+      ...target,
+      fragmentId,
+      kind: 'recordSearch',
+      attempt: 'license',
+      operationId: 'gap',
+    };
+    expect(await send(search)).toMatchObject({ status: 'applied' });
+    async function view() {
+      const result = await load();
+      if (result.status !== 'read') throw Error('Missing question');
+      const argument = result.question.evidence.find(
+        (e) => e.fragmentId === indexId,
+      )?.source?.argument;
+      if (!argument) throw Error('Missing argument');
+      return argument;
+    }
+    const { snapshot: basis, version } = await view();
+    const draft = {
+      ...pair,
+      snapshot: basis,
+      version,
+      kind: 'draftArgument',
+      operationId: 'draft',
+      reasoning: 'Employment only.',
+      conflict: 'The index expands an initial.',
+    };
+    const decide = {
+      ...pair,
+      snapshot: basis,
+      version: 1,
+      kind: 'decideArgument',
+      draftId: 'draft',
+      operationId: 'decision',
+      decision: 'accept',
+      rationale: 'Page records a clerk.',
+    };
+    return { ...session, search, draft, decide, view };
+  }
+
+  test('review only the exact private draft and preserve both people and the original evidence', async () => {
+    const { send, store, draft, decide, view, load } = await argumentCase();
+    const history = () =>
+      Promise.all(
+        [
+          'reed_identity',
+          'reed_withdrawal',
+          'reed_dependency',
+          'reed_citation',
+          'source_event',
+          'question_work',
+        ].map((table) => store.read('SELECT * FROM ' + table)),
+      );
+    const before = await history();
+    for (const invalid of [
+      { ...draft, generated: true },
+      { ...draft, indexRole: 'independent' },
+      { ...decide, ownership: 'accept' },
+      { ...decide, rationale: ' ' },
+    ])
+      expect(await send(invalid)).toMatchObject({ status: 'invalid' });
+    expect(await send(decide)).toEqual({ status: 'stale' });
+    expect(await send(draft)).toMatchObject({ status: 'applied' });
+    expect(await send(draft)).toMatchObject({ status: 'alreadyApplied' });
+    expect(await send({ ...decide, draftId: 'other' })).toEqual({
+      status: 'stale',
+    });
+    expect(await send(decide)).toMatchObject({ status: 'applied' });
+    expect(await send(decide)).toMatchObject({ status: 'alreadyApplied' });
+    expect(await send({ ...decide, rationale: 'Changed' })).toMatchObject({
+      issue: 'operationConflict',
+    });
+    expect(await view()).toMatchObject({
+      version: 2,
+      draft: {
+        stale: false,
+        review: { decision: 'accept', rationale: decide.rationale },
+      },
+    });
+    expect(await history()).toEqual(before);
+    await store.commit([
+      {
+        sql: "UPDATE tree_grant SET permission='read',revision=revision+1 WHERE tree_id='reed'",
+      },
+    ]);
+    const result = await load();
+    expect(result.status).toBe('read');
+    expect(JSON.stringify(result)).not.toContain(draft.reasoning);
+    expect(await send(decide)).toEqual({ status: 'denied' });
+  });
+
+  test('private argument stays hidden when another writer can see both copies', async () => {
+    const { store, load, draft, decide, send } = await argumentCase();
+    expect(await send(draft)).toMatchObject({ status: 'applied' });
+    expect(await send(decide)).toMatchObject({ status: 'applied' });
+    await store.commit([
+      {
+        sql: "UPDATE tree_grant SET actor_id='another-writer',revision=revision+1 WHERE tree_id='reed'",
+      },
+    ]);
+    const result = await load();
+    if (result.status !== 'read') throw Error('Missing shared question');
+    expect(result.question.manageSources).toBe(true);
+    expect(result.question.evidence.filter((e) => e.source)).toHaveLength(2);
+    expect(JSON.stringify(result)).not.toContain(draft.reasoning);
+    expect(JSON.stringify(result)).not.toContain(decide.rationale);
+    expect(await send(decide)).toEqual({ status: 'denied' });
+  });
+
+  test('changed coverage and corrected readings require a fresh private argument', async () => {
+    const { send, draft, decide, view, search, proposal, accept } =
+      await argumentCase();
+    expect(await send(draft)).toMatchObject({ status: 'applied' });
+    expect(await send({ ...search, operationId: 'later' })).toMatchObject({
+      status: 'applied',
+    });
+    expect(await send(decide)).toEqual({ status: 'stale' });
+    const current = await view();
+    expect(current.draft?.stale).toBe(true);
+    expect(await send({ ...decide, snapshot: current.snapshot })).toEqual({
+      status: 'stale',
+    });
+    expect(
+      await send({
+        ...draft,
+        snapshot: current.snapshot,
+        version: 1,
+        operationId: 'second',
+      }),
+    ).toMatchObject({ status: 'applied' });
+    expect(
+      await send({
+        ...decide,
+        snapshot: current.snapshot,
+        version: 2,
+        draftId: 'second',
+        decision: 'defer',
+      }),
+    ).toMatchObject({ status: 'applied' });
+    expect(await send(proposal)).toMatchObject({ status: 'applied' });
+    expect(await send(accept)).toMatchObject({ status: 'applied' });
+    expect((await view()).draft).toMatchObject({
+      stale: true,
+      readingRevision: 1,
+      review: { decision: 'defer' },
+    });
+  });
+
+  test('a superseded private draft cannot override a rejection or reveal a withdrawn citation', async () => {
+    const { send, draft, decide, view, load, target, fragmentId } =
+      await argumentCase();
+    expect(await send(draft)).toMatchObject({ status: 'applied' });
+    expect(
+      await send({ ...draft, operationId: 'revised', version: 1 }),
+    ).toMatchObject({ status: 'applied' });
+    expect(await send(decide)).toEqual({ status: 'stale' });
+    const reject = {
+      ...decide,
+      version: 2,
+      draftId: 'revised',
+      decision: 'reject',
+    };
+    expect(await send(reject)).toMatchObject({ status: 'applied' });
+    expect((await view()).draft?.review?.decision).toBe('reject');
+    expect(
+      await send({
+        ...target,
+        fragmentId,
+        kind: 'recordActivity',
+        action: 'withdrawn',
+        operationId: 'hide',
+      }),
+    ).toMatchObject({ status: 'applied' });
+    expect(await send(reject)).toEqual({ status: 'denied' });
+    const result = await load();
+    expect(result.status).toBe('read');
+    expect(JSON.stringify(result)).not.toContain(draft.reasoning);
+  });
+
+  test('argument review rechecks coverage after the snapshot read', async () => {
+    const { send, draft, decide, db, request, search, store } =
+      await argumentCase();
+    expect(await send(draft)).toMatchObject({ status: 'applied' });
+    const racing = new Proxy(db, {
+      get(target, key) {
+        if (key !== 'all') return Reflect.get(target, key);
+        return async (query: Parameters<typeof db.all>[0]) => {
+          const rows =
+            'batch' in target
+              ? await target.all<{ manifest?: string }>(query)
+              : target.all<{ manifest?: string }>(query);
+          if (rows[0]?.manifest)
+            expect(
+              await send({ ...search, operationId: 'race' }),
+            ).toMatchObject({ status: 'applied' });
+          return rows;
+        };
+      },
+    });
+    const result = await research(
+      {
+        ...request,
+        source(grant, input, at) {
+          if (!grant.sessionId) throw Error('Missing session');
+          return recordSource(
+            racing,
+            { ...grant, sessionId: grant.sessionId },
+            input,
+            at,
+          );
+        },
+      },
+      decide,
+    );
+    expect(result).toEqual({ status: 'stale' });
+    expect(await store.read('SELECT decision FROM reed_argument')).toEqual([
+      { decision: null },
+    ]);
   });
 
   test('an edit between withdrawal planning and the write requires another review', async () => {

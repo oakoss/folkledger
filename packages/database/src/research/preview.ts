@@ -27,6 +27,7 @@ export function previewSeed() {
     'reed_identity',
     'reed_withdrawal',
     'reed_impact',
+    'reed_argument',
     'reed_dependency',
     'reed_connection',
   ];
