@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { useHydrated } from '@tanstack/react-router';
 import { I18nProvider } from 'react-aria-components';
-import { ResearchActions, ReadingField } from '../../src/controls/research';
-import { messages } from '../../src/i18n/messages';
 import {
-  Alert,
-  AlertTitle,
-} from '../../src/oakoss/components/ui/feedback/alert';
+  ResearchActions,
+  ReadingField,
+} from '../../src/components/folkledger/research';
+import { messages } from '../../src/i18n/messages';
+import { Alert, AlertTitle } from '../../src/components/ui/feedback/alert';
 
 export function Fixture({ query }: { query: string }) {
   const params = new URLSearchParams(query);

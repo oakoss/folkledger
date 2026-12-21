@@ -54,10 +54,36 @@ No genealogy application was scaffolded.
 
 ### Tabler consumer check
 
-For GEN-14 set `"iconLibrary": "tabler"` in components.json **before**
-adding the [eleven items](#8-recommended-order). Use the
-[versioned registry](https://ui.oakoss.dev/v0.10.0/r/base.json).
-Review generated imports, dependencies and rendered controls on upgrades.
+Folkledger uses [Oakoss UI v0.11.0](https://github.com/oakoss/ui/releases/tag/v0.11.0).
+Set `"iconLibrary": "tabler"` in [components.json](../../apps/web/components.json)
+before adding the [eleven items](#8-recommended-order). From `apps/web`,
+reproduce the install in a disposable copy with the registry files absent.
+
+```sh
+pnpm dlx shadcn@4.24.1 add @oakoss/base @oakoss/button @oakoss/badge @oakoss/dialog @oakoss/table @oakoss/command @oakoss/popover @oakoss/text-field @oakoss/form @oakoss/alert @oakoss/empty
+```
+
+GEN-42 produced 26 files (20 component files, two hooks and four library
+files). Base added Lucide despite the Tabler imports. Check for imports
+before removing the unused dependency. Review the CSS diff for a duplicate
+reduced-motion rule. Follow the [placement guide](../development/forms.md#place-a-component).
+
+Folkledger checks optional properties exactly. The v0.11.0 UI package
+config leaves this option off and sets `noEmit`. With the same copied
+files, both TypeScript 6.0.3 and 7.1.2 reported 48 errors with exact checking
+and TS2883 when emitting declarations with exact checking off. Keep the
+exception scoped to the registry declaration project. In
+[report-value-missing.tsx](../../apps/web/src/components/ui/inputs/report-value-missing.tsx),
+preserve the annotation `const own: T | null | undefined` so the inferred
+return type of `useFieldRequirement` can be named.
+
+On each upgrade, test the unmodified registry files directly under the
+web app's strict settings. Once the app and its tools pass without the
+workaround, remove the local annotation, declaration project, both project
+references, declaration build step and Turbo output for `dist/oakoss`.
+Verify a clean build and both hosts before retiring the exception.
+
+#### Original v0.10.0 trial
 
 In a disposable npm consumer, shadcn 4.24.1 added the eleven Oakoss v0.10.0
 items to an existing Tabler configuration. It wrote 35 files and generated
@@ -71,12 +97,6 @@ The pnpm workspace also installed Lucide through base. We removed it
 after checking generated imports. Repeat that check on upgrades and run
 the [isolated controls](../development/testing.md#isolated-controls)
 for [S28](../specs/experience.md#s28).
-
-Keep generated files under `src/oakoss`. The registry passes explicit
-`undefined` to optional props, so only its declaration build disables
-`exactOptionalPropertyTypes`. Preserve the explicit type of `own` in
-`hooks/use-field-requirement.ts` until declaration emit can name the
-inferred React Aria type. Check both exceptions again before overwriting.
 
 ### Consumer trial
 

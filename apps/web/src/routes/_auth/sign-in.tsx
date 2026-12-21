@@ -1,7 +1,7 @@
 import { createFileRoute, useHydrated } from '@tanstack/react-router';
 import { useState } from 'react';
 import { messages } from '#/i18n/messages';
-import { Button } from '#/oakoss/components/ui/inputs/button';
+import { Button } from '#/components/ui/inputs/button';
 import { changeSession, questionSearch } from '#/modules/research/session';
 
 export const Route = createFileRoute('/_auth/sign-in')({

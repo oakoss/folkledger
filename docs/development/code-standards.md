@@ -9,9 +9,10 @@ the accepted reading. These examples illustrate intent without fixing an API.
 
 ## TypeScript and imports
 
-- Use strict TypeScript with `noUncheckedIndexedAccess` and
-  `exactOptionalPropertyTypes`. Handle missing lookups explicitly. Keep
-  an omitted change distinct from a deliberate clear.
+- Use strict TypeScript with `noImplicitOverride`, `noUncheckedIndexedAccess`
+  and `exactOptionalPropertyTypes`. Mark overrides with `override`. Handle
+  missing lookups explicitly. Keep an omitted change distinct from a
+  deliberate clear.
 - Treat external input as unknown until [validated](arktype.md). Narrow
   typed outcomes before showing success. Avoid casts that hide an
   unhandled outcome or missing permission.

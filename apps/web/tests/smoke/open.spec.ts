@@ -316,6 +316,10 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
       await button('Save attempt').click();
       const gaps = page.getByText(/Coverage gap remains open/);
       await expect(gaps).toHaveCount(1);
+      await expect(page.getByRole('listitem').filter({ has: gaps })).toHaveCSS(
+        'border-inline-start-width',
+        '2px',
+      );
       await button('Sign out').click();
       await signIn();
       await page.getByRole('link', { name: 'Reed tree' }).click();
