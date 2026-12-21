@@ -162,10 +162,13 @@ a conclusion or contacts a provider.
 
 ## Resume the Reed question
 
-Sign out, sign back in and open **Reed tree**. With a current accepted
-review, **Where you left off** shows the supported occupation, both
-unverified leads and the latest license and partnership searches.
-Full identity and ownership remain open. No chat or provider is needed.
+Sign out, sign back in and open **Reed tree**. **Where you left off**
+uses fixed wording for the Reed v1 exercise. Its only accepted finding
+is employment as a clerk. Full identity and ownership remain open.
+The server makes that review available only after the mistaken link
+is withdrawn. The summary requires a current accepted review and shows
+both unverified leads and the latest permitted license and partnership
+searches. No chat or provider is needed.
 
 From the question heading, press Tab and Enter on **Review search history**.
 Filter the directory log by terms, collection, coverage, outcome or next

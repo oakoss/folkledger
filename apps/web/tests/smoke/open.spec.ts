@@ -468,6 +468,7 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
       await reason.fill('Exercise the disputed index and household match.');
       await button('Approve exercise link').click();
       await expect(button('Preview withdrawal')).toBeEnabled();
+      await expect(page.getByText('Where you left off')).toHaveCount(0);
       await page.reload();
       await expect(
         page.getByText(/Earlier decision · Neither candidate/),
