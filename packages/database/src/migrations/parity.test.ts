@@ -55,15 +55,7 @@ test('Kit snapshot and exported schema agree with the reviewed release', async (
   const deployed = new DatabaseSync(':memory:');
   try {
     await deploy(sqliteDeployment(deployed));
-    for (const statement of kit('export').statements) {
-      // RC.6 omits explicit NOT NULL on text primary keys in SQLite DDL.
-      generated.exec(
-        statement.replace(
-          /(`(?:operation_id|tree_id)` text PRIMARY KEY)(?! NOT NULL)/g,
-          '$1 NOT NULL',
-        ),
-      );
-    }
+    for (const statement of kit('export').statements) generated.exec(statement);
     expect(shape(deployed)).toEqual(shape(generated));
     deployed.exec('DROP INDEX source_question_idx');
     expect(shape(deployed)).not.toEqual(shape(generated));

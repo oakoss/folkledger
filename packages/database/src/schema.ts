@@ -121,7 +121,7 @@ export const questionRevision = sqliteTable(
 export const questionAudit = sqliteTable(
   'question_audit',
   {
-    operationId: text('operation_id').primaryKey().notNull(),
+    operationId: text('operation_id').notNull(),
     userId: text('user_id').notNull(),
     actorId: text('actor_id').notNull(),
     grantRevision: integer('grant_revision').notNull(),
@@ -131,6 +131,7 @@ export const questionAudit = sqliteTable(
     recordedAt: text('recorded_at').notNull(),
   },
   (table) => [
+    primaryKey({ columns: [table.operationId] }),
     foreignKey({
       columns: [table.treeId, table.questionId, table.revision],
       foreignColumns: [
@@ -145,30 +146,35 @@ export const questionAudit = sqliteTable(
   ],
 );
 
-export const questionReceipt = sqliteTable('question_receipt', {
-  operationId: text('operation_id')
-    .primaryKey()
-    .notNull()
-    .references(() => questionAudit.operationId),
-  expiresAt: integer('expires_at').notNull(),
-});
+export const questionReceipt = sqliteTable(
+  'question_receipt',
+  {
+    operationId: text('operation_id')
+      .notNull()
+      .references(() => questionAudit.operationId),
+    expiresAt: integer('expires_at').notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.operationId] })],
+);
 
 export const questionWork = sqliteTable(
   'question_work',
   {
     operationId: text('operation_id')
-      .primaryKey()
       .notNull()
       .references(() => questionAudit.operationId),
     kind: text().notNull(),
   },
-  () => [check('question_work_check_7', sql`kind='indexQuestion'`)],
+  (table) => [
+    primaryKey({ columns: [table.operationId] }),
+    check('question_work_check_7', sql`kind='indexQuestion'`),
+  ],
 );
 
 export const sourceEvent = sqliteTable(
   'source_event',
   {
-    operationId: text('operation_id').primaryKey().notNull(),
+    operationId: text('operation_id').notNull(),
     treeId: text('tree_id').notNull(),
     questionId: text('question_id').notNull(),
     questionRevision: integer('question_revision').notNull(),
@@ -189,6 +195,7 @@ export const sourceEvent = sqliteTable(
     rights: text(),
   },
   (table) => [
+    primaryKey({ columns: [table.operationId] }),
     unique().on(table.treeId, table.questionId, table.fragmentId, table.action),
     index('source_question_idx').on(
       table.treeId,
@@ -223,7 +230,7 @@ export const sourceEvent = sqliteTable(
 export const reedCitation = sqliteTable(
   'reed_citation',
   {
-    operationId: text('operation_id').primaryKey().notNull(),
+    operationId: text('operation_id').notNull(),
     treeId: text('tree_id').notNull(),
     questionId: text('question_id').notNull(),
     questionRevision: integer('question_revision').notNull(),
@@ -239,6 +246,7 @@ export const reedCitation = sqliteTable(
     originId: text('origin_id'),
   },
   (table) => [
+    primaryKey({ columns: [table.operationId] }),
     unique().on(table.treeId, table.questionId, table.fragmentId),
     foreignKey({
       columns: [table.treeId, table.questionId, table.questionRevision],
@@ -263,7 +271,7 @@ export const reedCitation = sqliteTable(
 export const reedSearch = sqliteTable(
   'reed_search',
   {
-    operationId: text('operation_id').primaryKey().notNull(),
+    operationId: text('operation_id').notNull(),
     treeId: text('tree_id').notNull(),
     questionId: text('question_id').notNull(),
     questionRevision: integer('question_revision').notNull(),
@@ -293,6 +301,7 @@ export const reedSearch = sqliteTable(
     }).notNull(),
   },
   (table) => [
+    primaryKey({ columns: [table.operationId] }),
     index('reed_search_history').on(
       table.treeId,
       table.questionId,
@@ -322,7 +331,7 @@ export const reedSearch = sqliteTable(
 export const reedCorrection = sqliteTable(
   'reed_correction',
   {
-    operationId: text('operation_id').primaryKey().notNull(),
+    operationId: text('operation_id').notNull(),
     treeId: text('tree_id').notNull(),
     questionId: text('question_id').notNull(),
     questionRevision: integer('question_revision').notNull(),
@@ -345,6 +354,7 @@ export const reedCorrection = sqliteTable(
     reason: text(),
   },
   (table) => [
+    primaryKey({ columns: [table.operationId] }),
     index('correction_history').on(
       table.treeId,
       table.questionId,
@@ -412,7 +422,7 @@ export const reedRefresh = sqliteTable(
 export const reedIdentity = sqliteTable(
   'reed_identity',
   {
-    operationId: text('operation_id').primaryKey().notNull(),
+    operationId: text('operation_id').notNull(),
     treeId: text('tree_id').notNull(),
     questionId: text('question_id').notNull(),
     questionRevision: integer('question_revision').notNull(),
@@ -433,6 +443,7 @@ export const reedIdentity = sqliteTable(
     decision: text().notNull(),
   },
   (table) => [
+    primaryKey({ columns: [table.operationId] }),
     unique().on(
       table.treeId,
       table.questionId,
@@ -499,7 +510,7 @@ export const reedConnection = sqliteTable(
 export const reedWithdrawal = sqliteTable(
   'reed_withdrawal',
   {
-    operationId: text('operation_id').primaryKey().notNull(),
+    operationId: text('operation_id').notNull(),
     linkId: text('link_id')
       .notNull()
       .references(() => reedIdentity.operationId),
@@ -520,6 +531,7 @@ export const reedWithdrawal = sqliteTable(
     effects: text().notNull(),
   },
   (table) => [
+    primaryKey({ columns: [table.operationId] }),
     foreignKey({
       columns: [table.treeId, table.questionId, table.questionRevision],
       foreignColumns: [
@@ -567,7 +579,7 @@ export const reedImpact = sqliteTable(
 export const reedArgument = sqliteTable(
   'reed_argument',
   {
-    operationId: text('operation_id').primaryKey().notNull(),
+    operationId: text('operation_id').notNull(),
     treeId: text('tree_id').notNull(),
     questionId: text('question_id').notNull(),
     questionRevision: integer('question_revision').notNull(),
@@ -589,6 +601,7 @@ export const reedArgument = sqliteTable(
     rationale: text(),
   },
   (table) => [
+    primaryKey({ columns: [table.operationId] }),
     unique().on(
       table.treeId,
       table.questionId,
@@ -633,7 +646,7 @@ export const reedArgument = sqliteTable(
 export const reedEdition = sqliteTable(
   'reed_edition',
   {
-    operationId: text('operation_id').primaryKey().notNull(),
+    operationId: text('operation_id').notNull(),
     treeId: text('tree_id').notNull(),
     questionId: text('question_id').notNull(),
     fragmentId: text('fragment_id').notNull(),
@@ -648,6 +661,7 @@ export const reedEdition = sqliteTable(
     report: text().notNull(),
   },
   (table) => [
+    primaryKey({ columns: [table.operationId] }),
     unique().on(
       table.treeId,
       table.questionId,
@@ -694,12 +708,13 @@ export const comparisonEvent = sqliteTable(
 export const workspaces = sqliteTable(
   'workspace',
   {
-    treeId: text('tree_id').primaryKey().notNull(),
+    treeId: text('tree_id').notNull(),
     label: text().notNull(),
     study: text({ mode: 'json' }).$type<Study>(),
     comparison: text({ mode: 'json' }).$type<Comparison>(),
   },
-  () => [
+  (table) => [
+    primaryKey({ columns: [table.treeId] }),
     check('study_valid', sql`study IS NULL OR json_valid(study)`),
     check(
       'comparison_valid',

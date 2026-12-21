@@ -16,6 +16,21 @@ const upgrade = {
 };
 
 export function verifyMigrations(open: () => Parameters<typeof migrate>[0]) {
+  test('a workspace requires a non-null text key', async () => {
+    const store = open();
+    await deploy(store);
+    await store.commit([
+      { sql: "INSERT INTO workspace(tree_id,label) VALUES ('valid','Study')" },
+    ]);
+    await expect(
+      store.commit([
+        { sql: "INSERT INTO workspace(tree_id,label) VALUES (NULL,'Study')" },
+      ]),
+    ).rejects.toThrow(/NOT NULL/i);
+    expect(await store.read('SELECT tree_id FROM workspace')).toEqual([
+      { tree_id: 'valid' },
+    ]);
+  });
   test('detect a changed trigger even with a matching migration journal', async () => {
     const store = open();
     await deploy(store);

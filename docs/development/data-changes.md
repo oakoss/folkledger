@@ -184,10 +184,23 @@ Never apply its SQL or use a second journal. Review each later SQL file,
 including constraints Kit omitted, then register each complete statement
 in the release above. Keep triggers whole. The parity test compares the
 reviewed SQL with those statements and checks the exported schema against
-a migrated store. Kit RC.6 drops explicit null restrictions from text
-primary keys. Only the disposable export normalizes them. Deployment
-compares actual object definitions before and after an upgrade. A matching
-journal alone cannot detect a replaced trigger.
+a migrated store without rewriting the exported SQL. Deployment compares
+actual object definitions before and after an upgrade. A matching journal
+alone cannot detect a replaced trigger.
+
+For application-owned SQLite text keys, declare the column with
+`text('operation_id').notNull()` and add
+`primaryKey({ columns: [table.operationId] })` in the table callback.
+Keep integer row keys and generated auth declarations separate.
+[Kit RC.6 omits NOT NULL on inline text primary keys](https://github.com/drizzle-team/drizzle-orm/issues/6165)
+in either chaining order. [SQLite can accept nulls in those keys](https://www.sqlite.org/lang_createtable.html#the_primary_key).
+The release already requires non-null application keys. No rebuild is needed.
+
+Keep composite uniqueness explicit with `unique().on(...)` and check the
+actual SQLite indexes after introspection. [Kit pull omitted unnamed
+composite constraints](https://github.com/drizzle-team/drizzle-orm/issues/6847)
+in RC.6, including five in the original study schema. A named constraint
+survived the same round trip. Review the diff before replacing any schema.
 
 Step 015 preserves existing grants and supplies legacy inputs only for
 existing exercise trees. The scoped reference view reads stored material.
