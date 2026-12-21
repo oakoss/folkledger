@@ -1,4 +1,4 @@
-import { reedAccess } from '@folkledger/server/auth';
+import { reedAccess, validSessionSecret } from '@folkledger/server/auth';
 import type {} from '@tanstack/react-start';
 import {
   createStartHandler,
@@ -27,7 +27,7 @@ async function dispatch(
   const { origin, hostname, pathname } = new URL(request.url);
   const local = ['127.0.0.1', 'localhost', '[::1]'].includes(hostname);
   const access =
-    local && settings.FOLKLEDGER_AUTH_SECRET
+    local && validSessionSecret(settings.FOLKLEDGER_AUTH_SECRET)
       ? reedAccess(db, settings, origin)
       : undefined;
   if (pathname === '/session/start' || pathname === '/session/end') {

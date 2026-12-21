@@ -43,7 +43,7 @@ Supply the secret to the local server process before launch. The root
 Keep `FOLKLEDGER_OWNER_PASSWORD` confined to bootstrap and smoke tests.
 Use the same loopback hostname throughout the session. Open
 `/dashboard?treeId=reed&questionId=ownership` and enter the synthetic
-password when prompted. Without a secret the public page remains available
+password when prompted. With a missing or too-short secret the public page remains available
 and sign-in is disabled. The preview has no registration, invitations or
 research writes. GEN-17 must recheck authority in the write transaction.
 

@@ -33,6 +33,17 @@ async function checkPage(page: Page) {
   expect(errors).toEqual([]);
 }
 
+test('public preview rejects sign-in without a usable secret', async ({
+  request,
+}) => {
+  const response = await request.post(url + 'session/start', {
+    headers: { origin: new URL(url).origin, 'x-folkledger': 'session' },
+    data: 'fictional-only-test-owner',
+  });
+  expect(response.status()).toBe(503);
+  expect(response.headers()['set-cookie']).toBeUndefined();
+});
+
 test('public page loads with stylesheet and both images', async ({ page }) => {
   await checkPage(page);
 });

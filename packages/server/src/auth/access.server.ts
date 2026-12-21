@@ -43,6 +43,10 @@ export async function bootstrapReedOwner(
   }
 }
 
+export function validSessionSecret(value: unknown): value is string {
+  return typeof value === 'string' && value.trim().length >= 32;
+}
+
 export function reedAccess(
   db: AuthDatabase,
   settings: Readonly<Record<string, unknown>>,
@@ -50,7 +54,7 @@ export function reedAccess(
 ) {
   validateRuntime(settings);
   const secret = settings.FOLKLEDGER_AUTH_SECRET;
-  if (typeof secret !== 'string' || secret.trim().length < 32)
+  if (!validSessionSecret(secret))
     throw new Error(
       'Set a private FOLKLEDGER_AUTH_SECRET of at least 32 characters.',
     );
