@@ -11,7 +11,7 @@ function warn(event: BeforeUnloadEvent) {
   event.preventDefault();
 }
 
-export function useOpenQuestion() {
+export function useOpenQuestion(treeId: string) {
   const [outdated, setOutdated] = useState(false);
   const [protectedText, setProtectedText] = useState(false);
   const sequence = useRef(0);
@@ -173,7 +173,7 @@ export function useOpenQuestion() {
     const result = await submitResearch({
       data: {
         kind: 'createQuestion',
-        treeId: 'reed',
+        treeId,
         operationId: operation.current,
         text,
       },
@@ -194,7 +194,7 @@ export function useOpenQuestion() {
         setNotice(research.question.memoryOnly());
       }
       const query = new URLSearchParams({
-        treeId: 'reed',
+        treeId,
         questionId: result.question.questionId,
       });
       window.removeEventListener('beforeunload', warn);

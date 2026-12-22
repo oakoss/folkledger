@@ -1,6 +1,6 @@
 import { sql, type SQL } from 'drizzle-orm';
 import type { AuthDatabase } from '../auth/relations.ts';
-import { digest, directoryContext } from './acquisition.ts';
+import { digest } from './acquisition.ts';
 import { evidence } from './arguments.ts';
 import { citationChecks } from './citations.ts';
 import { rows, type Authority } from './questions.ts';
@@ -25,13 +25,13 @@ function copy(g: Author, p: Pair, id: string) {
 // Compare this exact projection again inside the INSERT so changes during review fail closed.
 function report(g: Author, p: Pair) {
   return sql`(SELECT json_object('template','reed-v1','format','en-US/Gregorian/UTC','audience','self',
- 'context',json(${JSON.stringify(directoryContext)}),
+ 'context',json((SELECT study->'$.directoryContext' FROM workspace WHERE tree_id=r.tree_id)),
  'title',q.title,'revision',q.revision,'reviewer',r.actor_id,'reviewed',r.recorded_at,'decisionId',r.operation_id,
  'decision',r.decision,'reason',r.rationale,'argument',d.reasoning,'conflict',d.conflict,'draftId',d.operation_id,
  'reading',json_extract(r.evidence,'$.reading'),'readingRevision',r.reading_revision,
  'page',json(${copy(g, p, p.originId)}),'indexCopy',json(${copy(g, p, p.fragmentId)}),
  'contrary',json((SELECT json_group_array(json_object('id',id,'revision',revision,'locator',locator,'wording',wording) ORDER BY id)
- FROM reed_references WHERE id IN ('H','P'))),
+ FROM study_reference WHERE tree_id=r.tree_id AND id IN ('H','P'))),
  'searches',json((SELECT json_group_array(json_object('id',s.operation_id,'collection',s.collection,'at',s.recorded_at,
  'coverage',s.coverage,'restriction',s.restriction,'outcome',s.outcome,'next',s.next_step) ORDER BY s.rowid)
  FROM reed_search s WHERE s.tree_id=r.tree_id AND s.question_id=r.question_id AND s.user_id=r.user_id

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Button } from '#/components/ui/inputs/button';
-import type { BellCase } from '../api/bell.functions';
-import type { BellActions } from '../hooks/use-bell';
+import type { ComparisonCase } from '../api/comparison.functions';
+import type { ComparisonActions } from '../hooks/use-comparison';
 import { bell } from '../messages';
 
 function focusPreview(node: HTMLHeadingElement | null) {
@@ -12,7 +12,7 @@ export function Decision({
   record,
   saving,
   save,
-}: BellActions & { record: BellCase }) {
+}: ComparisonActions & { record: ComparisonCase }) {
   const [choice, setChoice] = useState<'withdraw' | 'neither' | null>(null);
   const [reason, setReason] = useState('');
   const [left, setLeft] = useState(false);

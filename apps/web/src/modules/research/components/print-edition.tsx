@@ -47,12 +47,7 @@ export function EditionSheet({
     actor === report.reviewer
       ? m.author()
       : m.contributor() + ' ' + (contributors.indexOf(actor) + 1);
-  const refs = references([
-    report.page,
-    report.indexCopy,
-    report.page,
-    report.indexCopy,
-  ]);
+  const refs = references(report, ['page', 'indexCopy', 'page', 'indexCopy']);
   function cite(position: number) {
     const ref = refs[position]!;
     return (
@@ -75,7 +70,11 @@ export function EditionSheet({
     >
       <header className="space-y-2 border-b border-current/25 pb-4">
         <p className="text-sm font-semibold">
-          {m.archive()} · {m.audience()}
+          {m.archive({
+            place: report.context.place,
+            year: report.context.date,
+          })}{' '}
+          · {m.audience()}
         </p>
         <h5 className="font-serif text-3xl">{report.title}</h5>
         <p>
@@ -89,7 +88,9 @@ export function EditionSheet({
         {stale && <p className="font-semibold">{m.prior()}</p>}
       </header>
       <div className="space-y-2">
-        <h6 className="font-serif text-xl">{m.accepted()}</h6>
+        <h6 className="font-serif text-xl">
+          {m.accepted({ occupation: report.context.occupation })}
+        </h6>
         <p>
           {m.page()} · <bdi>{report.page.wording}</bdi> {cite(0)}
         </p>
@@ -146,12 +147,16 @@ export function EditionSheet({
       <footer className="space-y-3 border-t border-current/25 pt-4 text-sm">
         <h6 className="font-serif text-xl">{m.notes()}</h6>
         <ol className="list-decimal space-y-3 ps-5">
-          {refs.map(({ copy, anchor, number, full }) => (
+          {refs.map(({ copy, source, anchor, number, full }) => (
             <li tabIndex={-1} key={anchor} id={prefix + '-note-' + anchor}>
               {full ? (
                 <>
                   <p>
-                    {m.archive()} · {copy.locator} · {research.source.version()}{' '}
+                    {m.archive({
+                      place: report.context.place,
+                      year: report.context.date,
+                    })}{' '}
+                    · {copy.locator} · {research.source.version()}{' '}
                     {copy.revision} · {copy.access}
                   </p>
                   <p>
@@ -172,7 +177,7 @@ export function EditionSheet({
               ) : (
                 <a
                   className="underline"
-                  href={'#' + prefix + '-note-' + copy.id + '-full'}
+                  href={'#' + prefix + '-note-' + source + '-full'}
                 >
                   {copy.locator}
                 </a>

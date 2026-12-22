@@ -36,7 +36,7 @@ binding valid inputs return `denied`. Never pass a grant from the browser.
 For durable question creation and correction review, run
 `pnpm exec vitest run packages/server/src/auth/store packages/database/src/migrations`.
 The [access cases](../../packages/server/src/auth/access.cases.ts) and
-[upgrade cases](../../packages/database/src/migrations/migrations.cases.ts) use real
+[migration cases](../../packages/database/src/migrations/migrations.cases.ts) use real
 SQLite and local D1. Follow with the
 [blank-tree walkthrough](testing.md#scaffold-smoke-tests) on both hosts.
 
@@ -186,10 +186,11 @@ the tab can discard local work.
 ## Compare the Bell cousins
 
 Use a disposable fictional store for [A.7](../specs/reed.md#walkthrough-and-acceptance).
-Apply migration `014-bell-review` before opening **Bell census review**
-from the dashboard or visiting `/bell`. Existing and newly bootstrapped
-owners receive a separate Bell grant. Reed question operations cannot
-use that grant.
+Apply the [current migrations](dev-environment.md#bootstrap-the-fictional-reed-owner) and choose `bell` or
+`all` on a fresh store. Open **Census review** from the dashboard.
+The legacy `/bell` path resolves a single comparison. A selected tree
+scopes its own predecessor chain, permissions and decision history.
+Research operations cannot use that grant.
 
 **Research** compares the profiles. **Tree** and **Family** provide
 branch and list views. **Inspect census** opens household 12 and its

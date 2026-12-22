@@ -3,7 +3,7 @@ import { drizzleAdapter } from '@better-auth/drizzle-adapter/relations-v2';
 import { withdrawalImpact } from '@folkledger/core';
 import type { BellInput } from '@folkledger/contracts';
 import {
-  bellReview,
+  reviewComparison,
   appendQuestion,
   currentReading,
   proposalReceipt,
@@ -34,7 +34,7 @@ export async function bootstrapReedOwner(
   store: Parameters<typeof insertReedOwner>[0],
   settings: Readonly<Record<string, unknown>>,
   password: string,
-  preview = false,
+  preview?: Parameters<typeof insertReedOwner>[3],
 ) {
   validateRuntime(settings);
   if (
@@ -89,13 +89,15 @@ export function reedAccess(
       });
       if (!session) return null;
       const account = session.user.id;
-      const grant = await currentGrant(db, account, 'reed');
+      const tree = (await deskTrees(db, account)).find((t) => t.canWrite);
+      if (!tree) return null;
+      const grant = await currentGrant(db, account, tree.treeId);
       if (grant?.permission !== 'write') return null;
       // A new question starts at revision zero, independent of other questions on the desk.
       const scope = [
         'folkledger:createQuestion',
         account,
-        'reed',
+        tree.treeId,
         grant.actorId,
         0,
       ];
@@ -131,7 +133,7 @@ export function reedAccess(
         query: { disableCookieCache: true },
       });
       if (!session) return null;
-      return bellReview(
+      return reviewComparison(
         db,
         session.user.id,
         session.session.id,
@@ -142,6 +144,7 @@ export function reedAccess(
               subject: 'subject' in input ? input.subject : 'entry',
               detail: 'detail' in input ? input.detail.trim() : '',
             },
+        input.treeId,
       );
     },
     async previewTrees(headers: Headers) {
@@ -175,11 +178,17 @@ export function reedAccess(
           );
           if (!saved) return previewQuestion(db, grant.treeId, id);
           return {
-            ...saved,
-            ...(grant.canWrite && grant.treeId === 'reed'
+            ...saved.question,
+            ...(grant.canWrite && saved.study
               ? { manageSources: true as const }
               : {}),
-            evidence: await sourceFragments(db, grant, id, saved.revision),
+            evidence: await sourceFragments(
+              db,
+              grant,
+              id,
+              saved.question.revision,
+              saved.study,
+            ),
           };
         },
         sourcesVisible: (grant, id, ids) => sourcesVisible(db, grant, id, ids),
@@ -262,7 +271,6 @@ export function reedAccess(
       return {
         ...resources,
         async authorize(input) {
-          if (input.treeId === 'bell') return;
           const session = await auth.api.getSession({
             headers,
             query: { disableCookieCache: true },
@@ -270,7 +278,7 @@ export function reedAccess(
           if (!session) return;
           const accountId = session.user.id;
           const grant = await currentGrant(db, accountId, input.treeId);
-          if (!grant) return;
+          if (!grant || grant.comparison) return;
           const canRead =
             grant.permission === 'read' && input.kind === 'readQuestion';
           if (!canRead && grant.permission !== 'write') return;

@@ -77,7 +77,7 @@ The fictional [Reed editor](../../apps/web/src/modules/research/components/open-
 uses [useOpenQuestion](../../apps/web/src/modules/research/hooks/use-open-question.ts)
 to keep an encrypted [tab draft](../../apps/web/src/modules/research/lib/question-draft.ts).
 The server releases its key only after a fresh session and write check.
-The scope includes the account, Reed tree, actor, grant revision and
+The scope includes the account, selected writable research tree, actor, grant revision and
 creation base of zero. Other questions do not change that base. Changing
 the server secret or grant can make previous ciphertext inaccessible.
 If the same account and actor retain write access, the open editor can

@@ -1,12 +1,16 @@
 import { useState } from 'react';
 import { Button } from '#/components/ui/inputs/button';
-import type { BellCase } from '../api/bell.functions';
-import type { BellActions } from '../hooks/use-bell';
+import type { ComparisonCase } from '../api/comparison.functions';
+import type { ComparisonActions } from '../hooks/use-comparison';
 import { bell } from '../messages';
 
-type Profile = BellCase['profiles'][number];
+type Profile = ComparisonCase['profiles'][number];
 
-function Editor({ profile, save, saving }: BellActions & { profile: Profile }) {
+function Editor({
+  profile,
+  save,
+  saving,
+}: ComparisonActions & { profile: Profile }) {
   const [restrict, setRestrict] = useState(false);
   const [name, setName] = useState(profile.names.at(-1) ?? '');
   return (
@@ -66,8 +70,8 @@ export function Profiles({
   record,
   view,
   ...actions
-}: BellActions & {
-  record: BellCase;
+}: ComparisonActions & {
+  record: ComparisonCase;
   view: 'research' | 'tree' | 'family' | 'preview';
 }) {
   return (

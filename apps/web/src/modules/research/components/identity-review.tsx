@@ -215,7 +215,7 @@ function WithdrawalPreview({
               {effects.map(({ node, outcome, surviving }) => (
                 <tr key={node} className="border-t border-current/20 align-top">
                   <th scope="row" className="py-3 pe-3 text-start font-medium">
-                    {names[node]}
+                    {names[node] ?? node}
                     <span className="block font-normal">
                       {
                         link.records.find((record) => record.node === node)
@@ -237,12 +237,12 @@ function WithdrawalPreview({
                       <>
                         {link.records
                           .find((record) => record.node === node)
-                          ?.inputs.includes('L')
+                          ?.inputs.includes(link.linkKey)
                           ? research.identity.lost()
                           : research.identity.indirect()}{' '}
                       </>
                     )}
-                    {surviving.map((id) => support[id]).join(' ')}
+                    {surviving.map((id) => support[id] ?? id).join(' ')}
                   </td>
                 </tr>
               ))}

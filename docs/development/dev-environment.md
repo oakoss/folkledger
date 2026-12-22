@@ -1,6 +1,6 @@
 # Development environment
 
-The preview starts with a fictional Reed store and empty auth tables.
+The preview starts with an empty fictional store and empty auth tables.
 Keep real data out.
 
 ## Manage local databases
@@ -28,10 +28,25 @@ Unset the path to return to managed SQLite.
 Seeding runs migrations first. Supply `FOLKLEDGER_OWNER_PASSWORD` only
 to the seed command, then supply a separate `FOLKLEDGER_AUTH_SECRET`
 to the server as described [below](#bootstrap-the-fictional-reed-owner).
-Use the seed for the isolation preview. For the Reed walkthrough, use
-ordinary owner bootstrap on an empty migrated store instead.
+Choose a [scenario](../../fixtures/scenarios.ts) on a fresh store.
+Append `d1` to any seed command for local Workers.
 
-If a local database predates migration history, startup refuses it.
+| Command | Initial data |
+| --- | --- |
+| `pnpm db:seed reed` | A writable research tree, source catalog and related material. The researcher creates the question. |
+| `pnpm db:seed bell` | A census comparison with two candidates and no review events. |
+| `pnpm db:seed all` | Both walkthroughs, without isolation questions. |
+| `pnpm db:seed isolation` | Overlapping Reed and mill question references with different grants. |
+| `pnpm db:seed` | The existing combined isolation and comparison preview used for private-route tests. |
+
+Seeding an occupied installation fails. Never point the local tool at
+a retained store. The seed prepares inputs only. Follow the
+[acceptance steps](../specs/reed.md#walkthrough-and-acceptance) through the application.
+
+The native Drizzle baseline replaces the provisional migration chain.
+Startup refuses databases with the old Folkledger journal. For a
+disposable preview, stop the host, reset the selected store and seed
+the same scenario again. Save pending drafts with the old build first.
 Check the target before resetting. Reset moves the entire selected
 directory into a sibling backup and prints its location before migrating
 a blank store. It preserves the other host and does not seed. With the
@@ -44,7 +59,7 @@ needed. Never reset to work around unexpected migration drift.
 Stop both local hosts. Finish pending edits and save draft text with the
 old build before switching. An empty store needs only `db:up`. For a
 disposable pre-v7 preview, use the matching reset and seed commands above.
-For a walkthrough, bootstrap without the preview and replay the fictional
+For a walkthrough, choose the `all` scenario and replay the fictional
 case. Start a fresh browser session. Old retries and Bell predecessors
 cannot be reused. Incompatible encrypted drafts stay untouched.
 
@@ -60,8 +75,7 @@ migration SQL or use a reset for retained records.
 
 ## Bootstrap the fictional Reed owner
 
-Stop the local host and migrate the selected store through
-`009-reed-corrections`. Set `FOLKLEDGER_MODE=fictional` and supply a fresh
+Stop the local host and apply the [current baseline](data-changes.md#check-a-schema-change). Set `FOLKLEDGER_MODE=fictional` and supply a fresh
 synthetic `FOLKLEDGER_OWNER_PASSWORD` (16–128 characters) through the
 command's private environment. Keep it out of shell history and Git.
 For SQLite set `FOLKLEDGER_SQLITE_PATH` to the existing absolute file.
@@ -71,6 +85,10 @@ Run only the command for the selected store.
 pnpm --filter @folkledger/web run bootstrap:owner sqlite
 pnpm --filter @folkledger/web run bootstrap:owner d1
 ```
+
+Without a scenario, bootstrap creates a blank research workspace with no
+study or census data. Append `reed`, `bell`, `all` or `isolation` after
+the host to select the same inputs as the local seed command.
 
 For the [private link smoke test](testing.md#scaffold-smoke-tests) only,
 append `preview` to the chosen command on a **fresh disposable store**.
@@ -115,7 +133,7 @@ Use the same loopback hostname throughout the session. With a missing or
 too-short secret only the public page is available. Registration and
 invitations are disabled.
 
-For ordinary bootstrap, sign in at `/dashboard`, enter the
+For the Reed walkthrough, use `reed` or `all`, sign in at `/dashboard`, enter the
 [Reed question](../specs/reed.md#question-and-fixture) and choose **Open
 question**. Keep the resulting link to reopen this question. The Reed tree
 link opens the latest saved question. No research starts automatically.

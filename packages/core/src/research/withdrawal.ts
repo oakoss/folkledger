@@ -5,12 +5,13 @@ type RecordRevision = {
 };
 
 export function withdrawalImpact(link: {
+  linkKey: string;
   left: string;
   right: string;
   connections: readonly { left: string; right: string }[];
   records: readonly RecordRevision[];
 }) {
-  const affected = new Set(['L']);
+  const affected = new Set([link.linkKey]);
   const neighbors = new Map<string, string[]>();
   function connect(from: string, to: string) {
     const next = neighbors.get(from) ?? [];

@@ -1,30 +1,40 @@
 import { defineRelationsPart, sql } from 'drizzle-orm';
-import { sqliteTable, text, integer, index } from 'drizzle-orm/sqlite-core';
+import {
+  primaryKey,
+  sqliteTable,
+  text,
+  integer,
+  index,
+} from 'drizzle-orm/sqlite-core';
 
-export const user = sqliteTable('user', {
-  id: text('id').primaryKey(),
-  name: text('name').notNull(),
-  email: text('email').notNull().unique(),
-  emailVerified: integer('email_verified', { mode: 'boolean' })
-    .default(false)
-    .notNull(),
-  image: text('image'),
-  createdAt: integer('created_at', { mode: 'timestamp_ms' })
-    .default(sql`(cast(unixepoch('subsecond') * 1000 as integer))`)
-    .notNull(),
-  updatedAt: integer('updated_at', { mode: 'timestamp_ms' })
-    .default(sql`(cast(unixepoch('subsecond') * 1000 as integer))`)
-    .$onUpdate(() => /* @__PURE__ */ new Date())
-    .notNull(),
-  twoFactorEnabled: integer('two_factor_enabled', { mode: 'boolean' }).default(
-    false,
-  ),
-});
+export const user = sqliteTable(
+  'user',
+  {
+    id: text('id').notNull(),
+    name: text('name').notNull(),
+    email: text('email').notNull().unique(),
+    emailVerified: integer('email_verified', { mode: 'boolean' })
+      .default(false)
+      .notNull(),
+    image: text('image'),
+    createdAt: integer('created_at', { mode: 'timestamp_ms' })
+      .default(sql`(cast(unixepoch('subsecond') * 1000 as integer))`)
+      .notNull(),
+    updatedAt: integer('updated_at', { mode: 'timestamp_ms' })
+      .default(sql`(cast(unixepoch('subsecond') * 1000 as integer))`)
+      .$onUpdate(() => /* @__PURE__ */ new Date())
+      .notNull(),
+    twoFactorEnabled: integer('two_factor_enabled', {
+      mode: 'boolean',
+    }).default(false),
+  },
+  (table) => [primaryKey({ columns: [table.id] })],
+);
 
 export const session = sqliteTable(
   'session',
   {
-    id: text('id').primaryKey(),
+    id: text('id').notNull(),
     expiresAt: integer('expires_at', { mode: 'timestamp_ms' }).notNull(),
     token: text('token').notNull().unique(),
     createdAt: integer('created_at', { mode: 'timestamp_ms' })
@@ -39,13 +49,16 @@ export const session = sqliteTable(
       .notNull()
       .references(() => user.id, { onDelete: 'cascade' }),
   },
-  (table) => [index('session_userId_idx').on(table.userId)],
+  (table) => [
+    primaryKey({ columns: [table.id] }),
+    index('session_userId_idx').on(table.userId),
+  ],
 );
 
 export const account = sqliteTable(
   'account',
   {
-    id: text('id').primaryKey(),
+    id: text('id').notNull(),
     accountId: text('account_id').notNull(),
     providerId: text('provider_id').notNull(),
     userId: text('user_id')
@@ -69,13 +82,16 @@ export const account = sqliteTable(
       .$onUpdate(() => /* @__PURE__ */ new Date())
       .notNull(),
   },
-  (table) => [index('account_userId_idx').on(table.userId)],
+  (table) => [
+    primaryKey({ columns: [table.id] }),
+    index('account_userId_idx').on(table.userId),
+  ],
 );
 
 export const verification = sqliteTable(
   'verification',
   {
-    id: text('id').primaryKey(),
+    id: text('id').notNull(),
     identifier: text('identifier').notNull(),
     value: text('value').notNull(),
     expiresAt: integer('expires_at', { mode: 'timestamp_ms' }).notNull(),
@@ -87,13 +103,16 @@ export const verification = sqliteTable(
       .$onUpdate(() => /* @__PURE__ */ new Date())
       .notNull(),
   },
-  (table) => [index('verification_identifier_idx').on(table.identifier)],
+  (table) => [
+    primaryKey({ columns: [table.id] }),
+    index('verification_identifier_idx').on(table.identifier),
+  ],
 );
 
 export const passkey = sqliteTable(
   'passkey',
   {
-    id: text('id').primaryKey(),
+    id: text('id').notNull(),
     name: text('name'),
     publicKey: text('public_key').notNull(),
     userId: text('user_id')
@@ -108,6 +127,7 @@ export const passkey = sqliteTable(
     aaguid: text('aaguid'),
   },
   (table) => [
+    primaryKey({ columns: [table.id] }),
     index('passkey_userId_idx').on(table.userId),
     index('passkey_credentialID_idx').on(table.credentialID),
   ],
@@ -116,7 +136,7 @@ export const passkey = sqliteTable(
 export const twoFactor = sqliteTable(
   'two_factor',
   {
-    id: text('id').primaryKey(),
+    id: text('id').notNull(),
     secret: text('secret').notNull(),
     backupCodes: text('backup_codes').notNull(),
     userId: text('user_id')
@@ -127,6 +147,7 @@ export const twoFactor = sqliteTable(
     lockedUntil: integer('locked_until', { mode: 'timestamp_ms' }),
   },
   (table) => [
+    primaryKey({ columns: [table.id] }),
     index('twoFactor_secret_idx').on(table.secret),
     index('twoFactor_userId_idx').on(table.userId),
   ],

@@ -29,7 +29,7 @@ test('an unconfirmed attachment keeps its inputs and retries once with the same 
   });
   await page.goto('/?question');
   await page
-    .getByLabel('Reed study file')
+    .getByLabel('Study file', { exact: true })
     .setInputFiles('../../docs/specs/fixtures/reed-directory.svg');
   const acquisition = page.getByLabel('Where did you get this copy?');
   await acquisition.fill('Study room');

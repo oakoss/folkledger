@@ -5,9 +5,9 @@ import { IconBook, IconSitemap } from '@tabler/icons-react';
 import { Button } from '#/components/ui/inputs/button';
 import { auth } from '#/modules/auth/messages';
 import { changeSession } from '#/modules/auth/api/change-session';
-import type { BellCase } from '../api/bell.functions';
+import type { ComparisonCase } from '../api/comparison.functions';
 import { bell } from '../messages';
-import { useBell, type BellActions } from '../hooks/use-bell';
+import { useComparison, type ComparisonActions } from '../hooks/use-comparison';
 import { Profiles } from './profiles';
 import { Decision } from './decision';
 
@@ -23,7 +23,7 @@ const views = ['home', 'tree', 'research', 'sources', 'family'] as const;
 type View = (typeof views)[number] | 'preview';
 type Panel = 'account' | 'help' | 'activity' | 'citation';
 
-function Entry({ record }: { record: BellCase }) {
+function Entry({ record }: { record: ComparisonCase }) {
   const { household } = record;
   return (
     <figure className="grid min-w-0 break-inside-avoid gap-4 border-y border-current/30 py-5">
@@ -53,9 +53,12 @@ function focusTitle(node: HTMLHeadingElement | null) {
   node?.focus();
 }
 
-function Workspace({ record, ...actions }: BellActions & { record: BellCase }) {
+function Workspace({
+  record,
+  ...actions
+}: ComparisonActions & { record: ComparisonCase }) {
   const [view, setView] = useState<View>('research');
-  const [dismissed, setDismissed] = useState<BellCase>();
+  const [dismissed, setDismissed] = useState<ComparisonCase>();
   const [panel, setPanel] = useState<Panel | null>(null);
   function closePanel(node: HTMLDialogElement | null) {
     node?.close();
@@ -299,8 +302,8 @@ function Workspace({ record, ...actions }: BellActions & { record: BellCase }) {
   );
 }
 
-export function BellDesk() {
-  const { record, ...actions } = useBell();
+export function ComparisonDesk({ treeId }: { treeId: string | undefined }) {
+  const { record, ...actions } = useComparison(treeId);
   return (
     <main className="research-controls @container w-full max-w-[54rem] min-w-0 px-5 py-8 wrap-anywhere sm:px-8">
       {record === undefined ? (
@@ -314,7 +317,12 @@ export function BellDesk() {
       ) : (
         <>
           <p role="alert">{bell.error()}</p>
-          <a href="/bell" className="underline">
+          <a
+            href={
+              treeId ? '/bell?treeId=' + encodeURIComponent(treeId) : '/bell'
+            }
+            className="underline"
+          >
             {bell.retry()}
           </a>
         </>

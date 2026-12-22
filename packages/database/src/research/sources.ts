@@ -3,8 +3,8 @@ import { editionStatement, editions, type IssueEdition } from './editions.ts';
 import { sql, type SQL } from 'drizzle-orm';
 import type { AuthDatabase } from '../auth/relations.ts';
 import { rows, type Authority } from './questions.ts';
-import { verify, digest } from './acquisition.ts';
-import { citationChecks, exerciseName } from './citations.ts';
+import { verify, digest, studyFor, type Study } from './acquisition.ts';
+import { citationChecks } from './citations.ts';
 import {
   searchDetails,
   searchHistory,
@@ -56,7 +56,9 @@ export async function sourceFragments(
   grant: Reader & Pick<Authority, 'grantRevision'> & { canWrite?: boolean },
   id: string,
   revision: number,
+  study: Study | null,
 ) {
+  if (!study) return [];
   const records = await rows<{
     fragmentId: string;
     sourceRevision: number;
@@ -96,7 +98,7 @@ export async function sourceFragments(
       userId: string;
       at: string;
     }[];
-    const original = await verify(first.content);
+    const original = await verify(study, first.content);
     if (
       !original ||
       original.hash !== first.digest ||
@@ -133,7 +135,7 @@ export async function sourceFragments(
           ? {
               choices: choices.map((attempt) => ({
                 attempt,
-                ...searchDetails(attempt, original.context?.leads),
+                ...searchDetails(study, attempt, original.context?.leads),
               })),
             }
           : {}),
@@ -141,7 +143,7 @@ export async function sourceFragments(
           ? {
               directory: {
                 ...original.context,
-                exerciseName,
+                exerciseName: study.reading,
                 ...(first.observation
                   ? {
                       observation: corrected?.observation ?? first.observation,
@@ -173,9 +175,7 @@ export async function sourceFragments(
   }
   const permitted = new Map(evidence.map((item) => [item.fragmentId, item]));
   const compare =
-    grant.canWrite &&
-    grant.treeId === 'reed' &&
-    records.some((row) => row.originId)
+    grant.canWrite && records.some((row) => row.originId)
       ? await identityHistory(db, grant, id, revision)
       : undefined;
   const projected = [];
@@ -224,7 +224,8 @@ export async function recordSource(
 ) {
   const { treeId, accountId, actorId, sessionId, grantRevision } = grant;
   const { questionId, operationId, questionRevision, sourceRevision } = input;
-  if (treeId !== 'reed' || input.treeId !== treeId) return 'denied';
+  const study = await studyFor(db, treeId);
+  if (!study || input.treeId !== treeId) return 'denied';
   if (sourceRevision !== 1) return 'stale';
   if (input.kind === 'refreshSupport') {
     const [work] = await rows(
@@ -246,7 +247,7 @@ export async function recordSource(
     return 'applied';
   }
   const attachment = input.kind === 'attachSource' ? input : null;
-  const file = attachment ? await verify(attachment.content) : undefined;
+  const file = attachment ? await verify(study, attachment.content) : undefined;
   if (attachment && !file) return 'invalidInput';
   const action = input.kind === 'recordActivity' ? input.action : 'imported';
   const fragment =
@@ -377,7 +378,7 @@ export async function recordSource(
     const originId =
       citation?.kind === 'relateIndex' ? citation.originId : null;
     const name = citation?.kind === 'recordReading' ? citation.name : null;
-    if ((name !== null && name !== exerciseName) || originId === fragment)
+    if ((name !== null && name !== study.reading) || originId === fragment)
       return 'invalidInput';
     const verified = await citationChecks(
       db,
@@ -394,7 +395,7 @@ export async function recordSource(
       sql`NOT EXISTS(SELECT 1 FROM source_event WHERE operation_id=${operationId})`,
     );
     if (input.kind === 'recordSearch') {
-      const entry = searchDetails(input.attempt, leads);
+      const entry = searchDetails(study, input.attempt, leads);
       return insert(sql`INSERT INTO reed_search(operation_id,tree_id,question_id,question_revision,fragment_id,source_revision,
         actor_id,user_id,grant_revision,recorded_at,expires_at,intent_digest,repository,collection,jurisdiction,terms,coverage,restriction,next_step,outcome)
         SELECT ${operationId},g.tree_id,${questionId},${questionRevision},${fragment},${sourceRevision},g.actor_id,g.user_id,g.revision,
@@ -428,7 +429,7 @@ export async function recordSource(
       return 'denied';
     if (
       action !== 'withdrawn' &&
-      (await verify(source.content))?.hash !== source.digest
+      (await verify(study, source.content))?.hash !== source.digest
     )
       return 'denied';
   }

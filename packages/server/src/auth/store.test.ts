@@ -1,15 +1,17 @@
 import { DatabaseSync } from 'node:sqlite';
 import { drizzle } from 'drizzle-orm/node-sqlite';
-import { expect, onTestFinished, test } from 'vitest';
-import { release, sqliteDeployment } from '@folkledger/database/deployment';
+import { onTestFinished, test } from 'vitest';
+import { sqliteDeployment } from '@folkledger/database/deployment';
 import { relations } from '@folkledger/database/auth';
 import { verifyAccess } from './access.cases.ts';
 import { storeRelations, verifyStore } from './store.cases.ts';
-import { directory, exportSchema } from './store.setup.ts';
+import { directory } from './store.setup.ts';
+import { exportSchema } from './schema-export.ts';
+import { generateSchema } from './generate-schema.ts';
 
-test('the reviewed auth migration matches the generated schema', () => {
-  expect(release[1].statements).toEqual(exportSchema());
-});
+test('regeneration reproduces the checked-in auth schema and reviewed SQL', () => {
+  generateSchema(true);
+}, 30000);
 
 verifyAccess(() => {
   const client = new DatabaseSync(':memory:');

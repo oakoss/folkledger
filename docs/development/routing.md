@@ -28,10 +28,11 @@ Keep each layout inside its directory. Pathless groups add no URL segment.
   pages share a layout or guard.
 - `_app/route.tsx` checks the session in `beforeLoad` and supplies permitted
   trees to its children through route context. Carry a validated dashboard
-  tree and question pair or the fixed `returnTo=bell` destination through
+  tree and question pair or `returnTo=bell` with an optional validated tree ID through
   sign-in. Discard incomplete dashboard pairs. Never forward a raw URL.
 - `_app/bell.tsx` owns `/bell`. Its same-origin read checks the separate
-  Bell grant after hydration. Keep profile selection, notes and reasons
+  comparison grant after hydration. A bare link only resolves when the
+  installation has one comparison. Keep profile selection, notes and reasons
   out of the URL.
 - `_app/dashboard.tsx` owns `/dashboard` and validates its own search state.
   The keyed question view reads evidence after hydration through the

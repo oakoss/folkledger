@@ -1,3 +1,4 @@
+import { testMigrations } from '../../../../fixtures/worker-migrations.ts';
 import { reset } from 'cloudflare:test';
 import { env } from 'cloudflare:workers';
 import { drizzle } from 'drizzle-orm/d1';
@@ -9,7 +10,7 @@ import { familyRelations, verifyPerformance } from './performance.cases.ts';
 beforeEach(() => reset());
 
 verifyPerformance('D1', (logger) => ({
-  store: d1Deployment(env.DB),
+  store: d1Deployment(env.DB, testMigrations()),
   db: drizzle(env.DB, { relations, logger }),
   family: drizzle(env.DB, { relations: familyRelations, logger }),
   prepare(query) {

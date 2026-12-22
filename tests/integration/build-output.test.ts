@@ -1,7 +1,7 @@
+import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { spawn, spawnSync } from 'node:child_process';
 import { DatabaseSync } from 'node:sqlite';
 import { once } from 'node:events';
-import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { migrateSQLite } from '../../apps/web/scripts/migrate-sqlite.ts';
 import { dirname, join } from 'node:path';
@@ -83,9 +83,7 @@ test('Nitro refuses altered history before listening and leaves the file intact'
   await migrateSQLite(path);
   const client = new DatabaseSync(path);
   try {
-    client.exec(
-      "UPDATE folkledger_migrations SET digest='changed' WHERE position=0",
-    );
+    client.exec("UPDATE __drizzle_migrations SET hash='changed' WHERE id=1");
   } finally {
     client.close();
   }

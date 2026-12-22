@@ -30,6 +30,7 @@ type Effect = {
   surviving: string[];
 };
 export type Impact = (link: {
+  linkKey: string;
   left: string;
   right: string;
   records: Dependency[];
@@ -58,12 +59,13 @@ export async function identityHistory(
   }>(
     db,
     sql`SELECT h.wording household,h.locator householdLocator,p.wording register,p.locator registerLocator,u.wording residence
-    FROM reed_references h, reed_references p, reed_references u
-    WHERE h.id='H' AND p.id=u.origin AND u.id='U'`,
+    FROM study_reference h, study_reference p, study_reference u
+    WHERE h.tree_id=${grant.treeId} AND p.tree_id=h.tree_id AND u.tree_id=h.tree_id AND h.id='H' AND p.id=u.origin AND u.id='U'`,
   );
-  if (!references) throw Error('Missing Reed references');
+  if (!references) throw Error('Missing study references');
   const history = await rows<{
     fragment: string;
+    linkKey: string;
     operation: string;
     decision: 'link' | 'neither';
     basis: string;
@@ -77,7 +79,7 @@ export async function identityHistory(
     connections: string;
   }>(
     db,
-    sql`SELECT i.fragment_id fragment,i.operation_id operation,i.decision,i.basis,
+    sql`SELECT i.fragment_id fragment,i.operation_id operation,(SELECT study->>'$.linkKey' FROM workspace WHERE tree_id=i.tree_id) linkKey,i.decision,i.basis,
     i.left_id leftId,i.right_id rightId,i.reading_revision reviewed,i.dependencies,
     ${connections} connections, ${records} records,w.basis withdrawal,
     (SELECT json_group_array(json_object('node',node,'outcome',outcome,'surviving',json(surviving)) ORDER BY node) FROM reed_impact WHERE link_id=i.operation_id) effects
@@ -113,6 +115,7 @@ export async function identityHistory(
     return {
       ...comparison,
       link: {
+        linkKey: link.linkKey,
         left: link.leftId,
         right: link.rightId,
         basis: link.basis,

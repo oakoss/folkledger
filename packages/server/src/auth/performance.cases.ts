@@ -1,3 +1,4 @@
+import { scenarios } from '../../../../fixtures/scenarios.ts';
 import { newOperationId } from '@folkledger/core/ids';
 import { drizzleAdapter } from '@better-auth/drizzle-adapter/relations-v2';
 import {
@@ -111,7 +112,7 @@ export function verifyPerformance(host: 'SQLite' | 'D1', open: Open) {
       FOLKLEDGER_AUTH_SECRET: secret,
     };
     const password = crypto.randomUUID();
-    await bootstrapReedOwner(store, settings, password, true);
+    await bootstrapReedOwner(store, settings, password, scenarios.preview);
     const baseURL = 'http://localhost:3000';
     const access = reedAccess(db, settings, baseURL);
     const headers = new Headers({
@@ -217,8 +218,8 @@ export function verifyPerformance(host: 'SQLite' | 'D1', open: Open) {
     await store.commit([
       {
         sql: `WITH RECURSIVE n(i) AS (VALUES(1) UNION ALL SELECT i+1 FROM n WHERE i<1000)
-      INSERT INTO bell_event(operation_id,user_id,actor_id,grant_revision,recorded_at,prior,kind,subject,detail)
-      SELECT printf('%08d-0000-0000-0000-000000000000',i),?,actor_id,revision,'2026-01-01',
+      INSERT INTO comparison_event(tree_id,operation_id,user_id,actor_id,grant_revision,recorded_at,prior,kind,subject,detail)
+      SELECT tree_id,printf('%08d-0000-0000-0000-000000000000',i),?,actor_id,revision,'2026-01-01',
       CASE WHEN i=1 THEN ? ELSE printf('%08d-0000-0000-0000-000000000000',i-1) END,'rename','b','Name '||i FROM n,tree_grant WHERE tree_id='bell' ORDER BY i`,
         args: [owner, hidden.prior],
       },

@@ -4,13 +4,18 @@ import { common } from '#/i18n/common';
 import { auth } from '#/modules/auth/messages';
 import { Button } from '#/components/ui/inputs/button';
 import { changeSession } from '#/modules/auth/api/change-session';
-import { questionSearch } from '#/modules/research/validators';
+import {
+  comparisonSearch,
+  questionSearch,
+} from '#/modules/research/validators';
 
 export const Route = createFileRoute('/_auth/sign-in')({
   validateSearch: (
     search,
   ): ReturnType<typeof questionSearch> & { returnTo?: 'bell' } =>
-    search.returnTo === 'bell' ? { returnTo: 'bell' } : questionSearch(search),
+    search.returnTo === 'bell'
+      ? { returnTo: 'bell', ...comparisonSearch(search) }
+      : questionSearch(search),
   component: SignIn,
 });
 function SignIn() {
@@ -35,7 +40,9 @@ function SignIn() {
             const query = new URLSearchParams(search).toString();
             window.location.replace(
               search.returnTo === 'bell'
-                ? '/bell'
+                ? search.treeId
+                  ? '/bell?treeId=' + encodeURIComponent(search.treeId)
+                  : '/bell'
                 : query
                   ? '/dashboard?' + query
                   : '/dashboard',

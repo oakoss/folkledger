@@ -18,7 +18,7 @@ CMD ["pnpm", "--filter", "@folkledger/web", "exec", "vite", "dev", "--host", "0.
 
 FROM development AS build
 RUN pnpm build:node
-RUN mkdir -p runtime/node_modules/@folkledger && ln -s ../../packages/database runtime/node_modules/@folkledger/database
+RUN mkdir -p runtime/node_modules/@folkledger && ln -s ../../packages/database runtime/node_modules/@folkledger/database && cp -RL packages/database/node_modules/drizzle-orm runtime/node_modules/drizzle-orm
 
 FROM gcr.io/distroless/nodejs26-debian13:nonroot@sha256:1999add58ac3e8267655ac284abb7a518edd4bc39c2d41fa77beb50844421661 AS production
 WORKDIR /app
@@ -28,6 +28,7 @@ COPY --from=build --chown=1000:1000 /data /data
 COPY --from=build /app/apps/web/.output ./.output
 COPY --from=build /app/runtime/node_modules ./node_modules
 COPY --from=build /app/apps/web/scripts/migrate-sqlite.ts ./apps/web/scripts/
+COPY --from=build /app/packages/database/drizzle ./packages/database/drizzle
 COPY --from=build /app/packages/database/package.json ./packages/database/
-COPY --from=build /app/packages/database/src/migrations/deployment.ts /app/packages/database/src/migrations/migrations.ts /app/packages/database/src/migrations/readiness.ts ./packages/database/src/migrations/
+COPY --from=build /app/packages/database/src/migrations/deployment.ts /app/packages/database/src/migrations/readiness.ts ./packages/database/src/migrations/
 CMD [".output/server/index.mjs"]
