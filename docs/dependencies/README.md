@@ -641,6 +641,46 @@ are excluded. Poppler still warned about the structure root and PDF.js
 reported embedded font table repairs. Verify reading order, list continuity
 and keyboard return with assistive technology. Keep HTML available.
 
+#### Forme readiness check
+
+Keep the issued HTML edition and browser print available. In the isolated
+trial, blocking the engine request still allowed a keyboard download of
+the same HTML, byte for byte. The final permission check stayed in place.
+Load the engine and Latin fonts only on export. Load additional fonts on
+demand and reuse them for later exports in that session.
+
+The numbered lists used 12 pt markers and 10.5 pt headings with a default
+top margin. The first text baseline sat 14.44 pt below its marker. Set
+the ordered list and heading to 10.5 pt, remove the item heading's top
+margin and put 8 pt after the list item. Keep the native list and heading
+tags. Measure the distance between consecutive item starts for pagination.
+The item height alone excludes the gap. Check alignment from PDF text
+coordinates after layout.
+
+Playwright passed on Node/SQLite and Worker preview with local D1.
+In Chromium at 390 × 844 with fourfold CPU throttling, the document fit
+the viewport. One local Letter download took 358 ms on Node and 364 ms on
+Worker, then 143 ms and 149 ms on repeat. These are simulated mobile
+observations. All 20 generated files passed veraPDF PDF/UA-1 and retained
+eight targets. All 386 markers aligned with the first line. Both hosts
+refused the oversized entry and unsupported character controls.
+
+A temporary Cloudflare static asset Worker served the original 7.70 MB
+engine in 3.28 MB with Zstandard in Chromium and 3.34 MB with Brotli in
+curl. Brotli transferred the Arabic and Chinese fonts in 92 kB and
+6.36 MB respectively. All three decoded assets matched their originals.
+Prefer ordinary HTTP compression. Only public assets and licenses were
+deployed. The Worker was removed and the engine URL returned HTTP 404.
+
+In PDF.js 6.5.438, Tab and Enter reached the first note. Returning scrolled
+to the passage but left focus in the notes, so Tab jumped back to page
+three. A Jasy control behaved the same way. The HTML round trip restored
+focus. VoiceOver stayed off. Removing Latin font hinting eliminated a
+TrueType instruction warning in the ordinary trial. PDF.js still repaired
+glyph offset tables. One embedded font declared 136 bytes for 134 bytes
+of offsets. Poppler still warned about multiple children of the structure
+root. Avoid relying on automatic reader repairs for accessible delivery.
+
 Keep adoption open. Verify keyboard return with a screen reader, semantic
 lists, glyph coverage, embedded font licenses, RTL text,
 accessible reading order, long notes, the unavailable register, page breaks
