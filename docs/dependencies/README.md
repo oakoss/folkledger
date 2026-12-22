@@ -536,6 +536,39 @@ All ten logical links had internal destinations in the file. Numbered
 entries lacked semantic list tags. A mixed Latin, Chinese and Arabic name
 triggered the missing-glyph guard with DejaVu Serif and Liberation Sans Bold.
 
+#### Client-side comparison
+
+An isolated Chromium run on production Node/SQLite and preview Worker/local
+D1 used the same issued Reed HTML, fonts and export permission checks.
+Playwright's open walkthrough passed on each host. Interrupting the final
+access check prevented each renderer's download. No renderer loaded before
+the first export. No renderer is a project dependency.
+
+| Trial | PDF/UA-1 | Citation targets | List tags | First Letter export, Node / Worker | Renderer gzip |
+| --- | --- | --- | --- | --- | --- |
+| Jasy 1.0.0-rc.1 | 4/4 | Eight precise destinations | Absent | 80 / 115 ms | 110 kB |
+| [PDFJet](https://github.com/edragoev1/pdfjet-rust) 1.0.13 | 4/4 | Fragments emitted as URLs | Present | 64 / 84 ms | 1,761 kB |
+| [Imprint](https://github.com/ruwadgroup/imprint-pdf) 1.0.0-alpha.5 | 0/4 | Bookmarks reached the page only | Present | 192 / 255 ms | 1,073 kB |
+
+Counts cover Letter and A4 on each host using veraPDF 1.30.4.
+Times are single local observations from keypress through download with
+both access checks. Sizes sum gzip-compressed JS and WebAssembly in the
+tested paths, excluding the common fonts (425 kB gzip). Imprint used a
+browser adapter for Node imports and the React reconciler. Its tagged
+output failed six rules including unmarked content and link descriptions.
+
+All three ordinary reports had three pages. Jasy came closest to the
+approved hierarchy and spacing. With 45 additional searches Jasy used
+eight pages and PDFJet seven. Text overlapped on Imprint's search page.
+PDFJet retained the Chinese and Arabic name in extracted text but
+displayed replacement symbols. Imprint displayed boxes. Jasy refused
+the export. Keep HTML available for unsupported scripts.
+
+The trial used MIT packages for Jasy and PDFJet and Apache-2.0 packages
+for Imprint. Each had one listed npm maintainer. PDFJet's npm package
+was new despite its stable version. Review third-party and font notices
+before distributing a renderer.
+
 Keep adoption open. Verify keyboard return with a screen reader, semantic
 lists, glyph coverage, embedded font licenses, RTL text,
 accessible reading order, long notes, the unavailable register, page breaks
