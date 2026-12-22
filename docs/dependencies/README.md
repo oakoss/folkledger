@@ -569,6 +569,41 @@ for Imprint. Each had one listed npm maintainer. PDFJet's npm package
 was new despite its stable version. Review third-party and font notices
 before distributing a renderer.
 
+#### Forme and ReportWright
+
+In a second isolated Chromium comparison, the Reed walkthrough passed on
+Node/SQLite and Worker/local D1. All three renderers loaded on demand and
+withheld the download when the final permission check failed. Each produced
+three pages, eight distinct citation and return destinations and four
+passing veraPDF PDF/UA-1 results across Letter and A4 on both hosts.
+
+| Client renderer | List tags | First Letter export, Node / Worker | Renderer gzip | Pages with 51 attempts |
+| --- | --- | --- | --- | --- |
+| [Forme React](https://github.com/danmolitor/forme) 0.34.1 | Present with manual pagination | 128 / 221 ms | 3,476 kB | 10 |
+| [ReportWright](https://github.com/MrArun005/reportwright-pdf) 1.1.1 | Present with explicit tagging | 62 / 116 ms | 95 kB | 9 |
+| [Jasy](https://github.com/jasy-pdf/jasy) 1.0.0-rc.1 | Absent | 96 / 156 ms | 110 kB | 8 |
+
+The same measurement limits apply. Each package listed one npm maintainer
+and an MIT license. Forme uses a Rust engine compiled to WebAssembly.
+ReportWright required custom wrapping, page breaks, link rectangles and
+tagging. Jasy most closely matched the approved typography and spacing.
+
+Forme's HTML trial lost the internal links. Its React API preserved them
+with bookmarks on headings and paragraphs. In a separate automatic layout
+test, veraPDF flagged all 51 list items as children of the structure root.
+Grouping six searches on the first history page and up to seven thereafter
+passed on both hosts. That count depends on line lengths. Poppler also
+warned about multiple children of the structure root in the ordinary report.
+Verify variable-length content and keyboard navigation with a screen reader
+before relying on this output. VoiceOver was not retested in this round.
+
+With the shared fonts, Forme substituted question marks for Chinese and
+Arabic and failed validation. ReportWright silently omitted those characters
+and passed validation. Jasy refused the export. In a separate Forme probe,
+explicit Noto Sans SC and Arabic runs restored visible glyphs and passed
+validation, but PyMuPDF extracted altered Arabic text. Require a font
+coverage check and preserve the HTML edition when export is unsafe.
+
 Keep adoption open. Verify keyboard return with a screen reader, semantic
 lists, glyph coverage, embedded font licenses, RTL text,
 accessible reading order, long notes, the unavailable register, page breaks
