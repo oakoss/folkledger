@@ -521,8 +521,23 @@ separate build. The tested font subsets lost characters in names and
 Arabic text extraction varied by reader. The downloads lacked a PDF
 structure tree. Browser output also needs independent accessibility checks.
 
-Revisit a renderer when a workflow requires a downloadable file independent
-of the print dialog. Check glyph coverage, embedded font licenses, RTL text,
+The isolated [Jasy](https://github.com/jasy-pdf/jasy) 1.0.0-rc.1 trial
+on the GEN-32 private edition used a browser-only import after an access
+check. Both Node/SQLite and Worker/local D1 blocked download on a failed
+second check and retained HTML when fonts failed. The renderer chunk was
+112 kB gzip plus 795 kB of uncompressed font assets. Keep the server build
+guard. Lazy loading alone put the renderer and fonts in the Worker bundle.
+
+Letter and A4 from both hosts and an isolated owner copy passed veraPDF
+1.30.4 UA-1 checks. The longer eight-page case preserved 45 added searches.
+The owner heard the report with VoiceOver on hover. Preview exposed the
+four inline citations as links but grouped return labels with other text.
+All ten logical links had internal destinations in the file. Numbered
+entries lacked semantic list tags. A mixed Latin, Chinese and Arabic name
+triggered the missing-glyph guard with DejaVu Serif and Liberation Sans Bold.
+
+Keep adoption open. Verify keyboard return with a screen reader, semantic
+lists, glyph coverage, embedded font licenses, RTL text,
 accessible reading order, long notes, the unavailable register, page breaks
 and shortened references. Reopen the file in independent readers and test
 text selection. Recheck permissions before releasing a generated file.
