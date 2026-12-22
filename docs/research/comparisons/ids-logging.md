@@ -264,7 +264,7 @@ These trials did not change deployed logging or inspect hosted sinks.
 
 ## Four-logger comparison in both application builds
 
-GEN-47 follow-up on `da37dd0`, 21 December 2026. Recommendation only.
+GEN-47 follow-up on the native Drizzle baseline, 21 December 2026.
 No migration blocker surfaced. The native Drizzle baseline supports these
 fictional trials. Security audit records still belong in the transaction.
 
@@ -331,7 +331,7 @@ pressure and shutdown. Streaming response failures and the full
 
 ### Container startup diagnosis
 
-On 21 December 2026, a disposable copy at `c07df72` reproduced the
+On 21 December 2026, the same application build reproduced the
 failure on OrbStack. Build Nitro with native output, read
 `.output/server/_runtime.mjs` through the bind mount, then rebuild in
 place with Pino. The host's new file passed `node --check` at 1,959 bytes.
