@@ -302,7 +302,7 @@ Worker bundle directory delta against native. These are single local
 runs with overlapping timings, not production performance guarantees.
 Pino and Winston each initially hit an unexpected end of input in
 Nitro's mounted `_runtime.mjs`. Both passed on unchanged output after
-restarting the container. The cause remains unverified.
+restarting the container. See the [mount diagnosis](#container-startup-diagnosis).
 
 ### Choice and failure behavior
 
@@ -324,6 +324,81 @@ establish delivery. Keep the allowlist upstream of every adapter.
 Prefer native JSON for a single operational output. If adopting a
 library, favor LogTape for shared field control and category routing.
 Revisit Pino if measured production throughput warrants separate writers.
-Before relying on delivery, exercise asynchronous pressure, shutdown,
-streaming failures and [S12](../../specs/operations.md#s12) across the
-actual output destinations. No hosted collection or retention was tested.
+The [delivery follow-up](#delivery-and-failure-trials) covers local
+pressure and shutdown. Streaming response failures and the full
+[S12](../../specs/operations.md#s12) remain open.
+
+
+### Container startup diagnosis
+
+On 21 December 2026, a disposable copy at `c07df72` reproduced the
+failure on OrbStack. Build Nitro with native output, read
+`.output/server/_runtime.mjs` through the bind mount, then rebuild in
+place with Pino. The host's new file passed `node --check` at 1,959 bytes.
+The first container reported the previous size of 1,621 bytes. Its
+first SHA-256 matched exactly the first 1,621 bytes of the new host file.
+That prefix ended at `enumerable: tru` on line 41 and reproduced the
+syntax error. The next read returned 1,959 bytes and the next container
+matched the complete hash. This explains the symptom without implicating
+the logger. The original Winston run had no hash capture.
+
+Use copied build output when benchmarking containers. The repository
+[image](../../../Dockerfile) already copies it. The initial follow-up
+matrix started 12 copied-output containers successfully. No application
+retry or startup sleep is warranted.
+
+### Delivery and failure trials
+
+GEN-47, same disposable checkout and adapter versions. One instrumented
+build per host included all three candidates. Run the web package's
+`pnpm run build:node` with copied Nitro output in Node 26.15.1
+bookworm-slim and SQLite, and `pnpm run build:worker` with the generated
+manifest in Miniflare and local D1. The trial fixture wrapped the real
+denied session path. Test-only headers selected failures and adapters.
+Never expose these controls in application code.
+
+| Check per adapter | Node in Docker | Local Worker |
+| --- | --- | --- |
+| Five waves of 20 concurrent denied POSTs | 100 unique UUIDv7 responses, 100 matching events | Same |
+| 100 events in one request, eight pending slots | 8 emitted, 92 counted drops | Same |
+| Delayed 30 ms write without lifetime tracking | Delivered | Lost |
+| Tracked Worker write during normal handling | Not applicable | Delivered with `waitUntil` |
+| Stop immediately after response with 1.2 s pending | Graceful stop delivered, forced kill lost it | Immediate simulator disposal lost it |
+| Allow 1.45 s before teardown | Delivered | Delivered |
+| Rejected promise then synchronous throw | Both responses stayed 403, next event delivered | Same |
+
+The shared test sink imposed the per-request limit and delayed writes
+to the console. It measures overload policy, not a library's internal
+buffer size, physical pipe saturation or durable delivery. The graceful
+stop used `docker stop -t 4`. A referenced timer could finish, which
+does not prove a transport flush. Simulator disposal is a forced teardown.
+[Cloudflare documents a shared post-response window](https://developers.cloudflare.com/workers/runtime-apis/context/)
+of up to 30 seconds for HTTP `waitUntil` work. Keep delivery bounded.
+
+The shared rejection handler counted the asynchronous failure for every
+adapter. Native and Pino also exposed the synchronous throw to the caller.
+LogTape isolated it, so the caller counter missed one loss. Count failures
+inside the sink without logging recursively. Each adapter excluded the
+synthetic query, cookie, incoming ID, body and failure markers from
+captured output. Deliberately adding a nested marker to the outgoing
+event exposed it on all six paths. Construct a fresh allowlisted event
+before calling any logger. Keep security audit writes transactional.
+
+### Collection and recommendation
+
+With [Docker json-file](https://docs.docker.com/engine/logging/drivers/json-file/)
+limited to two 10k files, `docker logs` retained 45 native, 53 Pino
+and 45 LogTape events after 200 requests each. Rotation boundaries affect
+the count. Set a byte budget on the host before protected use. No explicit
+rotation policy appears in Compose. Local Worker console capture gives
+no retention evidence. [Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/)
+documents up to seven days of retention and separate invocation logging.
+Inspect invocation URLs, sampling, access and deletion before enabling
+collection. No hosted deployment, proxy capture, Coolify drain or
+Cloudflare account retention check was performed.
+
+Recommendation pending owner choice. Start with native JSON and one
+typed event constructor for the single local output. Avoid a background
+queue until a destination requires one. Prefer LogTape if independent
+categories and sinks become necessary. Consider Pino for a demonstrated
+Node throughput need. Neither library improved delivery in this trial.
