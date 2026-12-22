@@ -13,6 +13,29 @@ Missing recovery, isolation or update evidence keeps its respective
 
 ## Owner walkthrough
 
+Use the same revision for the evidence and the hands-on review. Reuse
+observations already made on that build. Playwright covers the repeatable
+actions on both hosts, including reload, retry, issuance and sign-in.
+
+1. **Correction and reversal (A.2–A.4).** Could you tell what changed,
+   which claims lost support and why the residence survived? Record any
+   confusing labels or loss of place.
+2. **Print (A.5).** Read one issued PDF at normal size. Compare notes 1
+   and 2 with [page 118](../specs/fixtures/reed-directory.svg) and
+   [entry 17](../specs/fixtures/reed-index.svg). Can you distinguish the
+   recorded occupation from the uncertain name and ownership? Check that
+   the privacy label, references and page breaks are easy to follow.
+3. **Return (A.6).** On your usual device, reopen Reed without guidance.
+   Can you tell what remains open and where to look next? Flag friction
+   with scrolling, keyboard use or any assistive technology you use.
+
+Record reviewer, revision, host, evidence, limitations and explicit
+acceptance or discrepancies in GEN-32. Missing evidence or unresolved
+acceptance discrepancies keep review open. Rerun affected checks after
+corrections. Automation cannot grant approval.
+
+### Optional manual reproduction
+
 Use a disposable checkout of the revision containing this packet.
 Follow [local setup](../development/dev-environment.md#manage-local-databases)
 on a fresh store with no integrations. Run `pnpm db:seed reed` for
@@ -31,16 +54,16 @@ local. Use a separate store from the automated run.
 3. Approve the exercise link, inspect the later edits and cancel the
    withdrawal preview. Open it again, explain the mistaken match and
    confirm. Check both people, residence and held annotation.
-4. Log a blocked license search. Save an argument explaining the conflict.
+4. On the directory record, log a blocked license search and a partial
+   partnership index search. Save an argument explaining the conflict.
    Accept clerk alone. Preview, issue privately and print. Compare the
    two originals to notes 1 and 2. Check ownership, identity and omissions.
 5. Sign out, sign back in and resume without a conversation. Locate both
    next searches by business and address.
 
-Record reviewer, revision, host, A.2–A.6 findings and verdict in GEN-32.
-A discrepancy or skipped step leaves review incomplete. Recheck the
-affected case after correction. The automated sample deliberately includes
-three blocked attempts and a partial partnership search.
+The automated sample deliberately includes three blocked attempts and a
+partial partnership search. Preserve the owner's actual attempt history
+when preparing a separate sample from a disposable fictional copy.
 
 ### Sample report
 
@@ -81,6 +104,13 @@ A.1–A.6 share one history per host. Bell uses its own tree. Use the
 | A.7 | Passed | Passed | Two Alex Bells → mistaken attribution withdrawn. Both histories retained, boarder unidentified. Keyboard return and 320 px comparison checked. | Profile rename left “Alex Bell, 19, boarder.” intact. Restricted profile invalidated confirmation. |
 
 ## Reproduce and inspect
+
+Keep each host's `open` output in a separate Playwright output directory
+before running other suites. Collect `reed-Letter.pdf`, `reed-A4.pdf`
+and `reed-resume-{320,1280}.png` with the build and host. The browser
+compares the narrow view before and after a wide resize. Inspect the PDFs
+for legibility and compare the two hosts' screenshots under matching
+browser conditions. Keep private artifacts local.
 
 Run `pnpm check` and `pnpm --filter @folkledger/web run test:controls`.
 Follow the [host commands](../../.github/workflows/ci.yml) in disposable

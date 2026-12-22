@@ -443,6 +443,7 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
         await button('Cancel preview').click();
         await expect(page.getByText(/No other path connects/)).toHaveCount(0);
         await expect(toggle).toBeFocused();
+        await expect(toggle).toBeInViewport();
       }
       await button('Preview withdrawal').click();
       await page.route(
@@ -706,6 +707,15 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
         ignoreCase: true,
       });
       await expect(sheet.locator('footer li')).toHaveCount(4);
+      await expect(sheet.locator('footer li').nth(0)).toContainText(
+        'Directory, page 118',
+      );
+      await expect(sheet.locator('footer li').nth(1)).toContainText(
+        'Index, entry 17',
+      );
+      await expect(sheet).toContainText('Both references trace to one origin');
+      await expect(sheet).toContainText('Ownership remains unresolved');
+      await expect(sheet).not.toContainText(/Martha (Reid )?worked as a clerk/);
       for (const width of [320, 1280]) {
         await page.setViewportSize({ width, height: 800 });
         expect(
@@ -720,6 +730,7 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
         .getByRole('link', { name: 'Reference 3', exact: true })
         .press('Enter');
       await expect(sheet.locator('footer li').nth(2)).toBeFocused();
+      await expect(sheet.locator('footer li').nth(2)).toBeInViewport();
       await sheet
         .getByRole('link', { name: 'Return to passage 3' })
         .press('Enter');
@@ -794,11 +805,25 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
       ).toBe(true);
       await page.keyboard.press('Tab');
       await expect(button('Review search history')).toBeFocused();
+      await expect(button('Review search history')).toBeInViewport();
+      const captureResume = async (width: number) => {
+        await page.setViewportSize({ width, height: 800 });
+        return resume.screenshot({
+          path: test.info().outputPath(`reed-resume-${width}.png`),
+          animations: 'disabled',
+        });
+      };
+      const narrow = await captureResume(320);
+      await captureResume(1280);
+      await page.setViewportSize({ width: 320, height: 800 });
+      const restored = await resume.screenshot({ animations: 'disabled' });
+      expect(restored.equals(narrow)).toBe(true);
       await page.keyboard.press('Enter');
       const filter = page.getByRole('searchbox', {
         name: /Directory, page 118/,
       });
       await expect(filter).toBeFocused();
+      await expect(filter).toBeInViewport();
       const location = page.url();
       await page.keyboard.type('unlisted term');
       await expect(

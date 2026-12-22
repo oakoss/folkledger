@@ -50,8 +50,10 @@ before GEN-11 generates the authentication schema.
 **Review responsibilities.** Codex runs the
 [first build checks](verification/README.md#scaffold) and records revisions,
 host results, failed controls and a sample report. The project owner
-repeats the correction and resumption, checks the printout against the
-scan and signs off on A. Record the reviewer and any outstanding limits.
+judges the clarity of correction, reversal and resumption, compares the
+printout with both sources and gives a verdict on A. Reuse the
+[automated evidence](verification/reed.md#owner-walkthrough).
+Record the reviewer and any outstanding limits.
 Later demonstration owners remain open.
 
 Start with one local operator, generated files and disposable test

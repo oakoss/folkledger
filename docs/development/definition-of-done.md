@@ -57,7 +57,7 @@ the workspace provides them and a clean checkout verifies them.
 | Reviewer | Evidence |
 | --- | --- |
 | Codex · GEN-31 | Rehearse A.1–A.6 in sequence and A.7 separately on both local hosts. Provide a reproducible fixture, build, histories, negative results and printed sample. |
-| Project owner · GEN-32 | Repeat A.2–A.6. Compare D and I with the printout, inspect reversal and resumption, and record acceptance or discrepancies. |
+| Project owner · GEN-32 | Use the [A.2–A.6 evidence](../verification/reed.md#owner-walkthrough). Judge correction, reversal and ease of resumption. Compare D and I with the printout and record acceptance or discrepancies. |
 
 GEN-31 checks the [replacement map](../verification/replays/README.md#replacement-map)
 against the actual tests and recorded controls. A research run cannot
