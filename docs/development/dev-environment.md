@@ -48,6 +48,11 @@ For a walkthrough, bootstrap without the preview and replay the fictional
 case. Start a fresh browser session. Old retries and Bell predecessors
 cannot be reused. Incompatible encrypted drafts stay untouched.
 
+On builds that still accept the old journal, a successful startup does
+not establish compatibility. A pending refresh with a UUIDv4 operation
+can make the whole question unavailable. Check the store's origin
+before retrying a read or submitting another edit.
+
 Reset archives the previous store and starts a new history. If any work
 must survive, keep the old build and store together until a reviewed
 migration preserves references and retry receipts. Never edit applied
