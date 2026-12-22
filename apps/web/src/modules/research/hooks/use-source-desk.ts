@@ -6,6 +6,7 @@ import type {
   ResearchInput,
   SourceCommand,
 } from '@folkledger/contracts';
+import type { Editions } from '../lib/edition';
 import { research } from '#/modules/research/messages';
 import { readOutcome } from '../lib/outcome';
 import { submitResearch } from '../api/submit-research.functions';
@@ -201,15 +202,17 @@ export function useSourceDesk({
   async function printEdition(
     fragmentId: string,
     id: string,
-    print: () => void,
+    print: (edition: Editions['issued'][number]) => void,
   ) {
     const latest = await refreshQuestion('print');
     if (!latest) return;
     const current = latest.evidence.find(
       (item) => item.fragmentId === fragmentId,
     )?.source?.editions;
-    if (current?.issued.some((edition) => edition.id === id && !edition.stale))
-      print();
+    const allowed = current?.issued.find(
+      (edition) => edition.id === id && !edition.stale,
+    );
+    if (allowed) print(allowed);
     else setNotice(research.edition.unavailable());
   }
 

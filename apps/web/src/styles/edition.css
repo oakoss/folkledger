@@ -1,0 +1,151 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  font:
+    100%/1.5 Georgia,
+    serif;
+  color: #192e2b;
+  background: white;
+}
+body {
+  margin: auto;
+  max-width: 43rem;
+  padding: 1.2rem;
+  overflow-wrap: anywhere;
+}
+h1,
+h2,
+h3,
+p,
+ol {
+  margin: 0;
+}
+h1,
+h2 {
+  line-height: 1.18;
+  font-weight: normal;
+  color: #113f37;
+}
+h1 {
+  font-size: 2rem;
+  margin: 0.5rem 0 0.7rem;
+}
+h2 {
+  font-size: 1.45rem;
+  margin: 1.1rem 0 0.42rem;
+}
+h3,
+.edition-label,
+.edition-lead strong {
+  font:
+    bold 1rem/1.4 Arial,
+    sans-serif;
+  color: #154d43;
+}
+.edition-label {
+  border-bottom: 1.5pt solid #376459;
+  padding-bottom: 0.45rem;
+  letter-spacing: 0.025em;
+}
+p + p,
+li > a,
+li > h3 + a {
+  margin-top: 0.32rem;
+}
+li > a {
+  display: inline-block;
+}
+.edition-lead {
+  border-left: 3pt solid #287468;
+  padding-left: 0.8rem;
+  margin: 0.75rem 0;
+}
+a {
+  color: #074f68;
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+a:focus-visible,
+:target {
+  outline: 2px solid #155c53;
+  outline-offset: 3px;
+}
+ol {
+  padding-left: 1.65rem;
+}
+li {
+  padding-left: 0.25rem;
+  margin-top: 0.6rem;
+}
+sup {
+  position: static;
+  vertical-align: baseline;
+  font-size: 1em;
+}
+.whitespace-pre-wrap {
+  white-space: pre-wrap;
+}
+li::marker {
+  font-weight: bold;
+}
+article > :is(section, footer) {
+  margin-top: 3rem;
+}
+article > div p {
+  margin-top: 0.35rem;
+}
+h1,
+h2,
+h3,
+.edition-label {
+  break-after: avoid;
+}
+li,
+.edition-lead {
+  break-inside: avoid;
+}
+p {
+  widows: 3;
+  orphans: 3;
+}
+@media print {
+  /* Block items keep multi-paragraph entries inside a PDF list body. */
+  li {
+    display: block;
+    padding: 0;
+  }
+  ol {
+    padding: 0;
+  }
+  footer ol {
+    counter-reset: note;
+  }
+  footer li {
+    counter-increment: note;
+  }
+  footer h3::before {
+    content: counter(note) '. ';
+  }
+  @page {
+    margin: 17mm 18mm;
+    @bottom-center {
+      content: 'Private  ·  ' counter(page) ' / ' counter(pages);
+      font: 11pt Georgia;
+    }
+  }
+  body {
+    padding: 0;
+    max-width: none;
+  }
+  html {
+    font-size: 12pt;
+  }
+  article > :is(section, footer) {
+    break-before: page;
+    margin-top: 0;
+  }
+  article > :is(section, footer) h2:first-of-type {
+    margin-top: 0.8rem;
+  }
+}

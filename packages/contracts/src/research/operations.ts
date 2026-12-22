@@ -191,7 +191,7 @@ const report = type({
     leads: text.array(),
   },
   '+': 'reject',
-  template: "'reed-v1'",
+  template: "'reed-v1' | 'reed-v2'",
   format: "'en-US/Gregorian/UTC'",
   audience: "'self'",
   title: text,

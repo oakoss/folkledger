@@ -20,6 +20,8 @@ type SourceDate = typeof dateInput.infer;
 type Inputs = {
   'research.argument.accepted': { occupation: string };
   'research.edition.accepted': { occupation: string };
+  'research.edition.summary': { name: string; occupation: string };
+  'research.edition.attempt': { number: string };
   'research.argument.accept': { occupation: string };
   'research.argument.aim': { occupation: string };
   'research.edition.archive': { place: string; year: string };
@@ -207,6 +209,22 @@ export const research = {
     issue: () => m['research.edition.issue'](),
     issued: () => m['research.edition.issued'](),
     print: () => m['research.edition.print'](),
+    html: () => m['research.edition.html'](),
+    privacy: () => m['research.edition.privacy'](),
+    document: () => m['research.edition.document'](),
+    conclusion: () => m['research.edition.conclusion'](),
+    summary: (input: Inputs['research.edition.summary']) =>
+      m['research.edition.summary'](input),
+    next: () => m['research.edition.next'](),
+    historyTitle: () => m['research.edition.historyTitle'](),
+    decision: () => m['research.edition.decision'](),
+    details: () => m['research.edition.details'](),
+    study: () => m['research.edition.study'](),
+    attempt: (input: Inputs['research.edition.attempt']) =>
+      m['research.edition.attempt'](input),
+    earlier: () => m['research.edition.earlier'](),
+    sourceNote: () => m['research.edition.sourceNote'](),
+    noteIntro: () => m['research.edition.noteIntro'](),
     prior: () => m['research.edition.prior'](),
     unavailable: () => m['research.edition.unavailable'](),
     accepted: (input: Inputs['research.edition.accepted']) =>
@@ -221,7 +239,6 @@ export const research = {
     duplicate: () => m['research.edition.duplicate'](),
     broken: () => m['research.edition.broken'](),
     stale: () => m['research.edition.stale'](),
-    steps: () => m['research.edition.steps'](),
     credit: () => m['research.edition.credit'](),
     author: () => m['research.edition.author'](),
     contributor: () => m['research.edition.contributor'](),

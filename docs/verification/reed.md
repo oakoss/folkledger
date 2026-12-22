@@ -112,7 +112,7 @@ A.1–A.6 share one history per host. Bell uses its own tree. Use the
 ## Reproduce and inspect
 
 Keep each host's `open` output in a separate Playwright output directory
-before running other suites. Collect `reed-Letter.pdf`, `reed-A4.pdf`
+before running other suites. Collect `reed.html`, `reed-Letter.pdf`, `reed-A4.pdf`
 and `reed-resume-{320,1280}.png` with the build and host. The browser
 compares the narrow view before and after a wide resize. Inspect the PDFs
 for legibility and compare the two hosts' screenshots under matching
@@ -143,12 +143,59 @@ Keep failure diagnostics and credentials out of the packet.
 
 From apps/web with the host port and synthetic owner password set, run
 `pnpm exec playwright test tests/smoke/open.spec.ts --workers=1 --output=test-results/reed`
-with seeded inputs and no existing questions. Copy `reed-Letter.pdf` and
-`reed-A4.pdf` out before another run. Each of eight local Chromium PDFs
-had two pages and eight named destinations. All 14 link annotations
-resolved to four distinct targets per document. The text, link targets
-and metadata contained no UUIDs. Physical printing, hosted D1,
-independent review and paid services remain unverified.
+with seeded inputs and no existing questions.
+
+## Accessible editions
+
+Use **Save HTML edition** for adjustable text and keyboard reading.
+Both export actions refresh access and require a current private edition.
+Review and reissue earlier formats before exporting. The standalone file
+contains private notes and history. Keep it local. Revoking access cannot
+recall a copy. Print from the issued edition, disable browser headers and
+footers and check the author and path in the saved PDF before sharing.
+
+The Reed smoke test opens the downloaded file, checks citation destinations
+and keyboard return, runs axe at 320 CSS pixels with enlarged text and
+spacing, and compares the isolated print document to the download. It
+intercepts the print call. It checks Chromium PDF tags, bookmarks, language
+and metadata separately. Removing tagging and outlines lost the structure
+tree, heading and outline markers. These checks cannot certify PDF/UA.
+
+The revised owner sample reflowed at 200% text and returned focus from
+note 1 in Chromium, Firefox and WebKit. Check with VoiceOver in the intended
+reader too. Navigate by heading, listen for the source and number at a
+citation, follow it and return to the passage. Confirm that page furniture
+does not interrupt the reasoning and the list entries remain intelligible.
+Record reader and OS alongside any reading order or pronunciation problems.
+
+### Offline PDF trial
+
+Generate from the trusted fictional HTML in an offline environment with
+WeasyPrint 70.0, DejaVu and Liberation fonts. Use an additional stylesheet
+containing `@page { size: Letter !important }` for Letter. In the directory
+with the exported file, run the following with veraPDF 1.30.4 installed.
+
+```sh
+weasyprint --pdf-variant pdf/ua-1 reed.html ua-A4.pdf
+weasyprint --pdf-variant pdf/ua-1 -s letter.css reed.html ua-Letter.pdf
+verapdf -f ua1 --format text ua-A4.pdf ua-Letter.pdf
+```
+
+Require a PASS for each file. Default list markers caused invalid list
+bodies in this renderer. Block items with explicit attempt and note
+numbers preserved list bodies. Both sizes passed on local Node/SQLite
+and Worker/D1 exports and on an isolated copy of the owner's Reed study.
+All link annotations resolved internally. The owner's sample had three
+pages and ten links in each size. Longer histories can add pages.
+All four tagged Playwright comparisons from the two hosts failed PDF/UA-1,
+including link descriptions and metadata. Keep the renderer external to
+both hosts pending a deployment decision. No report was uploaded.
+
+[WeasyPrint](https://doc.courtbouillon.org/weasyprint/stable/common_use_cases.html#pdf-ua-universal-accessibility)
+uses HTML order for PDF content.
+[veraPDF](https://docs.verapdf.org/validation/) checks machine-verifiable
+requirements only. Screen reader use, the native print dialog on this build,
+physical printing, hosted D1 and independent review remain unverified.
 
 ## Replacement audit
 

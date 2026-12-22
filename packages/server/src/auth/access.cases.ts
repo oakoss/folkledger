@@ -798,6 +798,20 @@ export function verifyAccess(
     expect(await send(issue)).toEqual({ status: 'denied' });
   });
 
+  test('retain earlier reports for review and require a new issue for export', async () => {
+    const { send, issue, store, reports } = await editionCase();
+    expect(await send(issue)).toMatchObject({ status: 'applied' });
+    await store.commit([
+      {
+        sql: "UPDATE reed_edition SET report=json_set(report,'$.template','reed-v1'),snapshot=lower(hex(randomblob(32)))",
+      },
+    ]);
+    expect(await reports()).toMatchObject({
+      preview: { report: { template: 'reed-v2' } },
+      issued: [{ stale: true, report: { template: 'reed-v1' } }],
+    });
+  });
+
   test('restored write access requires fresh review and permits reissue', async () => {
     const { send, issue, store, view, reports, draft, decide } =
       await editionCase();

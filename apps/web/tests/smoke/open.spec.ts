@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import AxeBuilder from '@axe-core/playwright';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { expect, test } from '@playwright/test';
 import { inventory } from './cache';
 
@@ -727,7 +728,10 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
         ).toBe(true);
       }
       await sheet
-        .getByRole('link', { name: 'Reference 3', exact: true })
+        .getByRole('link', {
+          name: 'Reference 3 · Directory, page 118',
+          exact: true,
+        })
         .press('Enter');
       await expect(sheet.locator('footer li').nth(2)).toBeFocused();
       await expect(sheet.locator('footer li').nth(2)).toBeInViewport();
@@ -735,44 +739,106 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
         .getByRole('link', { name: 'Return to passage 3' })
         .press('Enter');
       await expect(
-        sheet.getByRole('link', { name: 'Reference 3', exact: true }),
+        sheet.getByRole('link', {
+          name: 'Reference 3 · Directory, page 118',
+          exact: true,
+        }),
       ).toBeFocused();
       await expect(button('Print issued edition')).toHaveCount(0);
+      await expect(button('Save HTML edition')).toHaveCount(0);
+      await page.addInitScript(() => {
+        window.print = () => {
+          document.documentElement.dataset.printed = 'true';
+        };
+      });
       await button('Approve and issue').click();
       await expect(page.getByRole('status')).toContainText('Edition issued');
       await page.reload();
       await expect(panel.locator('details')).toHaveCount(1);
       await panel.locator('summary').click();
-      await page.evaluate(() => {
-        window.print = () => {};
+      const saved = page.waitForEvent('download');
+      await button('Save HTML edition').click();
+      const file = test.info().outputPath('reed.html');
+      await (await saved).saveAs(file);
+      expect(readFileSync(file, 'utf8')).not.toMatch(
+        /<script|127\.0\.0\.1|localhost|[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}/i,
+      );
+      const reader = await page.context().newPage();
+      await reader.goto(pathToFileURL(file).href);
+      await expect(reader).toHaveTitle('Private research report');
+      await expect(reader.locator('html')).toHaveAttribute('lang', 'en-US');
+      await expect(reader.getByRole('heading', { level: 1 })).toHaveCount(1);
+      const paper = reader.getByRole('main');
+      await expect(paper).toContainText('Private · Only you');
+      await expect(paper).toContainText('Reviewed by the researcher');
+      await expect(paper).not.toContainText('Withdraw access');
+      await expect(paper.getByRole('link')).toHaveCount(10);
+      expect(
+        await reader.evaluate(() =>
+          Array.from(document.links).every(
+            (a) =>
+              a.getAttribute('href')?.startsWith('#') &&
+              document.getElementById(a.hash.slice(1)),
+          ),
+        ),
+      ).toBe(true);
+      await reader.setViewportSize({ width: 320, height: 720 });
+      const large = await reader.addStyleTag({
+        content:
+          'html{font-size:200%} *{line-height:1.5!important;letter-spacing:.12em;word-spacing:.16em} p{margin-bottom:2em}',
       });
+      expect(
+        await reader.evaluate(() => document.documentElement.scrollWidth),
+      ).toBe(320);
+      const citation = reader.getByRole('link', {
+        name: 'Reference 1 · Directory, page 118',
+      });
+      await reader.keyboard.press('Tab');
+      await expect(citation).toBeFocused();
+      await reader.keyboard.press('Enter');
+      await expect(reader.locator('footer li').first()).toBeFocused();
+      await reader.keyboard.press('Tab');
+      await expect(
+        reader.getByRole('link', { name: /Return to passage 1/ }),
+      ).toBeFocused();
+      await reader.keyboard.press('Enter');
+      await expect(citation).toBeFocused();
+      const audit = await new AxeBuilder({ page: reader }).analyze();
+      expect(audit.violations).toEqual([]);
+      await large.evaluate((node) => node.parentNode?.removeChild(node));
       for (const format of ['Letter', 'A4']) {
-        await button('Print issued edition').click();
-        await expect(page.locator('.edition-print')).toHaveCount(1);
-        await page.emulateMedia({ media: 'print' });
-        await expect(panel).toBeHidden();
-        const paper = page.locator('.edition-print');
-        await expect(paper).toBeVisible();
-        await expect(paper).toContainText('Directory, page 118');
-        await expect(paper).toContainText('Index, entry 17');
-        await expect(paper).not.toContainText('Withdraw access');
-        await expect(paper).toContainText('Reviewed by the researcher');
-        expect(await paper.innerHTML()).not.toMatch(
-          /[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}/i,
-        );
-        await expect(paper).toHaveCSS('page', 'reed-edition');
-        await expect(paper).toContainText('Private · Only you');
-        const marker = paper.locator('sup').first();
-        await expect(marker).toHaveCSS('position', 'static');
-        await expect(marker).toHaveCSS('vertical-align', 'baseline');
-        const pdf = await page.pdf({ format });
-        expect(
-          pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length,
-        ).toBeGreaterThan(1);
+        const pdf = await reader.pdf({ format, tagged: true, outline: true });
         writeFileSync(test.info().outputPath(`reed-${format}.pdf`), pdf);
-        await page.emulateMedia({ media: 'screen' });
-        await expect(paper).toHaveCount(0);
+        const raw = pdf.toString('latin1');
+        expect(raw.match(/\/Type\s*\/Page\b/g)?.length).toBeGreaterThan(1);
+        for (const tag of [
+          '/StructTreeRoot',
+          '/Outlines',
+          '/Lang (en-US)',
+          '/S /H1',
+          '/S /Link',
+        ])
+          expect(raw.includes(tag), tag).toBe(true);
+        expect(/\/Author\b|127\.0\.0\.1|file:\/\//.test(raw)).toBe(false);
       }
+      await reader.close();
+      await button('Print issued edition').click();
+      const frame = page.locator('iframe[title="Private research report"]');
+      const printed = frame.contentFrame().locator('html');
+      await expect(printed).toHaveAttribute('data-printed', 'true');
+      expect(
+        await printed.evaluate(
+          (node) =>
+            '<!doctype html>' +
+            node.outerHTML.replace(' data-printed="true"', ''),
+        ),
+      ).toEqual(readFileSync(file, 'utf8'));
+      await frame.evaluate((node) =>
+        (node as HTMLIFrameElement).contentWindow!.dispatchEvent(
+          new Event('afterprint'),
+        ),
+      );
+      await expect(frame).toHaveCount(0);
     });
     await test.step('resume the reviewed question and filter private searches by keyboard', async () => {
       await button('Sign out').press('Enter');
