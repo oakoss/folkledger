@@ -35,6 +35,8 @@ owner's milestone verdict separate from implementation checks.
   identify what remains and when it will be checked.
 - [ ] For interface changes, test keyboard, touch, assistive technology,
   narrow layouts, locale, focus and hydration. Inspect print when relevant.
+  Cover reproducible [exploratory findings](testing.md#automate-repeatable-acceptance-checks)
+  with regression tests and record any outstanding human judgments.
 - [ ] Verify a clean start without imported data or optional services.
   Record development and production build results for each affected
   local host (Workers/D1 and Compose/SQLite).

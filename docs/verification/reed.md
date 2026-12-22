@@ -6,7 +6,12 @@ Codex exercised the fictional Reed researcher on local builds. The
 expected effects and the [clause map](../specs/reed.md#evidence-for-review)
 applies to both host columns, including access, retry and fallback rules.
 
-**Owner review is unverified.** GEN-32 requires a separate verdict.
+**Owner verdict pending.** The owner exercised correction, reversal,
+search logging, argument review and edition preview on local Node/SQLite
+at `3182702`. The remaining personal checks are the issued printout and
+an unprompted return to Reed. Include the reported loss of place after
+linking and withdrawal in the verdict. GEN-52 through GEN-56 track the
+usability follow-ups.
 Protected use, invitations, distribution and release remain closed.
 Missing recovery, isolation or update evidence keeps its respective
 [S11 gate](../specs/operations.md#s11) closed even with a complete table.
@@ -25,7 +30,8 @@ actions on both hosts, including reload, retry, issuance and sign-in.
    [entry 17](../specs/fixtures/reed-index.svg). Can you distinguish the
    recorded occupation from the uncertain name and ownership? Check that
    the privacy label, references and page breaks are easy to follow.
-3. **Return (A.6).** On your usual device, reopen Reed without guidance.
+3. **Return (A.6).** On your usual device, sign out, sign back in and
+   reopen Reed without guidance.
    Can you tell what remains open and where to look next? Flag friction
    with scrolling, keyboard use or any assistive technology you use.
 
