@@ -28,6 +28,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@folkledger/core": "workspace:*",
     "drizzle-orm": "1.0.0-rc.6"
   },
   "devDependencies": {

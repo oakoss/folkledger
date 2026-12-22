@@ -11,6 +11,8 @@ The owner separately authorized GEN-7 scaffolding. Release remains unapproved.
 
 ## Approval and revision history
 
+On 21 December 2026 the owner adopted [UUIDv7](../adrs/0039-developer-workflow.md#application-identifiers) for application IDs under the shared contract.
+
 On 20 December 2026 the owner accepted the [GEN-9 host and package
 decisions](../dependencies/README.md#gen-9-host-and-package-decisions).
 They update [S39](foundation.md#s39) and [S41](operations.md#s41).
@@ -86,6 +88,12 @@ ships, what can be disabled and what stays out.
   Apply the same filter to nested references, ordering, counts, errors,
   attachments and generated views. Protect source bytes as strictly as
   their metadata. Withhold existence when discovery is forbidden.
+- **Identifiers.** Generate canonical lowercase UUIDv7 text for application
+  records, operations and independent correlation references. Keep the
+  operation ID across retries. Reject malformed, nil and older operation
+  IDs. Bell permits nil only as the initial predecessor. Use revisions or
+  explicit sequences for order and concurrency. Preserve fixed fixture
+  labels and external IDs. Generate secrets and tokens independently.
 - **Change.** Accept only operation-specific fields. Bind a retryable
   mutation to its operation identity, target, reviewed versions and intent.
   Derive actor and audit time on the server. Validate the entire affected

@@ -70,7 +70,15 @@ export default defineConfig({
       rules: {
         'no-restricted-imports': [
           'error',
-          restrictImports([...privateImports, '@folkledger/**']),
+          {
+            ...restrictImports([
+              ...privateImports,
+              '@folkledger/**',
+              '!@folkledger/core',
+              '!@folkledger/core/ids',
+            ]),
+            paths: ['@folkledger/core'],
+          },
         ],
       },
     },

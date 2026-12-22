@@ -1,3 +1,4 @@
+import { newFragmentId } from '@folkledger/core/ids';
 import { editionStatement, editions, type IssueEdition } from './editions.ts';
 import { sql, type SQL } from 'drizzle-orm';
 import type { AuthDatabase } from '../auth/relations.ts';
@@ -249,7 +250,7 @@ export async function recordSource(
   if (attachment && !file) return 'invalidInput';
   const action = input.kind === 'recordActivity' ? input.action : 'imported';
   const fragment =
-    input.kind === 'attachSource' ? crypto.randomUUID() : input.fragmentId;
+    input.kind === 'attachSource' ? newFragmentId() : input.fragmentId;
   const citation =
     input.kind === 'recordReading' || input.kind === 'relateIndex'
       ? input

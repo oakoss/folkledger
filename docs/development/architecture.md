@@ -13,9 +13,9 @@ when deciding who owns an effect.
 | Web browser code | Public exports of contracts and portable core | Server modules, storage clients and host bindings |
 | Web server adapters | Contracts, core and the appropriate server entry point | Independent copies of authorization or evidence rules |
 | Contracts | Portable dependencies such as ArkType | Generated database imports and ambient host globals |
-| Core | Pure domain code, with no runtime package dependencies | I/O, React, validators tied to a transport and system clocks |
+| Core | Pure domain rules at the root and isolated ID generation in `@folkledger/core/ids` | I/O, React, validators tied to a transport and system clocks |
 | Server | Core, contracts, database and runtime-specific integrations | UI and routing dependencies |
-| Database | Schema, relations, queries, migrations and host-specific drivers | Server services, authentication policy and browser imports |
+| Database | Schema, relations, queries, migrations, host-specific drivers and `@folkledger/core/ids` | Server services, authentication policy and browser imports |
 
 Keep Better Auth configuration in server. Generate its tables into database
 without importing server back into database. Pass scoped operations through
@@ -81,6 +81,9 @@ and the Node and Worker entries. Keep the Nitro lifecycle plugin in
 the app, both TypeScript configurations and the client import checks.
 
 ### Package imports
+
+Choose the constructor for the ID's purpose from [core/ids](../../packages/core/src/ids.ts).
+Reuse the original operation on retry. See the [shared contract](../specs/README.md#shared-contract).
 
 Use explicit public exports between packages. Import research persistence
 from `@folkledger/database/research` and authentication and grant helpers

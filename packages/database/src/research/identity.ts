@@ -1,3 +1,4 @@
+import { newIdentityId } from '@folkledger/core/ids';
 import { sql, type SQL } from 'drizzle-orm';
 import type { AuthDatabase } from '../auth/relations.ts';
 import { digest } from './acquisition.ts';
@@ -209,8 +210,8 @@ export async function identityStatement(
     left_id,right_id,basis,dependencies,decision)
     SELECT ${operationId},g.tree_id,${questionId},${questionRevision},${fragmentId},${originId},
     ${sourceRevision},${readingRevision},g.actor_id,g.user_id,g.revision,${at},${Date.parse(at) + 30 * 86400000},${fingerprint},
-    COALESCE((SELECT left_id FROM reed_identity WHERE fragment_id=${fragmentId} AND actor_id=g.actor_id AND user_id=g.user_id AND decision='neither'),lower(hex(randomblob(16)))),
-    COALESCE((SELECT right_id FROM reed_identity WHERE fragment_id=${fragmentId} AND actor_id=g.actor_id AND user_id=g.user_id AND decision='neither'),lower(hex(randomblob(16)))),
+    COALESCE((SELECT left_id FROM reed_identity WHERE fragment_id=${fragmentId} AND actor_id=g.actor_id AND user_id=g.user_id AND decision='neither'),${newIdentityId()}),
+    COALESCE((SELECT right_id FROM reed_identity WHERE fragment_id=${fragmentId} AND actor_id=g.actor_id AND user_id=g.user_id AND decision='neither'),${newIdentityId()}),
     ${input.basis},json_object('I',${fragmentId},'D',${originId},'O',${readingRevision},'H',1,'P',1,'U',1),${input.decision}
     ${authority} AND ${sql.join(copies.checks, sql` AND `)}
     AND NOT EXISTS(SELECT 1 FROM source_event WHERE operation_id=${operationId})

@@ -1,3 +1,4 @@
+import type { OperationId } from '@folkledger/core/ids';
 import { sql, type SQL } from 'drizzle-orm';
 import type { AuthDatabase } from '../auth/relations.ts';
 import { rows, type Authority } from './questions.ts';
@@ -63,7 +64,7 @@ export async function currentReading(
 export async function proposalReceipt(
   db: AuthDatabase,
   grant: Reader,
-  operationId: string,
+  operationId: OperationId,
 ) {
   const [p] = await rows<{
     actorId: string;

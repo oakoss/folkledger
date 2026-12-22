@@ -1,3 +1,4 @@
+import { newOperationId, type OperationId } from '@folkledger/core/ids';
 import { deploy } from '@folkledger/database/deployment';
 import { withdrawalImpact } from '@folkledger/core';
 import {
@@ -11,6 +12,16 @@ import { research, type ResearchStore } from '../research/service.ts';
 import { bootstrapReedOwner, reedAccess } from './access.ts';
 import { captureReads, measure } from './performance.cases.ts';
 
+const operations = new Map<string, OperationId>();
+
+function op(label: string) {
+  const existing = operations.get(label);
+  if (existing) return existing;
+  const id = newOperationId();
+  operations.set(label, id);
+  return id;
+}
+
 const settings = {
   FOLKLEDGER_MODE: 'fictional',
   FOLKLEDGER_AUTH_SECRET: crypto.randomUUID() + crypto.randomUUID(),
@@ -20,7 +31,7 @@ const read = { kind: 'readQuestion', treeId: 'reed', questionId: 'Q' } as const;
 const write = {
   kind: 'createQuestion',
   treeId: 'reed',
-  operationId: 'create-Q',
+  operationId: op('create-Q'),
   text: 'Who owned the shop?',
 } as const;
 
@@ -87,7 +98,7 @@ export function verifyAccess(
       const result = await send({
         ...target,
         kind: 'attachSource',
-        operationId,
+        operationId: op(operationId),
         content: directory(index),
         acquisition: operationId,
         rights,
@@ -100,7 +111,7 @@ export function verifyAccess(
           kind: 'recordActivity',
           fragmentId: item.fragmentId,
           action: index ? 'located' : 'inspected',
-          operationId: 'check-' + operationId,
+          operationId: op('check-' + operationId),
         }),
       ).toMatchObject({ status: 'applied' });
       return item;
@@ -117,7 +128,7 @@ export function verifyAccess(
       refreshDrafts(
         session.db,
         { ...grant, sessionId: grant.sessionId! },
-        { workId, questionId, fragmentId },
+        { workId: op(workId), questionId, fragmentId },
         graph,
       );
     expect(
@@ -125,7 +136,7 @@ export function verifyAccess(
         ...target,
         kind: 'recordReading',
         name: 'Mary Reed',
-        operationId: 'O',
+        operationId: op('O'),
         fragmentId,
       }),
     ).toMatchObject({ status: 'applied' });
@@ -133,7 +144,7 @@ export function verifyAccess(
       await send({
         ...target,
         kind: 'relateIndex',
-        operationId: 'link',
+        operationId: op('link'),
         fragmentId: i.fragmentId,
         originId: fragmentId,
       }),
@@ -149,17 +160,17 @@ export function verifyAccess(
       kind: 'proposeCorrection',
       treeId: 'reed',
       sourceRevision: 1,
-      operationId: 'edit',
+      operationId: op('edit'),
       reason: 'Page 118 gives an initial.',
     };
     const accept = {
       ...target,
       ...base,
       kind: 'reviewCorrection',
-      proposalId: 'edit',
+      proposalId: op('edit'),
       original: 'Mary Reed',
       decision: 'accept',
-      operationId: 'accept',
+      operationId: op('accept'),
     };
     return {
       ...session,
@@ -184,7 +195,7 @@ export function verifyAccess(
       fragmentId: indexId,
       originId: fragmentId,
       decision: 'link',
-      operationId: 'L',
+      operationId: op('L'),
       basis: 'Compare the index with the Nashville household.',
       readingRevision: 1,
     };
@@ -209,8 +220,33 @@ export function verifyAccess(
         ),
       );
     expect(
-      await send({ ...review, decision: 'neither', operationId: 'abstain' }),
+      await send({
+        ...review,
+        decision: 'neither',
+        operationId: op('abstain'),
+      }),
     ).toMatchObject({ status: 'applied' });
+    const ids =
+      await store.read(`SELECT id FROM user UNION ALL SELECT id FROM account
+      UNION ALL SELECT id FROM session UNION ALL SELECT actor_id FROM tree_grant`);
+    const identities = await store.read(
+      'SELECT left_id, right_id FROM reed_identity',
+    );
+    expect(identities).toHaveLength(1);
+    expect(ids).toHaveLength(5);
+    const generated = [
+      ...ids.map((row) => row.id),
+      identities[0]?.left_id,
+      identities[0]?.right_id,
+      target.questionId,
+      fragmentId,
+      indexId,
+    ];
+    expect(new Set(generated).size).toBe(generated.length);
+    for (const id of generated)
+      expect(id).toMatch(
+        /^[a-f0-9]{8}-[a-f0-9]{4}-7[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/,
+      );
     expect(await store.read('SELECT * FROM reed_dependency')).toEqual([]);
     expect(await send({ ...review, treeId: 'control' })).toEqual({
       status: 'denied',
@@ -297,7 +333,7 @@ export function verifyAccess(
       fragmentId: indexId,
       originId: fragmentId,
       readingRevision: 2,
-      operationId: 'split',
+      operationId: op('split'),
       snapshot: link.snapshot,
       basis: 'The directory does not establish membership in this household.',
     };
@@ -310,8 +346,8 @@ export function verifyAccess(
     );
     await store.commit([
       {
-        sql: `INSERT INTO reed_connection VALUES ('L',?,'third'),('L',?,'third')`,
-        args: [link.left, link.right],
+        sql: "INSERT INTO reed_connection VALUES (?,?,'third'),(?,?,'third')",
+        args: [op('L'), link.left, op('L'), link.right],
       },
     ]);
     expect(await send({ ...check, snapshot: updated.snapshot })).toEqual({
@@ -328,7 +364,7 @@ export function verifyAccess(
     });
     expect(await store.read('SELECT * FROM reed_withdrawal')).toEqual([]);
     await store.commit([
-      { sql: "DELETE FROM reed_connection WHERE link_id='L'" },
+      { sql: 'DELETE FROM reed_connection WHERE link_id=?', args: [op('L')] },
     ]);
     await store.commit([
       { sql: "UPDATE tree_grant SET revision=revision+1 WHERE tree_id='reed'" },
@@ -351,10 +387,10 @@ export function verifyAccess(
     expect(await send({ ...confirm, basis: 'Different' })).toMatchObject({
       issue: 'operationConflict',
     });
-    expect(await send({ ...confirm, operationId: 'again' })).toEqual({
+    expect(await send({ ...confirm, operationId: op('again') })).toEqual({
       status: 'stale',
     });
-    expect(await send({ ...approve, operationId: 'undo' })).toEqual({
+    expect(await send({ ...approve, operationId: op('undo') })).toEqual({
       status: 'stale',
     });
     expect(await send({ ...check, snapshot: updated.snapshot })).toEqual({
@@ -366,7 +402,11 @@ export function verifyAccess(
         'SELECT operation_id,link_id,snapshot FROM reed_withdrawal',
       ),
     ).toEqual([
-      { operation_id: 'split', link_id: 'L', snapshot: confirm.snapshot },
+      {
+        operation_id: op('split'),
+        link_id: op('L'),
+        snapshot: confirm.snapshot,
+      },
     ]);
     expect(
       await store.read(
@@ -421,7 +461,7 @@ export function verifyAccess(
       await send({
         ...target,
         kind: 'recordActivity',
-        operationId: 'hide',
+        operationId: op('hide'),
         fragmentId,
         action: 'withdrawn',
       }),
@@ -443,7 +483,7 @@ export function verifyAccess(
     const linked = await send({
       ...pair,
       kind: 'reviewIdentity',
-      operationId: 'L',
+      operationId: op('L'),
       decision: 'link',
       basis: 'Compare these readings.',
     });
@@ -455,7 +495,7 @@ export function verifyAccess(
       await send({
         ...pair,
         kind: 'withdrawIdentity',
-        operationId: 'split',
+        operationId: op('split'),
         snapshot,
         basis: 'Different household.',
       }),
@@ -465,7 +505,7 @@ export function verifyAccess(
       fragmentId,
       kind: 'recordSearch',
       attempt: 'license',
-      operationId: 'gap',
+      operationId: op('gap'),
     };
     expect(await send(search)).toMatchObject({ status: 'applied' });
     async function view() {
@@ -483,7 +523,7 @@ export function verifyAccess(
       snapshot: basis,
       version,
       kind: 'draftArgument',
-      operationId: 'draft',
+      operationId: op('draft'),
       reasoning: 'Employment only.',
       conflict: 'The index expands an initial.',
     };
@@ -492,8 +532,8 @@ export function verifyAccess(
       snapshot: basis,
       version: 1,
       kind: 'decideArgument',
-      draftId: 'draft',
-      operationId: 'decision',
+      draftId: op('draft'),
+      operationId: op('decision'),
       decision: 'accept',
       rationale: 'Page records a clerk.',
     };
@@ -517,7 +557,7 @@ export function verifyAccess(
     const issue = {
       ...target,
       kind: 'issueEdition',
-      operationId: 'edition',
+      operationId: op('edition'),
       originId: fragmentId,
       fragmentId: indexId,
       readingRevision: 1,
@@ -618,7 +658,7 @@ export function verifyAccess(
     });
     expect(await send(issue)).toMatchObject({ status: 'applied' });
     expect(await send(issue)).toMatchObject({ status: 'alreadyApplied' });
-    expect(await send({ ...issue, operationId: 'duplicate' })).toEqual({
+    expect(await send({ ...issue, operationId: op('duplicate') })).toEqual({
       status: 'stale',
     });
     expect((await reports())?.issued).toMatchObject([
@@ -630,7 +670,7 @@ export function verifyAccess(
     expect(updated?.preview).toBeUndefined();
     expect(updated?.issued).toEqual([
       {
-        id: 'edition',
+        id: op('edition'),
         at: expect.any(String),
         stale: true,
         report: preview.report,
@@ -664,17 +704,17 @@ export function verifyAccess(
       if (permission === 'read') expect(await reports()).toBeUndefined();
     }
     expect((await reports())?.preview).toBeUndefined();
-    const reissue = { ...issue, operationId: 'reissue' };
+    const reissue = { ...issue, operationId: op('reissue') };
     expect(await send(reissue)).toEqual({ status: 'stale' });
     const { snapshot, version } = await view();
     expect(
-      await send({ ...draft, operationId: 'revised', snapshot, version }),
+      await send({ ...draft, operationId: op('revised'), snapshot, version }),
     ).toMatchObject({ status: 'applied' });
     expect(
       await send({
         ...decide,
-        operationId: 'review-again',
-        draftId: 'revised',
+        operationId: op('review-again'),
+        draftId: op('revised'),
         snapshot,
         version: version + 1,
       }),
@@ -687,7 +727,7 @@ export function verifyAccess(
       status: 'applied',
     });
     expect((await reports())?.issued).toMatchObject([
-      { id: 'reissue', stale: false },
+      { id: op('reissue'), stale: false },
     ]);
   });
 
@@ -720,7 +760,7 @@ export function verifyAccess(
                 fragmentId,
                 kind: 'recordActivity',
                 action: 'withdrawn',
-                operationId: 'withdraw',
+                operationId: op('withdraw'),
               }),
             ).toMatchObject({ status: 'applied' });
           }
@@ -810,7 +850,7 @@ export function verifyAccess(
     expect(await send(decide)).toEqual({ status: 'stale' });
     expect(await send(draft)).toMatchObject({ status: 'applied' });
     expect(await send(draft)).toMatchObject({ status: 'alreadyApplied' });
-    expect(await send({ ...decide, draftId: 'other' })).toEqual({
+    expect(await send({ ...decide, draftId: op('other') })).toEqual({
       status: 'stale',
     });
     expect(await send(decide)).toMatchObject({ status: 'applied' });
@@ -859,7 +899,7 @@ export function verifyAccess(
     const { send, draft, decide, view, search, proposal, accept } =
       await argumentCase();
     expect(await send(draft)).toMatchObject({ status: 'applied' });
-    expect(await send({ ...search, operationId: 'later' })).toMatchObject({
+    expect(await send({ ...search, operationId: op('later') })).toMatchObject({
       status: 'applied',
     });
     expect(await send(decide)).toEqual({ status: 'stale' });
@@ -873,7 +913,7 @@ export function verifyAccess(
         ...draft,
         snapshot: current.snapshot,
         version: 1,
-        operationId: 'second',
+        operationId: op('second'),
       }),
     ).toMatchObject({ status: 'applied' });
     expect(
@@ -881,7 +921,7 @@ export function verifyAccess(
         ...decide,
         snapshot: current.snapshot,
         version: 2,
-        draftId: 'second',
+        draftId: op('second'),
         decision: 'defer',
       }),
     ).toMatchObject({ status: 'applied' });
@@ -899,13 +939,13 @@ export function verifyAccess(
       await argumentCase();
     expect(await send(draft)).toMatchObject({ status: 'applied' });
     expect(
-      await send({ ...draft, operationId: 'revised', version: 1 }),
+      await send({ ...draft, operationId: op('revised'), version: 1 }),
     ).toMatchObject({ status: 'applied' });
     expect(await send(decide)).toEqual({ status: 'stale' });
     const reject = {
       ...decide,
       version: 2,
-      draftId: 'revised',
+      draftId: op('revised'),
       decision: 'reject',
     };
     expect(await send(reject)).toMatchObject({ status: 'applied' });
@@ -916,7 +956,7 @@ export function verifyAccess(
         fragmentId,
         kind: 'recordActivity',
         action: 'withdrawn',
-        operationId: 'hide',
+        operationId: op('hide'),
       }),
     ).toMatchObject({ status: 'applied' });
     expect(await send(reject)).toEqual({ status: 'denied' });
@@ -939,7 +979,7 @@ export function verifyAccess(
               : target.all<{ manifest?: string }>(query);
           if (rows[0]?.manifest)
             expect(
-              await send({ ...search, operationId: 'race' }),
+              await send({ ...search, operationId: op('race') }),
             ).toMatchObject({ status: 'applied' });
           return rows;
         };
@@ -979,7 +1019,7 @@ export function verifyAccess(
     const linked = await send({
       ...source,
       kind: 'reviewIdentity',
-      operationId: 'L',
+      operationId: op('L'),
       decision: 'link',
     });
     if (!('question' in linked)) throw Error('Missing comparison');
@@ -994,7 +1034,7 @@ export function verifyAccess(
             'batch' in target
               ? await target.all<{ operation?: string }>(query)
               : target.all<{ operation?: string }>(query);
-          if (rows[0]?.operation === 'L')
+          if (rows[0]?.operation === op('L'))
             await store.commit([
               {
                 sql: "INSERT INTO reed_dependency SELECT link_id,node,2,inputs,subject,'Changed story' FROM reed_dependency WHERE node='S' AND revision=1",
@@ -1018,7 +1058,12 @@ export function verifyAccess(
           );
         },
       },
-      { ...source, kind: 'withdrawIdentity', operationId: 'split', snapshot },
+      {
+        ...source,
+        kind: 'withdrawIdentity',
+        operationId: op('split'),
+        snapshot,
+      },
     );
     expect(result).toEqual({ status: 'stale' });
     expect(
@@ -1038,7 +1083,7 @@ export function verifyAccess(
     const rival = {
       ...proposal,
       proposedText: 'M Reed',
-      operationId: 'second',
+      operationId: op('second'),
     };
     expect(await research(other, rival)).toMatchObject({ status: 'applied' });
     const decisions = await Promise.all([
@@ -1047,7 +1092,7 @@ export function verifyAccess(
         ...accept,
         proposalId: rival.operationId,
         proposedText: rival.proposedText,
-        operationId: 'decide-second',
+        operationId: op('decide-second'),
       }),
     ]);
     expect(decisions.map((d) => d.status).sort()).toEqual(['applied', 'stale']);
@@ -1062,7 +1107,7 @@ export function verifyAccess(
     ).toEqual([{ base: 1, proposed: chosen }]);
     const next = {
       ...proposal,
-      operationId: 'third',
+      operationId: op('third'),
       readingRevision: 2,
       proposedText: 'M. Reed (initial)',
     };
@@ -1070,7 +1115,7 @@ export function verifyAccess(
     expect(
       await send({
         ...accept,
-        operationId: 'decide-third',
+        operationId: op('decide-third'),
         proposalId: next.operationId,
         readingRevision: 2,
         original: chosen,
@@ -1128,7 +1173,9 @@ export function verifyAccess(
       status: 'applied',
       state: 'pendingReview',
     });
-    expect(await send({ ...proposal, operationId: 'another' })).toMatchObject({
+    expect(
+      await send({ ...proposal, operationId: op('another') }),
+    ).toMatchObject({
       status: 'applied',
     });
     expect(await load()).toMatchObject({
@@ -1220,9 +1267,13 @@ export function verifyAccess(
       },
     });
     expect(
-      await send({ ...accept, proposalId: 'another', operationId: 'old' }),
+      await send({
+        ...accept,
+        proposalId: op('another'),
+        operationId: op('old'),
+      }),
     ).toEqual({ status: 'stale' });
-    expect(await send({ ...proposal, operationId: 'old-base' })).toEqual({
+    expect(await send({ ...proposal, operationId: op('old-base') })).toEqual({
       status: 'stale',
     });
     expect(
@@ -1234,7 +1285,7 @@ export function verifyAccess(
       await store.read(
         "SELECT operation_id FROM reed_correction WHERE action='accept'",
       ),
-    ).toEqual([{ operation_id: 'accept' }]);
+    ).toEqual([{ operation_id: op('accept') }]);
     expect(await store.read('SELECT * FROM reed_refresh')).toEqual([]);
     expect(await refresh('edit')).toEqual([]);
     expect(await refresh('accept')).toEqual([{ dependent: 'identity' }]);
@@ -1247,13 +1298,13 @@ export function verifyAccess(
       fragmentId: proposal.fragmentId,
       sourceRevision: 1,
       questionRevision: 1,
-      operationId: 'accept',
+      operationId: op('accept'),
     };
     expect(await send(retry)).toMatchObject({ status: 'alreadyApplied' });
     expect(await send({ ...retry, readingRevision: 2 })).toMatchObject({
       status: 'invalid',
     });
-    expect(await send({ ...retry, operationId: 'edit' })).toEqual({
+    expect(await send({ ...retry, operationId: op('edit') })).toEqual({
       status: 'denied',
     });
     expect(await load()).toMatchObject({
@@ -1283,22 +1334,26 @@ export function verifyAccess(
     } = await correctionCase();
     await send(proposal);
     expect(
-      await send({ ...accept, decision: 'decline', operationId: 'declined' }),
+      await send({
+        ...accept,
+        decision: 'decline',
+        operationId: op('declined'),
+      }),
     ).toMatchObject({ status: 'applied' });
     expect(await send(accept)).toEqual({ status: 'stale' });
     expect(await refresh('declined')).toEqual([]);
-    await send({ ...proposal, operationId: 'again' });
+    await send({ ...proposal, operationId: op('again') });
     const next = await attach('replacement');
     const replacement = {
       ...target,
       kind: 'replaceScan',
       fragmentId,
       replacementId: next.fragmentId,
-      operationId: 'replace',
+      operationId: op('replace'),
       readingRevision: 1,
     };
     expect(await send(replacement)).toMatchObject({ status: 'applied' });
-    expect(await send({ ...accept, proposalId: 'again' })).toEqual({
+    expect(await send({ ...accept, proposalId: op('again') })).toEqual({
       status: 'stale',
     });
     expect(await load()).toMatchObject({
@@ -1330,13 +1385,17 @@ export function verifyAccess(
       ...target,
       fragmentId,
       kind: 'recordActivity',
-      operationId: 'withdraw',
+      operationId: op('withdraw'),
       action: 'withdrawn',
     });
     expect(await send(proposal)).toEqual({ status: 'denied' });
     expect(await refresh('replace')).toEqual([]);
     expect(
-      await send({ ...accept, decision: 'decline', operationId: 'declined' }),
+      await send({
+        ...accept,
+        decision: 'decline',
+        operationId: op('declined'),
+      }),
     ).toEqual({ status: 'denied' });
     expect(JSON.stringify(await load())).not.toContain(proposal.reason);
   });
@@ -1358,11 +1417,11 @@ export function verifyAccess(
       acquisition: 'Study',
       rights: 'private',
     };
-    await send({ ...upload, content: directory(true), operationId: 'I' });
+    await send({ ...upload, content: directory(true), operationId: op('I') });
     const saved = await send({
       ...upload,
       content: directory(),
-      operationId: 'D',
+      operationId: op('D'),
     });
     if (!('question' in saved)) throw Error('Missing copies');
     const [index, page] = saved.question.evidence;
@@ -1372,7 +1431,7 @@ export function verifyAccess(
       kind: 'recordSearch',
       fragmentId: page.fragmentId,
       attempt: 'license',
-      operationId: 'first',
+      operationId: op('first'),
     };
     expect(await send(search)).toEqual({ status: 'stale' });
     for (const [copy, action] of [
@@ -1383,7 +1442,7 @@ export function verifyAccess(
         ...target,
         kind: 'recordActivity',
         fragmentId: copy.fragmentId,
-        operationId: action,
+        operationId: op(action),
         action,
       });
     }
@@ -1408,11 +1467,15 @@ export function verifyAccess(
         ...search,
         fragmentId: index.fragmentId,
         attempt: 'indexQuery',
-        operationId: 'query',
+        operationId: op('query'),
       }),
     ).toMatchObject({ status: 'applied' });
     expect(
-      await send({ ...search, attempt: 'pageInspection', operationId: 'page' }),
+      await send({
+        ...search,
+        attempt: 'pageInspection',
+        operationId: op('page'),
+      }),
     ).toMatchObject({ status: 'applied' });
     expect(await send(search)).toMatchObject({ status: 'applied' });
     expect(await send(search)).toMatchObject({ status: 'alreadyApplied' });
@@ -1422,7 +1485,7 @@ export function verifyAccess(
     });
     for (const attempt of ['partnership', 'partnershipEmpty', 'license']) {
       expect(
-        await send({ ...search, attempt, operationId: attempt }),
+        await send({ ...search, attempt, operationId: op(attempt) }),
       ).toMatchObject({ status: 'applied' });
     }
     await access.signOut(headers);
@@ -1467,7 +1530,7 @@ export function verifyAccess(
         ...target,
         kind: 'recordActivity',
         fragmentId: page.fragmentId,
-        operationId: 'withdraw',
+        operationId: op('withdraw'),
         action: 'withdrawn',
       }),
     ).toMatchObject({ status: 'applied' });
@@ -1497,11 +1560,11 @@ export function verifyAccess(
       acquisition: 'Study',
       rights: 'tree',
     };
-    await send({ ...upload, content: directory(), operationId: 'D' });
+    await send({ ...upload, content: directory(), operationId: op('D') });
     const saved = await send({
       ...upload,
       content: directory(true),
-      operationId: 'I',
+      operationId: op('I'),
     });
     if (!('question' in saved)) throw Error('Missing sources');
     const [d, i] = saved.question.evidence;
@@ -1513,14 +1576,14 @@ export function verifyAccess(
       kind: 'recordReading',
       fragmentId: d.fragmentId,
       name: 'Mary Reed',
-      operationId: 'O',
+      operationId: op('O'),
     };
     const link = {
       ...target,
       kind: 'relateIndex',
       fragmentId: i.fragmentId,
       originId: d.fragmentId,
-      operationId: 'link',
+      operationId: op('link'),
     };
     const activity = {
       ...target,
@@ -1532,13 +1595,17 @@ export function verifyAccess(
       await send({
         ...activity,
         fragmentId: i.fragmentId,
-        operationId: 'find',
+        operationId: op('find'),
         action: 'located',
       }),
     ).toMatchObject({ status: 'applied' });
     expect(await send(link)).toEqual({ status: 'stale' });
     expect(
-      await send({ ...activity, operationId: 'inspect', action: 'inspected' }),
+      await send({
+        ...activity,
+        operationId: op('inspect'),
+        action: 'inspected',
+      }),
     ).toMatchObject({ status: 'applied' });
     for (const invalid of [
       { ...observation, name: 'Owner' },
@@ -1589,7 +1656,7 @@ export function verifyAccess(
     expect(await send(observation)).toMatchObject({ status: 'alreadyApplied' });
     expect(await send(link)).toMatchObject({ status: 'applied' });
     expect(await send(link)).toMatchObject({ status: 'alreadyApplied' });
-    expect(await send({ ...link, operationId: 'O' })).toMatchObject({
+    expect(await send({ ...link, operationId: op('O') })).toMatchObject({
       issue: 'operationConflict',
     });
     expect(
@@ -1620,7 +1687,11 @@ export function verifyAccess(
         ],
       },
     });
-    await send({ ...activity, operationId: 'withdraw', action: 'withdrawn' });
+    await send({
+      ...activity,
+      operationId: op('withdraw'),
+      action: 'withdrawn',
+    });
     const restricted = await reload();
     expect(restricted).toMatchObject({
       question: { evidence: [{ reading: 'Mary' }] },
@@ -1642,7 +1713,7 @@ export function verifyAccess(
       questionId,
       questionRevision: 1,
       sourceRevision: 1,
-      operationId: 'import1',
+      operationId: op('import1'),
       content: directory(),
       acquisition: 'Reed study copy',
       rights: 'private',
@@ -1703,7 +1774,7 @@ export function verifyAccess(
         kind: 'recordActivity',
         action,
         treeId: 'reed',
-        operationId: action,
+        operationId: op(action),
         questionId,
         questionRevision: 1,
         sourceRevision: 1,
@@ -1728,7 +1799,8 @@ export function verifyAccess(
     }
     await store.commit([
       {
-        sql: "UPDATE source_event SET expires_at=0 WHERE operation_id='import1'",
+        sql: 'UPDATE source_event SET expires_at=0 WHERE operation_id=?',
+        args: [op('import1')],
       },
     ]);
     expect(await send(input)).toEqual({ status: 'stale' });
@@ -1740,7 +1812,7 @@ export function verifyAccess(
     expect(await credit('checked')).toEqual({ status: 'denied' });
     const duplicate = {
       ...input,
-      operationId: 'import2',
+      operationId: op('import2'),
       acquisition: 'Second copy',
     };
     expect(await send(duplicate)).toMatchObject({
@@ -1763,7 +1835,8 @@ export function verifyAccess(
     ).toEqual([{ fragments: 2, hashes: 1 }]);
     await store.commit([
       {
-        sql: "UPDATE source_event SET content='AAAA' WHERE operation_id='import2'",
+        sql: "UPDATE source_event SET content='AAAA' WHERE operation_id=?",
+        args: [op('import2')],
       },
     ]);
     expect(await send({ ...read, questionId })).toMatchObject({
@@ -1781,7 +1854,7 @@ export function verifyAccess(
       kind: 'attachSource',
       questionId,
       treeId: 'reed',
-      operationId: 'one',
+      operationId: op('one'),
       sourceRevision: 1,
       questionRevision: 1,
       rights: 'private',
@@ -1792,7 +1865,7 @@ export function verifyAccess(
     const shared = {
       ...input,
       rights: 'tree',
-      operationId: 'two',
+      operationId: op('two'),
       acquisition: 'Permitted note',
     } as const;
     expect(await research(request, shared)).toMatchObject({
@@ -1819,7 +1892,8 @@ export function verifyAccess(
           const result = await request.question(grant, id);
           await store.commit([
             {
-              sql: "UPDATE source_event SET rights='private' WHERE operation_id='two'",
+              sql: "UPDATE source_event SET rights='private' WHERE operation_id=?",
+              args: [op('two')],
             },
           ]);
           return result;
@@ -1965,7 +2039,7 @@ export function verifyAccess(
       kind: 'neither',
       grant: initial.grant,
       prior: initial.prior,
-      operationId: crypto.randomUUID(),
+      operationId: newOperationId(),
       detail: 'Neither is established.',
     } as const;
     const result = await access.bell(headers, decision);
@@ -1986,7 +2060,7 @@ export function verifyAccess(
       await access.bell(headers, {
         ...decision,
         kind: 'withdraw',
-        operationId: crypto.randomUUID(),
+        operationId: newOperationId(),
       }),
     ).toMatchObject({ stale: true, reviewed: 'neither' });
     expect(await store.read('SELECT kind FROM bell_event')).toEqual([
@@ -2009,7 +2083,7 @@ export function verifyAccess(
     const base = {
       prior: state.prior,
       grant: state.grant,
-      operationId: crypto.randomUUID(),
+      operationId: newOperationId(),
     };
     await store.commit([
       { sql: "UPDATE tree_grant SET revision=revision+1 WHERE tree_id='bell'" },
@@ -2023,7 +2097,7 @@ export function verifyAccess(
     const current = await access.bell(headers, {
       ...base,
       grant: base.grant + 1,
-      operationId: crypto.randomUUID(),
+      operationId: newOperationId(),
       kind: 'withdraw',
       detail: 'Wrong link',
     });
@@ -2051,7 +2125,7 @@ export function verifyAccess(
     ]);
     const attempt = (id: string, base = 6) =>
       appendQuestion(db, authority, {
-        operationId: id,
+        operationId: op(id),
         text: id,
         questionId: 'Q',
         base,
@@ -2070,7 +2144,7 @@ export function verifyAccess(
         title: winner,
         revision: 7,
         actor_id: grant.actorId,
-        operation_id: winner,
+        operation_id: op(winner),
       },
     ]);
   });
@@ -2105,7 +2179,7 @@ export function verifyAccess(
     await access.signOut(headers);
     await request.commit(
       changed,
-      { ...write, operationId: 'late' },
+      { ...write, operationId: op('late') },
       new Date().toISOString(),
     );
     expect(await counts()).toEqual([
@@ -2306,7 +2380,10 @@ export function verifyAccess(
     expect((await research(request, resume)).status).toBe('read');
     const before = await counts();
     await store.commit([{ sql: 'UPDATE session SET expires_at=1' }]);
-    for (const input of [resume, { ...write, operationId: 'after-expiry' }]) {
+    for (const input of [
+      resume,
+      { ...write, operationId: op('after-expiry') },
+    ]) {
       expect(await research(access.forRequest(headers), input)).toEqual({
         status: 'denied',
       });

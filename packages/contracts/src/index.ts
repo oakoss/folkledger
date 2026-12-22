@@ -1,3 +1,4 @@
+export { operationId } from './research/ids.ts';
 export { parseBell, type BellInput } from './research/bell.ts';
 export {
   parseQuestionReference,

@@ -1,10 +1,18 @@
 # Identifiers and structured logging
 
-21 December 2026 · GEN-47 · Open recommendations on `4c62472`.
+21 December 2026 · GEN-47 · Original trials on `4c62472`.
 All probes used synthetic inputs in disposable copies. No change to
 the [Reed cases](../../specs/reed.md#walkthrough-and-acceptance),
 production dependencies or release gates. These results supplement
 [R49](../0049-database-architecture.md) and [R15](../0015-logging.md).
+
+The owner subsequently chose [UUIDv7 text](../../adrs/0039-developer-workflow.md#application-identifiers)
+for all generated application IDs, superseding the v4 recommendations
+below. Logging remains open. GEN-48 rehearsed a reset and reseed on
+disposable copies of local SQLite and D1. Each preview had five distinct
+generated keys (user, account and three actors), all v4 before and v7
+afterward, four preview fragments and no foreign key violations. This
+recreated fixtures without converting history in place.
 
 ## Identifiers
 

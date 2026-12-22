@@ -1,3 +1,4 @@
+import { newQuestionId } from '@folkledger/core/ids';
 import { drizzleAdapter } from '@better-auth/drizzle-adapter/relations-v2';
 import { withdrawalImpact } from '@folkledger/core';
 import type { BellInput } from '@folkledger/contracts';
@@ -226,7 +227,7 @@ export function reedAccess(
               },
             };
           }
-          const resultId = crypto.randomUUID();
+          const resultId = newQuestionId();
           try {
             await appendQuestion(
               db,

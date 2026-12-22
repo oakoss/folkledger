@@ -1,3 +1,4 @@
+import { operationId } from './ids.ts';
 import { type } from 'arktype';
 
 const id = type('0 < string <= 128').and(/^[a-zA-Z0-9_-]+$/);
@@ -11,7 +12,7 @@ const target = { '+': 'reject', treeId: id } as const;
 const create = type({
   ...target,
   kind: "'createQuestion'",
-  operationId: id,
+  operationId,
   text,
 });
 const reference = { ...target, questionId: id } as const;
@@ -20,7 +21,7 @@ const read = type({ ...reference, kind: "'readQuestion'" });
 const propose = type({
   ...target,
   kind: "'proposeCorrection'",
-  operationId: id,
+  operationId,
   fragmentId: id,
   readingRevision: revision,
   sourceRevision: revision,
@@ -34,7 +35,7 @@ const activity = type(
 );
 const sourceTarget = {
   ...reference,
-  operationId: id,
+  operationId,
   questionRevision: revision,
   sourceRevision: revision,
 };
@@ -254,7 +255,7 @@ const evidence = type({
       exerciseName: text,
       'observation?': text,
       'anchorReview?': 'true',
-      'pendingRefresh?': id,
+      'pendingRefresh?': operationId,
       'corrections?': type({
         '+': 'reject',
         proposalId: id,
@@ -386,7 +387,7 @@ const result = failure
   .or({
     '+': 'reject',
     status: "'applied' | 'alreadyApplied'",
-    operationId: id,
+    operationId,
     question,
   })
   .or({
@@ -397,7 +398,7 @@ const result = failure
   .or({
     '+': 'reject',
     status: "'applied' | 'alreadyApplied'",
-    operationId: id,
+    operationId,
     proposalId: id,
     state: "'pendingReview'",
   });
@@ -449,5 +450,6 @@ export function parseResearchInput(value: unknown) {
 }
 
 export function safeResearchResult(value: unknown): ResearchResult {
-  return result.allows(value) ? value : { status: 'unavailable' };
+  const parsed = result(value);
+  return parsed instanceof type.errors ? { status: 'unavailable' } : parsed;
 }

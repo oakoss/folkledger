@@ -14,7 +14,8 @@ The owner approved the [Reed case and review responsibilities](specs/reed.md).
 The owner authorized scaffolding under GEN-7. Release remains a separate decision.
 
 [GEN-47](research/comparisons/ids-logging.md) evaluated identifiers and
-operational logging separately. Adoption remains open.
+operational logging separately. GEN-48 adopts [UUIDv7 text](adrs/0039-developer-workflow.md#application-identifiers)
+for generated application IDs. Structured logging remains open.
 
 The Reed backlog in tm starts at GEN-6. Use the [specification baseline](specs/README.md)
 and the issue's prerequisites when picking up work. GEN-7 covers the

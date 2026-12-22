@@ -56,10 +56,26 @@ including cold-start and secret-isolation checks on Workers and Compose.
 ### Five clarifications
 
 1. Organize [web and core by feature](../research/0059-feature-modules.md#one-feature-name-different-responsibilities). Use matching names where responsibilities overlap. Create only the modules a feature needs.
-2. Keep packages/core pure and portable operation schemas in packages/contracts. Keep authentication, authorization and use cases in packages/server. Move persistence into packages/database before GEN-11 under the [20 December host and package decision](../dependencies/README.md#gen-9-host-and-package-decisions). Web server functions adapt requests to those operations.
+2. Keep the packages/core root pure and portable operation schemas in packages/contracts. Keep authentication, authorization and use cases in packages/server. Move persistence into packages/database before GEN-11 under the [20 December host and package decision](../dependencies/README.md#gen-9-host-and-package-decisions). Web server functions adapt requests to those operations.
 3. Inspect the production client dependency graph including lazy chunks and re-exports. Test with a synthetic server-only marker.
 4. Prefer an existing accessible Oakoss UI component, including toast feedback. Use the agreed React Aria fallback for gaps and avoid duplicate implementations.
 5. Evaluate compiler, localization, logging and deployment candidates against [representative workflows](../research/0059-feature-modules.md#finance-tracker-technology-review) before choosing them.
+
+### Application identifiers
+
+On 21 December 2026 the owner chose UUIDv7 for all generated application
+IDs, including operation and correlation IDs. One generator and one text
+format simplify browser, Node and Worker interoperability. The
+[comparison](../research/comparisons/ids-logging.md#identifiers) did
+not establish a database speed advantage. UUIDv7 exposes generation
+time. Keep IDs out of public reports and use independent correlation
+references for diagnostics.
+
+Isolate generation in `@folkledger/core/ids`. Keep the root deterministic.
+Use purpose-specific ArkType brands and validate operations at the
+boundary. Retain explicit revisions, predecessor checks and server times.
+Use the [fictional cutover](../development/dev-environment.md#uuidv7-cutover)
+for disposable fixtures only.
 
 ### Four safeguards
 

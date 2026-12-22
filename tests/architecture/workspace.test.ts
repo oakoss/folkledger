@@ -11,7 +11,7 @@ const allowed: Record<string, string[]> = {
   folkledger: [],
   '@folkledger/core': [],
   '@folkledger/contracts': [],
-  '@folkledger/database': [],
+  '@folkledger/database': ['@folkledger/core'],
   '@folkledger/server': [
     '@folkledger/core',
     '@folkledger/contracts',
@@ -49,7 +49,9 @@ test('private workspace packages declare only allowed dependencies', () => {
     ]) {
       const dependencies: Record<string, string> = pkg[field] ?? {};
       if (name === '@folkledger/core' && field !== 'devDependencies')
-        expect(dependencies, name + ' ' + field).toEqual({});
+        expect(Object.keys(dependencies), name + ' ' + field).toEqual(
+          field === 'dependencies' ? ['uuid'] : [],
+        );
       for (const [dep, range] of Object.entries(dependencies)) {
         if (dep.startsWith('@folkledger/') || range.startsWith('workspace:')) {
           expect(allowed[name], name + ' ' + field).toContain(dep);

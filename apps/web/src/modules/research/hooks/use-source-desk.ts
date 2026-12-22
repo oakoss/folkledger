@@ -1,3 +1,4 @@
+import { newOperationId } from '@folkledger/core/ids';
 import { useEffect, useRef, useState } from 'react';
 import { useHydrated } from '@tanstack/react-router';
 import type {
@@ -243,7 +244,7 @@ export function useSourceDesk({
     await send({
       ...target,
       kind: 'attachSource',
-      operationId: crypto.randomUUID(),
+      operationId: newOperationId(),
       content: btoa(String.fromCharCode(...new Uint8Array(bytes))),
       acquisition,
       rights,
@@ -269,7 +270,7 @@ export function useSourceDesk({
       kind: 'recordActivity',
       fragmentId: item.fragmentId,
       sourceRevision: item.sourceRevision,
-      operationId: crypto.randomUUID(),
+      operationId: newOperationId(),
       action,
     });
   }
