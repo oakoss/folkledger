@@ -6,7 +6,11 @@ import { render } from './handle.server';
 let db: ReturnType<typeof connectSQLite> | undefined;
 export default createServerEntry({
   fetch(request) {
-    db ??= connectSQLite(env.FOLKLEDGER_SQLITE_PATH);
-    return render(request, db, env);
+    return render(
+      'node',
+      request,
+      env,
+      () => (db ??= connectSQLite(env.FOLKLEDGER_SQLITE_PATH)),
+    );
   },
 });

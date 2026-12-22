@@ -8,7 +8,7 @@ production dependencies or release gates. These results supplement
 
 The owner subsequently chose [UUIDv7 text](../../adrs/0039-developer-workflow.md#application-identifiers)
 for all generated application IDs, superseding the v4 recommendations
-below. [Logging remains open](#four-logger-comparison-in-both-application-builds). GEN-48 rehearsed a reset and reseed on
+below. The owner chose [native JSON](../../adrs/0012-operational-diagnostics.md#request-diagnostics) after the follow-up. GEN-48 rehearsed a reset and reseed on
 disposable copies of local SQLite and D1. Each preview had five distinct
 generated keys (user, account and three actors), all v4 before and v7
 afterward, four preview fragments and no foreign key violations. This
@@ -398,7 +398,7 @@ Inspect invocation URLs, sampling, access and deletion before enabling
 collection. No hosted deployment, proxy capture, Coolify drain or
 Cloudflare account retention check was performed.
 
-Recommendation pending owner choice. Start with native JSON and one
+Recommendation from the trial. Start with native JSON and one
 typed event constructor for the single local output. Avoid a background
 queue until a destination requires one. Prefer LogTape if independent
 categories and sinks become necessary. Consider Pino for a demonstrated

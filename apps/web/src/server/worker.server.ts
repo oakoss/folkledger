@@ -9,16 +9,10 @@ type Bindings = {
 };
 
 export default {
-  async fetch(request: Request, bindings: Bindings) {
-    try {
+  fetch(request: Request, bindings: Bindings) {
+    return render('worker', request, bindings, () => {
       validateRuntime(bindings);
-      const db = await verifyD1(bindings.DB);
-      return render(request, db, bindings);
-    } catch {
-      return new Response('Store unavailable', {
-        status: 503,
-        headers: { 'Cache-Control': 'no-store' },
-      });
-    }
+      return verifyD1(bindings.DB);
+    });
   },
 };

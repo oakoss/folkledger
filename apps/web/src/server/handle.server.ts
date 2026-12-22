@@ -1,3 +1,4 @@
+import { withDiagnostics, type Report } from './diagnostics.server';
 import { reedAccess, validSessionSecret } from '@folkledger/server/auth';
 import type {} from '@tanstack/react-start';
 import {
@@ -10,6 +11,7 @@ declare module '@tanstack/react-start' {
   interface Register {
     server: {
       requestContext: {
+        report?: Report;
         bell?: (
           input: Parameters<ReturnType<typeof reedAccess>['bell']>[1],
         ) => ReturnType<ReturnType<typeof reedAccess>['bell']>;
@@ -31,6 +33,7 @@ async function dispatch(
   request: Request,
   db: Parameters<typeof reedAccess>[0],
   settings: Parameters<typeof reedAccess>[1],
+  report: Report,
 ) {
   const { origin, hostname, pathname } = new URL(request.url);
   const local = ['127.0.0.1', 'localhost', '[::1]'].includes(hostname);
@@ -74,6 +77,7 @@ async function dispatch(
   return handleRequest(request, {
     context: access
       ? {
+          report,
           ...(request.method === 'POST' &&
           request.headers.get('origin') === origin
             ? {
@@ -85,21 +89,36 @@ async function dispatch(
             : {}),
           previewTrees: () => access.previewTrees(request.headers),
         }
-      : {},
+      : { report },
   });
 }
 
-export async function render(
+export function render(
+  host: 'node' | 'worker',
   request: Request,
-  db: Parameters<typeof reedAccess>[0],
   settings: Parameters<typeof reedAccess>[1],
+  connect: () =>
+    | Parameters<typeof reedAccess>[0]
+    | Promise<Parameters<typeof reedAccess>[0]>,
 ) {
-  const response = await dispatch(request, db, settings).catch(
-    () => new Response('Unavailable', { status: 503 }),
-  );
-  response.headers.set('Cache-Control', 'private, no-store');
-  response.headers.set('X-Content-Type-Options', 'nosniff');
-  response.headers.set('Referrer-Policy', 'no-referrer');
-  response.headers.set('Content-Security-Policy', "frame-ancestors 'none'");
-  return response;
+  return withDiagnostics(host, async (report) => {
+    let db;
+    try {
+      db = await connect();
+    } catch {
+      report('storeUnavailable');
+      return new Response('Store unavailable', {
+        status: 503,
+        headers: { 'Cache-Control': 'no-store' },
+      });
+    }
+    const response = await dispatch(request, db, settings, report).catch(
+      () => new Response('Unavailable', { status: 503 }),
+    );
+    response.headers.set('Cache-Control', 'private, no-store');
+    response.headers.set('X-Content-Type-Options', 'nosniff');
+    response.headers.set('Referrer-Policy', 'no-referrer');
+    response.headers.set('Content-Security-Policy', "frame-ancestors 'none'");
+    return response;
+  });
 }
