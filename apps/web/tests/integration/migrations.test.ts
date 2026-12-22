@@ -32,10 +32,18 @@ test('the built Worker never initializes or repairs D1 on a page request', async
   onTestFinished(() => mf.dispose());
   const store = d1Deployment(await mf.getD1Database('DB'));
   const worker = await mf.getWorker();
-  const request = () => worker.fetch('https://example.org/');
+  const request = () =>
+    worker.fetch('https://example.org/', {
+      headers: { 'X-Request-ID': 'PRIVATE' },
+    });
+  const references = new Set<string>();
   async function denied() {
     const response = await request();
     expect(response.status).toBe(503);
+    const reference = response.headers.get('X-Request-ID') ?? '';
+    expect(reference).toMatch(/^[a-f0-9-]{36}$/);
+    expect(references.has(reference)).toBe(false);
+    references.add(reference);
     expect(response.headers.get('cache-control')).toBe('no-store');
     expect(await response.text()).toBe('Store unavailable');
   }

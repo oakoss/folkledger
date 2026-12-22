@@ -18,7 +18,7 @@ operational logging separately. GEN-48 adopts [UUIDv7 text](adrs/0039-developer-
 for generated application IDs. [GEN-49 and GEN-50](adrs/0035-drizzle.md#owner-decision-on-21-december-2026)
 cover the Drizzle and seed decisions. GEN-51 implements the
 [fictional workspaces](development/dev-environment.md#manage-local-databases).
-Structured logging remains open.
+[Native JSON diagnostics](development/logging.md#request-diagnostics) cover the web request boundary and selected research failures. Hosted collection and retention remain unverified.
 
 The Reed backlog in tm starts at GEN-6. Use the [specification baseline](specs/README.md)
 and the issue's prerequisites when picking up work. GEN-7 covers the

@@ -153,7 +153,20 @@ test('the public page renders without private markers or cross-origin access', a
   const html = await response.text();
   expect(privateContent.test(html)).toBe(false);
   expect(html.includes('Fictional records only')).toBe(true);
+  const denied = await fetch(
+    (await ready.promise) + 'session/start?name=' + probe,
+    {
+      method: 'POST',
+      body: probe,
+      headers: { 'X-Request-ID': probe, cookie: 'test=' + probe },
+    },
+  );
+  expect(denied.status).toBe(403);
+  const id = denied.headers.get('X-Request-ID');
+  expect(id).toBeTruthy();
+  expect(id).not.toBe(response.headers.get('X-Request-ID'));
   server.kill('SIGTERM');
   expect(await closed).toEqual([0, null]);
   expect(log).not.toContain(probe);
+  expect(log).toContain('"correlation":"' + id + '"');
 });

@@ -31,6 +31,17 @@ without exposing private records or repeating consequential actions.
 13. Send actionable, privacy-safe alerts. Group repeats and report recovery.
 14. Provide private diagnostics and previewable support exports. Keep external observability optional and disabled by default.
 
+## Request diagnostics
+
+The owner selected native JSON with a typed reporting interface after
+[comparing both runtimes](../research/comparisons/ids-logging.md#delivery-and-failure-trials).
+Use one bounded event per failed request at most. The server owns the
+reference and maps event names to fixed fields. Keep successful routine
+traffic quiet. Use the host console without an application queue, exporter
+or logging dependency. Revisit a library if separate destinations or
+measured throughput require it. Delivery is best effort. Required audit
+and research records remain separate.
+
 ## Safeguards
 
 - Authorize before aggregation. Limit installation totals to operators and check for disclosures in small groups.

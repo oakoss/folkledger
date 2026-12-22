@@ -276,6 +276,19 @@ export function verifyResearch() {
     });
   });
 
+  test('reports stale evidence even when the response is HTTP 200', async () => {
+    const { store } = fixture();
+    const report = vi.fn();
+    const response = await researchResponse(
+      store,
+      parseResearchInput({ ...propose, readingRevision: 2 }),
+      report,
+    );
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ status: 'stale' });
+    expect(report.mock.calls).toEqual([['researchStale']]);
+  });
+
   test('requires fresh review for changed readings, scans and locators', async () => {
     const { store, commit } = fixture();
     for (const change of [

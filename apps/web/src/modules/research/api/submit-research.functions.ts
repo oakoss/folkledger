@@ -4,6 +4,7 @@ import { researchResponse } from './research.server';
 
 export const submitResearch = createServerFn({ method: 'POST' })
   .validator((data: ResearchInput) => parseResearchInput(data))
-  .handler(({ data }) =>
-    researchResponse(getGlobalStartContext()?.research, data),
-  );
+  .handler(({ data }) => {
+    const context = getGlobalStartContext();
+    return researchResponse(context?.research, data, context?.report);
+  });
