@@ -42,6 +42,28 @@ A discrepancy or skipped step leaves review incomplete. Recheck the
 affected case after correction. The automated sample deliberately includes
 three blocked attempts and a partial partnership search.
 
+### Sample report
+
+Excerpt from the fictional Worker rehearsal, with the printout supplied
+separately in Letter and A4. Compare the readings and citations against
+the originals. Issue times and search attempts vary.
+
+> Did M. Reed own a Nashville store in 1904?
+>
+> Directory inspection · M. Reed, clerk [1]
+>
+> Index search · Mary [2]
+>
+> The index expands an initial. Both references trace to one origin.
+>
+> The name remains uncertain. Employment does not establish ownership or
+> identify the person in the household.
+>
+> Ownership remains unresolved. An inaccessible register supplies no negative evidence.
+>
+> 1. Fictional study · Nashville, 1904 · Directory, page 118 · Source version 1 · Study room copy
+> 2. Fictional study · Nashville, 1904 · Index, entry 17 · Source version 1 · Manual lookup
+
 ## Local evidence
 
 Each row records the same observed effects independently on both hosts.
@@ -50,7 +72,7 @@ A.1–A.6 share one history per host. Bell uses its own tree. Use the
 
 | Case | Compose/SQLite | Worker/D1 | Before → after | Failure control observed |
 | --- | --- | --- | --- | --- |
-| A.1 | Passed | Passed | Blank → one question, separate lookup and inspection, D and I share one origin. Returning preserves focus, draft, uncertain identity and English Gregorian year 1904. | Damaged D rejected. Removing derivation in a fresh store removes the origin and permits linking again. |
+| A.1 | Passed | Passed | Blank → one question, separate lookup and inspection, D and I share one origin. Returning preserves focus, draft, uncertain identity and English Gregorian year 1904. | Damaged D rejected. Removing derivation in a fresh store leaves independence unknown and permits linking again. |
 | A.2 | Passed | Passed | Proposal leaves O at Mary Reed. Solo acceptance appends M. Reed at revision 2 with reason and locator. Two uses stale, I still Mary. | Separate decline, competing revision and replacement runs refused old acceptance. Interrupted proposal left no receipt or refresh. |
 | A.3 | Passed | Passed | Separate people → link L with dependent records and later edits. Cancel kept history unchanged. | Editing S during confirmation made the snapshot stale. No withdrawal or impacts. |
 | A.4 | Passed | Passed | L withdrawn once across retry. Both people and D, I, P survive. J, K, S, T need review, X held privately, Y and U retained. | Interrupting Y left zero withdrawals and impacts. Retry produced one withdrawal and six impacts. |

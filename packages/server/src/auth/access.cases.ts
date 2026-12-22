@@ -1,7 +1,7 @@
 import { scenarios } from '../../../../fixtures/scenarios.ts';
 import { newOperationId, type OperationId } from '@folkledger/core/ids';
 import { deploy } from '@folkledger/database/deployment';
-import { withdrawalImpact } from '@folkledger/core';
+import { traceOrigin, withdrawalImpact } from '@folkledger/core';
 import {
   appendQuestion,
   recordSource,
@@ -1277,22 +1277,30 @@ export function verifyAccess(
 
   test('removing the derivation leaves the index without a verified origin', async () => {
     const { store, load, fragmentId, indexId } = await correctionCase();
-    const index = async () => {
+    const inspect = async () => {
       const result = await load();
       if (!('question' in result)) throw Error('Missing question');
-      return result.question.evidence.find(
-        (item) => item.fragmentId === indexId,
-      )?.source;
+      const copies = new Map(
+        result.question.evidence.map((item) => [item.fragmentId, item]),
+      );
+      const index = copies.get(indexId);
+      if (!index) throw Error('Missing index');
+      return { source: index.source, trace: traceOrigin(index, copies) };
     };
-    expect(await index()).toMatchObject({ originId: fragmentId });
+    expect(await inspect()).toMatchObject({
+      source: { originId: fragmentId },
+      trace: { status: 'directory', origin: { fragmentId } },
+    });
     await store.commit([
       {
         sql: 'DELETE FROM reed_citation WHERE operation_id=?',
         args: [op('link')],
       },
     ]);
-    expect(await index()).toMatchObject({ canLink: true });
-    expect(await index()).not.toHaveProperty('originId');
+    const after = await inspect();
+    expect(after.source).toMatchObject({ canLink: true });
+    expect(after.source).not.toHaveProperty('originId');
+    expect(after.trace).toEqual({ status: 'unknown' });
   });
 
   test('an interrupted proposal leaves no decision, receipt or pending refresh', async () => {
