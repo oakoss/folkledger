@@ -681,6 +681,69 @@ glyph offset tables. One embedded font declared 136 bytes for 134 bytes
 of offsets. Poppler still warned about multiple children of the structure
 root. Avoid relying on automatic reader repairs for accessible delivery.
 
+#### BonniePDF and modern-pdf-lib comparison
+
+The isolated Playwright walkthrough passed on production Node/SQLite and
+Worker preview with local D1. Each browser renderer loaded on demand and
+withheld the download when the final permission check failed. Letter and
+A4 took three pages. All three showed the private audience and separated
+occupation from ownership. Forme kept references inline. BonniePDF placed
+links on separate lines. The modern-pdf-lib report looked legible in
+English even though copying it produced garbled text.
+
+| Trial | veraPDF UA-1 regular | All generated | Distinct targets | Renderer gzip | First Letter, Node / Worker |
+| --- | --- | --- | --- | --- | --- |
+| Forme React 0.34.1 | 4/4 | 22/22 | 8 | 3,477 kB | 385 / 387 ms |
+| [BonniePDF](https://github.com/bonniepdf/bonniepdf-typescript) 2026.11.23 | 4/4 | 20/24 | 2 | 262 kB | 280 / 334 ms |
+| [modern-pdf-lib](https://github.com/ABCrimson/modern-pdf-lib) 0.40.9 | 0/4 | 0/26 | 8 | 112 kB | 204 / 222 ms |
+
+Regular files are included in the totals. The 13 cases per host also
+covered 51 and 201 searches, variable list lengths on both paper sizes,
+long notes, an oversized item, Latin, Chinese, Arabic, mixed names and
+unsupported characters. Forme refused the oversized and unsupported
+samples. BonniePDF refused the unsupported sample. Refusals are excluded
+from validation counts. Sizes exclude fonts. VoiceOver stayed off.
+
+- **Pagination and links.** BonniePDF automatically flowed the oversized
+  item and retained all 1,400 repeated words. Its SectionLink actions used
+  page fit, so all four notes shared one destination. Forme needed measured
+  groups and a measurement height scaled to the list length. The initial
+  fixed height failed at 201 searches. The modern-pdf-lib adapter needed
+  manual wrapping, pagination, tagging and destination dictionaries.
+- **Reading and extraction.** All three ordinary reports had list tags.
+  In PDF.js, returning from note one scrolled to page one but left keyboard
+  focus on page three in every Letter file. BonniePDF's Arabic and mixed
+  headings failed Unicode validation on both hosts. PDF.js corrupted the
+  Arabic name. A second Arabic font also failed in a separate probe.
+  Forme preserved the tested names in PDF.js with the previously observed
+  PyMuPDF limitation. Both readers extracted garbled English from
+  modern-pdf-lib. Its files also failed content and link tagging checks.
+- **Font integrity.** For Letter and mixed-name files, FontTools found
+  mismatched glyph offset table lengths in 16 of 16 Forme font instances
+  and zero of 12 for each alternative. PDF.js reported repairs for Forme.
+  Poppler flagged multiple structure root children for Forme and
+  modern-pdf-lib. BonniePDF avoided those warnings.
+- **Maintenance.** Each npm package listed one maintainer. Forme and
+  modern-pdf-lib use MIT. BonniePDF was tested in evaluation mode under
+  its Community License 1.0. Confirm production eligibility and distribution
+  terms before considering it. No renderer was added to Folkledger.
+
+The 201-search test produced 28 pages per renderer. Chromium used a
+390 × 844 viewport and fourfold CPU throttling on both hosts. Values
+below are single warm runs in Node / Worker order. The timer gap measures
+how long a 10 ms browser timer went without running during generation.
+
+| Renderer | Render time | Longest timer gap | Sampled JS heap increase |
+| --- | --- | --- | --- |
+| Forme | 926 / 963 ms | 927 / 964 ms | 14.4 / 14.3 MB |
+| BonniePDF | 241 / 244 ms | 242 / 244 ms | 6.1 / 6.2 MB |
+| modern-pdf-lib | 296 / 304 ms | 297 / 304 ms | 17.8 / 17.8 MB |
+
+DevTools returned only four or five heap samples per run. These estimates
+exclude WebAssembly linear memory and can miss short peaks. Before any
+adoption, test generation in a browser worker and keep accessible HTML
+available when PDF output is unsafe.
+
 Keep adoption open. Verify keyboard return with a screen reader, semantic
 lists, glyph coverage, embedded font licenses, RTL text,
 accessible reading order, long notes, the unavailable register, page breaks
