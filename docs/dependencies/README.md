@@ -604,6 +604,43 @@ explicit Noto Sans SC and Arabic runs restored visible glyphs and passed
 validation, but PyMuPDF extracted altered Arabic text. Require a font
 coverage check and preserve the HTML edition when export is unsafe.
 
+#### Forme follow-up
+
+An isolated Forme React 0.34.1 trial used Chromium against production
+Node/SQLite and Worker preview with local D1. The Reed walkthrough and
+interrupted final access check passed on both. No project dependency changed.
+
+- **Pagination.** On overflow, use the [layout API](https://docs.formepdf.com/layout)
+  to measure the list at the selected paper width, reserve room for the
+  footer and following text, then render numbered groups of whole items.
+  Reject unexpected reflow. The ordinary report stayed at three pages.
+  The 51-search case used nine. Thirty variable-length searches filled
+  seven pages with different breaks on Letter and A4. The fourth extended
+  note moved to page four with its citation target intact. An oversized
+  entry stopped generation. Long prose and entries that span pages still
+  need an HTML fallback.
+- **Names.** The [font trial](https://docs.formepdf.com/fonts) used Latin
+  subsets and loaded Noto Sans SC and Noto Naskh Arabic on demand.
+  PDF.js extracted the tested Latin, Chinese, Arabic and mixed headings
+  correctly. PyMuPDF split and reversed Arabic text. Treating renderer
+  warnings as errors stopped the unsupported emoji sample. Check glyph
+  coverage in every field before release. A requested font can reveal a
+  script, so keep assets first-party and avoid requests that encode names.
+- **Delivery.** Chromium resource timings showed 8.02 MB of uncompressed
+  response bodies for the first Latin export with subset fonts. A gzip
+  engine decoded in the browser reduced that to 3.76 MB on each local
+  host. Repeat exports reused the engine and fonts. The Chinese and
+  Arabic fonts added 10.55 MB and 0.20 MB respectively when requested.
+  Latin subsets saved 303 kB gzip over full fonts. Binaryen size
+  optimization saved only 2.4 kB gzip. Measure deployed HTTP compression
+  and mobile performance before adding a custom decoder.
+
+All ten generated samples per host passed veraPDF 1.30.4 PDF/UA-1 and
+retained eight distinct internal targets. The two refused cases per host
+are excluded. Poppler still warned about the structure root and PDF.js
+reported embedded font table repairs. Verify reading order, list continuity
+and keyboard return with assistive technology. Keep HTML available.
+
 Keep adoption open. Verify keyboard return with a screen reader, semantic
 lists, glyph coverage, embedded font licenses, RTL text,
 accessible reading order, long notes, the unavailable register, page breaks
