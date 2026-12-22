@@ -130,7 +130,8 @@ All paths captured 2,000 records per measured batch. LogTape rejected
 configuration on a second request until moved to module scope. evlog
 warned about silent mode without a drain. An earlier Worker probe
 failed on Winston 3.19.0 dynamic require and Bunyan 1.8.15 DTrace
-bundling. Those are setup-specific failures.
+bundling. The later [application builds](#four-logger-comparison-in-both-application-builds)
+supersede these setup-specific results.
 
 Prefer native output initially. Reconsider LogTape for multiple sinks
 or category routing, Pino for measured Node throughput needs and
@@ -350,7 +351,7 @@ retry or startup sleep is warranted.
 ### Delivery and failure trials
 
 GEN-47, same disposable checkout and adapter versions. One instrumented
-build per host included all three candidates. Run the web package's
+build per host included native JSON, Pino and LogTape. Run the web package's
 `pnpm run build:node` with copied Nitro output in Node 26.15.1
 bookworm-slim and SQLite, and `pnpm run build:worker` with the generated
 manifest in Miniflare and local D1. The trial fixture wrapped the real
