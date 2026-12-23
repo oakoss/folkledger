@@ -11,6 +11,10 @@ The owner separately authorized GEN-7 scaffolding. Release remains unapproved.
 
 ## Approval and revision history
 
+The owner approved using automated evidence for repeatable checks in
+[GEN-32](reed.md#evidence-for-review). Usability, print judgment and
+the acceptance decision remain with the owner.
+
 On 21 December 2026 the owner adopted [UUIDv7](../adrs/0039-developer-workflow.md#application-identifiers) for application IDs under the shared contract.
 
 On 20 December 2026 the owner accepted the [GEN-9 host and package

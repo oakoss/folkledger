@@ -6,6 +6,7 @@ import type {
   ResearchInput,
   SourceCommand,
 } from '@folkledger/contracts';
+import type { Editions } from '../lib/edition';
 import { research } from '#/modules/research/messages';
 import { readOutcome } from '../lib/outcome';
 import { submitResearch } from '../api/submit-research.functions';
@@ -14,6 +15,7 @@ type Action =
   | SourceCommand
   | Extract<ResearchInput, { kind: 'proposeCorrection' }>
   | Extract<ResearchInput, { kind: 'checkWithdrawal' }>;
+export type FeedbackKind = Action['kind'] | 'checkedWithdrawal';
 export type SourceDeskOptions = {
   treeId: string;
   question: Question;
@@ -32,6 +34,10 @@ export function useSourceDesk({
   const feedback = useRef<HTMLParagraphElement>(null);
   const reviewTarget = useRef<string | null>(null);
   const active = useRef<AbortController | null>(null);
+  const [destination, setDestination] = useState<{
+    fragmentId: string;
+    kind: FeedbackKind;
+  } | null>(null);
   const [retry, setRetry] = useState<Action | null>(null);
   const [notice, setNotice] = useState('');
   const [confirm, setConfirm] = useState<string | null>(null);
@@ -49,16 +55,22 @@ export function useSourceDesk({
     if (!notice) return;
     const review = reviewTarget.current;
     reviewTarget.current = null;
-    (review
+    const target = review
       ? (document.getElementById(review) ?? feedback.current)
-      : feedback.current
-    )?.focus();
+      : feedback.current;
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: 'nearest' });
   }, [notice]);
 
   async function send(command: Action) {
     if (active.current) return;
     const controller = new AbortController();
     active.current = controller;
+    setDestination(
+      'fragmentId' in command
+        ? { fragmentId: command.fragmentId, kind: command.kind }
+        : null,
+    );
     setPending(true);
     setNotice('');
     const submit = (data: ResearchInput) =>
@@ -136,6 +148,10 @@ export function useSourceDesk({
       ) {
         setRetry(null);
         onChange(outcome.question);
+        setDestination({
+          fragmentId: command.fragmentId,
+          kind: 'checkedWithdrawal',
+        });
         setNotice(research.identity.current());
       } else {
         setRetry(command);
@@ -201,21 +217,28 @@ export function useSourceDesk({
   async function printEdition(
     fragmentId: string,
     id: string,
-    print: () => void,
+    print: (edition: Editions['issued'][number]) => void,
   ) {
+    setNotice('');
     const latest = await refreshQuestion('print');
     if (!latest) return;
     const current = latest.evidence.find(
       (item) => item.fragmentId === fragmentId,
     )?.source?.editions;
-    if (current?.issued.some((edition) => edition.id === id && !edition.stale))
-      print();
-    else setNotice(research.edition.unavailable());
+    const allowed = current?.issued.find(
+      (edition) => edition.id === id && !edition.stale,
+    );
+    if (allowed) print(allowed);
+    else {
+      setDestination({ fragmentId, kind: 'issueEdition' });
+      setNotice(research.edition.unavailable());
+    }
   }
 
   async function attach(values: FormData) {
     if (disabled || active.current) return;
 
+    setDestination(null);
     const file = values.get('copy');
     const acquisition = values.get('acquisition');
     const rights = values.get('rights');
@@ -278,6 +301,7 @@ export function useSourceDesk({
   return {
     form,
     feedback,
+    destination,
     notice: refreshing ? research.source.reloading() : notice,
     disabled,
     retry: retry ? () => void send(retry) : undefined,

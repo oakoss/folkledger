@@ -96,7 +96,11 @@ safeguards from the first relevant action.
 | A.7 | S03, S27, S28, S47 | A47 refinement 9 and personal alpha verification |
 
 Codex supplies the build reference, repeatable fixture, before and after
-histories, negative results and sample report. The owner repeats A.2–A.6,
-checks D and I against the printout and records acceptance or discrepancies.
+histories, negative results and sample report. Automate repeatable A.2–A.6
+checks on both hosts. The owner judges whether the correction and reversal
+are understandable, compares D and I with the printout, assesses how easy
+it is to resume and records acceptance or discrepancies. Use the
+[owner walkthrough](../verification/reed.md#owner-walkthrough) to review
+the evidence without repeating the setup or every interaction.
 An unrun case stays unverified. No protected research, invitation,
 distribution or external submission follows from that review.

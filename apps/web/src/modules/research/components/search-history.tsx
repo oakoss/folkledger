@@ -96,6 +96,16 @@ export function SearchHistory({
               {entry.outcome === 'noResults' && (
                 <p>{research.search.partialSearch()}</p>
               )}
+              {entry === attempts.at(-1) && (
+                <details>
+                  <summary className="cursor-pointer py-2 underline">
+                    {research.guide.follow()}
+                  </summary>
+                  <p className="mt-1 max-w-prose">
+                    {research.guide.tips[entry.outcome]()}
+                  </p>
+                </details>
+              )}
             </li>
           ))}
         </ol>

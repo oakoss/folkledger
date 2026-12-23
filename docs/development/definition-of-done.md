@@ -35,6 +35,8 @@ owner's milestone verdict separate from implementation checks.
   identify what remains and when it will be checked.
 - [ ] For interface changes, test keyboard, touch, assistive technology,
   narrow layouts, locale, focus and hydration. Inspect print when relevant.
+  Cover reproducible [exploratory findings](testing.md#automate-repeatable-acceptance-checks)
+  with regression tests and record any outstanding human judgments.
 - [ ] Verify a clean start without imported data or optional services.
   Record development and production build results for each affected
   local host (Workers/D1 and Compose/SQLite).
@@ -57,7 +59,7 @@ the workspace provides them and a clean checkout verifies them.
 | Reviewer | Evidence |
 | --- | --- |
 | Codex · GEN-31 | Rehearse A.1–A.6 in sequence and A.7 separately on both local hosts. Provide a reproducible fixture, build, histories, negative results and printed sample. |
-| Project owner · GEN-32 | Repeat A.2–A.6. Compare D and I with the printout, inspect reversal and resumption, and record acceptance or discrepancies. |
+| Project owner · GEN-32 | Use the [A.2–A.6 evidence](../verification/reed.md#owner-walkthrough). Judge correction, reversal and ease of resumption. Compare D and I with the printout and record acceptance or discrepancies. |
 
 GEN-31 checks the [replacement map](../verification/replays/README.md#replacement-map)
 against the actual tests and recorded controls. A research run cannot

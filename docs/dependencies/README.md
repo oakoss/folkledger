@@ -510,9 +510,68 @@ history. Use a table for coverage before considering Recharts.
 
 ### 5. Documents and citations
 
-Use [print CSS](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_media_queries/Printing)
-and stable citation identifiers for Reed. Keep the authorized HTML edition
-available alongside browser printing. Defer React PDF for GEN-26.
+**Decision for GEN-32.** The issued, versioned report remains the source
+for the HTML reader, standalone HTML, [browser printing](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_media_queries/Printing)
+and optional Letter or A4 PDF. The React edition sheet owns the wording,
+order, rights, historical uncertainty and citation pairs. Exporting does
+not issue another revision. Keep older or stale editions out of export.
+
+Use Forme Core and React 0.34.1 only in an on-demand browser worker.
+Project the authorized standalone article into text, headings, lists,
+bookmarks and local links. Recheck access and compare the rendered edition
+again before releasing the PDF. Reject incomplete citations, overflow
+and renderer warnings. Keep the HTML controls available on render failure.
+Never send the report to a conversion service.
+
+The local builds emitted a 7.70 MB WebAssembly asset and about 1.14 MB
+of Noto Serif and Sans fonts before compression. Load Amiri Bold (404 kB)
+or Noto Sans SC (10.6 MB) only for matching scripts. Serve [the notices](../../apps/web/public/pdf-licenses.txt)
+with these assets. Neither server output contained the PDF worker,
+engine or these fonts. Recheck bundling, licensing and the
+[edition controls](../verification/reed.md#accessible-editions) on upgrades.
+
+#### Arabic names in PDF
+
+Keep Arabic words with their marks, join controls and adjacent years in
+one font run. Use nonbreaking spaces within short runs so a line break
+cannot split the tested two-word name. The limit of 40 UTF-16 code units
+is a layout heuristic. Longer passages retain ordinary wrapping. The
+issued text and HTML keep their original spaces.
+
+[Forme's shaping changes](https://github.com/formepdf/forme/blob/2c1a62a/CHANGELOG.md)
+explain why a cluster can use both per-glyph Unicode mappings and a
+replacement string. In the original Letter trial the Arabic font mapped
+two glyphs to U+200B. Ignoring `ActualText` in PyMuPDF replaced duplicate
+letters with embedded zero-width spaces. With Amiri the sample had no
+such mappings and produced the same names with either extraction mode.
+Keep the original Unicode, including marks. Avoid manual string reversal
+or rewriting PDF streams. PDF.js is a test-only dependency.
+
+Keep [Amiri Bold](https://github.com/aliftype/amiri) for Arabic.
+In a local Forme comparison of 44 font files, Apple PDFKit found four
+of five test strings with Amiri Bold. Only Noto Kufi Arabic Regular
+matched مُحَمَّد, but it missed مريم, ليلى and مريم أحمد. In a separate
+test of eight vocalized phrases, PDFKit found one with Amiri Bold and
+two with Noto Kufi Arabic Regular. Adding a second font solely for
+marked words would still leave most of these searches broken.
+
+#### EPUB evaluation
+
+Keep [EPUB 3](https://www.w3.org/TR/epub-33/) experimental. A local trial
+packaged each host's issued HTML as reflowable XHTML with a contents
+document, spine and private title. EPUBCheck 5.3.0 reported zero errors
+or warnings for both files under EPUB 3.3 rules. Chromium at 320 CSS
+pixels showed ten working fragment targets and no scripts or external
+assets in the extracted chapter. This checks packaging and the chapter
+in a browser. It leaves reading-system navigation, library sync privacy,
+screen reader use and [accessibility metadata](https://www.w3.org/TR/epub-a11y-11/)
+open. Test those in actual reading apps if offline book use warrants
+another download format. No EPUB dependency ships.
+
+#### Earlier renderer comparisons
+
+The following results describe isolated trials. Their font selections,
+transfer sizes and adoption recommendations predate the decision above.
 
 The isolated React PDF 4.9.2 trial downloaded the two-page edition in
 Chromium, Firefox and WebKit from local Node and Worker builds. A browser
@@ -521,8 +580,231 @@ separate build. The tested font subsets lost characters in names and
 Arabic text extraction varied by reader. The downloads lacked a PDF
 structure tree. Browser output also needs independent accessibility checks.
 
-Revisit a renderer when a workflow requires a downloadable file independent
-of the print dialog. Check glyph coverage, embedded font licenses, RTL text,
+The isolated [Jasy](https://github.com/jasy-pdf/jasy) 1.0.0-rc.1 trial
+on the GEN-32 private edition used a browser-only import after an access
+check. Both Node/SQLite and Worker/local D1 blocked download on a failed
+second check and retained HTML when fonts failed. The renderer chunk was
+112 kB gzip plus 795 kB of uncompressed font assets. Keep the server build
+guard. Lazy loading alone put the renderer and fonts in the Worker bundle.
+
+Letter and A4 from both hosts and an isolated owner copy passed veraPDF
+1.30.4 UA-1 checks. The longer eight-page case preserved 45 added searches.
+The owner heard the report with VoiceOver on hover. Preview exposed the
+four inline citations as links but grouped return labels with other text.
+All ten logical links had internal destinations in the file. Numbered
+entries lacked semantic list tags. A mixed Latin, Chinese and Arabic name
+triggered the missing-glyph guard with DejaVu Serif and Liberation Sans Bold.
+
+#### Client-side comparison
+
+An isolated Chromium run on production Node/SQLite and preview Worker/local
+D1 used the same issued Reed HTML, fonts and export permission checks.
+Playwright's open walkthrough passed on each host. Interrupting the final
+access check prevented each renderer's download. No renderer loaded before
+the first export. No renderer is a project dependency.
+
+| Trial | PDF/UA-1 | Citation targets | List tags | First Letter export, Node / Worker | Renderer gzip |
+| --- | --- | --- | --- | --- | --- |
+| Jasy 1.0.0-rc.1 | 4/4 | Eight precise destinations | Absent | 80 / 115 ms | 110 kB |
+| [PDFJet](https://github.com/edragoev1/pdfjet-rust) 1.0.13 | 4/4 | Fragments emitted as URLs | Present | 64 / 84 ms | 1,761 kB |
+| [Imprint](https://github.com/ruwadgroup/imprint-pdf) 1.0.0-alpha.5 | 0/4 | Bookmarks reached the page only | Present | 192 / 255 ms | 1,073 kB |
+
+Counts cover Letter and A4 on each host using veraPDF 1.30.4.
+Times are single local observations from keypress through download with
+both access checks. Sizes sum gzip-compressed JS and WebAssembly in the
+tested paths, excluding the common fonts (425 kB gzip). Imprint used a
+browser adapter for Node imports and the React reconciler. Its tagged
+output failed six rules including unmarked content and link descriptions.
+
+All three ordinary reports had three pages. Jasy came closest to the
+approved hierarchy and spacing. With 45 additional searches Jasy used
+eight pages and PDFJet seven. Text overlapped on Imprint's search page.
+PDFJet retained the Chinese and Arabic name in extracted text but
+displayed replacement symbols. Imprint displayed boxes. Jasy refused
+the export. Keep HTML available for unsupported scripts.
+
+The trial used MIT packages for Jasy and PDFJet and Apache-2.0 packages
+for Imprint. Each had one listed npm maintainer. PDFJet's npm package
+was new despite its stable version. Review third-party and font notices
+before distributing a renderer.
+
+#### Forme and ReportWright
+
+In a second isolated Chromium comparison, the Reed walkthrough passed on
+Node/SQLite and Worker/local D1. All three renderers loaded on demand and
+withheld the download when the final permission check failed. Each produced
+three pages, eight distinct citation and return destinations and four
+passing veraPDF PDF/UA-1 results across Letter and A4 on both hosts.
+
+| Client renderer | List tags | First Letter export, Node / Worker | Renderer gzip | Pages with 51 attempts |
+| --- | --- | --- | --- | --- |
+| [Forme React](https://github.com/danmolitor/forme) 0.34.1 | Present with manual pagination | 128 / 221 ms | 3,476 kB | 10 |
+| [ReportWright](https://github.com/MrArun005/reportwright-pdf) 1.1.1 | Present with explicit tagging | 62 / 116 ms | 95 kB | 9 |
+| [Jasy](https://github.com/jasy-pdf/jasy) 1.0.0-rc.1 | Absent | 96 / 156 ms | 110 kB | 8 |
+
+The same measurement limits apply. Each package listed one npm maintainer
+and an MIT license. Forme uses a Rust engine compiled to WebAssembly.
+ReportWright required custom wrapping, page breaks, link rectangles and
+tagging. Jasy most closely matched the approved typography and spacing.
+
+Forme's HTML trial lost the internal links. Its React API preserved them
+with bookmarks on headings and paragraphs. In a separate automatic layout
+test, veraPDF flagged all 51 list items as children of the structure root.
+Grouping six searches on the first history page and up to seven thereafter
+passed on both hosts. That count depends on line lengths. Poppler also
+warned about multiple children of the structure root in the ordinary report.
+Verify variable-length content and keyboard navigation with a screen reader
+before relying on this output. VoiceOver was not retested in this round.
+
+With the shared fonts, Forme substituted question marks for Chinese and
+Arabic and failed validation. ReportWright silently omitted those characters
+and passed validation. Jasy refused the export. In a separate Forme probe,
+explicit Noto Sans SC and Arabic runs restored visible glyphs and passed
+validation, but PyMuPDF extracted altered Arabic text. Require a font
+coverage check and preserve the HTML edition when export is unsafe.
+
+#### Forme follow-up
+
+An isolated Forme React 0.34.1 trial used Chromium against production
+Node/SQLite and Worker preview with local D1. The Reed walkthrough and
+interrupted final access check passed on both. No project dependency changed.
+
+- **Pagination.** On overflow, use the [layout API](https://docs.formepdf.com/layout)
+  to measure the list at the selected paper width, reserve room for the
+  footer and following text, then render numbered groups of whole items.
+  Reject unexpected reflow. The ordinary report stayed at three pages.
+  The 51-search case used nine. Thirty variable-length searches filled
+  seven pages with different breaks on Letter and A4. The fourth extended
+  note moved to page four with its citation target intact. An oversized
+  entry stopped generation. Long prose and entries that span pages still
+  need an HTML fallback.
+- **Names.** The [font trial](https://docs.formepdf.com/fonts) used Latin
+  subsets and loaded Noto Sans SC and Noto Naskh Arabic on demand.
+  PDF.js extracted the tested Latin, Chinese, Arabic and mixed headings
+  correctly. PyMuPDF split and reversed Arabic text. Treating renderer
+  warnings as errors stopped the unsupported emoji sample. Check glyph
+  coverage in every field before release. A requested font can reveal a
+  script, so keep assets first-party and avoid requests that encode names.
+- **Delivery.** Chromium resource timings showed 8.02 MB of uncompressed
+  response bodies for the first Latin export with subset fonts. A gzip
+  engine decoded in the browser reduced that to 3.76 MB on each local
+  host. Repeat exports reused the engine and fonts. The Chinese and
+  Arabic fonts added 10.55 MB and 0.20 MB respectively when requested.
+  Latin subsets saved 303 kB gzip over full fonts. Binaryen size
+  optimization saved only 2.4 kB gzip. Measure deployed HTTP compression
+  and mobile performance before adding a custom decoder.
+
+All ten generated samples per host passed veraPDF 1.30.4 PDF/UA-1 and
+retained eight distinct internal targets. The two refused cases per host
+are excluded. Poppler still warned about the structure root and PDF.js
+reported embedded font table repairs. Verify reading order, list continuity
+and keyboard return with assistive technology. Keep HTML available.
+
+#### Forme readiness check
+
+Keep the issued HTML edition and browser print available. In the isolated
+trial, blocking the engine request still allowed a keyboard download of
+the same HTML, byte for byte. The final permission check stayed in place.
+Load the engine and Latin fonts only on export. Load additional fonts on
+demand and reuse them for later exports in that session.
+
+The numbered lists used 12 pt markers and 10.5 pt headings with a default
+top margin. The first text baseline sat 14.44 pt below its marker. Set
+the ordered list and heading to 10.5 pt, remove the item heading's top
+margin and put 8 pt after the list item. Keep the native list and heading
+tags. Measure the distance between consecutive item starts for pagination.
+The item height alone excludes the gap. Check alignment from PDF text
+coordinates after layout.
+
+Playwright passed on Node/SQLite and Worker preview with local D1.
+In Chromium at 390 × 844 with fourfold CPU throttling, the document fit
+the viewport. One local Letter download took 358 ms on Node and 364 ms on
+Worker, then 143 ms and 149 ms on repeat. These are simulated mobile
+observations. All 20 generated files passed veraPDF PDF/UA-1 and retained
+eight targets. All 386 markers aligned with the first line. Both hosts
+refused the oversized entry and unsupported character controls.
+
+A temporary Cloudflare static asset Worker served the original 7.70 MB
+engine in 3.28 MB with Zstandard in Chromium and 3.34 MB with Brotli in
+curl. Brotli transferred the Arabic and Chinese fonts in 92 kB and
+6.36 MB respectively. All three decoded assets matched their originals.
+Prefer ordinary HTTP compression. Only public assets and licenses were
+deployed. The Worker was removed and the engine URL returned HTTP 404.
+
+In PDF.js 6.5.438, Tab and Enter reached the first note. Returning scrolled
+to the passage but left focus in the notes, so Tab jumped back to page
+three. A Jasy control behaved the same way. The HTML round trip restored
+focus. VoiceOver stayed off. Removing Latin font hinting eliminated a
+TrueType instruction warning in the ordinary trial. PDF.js still repaired
+glyph offset tables. One embedded font declared 136 bytes for 134 bytes
+of offsets. Poppler still warned about multiple children of the structure
+root. Avoid relying on automatic reader repairs for accessible delivery.
+
+#### BonniePDF and modern-pdf-lib comparison
+
+The isolated Playwright walkthrough passed on production Node/SQLite and
+Worker preview with local D1. Each browser renderer loaded on demand and
+withheld the download when the final permission check failed. Letter and
+A4 took three pages. All three showed the private audience and separated
+occupation from ownership. Forme kept references inline. BonniePDF placed
+links on separate lines. The modern-pdf-lib report looked legible in
+English even though copying it produced garbled text.
+
+| Trial | veraPDF UA-1 regular | All generated | Distinct targets | Renderer gzip | First Letter, Node / Worker |
+| --- | --- | --- | --- | --- | --- |
+| Forme React 0.34.1 | 4/4 | 22/22 | 8 | 3,477 kB | 385 / 387 ms |
+| [BonniePDF](https://github.com/bonniepdf/bonniepdf-typescript) 2026.11.23 | 4/4 | 20/24 | 2 | 262 kB | 280 / 334 ms |
+| [modern-pdf-lib](https://github.com/ABCrimson/modern-pdf-lib) 0.40.9 | 0/4 | 0/26 | 8 | 112 kB | 204 / 222 ms |
+
+Regular files are included in the totals. The 13 cases per host also
+covered 51 and 201 searches, variable list lengths on both paper sizes,
+long notes, an oversized item, Latin, Chinese, Arabic, mixed names and
+unsupported characters. Forme refused the oversized and unsupported
+samples. BonniePDF refused the unsupported sample. Refusals are excluded
+from validation counts. Sizes exclude fonts. VoiceOver stayed off.
+
+- **Pagination and links.** BonniePDF automatically flowed the oversized
+  item and retained all 1,400 repeated words. Its SectionLink actions used
+  page fit, so all four notes shared one destination. Forme needed measured
+  groups and a measurement height scaled to the list length. The initial
+  fixed height failed at 201 searches. The modern-pdf-lib adapter needed
+  manual wrapping, pagination, tagging and destination dictionaries.
+- **Reading and extraction.** All three ordinary reports had list tags.
+  In PDF.js, returning from note one scrolled to page one but left keyboard
+  focus on page three in every Letter file. BonniePDF's Arabic and mixed
+  headings failed Unicode validation on both hosts. PDF.js corrupted the
+  Arabic name. A second Arabic font also failed in a separate probe.
+  Forme preserved the tested names in PDF.js with the previously observed
+  PyMuPDF limitation. Both readers extracted garbled English from
+  modern-pdf-lib. Its files also failed content and link tagging checks.
+- **Font integrity.** For Letter and mixed-name files, FontTools found
+  mismatched glyph offset table lengths in 16 of 16 Forme font instances
+  and zero of 12 for each alternative. PDF.js reported repairs for Forme.
+  Poppler flagged multiple structure root children for Forme and
+  modern-pdf-lib. BonniePDF avoided those warnings.
+- **Maintenance.** Each npm package listed one maintainer. Forme and
+  modern-pdf-lib use MIT. BonniePDF was tested in evaluation mode under
+  its Community License 1.0. Confirm production eligibility and distribution
+  terms before considering it. No renderer was added to Folkledger.
+
+The 201-search test produced 28 pages per renderer. Chromium used a
+390 × 844 viewport and fourfold CPU throttling on both hosts. Values
+below are single warm runs in Node / Worker order. The timer gap measures
+how long a 10 ms browser timer went without running during generation.
+
+| Renderer | Render time | Longest timer gap | Sampled JS heap increase |
+| --- | --- | --- | --- |
+| Forme | 926 / 963 ms | 927 / 964 ms | 14.4 / 14.3 MB |
+| BonniePDF | 241 / 244 ms | 242 / 244 ms | 6.1 / 6.2 MB |
+| modern-pdf-lib | 296 / 304 ms | 297 / 304 ms | 17.8 / 17.8 MB |
+
+DevTools returned only four or five heap samples per run. These estimates
+exclude WebAssembly linear memory and can miss short peaks. Before any
+adoption, test generation in a browser worker and keep accessible HTML
+available when PDF output is unsafe.
+
+Verify keyboard return with a screen reader, semantic
+lists, glyph coverage, embedded font licenses, RTL text,
 accessible reading order, long notes, the unavailable register, page breaks
 and shortened references. Reopen the file in independent readers and test
 text selection. Recheck permissions before releasing a generated file.

@@ -1,7 +1,42 @@
 import { readFileSync, writeFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import AxeBuilder from '@axe-core/playwright';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { expect, test } from '@playwright/test';
 import { inventory } from './cache';
+
+async function checkCitationLinks(path: string) {
+  const { getDocument } = await import('pdfjs-dist/legacy/build/pdf.mjs');
+  const task = getDocument({ data: new Uint8Array(readFileSync(path)) });
+  try {
+    const pdf = await task.promise;
+    const body = await pdf.getPage(1);
+    const notes = await pdf.getPage(pdf.numPages);
+    type Link = {
+      dest: [{ num: number }, unknown, number, number];
+      rect: number[];
+    };
+    const citations: Link[] = await body.getAnnotations();
+    const links: Link[] = await notes.getAnnotations();
+    expect(citations).toHaveLength(4);
+    expect(links).toHaveLength(6);
+    const returns = links.filter((link) => link.dest[0].num === body.ref?.num);
+    expect(returns).toHaveLength(4);
+    for (const [index, citation] of citations.entries()) {
+      const back = returns[index]!;
+      expect(citation.dest[0].num).toBe(notes.ref?.num);
+      expect(citation.dest[3]).toBeGreaterThanOrEqual(back.rect[3]!);
+      expect(citation.dest[3]).toBeLessThan(
+        returns[index - 1]?.rect[3] ?? notes.view[3]!,
+      );
+      expect(back.dest[3]).toBeGreaterThanOrEqual(citation.rect[3]!);
+      expect(back.dest[3]).toBeLessThan(
+        citations[index - 1]?.rect[3] ?? body.view[3]!,
+      );
+    }
+  } finally {
+    await task.destroy();
+  }
+}
 
 test('open a question on a blank Reed tree and reconcile a lost response across sessions', async ({
   page,
@@ -46,6 +81,40 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
   expect(
     await page.evaluate(() => JSON.stringify(sessionStorage)),
   ).not.toContain('Nashville');
+  await test.step('walk through the guide without sending or losing a draft', async () => {
+    const tour = page.getByRole('button', { name: 'Quick start' });
+    const dialog = page.getByRole('dialog', {
+      name: 'Your first research question',
+    });
+    await expect(dialog).toHaveCount(0);
+    await tour.press('Enter');
+    await expect(dialog).toContainText('Start with one question');
+    await page.keyboard.press('Escape');
+    await expect(tour).toBeFocused();
+    await tour.press('Enter');
+    const next = dialog.getByRole('button', { name: 'Next' });
+    await next.press('Enter');
+    await expect(dialog).toContainText('Read the original');
+    expect(
+      (
+        await new AxeBuilder({ page }).include('dialog[open]').analyze()
+      ).violations.map((v) => v.id),
+    ).toEqual([]);
+    await dialog.getByRole('button', { name: 'Previous' }).press('Enter');
+    await expect(dialog).toContainText('Start with one question');
+    await expect(next).toBeFocused();
+    await page.keyboard.press('Enter');
+    await next.click();
+    await expect(dialog).toContainText('Leave a trail');
+    await dialog.getByRole('button', { name: 'Finish' }).press('Enter');
+    await expect(tour).toBeFocused();
+    await tour.press('Enter');
+    await expect(dialog).toContainText('Start with one question');
+    await dialog.getByRole('button', { name: 'Close guide' }).click();
+    await expect(tour).toBeFocused();
+    await expect(field).toHaveValue(title);
+    expect(writes).toHaveLength(0);
+  });
   const scripts = /\.js(?:\?|$)/;
   await page.route(scripts, (route) => route.abort());
   await page.reload({ waitUntil: 'commit' });
@@ -336,6 +405,15 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
       page.getByText(/Cedar Quay Goods · 18 Example Row/),
     ).toBeVisible();
     await expect(page.getByText(/Identity uncertain/)).toBeVisible();
+    for (const [term, definition] of [
+      ['What is a transcription?', 'It’s a written copy'],
+      ['What counts as independent evidence?', 'Two references can repeat'],
+    ] as const) {
+      const help = page.getByText(term, { exact: true });
+      await help.press('Enter');
+      await expect(page.getByText(definition, { exact: false })).toBeVisible();
+      await help.press('Enter');
+    }
     const browser = page.context().browser();
     if (!browser) throw Error('Expected browser');
     await test.step('correct only the transcription and recover a lost acceptance', async () => {
@@ -402,6 +480,10 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
       await reason.fill('Exercise the disputed index and household match.');
       await button('Approve exercise link').click();
       await expect(button('Preview withdrawal')).toBeEnabled();
+      await expect(
+        page.getByRole('heading', { name: 'Profiles linked' }),
+      ).toBeInViewport();
+      await expect(page.getByRole('status')).toBeFocused();
       await expect(page.getByText('Where you left off')).toHaveCount(0);
       await page.reload();
       await expect(
@@ -416,7 +498,7 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
         const toggle = button('Preview withdrawal');
         await expect(toggle).toBeEnabled();
         await toggle.press('Enter');
-        await expect(button('Cancel preview')).toHaveAttribute(
+        await expect(button('Close preview')).toHaveAttribute(
           'aria-expanded',
           'true',
         );
@@ -436,13 +518,22 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
             () => document.documentElement.scrollWidth <= innerWidth,
           ),
         ).toBe(true);
+        const reason = page.getByLabel('Reason for withdrawal');
+        await reason.fill('Keep this draft while comparing records.');
         await button('Check for changes').click();
         await expect(
           page.getByText(/The reviewed evidence is current/),
         ).toBeVisible();
-        await button('Cancel preview').click();
+        await expect(reason).toBeInViewport();
+        await button('Close preview').click();
         await expect(page.getByText(/No other path connects/)).toHaveCount(0);
         await expect(toggle).toBeFocused();
+        await expect(toggle).toBeInViewport();
+        await toggle.press('Enter');
+        await expect(reason).toHaveValue(
+          'Keep this draft while comparing records.',
+        );
+        await button('Close preview').press('Enter');
       }
       await button('Preview withdrawal').click();
       await page.route(
@@ -481,10 +572,13 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
         return route.abort();
       });
       await button('Confirm withdrawal').press('Enter');
-      await expect(button('Try again')).toBeVisible();
+      await expect(button('Try again')).toBeInViewport();
       await expect(page.getByText(/Which name belongs/)).toHaveCount(0);
       await button('Try again').click();
       await expect(page.getByText(/Withdrawal recorded/)).toBeFocused();
+      await expect(
+        page.getByRole('heading', { name: 'Link withdrawn' }),
+      ).toBeInViewport();
       for (const width of [320, 1280]) {
         await page.setViewportSize({ width, height: 800 });
         await page.reload();
@@ -539,9 +633,15 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
       await options.selectOption('license');
       await button('Save attempt').click();
       await expect(gaps).toHaveCount(2);
+      const tip = page.getByText('How can I follow up on this result?').first();
+      await tip.press('Enter');
+      await expect(page.getByText(/Ask the archive/)).toBeVisible();
       await options.selectOption('partnershipEmpty');
       await button('Save attempt').click();
       await expect(page.getByText(/Partial coverage only/)).toBeVisible();
+      await tip.press('Enter');
+      await expect(page.getByText(/An index can skip/)).toBeVisible();
+      await expect(page.getByText(/Ask the archive/)).toHaveCount(0);
       await expect(
         page
           .locator('li')
@@ -601,6 +701,13 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
         'Reed'.repeat(48) +
         '.';
       await page.getByLabel('Why does the evidence').fill(privateText);
+      const help = page.getByText('What is a research argument?');
+      await help.click();
+      await expect(page.getByText(/It’s your explanation/)).toBeVisible();
+      await help.click();
+      await expect(page.getByLabel('Why does the evidence')).toHaveValue(
+        privateText,
+      );
       await expect(button('Save private draft')).toBeDisabled();
       await page
         .getByLabel('Explain the name conflict')
@@ -706,6 +813,15 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
         ignoreCase: true,
       });
       await expect(sheet.locator('footer li')).toHaveCount(4);
+      await expect(sheet.locator('footer li').nth(0)).toContainText(
+        'Directory, page 118',
+      );
+      await expect(sheet.locator('footer li').nth(1)).toContainText(
+        'Index, entry 17',
+      );
+      await expect(sheet).toContainText('Both references trace to one origin');
+      await expect(sheet).toContainText('Ownership remains unresolved');
+      await expect(sheet).not.toContainText(/Martha (Reid )?worked as a clerk/);
       for (const width of [320, 1280]) {
         await page.setViewportSize({ width, height: 800 });
         expect(
@@ -717,51 +833,182 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
         ).toBe(true);
       }
       await sheet
-        .getByRole('link', { name: 'Reference 3', exact: true })
+        .getByRole('link', {
+          name: 'Reference 3 · Directory, page 118',
+          exact: true,
+        })
         .press('Enter');
       await expect(sheet.locator('footer li').nth(2)).toBeFocused();
+      await expect(sheet.locator('footer li').nth(2)).toBeInViewport();
       await sheet
         .getByRole('link', { name: 'Return to passage 3' })
         .press('Enter');
       await expect(
-        sheet.getByRole('link', { name: 'Reference 3', exact: true }),
+        sheet.getByRole('link', {
+          name: 'Reference 3 · Directory, page 118',
+          exact: true,
+        }),
       ).toBeFocused();
+      await expect(button('Read edition')).toHaveCount(0);
+      await expect(button('Save PDF (Letter)')).toHaveCount(0);
       await expect(button('Print issued edition')).toHaveCount(0);
+      await expect(button('Save HTML edition')).toHaveCount(0);
+      await page.addInitScript(() => {
+        window.print = () => {
+          document.documentElement.dataset.printed = 'true';
+        };
+      });
       await button('Approve and issue').click();
       await expect(page.getByRole('status')).toContainText('Edition issued');
       await page.reload();
       await expect(panel.locator('details')).toHaveCount(1);
       await panel.locator('summary').click();
-      await page.evaluate(() => {
-        window.print = () => {};
+      const assets: string[] = [];
+      page.context().on('request', (request) => {
+        if (/\.(wasm|ttf)$/.test(request.url())) assets.push(request.url());
       });
-      for (const format of ['Letter', 'A4']) {
-        await button('Print issued edition').click();
-        await expect(page.locator('.edition-print')).toHaveCount(1);
-        await page.emulateMedia({ media: 'print' });
-        await expect(panel).toBeHidden();
-        const paper = page.locator('.edition-print');
-        await expect(paper).toBeVisible();
-        await expect(paper).toContainText('Directory, page 118');
-        await expect(paper).toContainText('Index, entry 17');
-        await expect(paper).not.toContainText('Withdraw access');
-        await expect(paper).toContainText('Reviewed by the researcher');
-        expect(await paper.innerHTML()).not.toMatch(
-          /[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}/i,
-        );
-        await expect(paper).toHaveCSS('page', 'reed-edition');
-        await expect(paper).toContainText('Private · Only you');
-        const marker = paper.locator('sup').first();
-        await expect(marker).toHaveCSS('position', 'static');
-        await expect(marker).toHaveCSS('vertical-align', 'baseline');
-        const pdf = await page.pdf({ format });
-        expect(
-          pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length,
-        ).toBeGreaterThan(1);
-        writeFileSync(test.info().outputPath(`reed-${format}.pdf`), pdf);
-        await page.emulateMedia({ media: 'screen' });
-        await expect(paper).toHaveCount(0);
+      const read = button('Read edition');
+      await read.press('Enter');
+      const modal = page.getByRole('dialog', {
+        name: 'Private research report',
+      });
+      await expect(modal).toBeVisible();
+      const reading = modal.locator('iframe').contentFrame();
+      await expect(reading.getByRole('heading', { level: 1 })).toHaveText(
+        title,
+      );
+      const notes = reading.locator('footer li');
+      await expect(notes).toHaveCount(4);
+      for (const [i, note] of (await notes.all()).entries()) {
+        const citation = reading.getByRole('link', {
+          name: new RegExp('^Reference ' + (i + 1) + ' ·'),
+        });
+        await citation.press('Enter');
+        await expect(note).toBeFocused();
+        await note
+          .getByRole('link', { name: /Return to passage/ })
+          .press('Enter');
+        await expect(citation).toBeFocused();
       }
+      await page.keyboard.press('Escape');
+      await expect(modal).toHaveCount(0);
+      await expect(read).toBeFocused();
+      expect(assets).toEqual([]);
+      const engine = '**/forme_bg*.wasm';
+      await page.route(engine, (route) => route.abort());
+      await button('Save PDF (Letter)').click();
+      await expect(panel).toContainText('PDF unavailable');
+      await page.unroute(engine);
+      const saved = page.waitForEvent('download');
+      await button('Save HTML edition').click();
+      const file = test.info().outputPath('reed.html');
+      await (await saved).saveAs(file);
+      expect(readFileSync(file, 'utf8')).not.toMatch(
+        /<script|127\.0\.0\.1|localhost|[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}/i,
+      );
+      const reader = await page.context().newPage();
+      await reader.goto(pathToFileURL(file).href);
+      await expect(reader).toHaveTitle('Private research report');
+      await expect(reader.locator('html')).toHaveAttribute('lang', 'en-US');
+      await expect(reader.getByRole('heading', { level: 1 })).toHaveCount(1);
+      const paper = reader.getByRole('main');
+      await expect(paper).toContainText('Private · Only you');
+      await expect(paper).toContainText('Reviewed by the researcher');
+      await expect(paper).not.toContainText('Withdraw access');
+      await expect(paper.getByRole('link')).toHaveCount(10);
+      expect(
+        await reader.evaluate(() =>
+          Array.from(document.links).every(
+            (a) =>
+              a.getAttribute('href')?.startsWith('#') &&
+              document.getElementById(a.hash.slice(1)),
+          ),
+        ),
+      ).toBe(true);
+      await reader.setViewportSize({ width: 320, height: 720 });
+      const large = await reader.addStyleTag({
+        content:
+          'html{font-size:200%} *{line-height:1.5!important;letter-spacing:.12em;word-spacing:.16em} p{margin-bottom:2em}',
+      });
+      expect(
+        await reader.evaluate(() => document.documentElement.scrollWidth),
+      ).toBe(320);
+      const citation = reader.getByRole('link', {
+        name: 'Reference 1 · Directory, page 118',
+      });
+      await reader.keyboard.press('Tab');
+      await expect(citation).toBeFocused();
+      await reader.keyboard.press('Enter');
+      await expect(reader.locator('footer li').first()).toBeFocused();
+      await reader.keyboard.press('Tab');
+      await expect(
+        reader.getByRole('link', { name: /Return to passage 1/ }),
+      ).toBeFocused();
+      await reader.keyboard.press('Enter');
+      await expect(citation).toBeFocused();
+      const audit = await new AxeBuilder({ page: reader }).analyze();
+      expect(audit.violations).toEqual([]);
+      await large.evaluate((node) => node.parentNode?.removeChild(node));
+      for (const format of ['Letter', 'A4']) {
+        const pdf = await reader.pdf({ format, tagged: true, outline: true });
+        writeFileSync(test.info().outputPath(`reed-${format}.pdf`), pdf);
+        const raw = pdf.toString('latin1');
+        expect(raw.match(/\/Type\s*\/Page\b/g)?.length).toBeGreaterThan(1);
+        for (const tag of [
+          '/StructTreeRoot',
+          '/Outlines',
+          '/Lang (en-US)',
+          '/S /H1',
+          '/S /Link',
+        ])
+          expect(raw.includes(tag), tag).toBe(true);
+        expect(/\/Author\b|127\.0\.0\.1|file:\/\//.test(raw)).toBe(false);
+      }
+      await reader.close();
+      await button('Print issued edition').click();
+      const frame = page.locator('iframe[title="Private research report"]');
+      const printed = frame.contentFrame().locator('html');
+      await expect(printed).toHaveAttribute('data-printed', 'true');
+      expect(
+        await printed.evaluate(
+          (node) =>
+            '<!doctype html>' +
+            node.outerHTML.replace(' data-printed="true"', ''),
+        ),
+      ).toEqual(readFileSync(file, 'utf8'));
+      await frame.evaluate((node) =>
+        (node as HTMLIFrameElement).contentWindow!.dispatchEvent(
+          new Event('afterprint'),
+        ),
+      );
+      await expect(frame).toHaveCount(0);
+      for (const size of ['Letter', 'A4']) {
+        const ready = page.waitForEvent('download', { timeout: 10000 });
+        await button('Save PDF (' + size + ')').press('Enter');
+        const path = test.info().outputPath('forme-' + size + '.pdf');
+        await (await ready).saveAs(path);
+        const raw = readFileSync(path, 'latin1');
+        await checkCitationLinks(path);
+        expect(raw.startsWith('%PDF-')).toBe(true);
+        expect(raw).toContain('/StructTreeRoot');
+        expect(raw).not.toMatch(/127\.0\.0\.1|file:\/\//);
+      }
+      expect(assets.some((url) => url.includes('forme_bg'))).toBe(true);
+      expect(assets.some((url) => /NotoSansSC|Amiri/.test(url))).toBe(false);
+      let checks = 0;
+      let leaked = false;
+      page.once('download', () => {
+        leaked = true;
+      });
+      await page.route('**/*_serverFn*/*', (route) =>
+        ++checks === 2 ? route.abort() : route.fallback(),
+      );
+      await button('Save PDF (A4)').click();
+      await expect.poll(() => checks).toBe(2);
+      await expect(button('Save PDF (A4)')).toHaveCount(0);
+      expect(leaked).toBe(false);
+      await page.reload();
+      await page.getByRole('link', { name: 'Reed tree' }).press('Enter');
     });
     await test.step('resume the reviewed question and filter private searches by keyboard', async () => {
       await button('Sign out').press('Enter');
@@ -773,10 +1020,17 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
       await reed.press('Enter');
       const heading = page.getByRole('heading', { name: title });
       await expect(heading).toBeFocused();
+      await expect(
+        page.getByRole('heading', { name: 'What to try next' }),
+      ).toBeInViewport();
       const resume = page.getByRole('region', { name: 'Where you left off' });
+      await expect(
+        resume.getByText(/Check alternate spellings/),
+      ).toBeInViewport({ ratio: 1 });
       for (const text of [
-        'employment as a clerk',
-        'Full identity and store ownership remain unresolved',
+        'Directory, page 118 lists M. Reed as a clerk',
+        'Who was M. Reed? Did they own the store?',
+        'What to try next',
         'Cedar Quay Goods · 18 Example Row',
         'Business license register',
         'Manual research only',
@@ -794,11 +1048,47 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
       ).toBe(true);
       await page.keyboard.press('Tab');
       await expect(button('Review search history')).toBeFocused();
+      await page.keyboard.press('Tab');
+      await expect(button('View directory')).toBeFocused();
+      await page.keyboard.press('Enter');
+      await expect(directory).toBeFocused();
+      await expect(directory).toBeInViewport();
+      await page.keyboard.press('Tab');
+      await expect(button('Back to summary').first()).toBeFocused();
+      await page.keyboard.press('Enter');
+      const summaryHeading = resume.getByRole('heading', {
+        name: 'Where you left off',
+      });
+      await expect(summaryHeading).toBeFocused();
+      await button('View report').click();
+      const report = page.getByRole('heading', { name: 'Cited print edition' });
+      await expect(report).toBeFocused();
+      await expect(report).toBeInViewport();
+      await page.keyboard.press('Shift+Tab');
+      await expect(button('Back to summary').last()).toBeFocused();
+      await page.keyboard.press('Enter');
+      await expect(summaryHeading).toBeFocused();
+      await page.keyboard.press('Tab');
+      await expect(button('Review search history')).toBeFocused();
+      await expect(button('Review search history')).toBeInViewport();
+      const captureResume = async (width: number) => {
+        await page.setViewportSize({ width, height: 800 });
+        return resume.screenshot({
+          path: test.info().outputPath(`reed-resume-${width}.png`),
+          animations: 'disabled',
+        });
+      };
+      const narrow = await captureResume(320);
+      await captureResume(1280);
+      await page.setViewportSize({ width: 320, height: 800 });
+      const restored = await resume.screenshot({ animations: 'disabled' });
+      expect(restored.equals(narrow)).toBe(true);
       await page.keyboard.press('Enter');
       const filter = page.getByRole('searchbox', {
         name: /Directory, page 118/,
       });
       await expect(filter).toBeFocused();
+      await expect(filter).toBeInViewport();
       const location = page.url();
       await page.keyboard.type('unlisted term');
       await expect(
@@ -820,6 +1110,14 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
       );
       await page.goBack();
       await expect(heading).toBeFocused();
+      const advice = resume.getByText('What you checked and how to follow up');
+      await advice.press('Enter');
+      await expect(resume.getByText(/Ask the archive/)).toBeVisible();
+      await expect(resume.getByText(/An index can skip/)).toBeVisible();
+      await expect(resume.getByText(/Request the original filing/)).toHaveCount(
+        0,
+      );
+      await advice.press('Enter');
       await expect(filter).toHaveValue('');
       await expect(resume).toBeVisible();
       await page.goForward();

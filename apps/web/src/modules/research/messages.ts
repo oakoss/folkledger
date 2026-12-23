@@ -20,16 +20,55 @@ type SourceDate = typeof dateInput.infer;
 type Inputs = {
   'research.argument.accepted': { occupation: string };
   'research.edition.accepted': { occupation: string };
+  'research.edition.summary': { name: string; occupation: string };
+  'research.edition.attempt': { number: string };
   'research.argument.accept': { occupation: string };
   'research.argument.aim': { occupation: string };
   'research.edition.archive': { place: string; year: string };
-  'research.search.finding': { occupation: string };
+  'research.search.uncertain': { name: string };
+  'research.search.finding': {
+    occupation: string;
+    locator: string;
+    name: string;
+  };
   'research.question.questionLabel': { tree: string };
   'research.source.date': SourceDate;
   'research.source.count': Count;
 };
 
 export const research = {
+  guide: {
+    tour: () => m['research.guide.tour'](),
+    title: () => m['research.guide.title'](),
+    ask: () => m['research.guide.ask'](),
+    askText: () => m['research.guide.askText'](),
+    askAction: () => m['research.guide.askAction'](),
+    compare: () => m['research.guide.compare'](),
+    compareText: () => m['research.guide.compareText'](),
+    compareAction: () => m['research.guide.compareAction'](),
+    plan: () => m['research.guide.plan'](),
+    planText: () => m['research.guide.planText'](),
+    planAction: () => m['research.guide.planAction'](),
+    back: () => m['research.guide.back'](),
+    next: () => m['research.guide.next'](),
+    done: () => m['research.guide.done'](),
+    close: () => m['research.guide.close'](),
+    transcription: () => m['research.guide.transcription'](),
+    transcriptionText: () => m['research.guide.transcriptionText'](),
+    origin: () => m['research.guide.origin'](),
+    originText: () => m['research.guide.originText'](),
+    argument: () => m['research.guide.argument'](),
+    argumentText: () => m['research.guide.argumentText'](),
+    follow: () => m['research.guide.follow'](),
+    tips: {
+      start: () => m['research.guide.tips.start'](),
+      inaccessible: () => m['research.guide.tips.inaccessible'](),
+      noResults: () => m['research.guide.tips.noResults'](),
+      unexamined: () => m['research.guide.tips.unexamined'](),
+      examined: () => m['research.guide.tips.examined'](),
+      discovered: () => m['research.guide.tips.discovered'](),
+    },
+  },
   question: {
     openQuestion: () => m['research.question.openQuestion'](),
     newQuestion: () => m['research.question.newQuestion'](),
@@ -56,6 +95,17 @@ export const research = {
     loadQuestion: () => m['research.question.loadQuestion'](),
   },
   search: {
+    supported: () => m['research.search.supported'](),
+    open: () => m['research.search.open'](),
+    continue: () => m['research.search.continue'](),
+    background: () => m['research.search.background'](),
+    suggestions: () => m['research.search.suggestions'](),
+    back: () => m['research.search.back'](),
+    seeRecord: () => m['research.search.seeRecord'](),
+    seeReport: () => m['research.search.seeReport'](),
+    start: () => m['research.search.start'](),
+    uncertain: (input: Inputs['research.search.uncertain']) =>
+      m['research.search.uncertain'](input),
     manual: () => m['research.search.manual'](),
     resume: () => m['research.search.resume'](),
     finding: (input: Inputs['research.search.finding']) =>
@@ -207,6 +257,29 @@ export const research = {
     issue: () => m['research.edition.issue'](),
     issued: () => m['research.edition.issued'](),
     print: () => m['research.edition.print'](),
+    read: () => m['research.edition.read'](),
+    exitReader: () => m['research.edition.exitReader'](),
+    pdfLetter: () => m['research.edition.pdfLetter'](),
+    pdfA4: () => m['research.edition.pdfA4'](),
+    pdfBusy: () => m['research.edition.pdfBusy'](),
+    pdfError: () => m['research.edition.pdfError'](),
+    pdfHint: () => m['research.edition.pdfHint'](),
+    html: () => m['research.edition.html'](),
+    privacy: () => m['research.edition.privacy'](),
+    document: () => m['research.edition.document'](),
+    conclusion: () => m['research.edition.conclusion'](),
+    summary: (input: Inputs['research.edition.summary']) =>
+      m['research.edition.summary'](input),
+    next: () => m['research.edition.next'](),
+    historyTitle: () => m['research.edition.historyTitle'](),
+    decision: () => m['research.edition.decision'](),
+    details: () => m['research.edition.details'](),
+    study: () => m['research.edition.study'](),
+    attempt: (input: Inputs['research.edition.attempt']) =>
+      m['research.edition.attempt'](input),
+    earlier: () => m['research.edition.earlier'](),
+    sourceNote: () => m['research.edition.sourceNote'](),
+    noteIntro: () => m['research.edition.noteIntro'](),
     prior: () => m['research.edition.prior'](),
     unavailable: () => m['research.edition.unavailable'](),
     accepted: (input: Inputs['research.edition.accepted']) =>
@@ -221,7 +294,6 @@ export const research = {
     duplicate: () => m['research.edition.duplicate'](),
     broken: () => m['research.edition.broken'](),
     stale: () => m['research.edition.stale'](),
-    steps: () => m['research.edition.steps'](),
     credit: () => m['research.edition.credit'](),
     author: () => m['research.edition.author'](),
     contributor: () => m['research.edition.contributor'](),

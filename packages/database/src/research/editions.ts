@@ -24,7 +24,7 @@ function copy(g: Author, p: Pair, id: string) {
 
 // Compare this exact projection again inside the INSERT so changes during review fail closed.
 function report(g: Author, p: Pair) {
-  return sql`(SELECT json_object('template','reed-v1','format','en-US/Gregorian/UTC','audience','self',
+  return sql`(SELECT json_object('template','reed-v2','format','en-US/Gregorian/UTC','audience','self',
  'context',json((SELECT study->'$.directoryContext' FROM workspace WHERE tree_id=r.tree_id)),
  'title',q.title,'revision',q.revision,'reviewer',r.actor_id,'reviewed',r.recorded_at,'decisionId',r.operation_id,
  'decision',r.decision,'reason',r.rationale,'argument',d.reasoning,'conflict',d.conflict,'draftId',d.operation_id,

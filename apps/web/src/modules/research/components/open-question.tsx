@@ -1,3 +1,4 @@
+import { ResearchGuide } from './research-guide';
 import { researchTextLimit } from '@folkledger/contracts';
 import { Button } from '#/components/ui/inputs/button';
 import { research } from '#/modules/research/messages';
@@ -33,6 +34,7 @@ export function OpenQuestion({
         void submit();
       }}
     >
+      <ResearchGuide />
       <label className="grid gap-2">
         {research.question.questionLabel({ tree: label })}
         <textarea

@@ -1,3 +1,4 @@
+import { TermHelp } from './research-guide';
 import { useId, useRef, useState } from 'react';
 import { SourceImage } from './source-image';
 import { historicalView, traceOrigin } from '@folkledger/core';
@@ -144,6 +145,7 @@ export function CitationDetails({
           view={historicalView(directory, initialDisplay.region)}
         />
         <p>{research.source.occupationOnly()}</p>
+        <TermHelp term="transcription" />
         <p>
           {research.source.leads()} · {directory.leads.join(' · ')}
         </p>
@@ -201,6 +203,7 @@ export function CitationDetails({
     return (
       <div className="grid gap-3">
         <p>{research.source.derived()}</p>
+        <TermHelp term="origin" />
         <p>
           {trace.origin.locator} · {trace.origin.source?.acquisition}
         </p>

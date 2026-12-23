@@ -4,7 +4,7 @@ import { SourceImage } from './source-image';
 import { Button } from '#/components/ui/inputs/button';
 import { research } from '#/modules/research/messages';
 import { timestamp } from '../lib/timestamp';
-import type { useSourceDesk } from '../hooks/use-source-desk';
+import type { FeedbackKind, useSourceDesk } from '../hooks/use-source-desk';
 import { copyFindings } from '../lib/edition';
 import { PrintEdition } from './print-edition';
 import { ResearchArgument } from './research-argument';
@@ -17,17 +17,21 @@ type Copy = Question['evidence'][number];
 type Props = {
   item: Copy;
   question: Question;
+  summary: boolean;
   copies: ReadonlyMap<string, Copy>;
   inspectedPages: Copy[];
+  feedback: { kind: FeedbackKind; message: React.ReactNode } | undefined;
   actions: ReturnType<typeof useSourceDesk>['actions'];
 };
 
 export function SourceCard({
   item,
   question,
+  summary,
   copies,
   inspectedPages,
   actions,
+  feedback,
 }: Props) {
   const {
     withdrawalPending,
@@ -41,6 +45,18 @@ export function SourceCard({
   const { treeId } = target;
   const source = item.source;
   if (!source) return null;
+  const message = (...kinds: FeedbackKind[]) =>
+    feedback && kinds.includes(feedback.kind) ? feedback.message : null;
+  const back = summary && (
+    <Button
+      type="button"
+      variant="ghost"
+      className="justify-self-start underline"
+      onPress={() => document.getElementById('resume-title')?.focus()}
+    >
+      {research.search.back()}
+    </Button>
+  );
   const { argument } = source;
   const origin = source.originId && copies.get(source.originId);
   const done = new Set(source.history.map((entry) => entry.action));
@@ -50,7 +66,16 @@ export function SourceCard({
       tabIndex={-1}
       className="grid min-w-0 gap-4 border-t border-current/20 pt-5 wrap-anywhere"
     >
-      <h4 className="font-serif text-2xl">{item.locator}</h4>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h4
+          id={'directory-' + item.fragmentId}
+          tabIndex={-1}
+          className="font-serif text-2xl"
+        >
+          {item.locator}
+        </h4>
+        {source.directory && back}
+      </div>
       <p>
         {research.source.citation()} · {research.source.version()}{' '}
         {item.sourceRevision} · {item.reading}
@@ -94,6 +119,7 @@ export function SourceCard({
             {research.edition[kind]()}
           </a>
         ))}
+      {message('recordReading', 'relateIndex')}
       <div id={'details-' + item.fragmentId} tabIndex={-1}>
         <CitationDetails
           refresh={actions.refreshQuestion}
@@ -112,6 +138,12 @@ export function SourceCard({
           }
         />
       </div>
+      {message(
+        'reviewCorrection',
+        'proposeCorrection',
+        'refreshSupport',
+        'replaceScan',
+      )}
       {source.directory?.observation && (
         <CorrectionReview
           item={item}
@@ -122,6 +154,7 @@ export function SourceCard({
           send={(command) => void send(command)}
         />
       )}
+      {message('reviewIdentity', 'withdrawIdentity', 'checkWithdrawal')}
       {origin &&
         source.identity &&
         question.manageSources &&
@@ -167,6 +200,8 @@ export function SourceCard({
             }
           />
         )}
+      {message('checkedWithdrawal')}
+      {message('draftArgument', 'decideArgument')}
       {origin && argument && source.identity && question.manageSources && (
         <ResearchArgument
           key={argument.version}
@@ -189,6 +224,8 @@ export function SourceCard({
           }
         />
       )}
+      {source.editions && back}
+      {message('issueEdition')}
       {origin && argument && source.editions && question.manageSources && (
         <PrintEdition
           key={source.editions.preview?.snapshot ?? 'archive'}
@@ -197,9 +234,7 @@ export function SourceCard({
           copies={copies}
           editions={source.editions}
           disabled={disabled}
-          print={(id, run) =>
-            void actions.printEdition(item.fragmentId, id, run)
-          }
+          print={(id, run) => actions.printEdition(item.fragmentId, id, run)}
           issue={(snapshot) =>
             void send({
               ...target,
@@ -214,6 +249,7 @@ export function SourceCard({
           }
         />
       )}
+      {source.directory && back}
       <SearchHistory
         fragmentId={item.fragmentId}
         locator={item.locator}
@@ -229,6 +265,7 @@ export function SourceCard({
           })
         }
       />
+      {message('recordSearch', 'recordActivity')}
       {question.manageSources && (
         <div className="flex flex-wrap gap-3">
           {!done.has('located') && (

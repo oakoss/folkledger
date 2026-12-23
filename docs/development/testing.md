@@ -206,6 +206,42 @@ Inspect the collected test list for research files under `docs/verification/repl
 and confirm a known application test is present. A zero-test run cannot
 pass this check. Keep documentation lint and personal-data scanning active.
 
+## Automate repeatable acceptance checks
+
+Playwright is our only browser testing framework. Keep required CI checks
+deterministic and independent of AI services. In the local GEN-32 trial,
+both e2e agents completed the Reed goals but missed the scroll jumps after
+linking and withdrawal. Playwright measured both directly. Reconsider
+[e2e](https://e2e.com/docs) if we build native mobile apps.
+
+For exploratory UX reviews, have Codex or Claude use Playwright against
+a disposable fictional workspace. Give the agent a goal without naming
+the suspected problem or prescribing clicks. For example, ask it to resume
+an investigation and find the next searches. Check what it actually did
+against the screen and saved records. Keep private research out of prompts,
+screenshots and traces.
+
+Turn reproducible findings into deterministic regression tests. Show the
+test failing on the defect and passing after the fix. Ask the owner to
+judge any remaining questions of clarity and comfort.
+
+Map each observable requirement to a test at the lowest layer that can
+prove it. Use Playwright on both hosts for browser behavior. Exercise
+keyboard and pointer paths. After a decision, check the intended focus
+target and its visibility before another action can scroll it into view.
+For a local update, also check that the result stays near the action.
+Force a jump to the top in a disposable run to prove the guard catches it.
+
+Capture key views at narrow and wide sizes. Compare stable regions after
+resizing or returning. For an approved layout, compare against reviewed
+images in a consistent browser and font environment. Inspect differences
+before updating a baseline. Generate print samples from the issued copy.
+Keep synthetic evidence separate from the owner's working store.
+
+Reserve manual time for clarity, confidence, reading comfort, unprompted
+navigation and device or assistive technology behavior the tests cannot
+reproduce. Record gaps and an explicit human verdict separately.
+
 ## Record the result
 
 Use a separate entry for local Workers/D1 and Compose/SQLite. Include
