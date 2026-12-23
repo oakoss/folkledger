@@ -6,12 +6,18 @@ Codex exercised the fictional Reed researcher on local builds. The
 expected effects and the [clause map](../specs/reed.md#evidence-for-review)
 applies to both host columns, including access, retry and fallback rules.
 
-**Owner verdict pending.** The owner exercised correction, reversal,
-search logging, argument review and edition preview on local Node/SQLite
-at `3182702`. The remaining personal checks are the issued printout and
-an unprompted return to Reed. Include the reported loss of place after
-linking and withdrawal in the verdict. GEN-52 through GEN-56 track the
-usability follow-ups.
+**GEN-32 owner review.** On local Node/SQLite at `3182702`, the owner
+found the correction and reversal information generally clear but lost
+their place after linking and withdrawal. The owner liked the revised
+HTML and PDF editions supplied at `a061bbc`. On the first return to Reed,
+the owner found the tree but struggled to identify the next step.
+
+After the summary and focus changes at `7af54d3` and beginner guidance at
+`2cf70ff`, the owner found the investigation easier to follow. They
+identified the clerk occupation, kept full identity and ownership open,
+and chose the license register and partnership filings as next searches.
+GEN-52 through GEN-58 track follow-ups. Record final acceptance in tm.
+
 Protected use, invitations, distribution and release remain closed.
 Missing recovery, isolation or update evidence keeps its respective
 [S11 gate](../specs/operations.md#s11) closed even with a complete table.
