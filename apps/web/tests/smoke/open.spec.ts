@@ -437,6 +437,10 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
       await reason.fill('Exercise the disputed index and household match.');
       await button('Approve exercise link').click();
       await expect(button('Preview withdrawal')).toBeEnabled();
+      await expect(
+        page.getByRole('heading', { name: 'Profiles linked' }),
+      ).toBeInViewport();
+      await expect(page.getByRole('status')).toBeFocused();
       await expect(page.getByText('Where you left off')).toHaveCount(0);
       await page.reload();
       await expect(
@@ -451,7 +455,7 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
         const toggle = button('Preview withdrawal');
         await expect(toggle).toBeEnabled();
         await toggle.press('Enter');
-        await expect(button('Cancel preview')).toHaveAttribute(
+        await expect(button('Close preview')).toHaveAttribute(
           'aria-expanded',
           'true',
         );
@@ -471,14 +475,22 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
             () => document.documentElement.scrollWidth <= innerWidth,
           ),
         ).toBe(true);
+        const reason = page.getByLabel('Reason for withdrawal');
+        await reason.fill('Keep this draft while comparing records.');
         await button('Check for changes').click();
         await expect(
           page.getByText(/The reviewed evidence is current/),
         ).toBeVisible();
-        await button('Cancel preview').click();
+        await expect(reason).toBeInViewport();
+        await button('Close preview').click();
         await expect(page.getByText(/No other path connects/)).toHaveCount(0);
         await expect(toggle).toBeFocused();
         await expect(toggle).toBeInViewport();
+        await toggle.press('Enter');
+        await expect(reason).toHaveValue(
+          'Keep this draft while comparing records.',
+        );
+        await button('Close preview').press('Enter');
       }
       await button('Preview withdrawal').click();
       await page.route(
@@ -517,10 +529,13 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
         return route.abort();
       });
       await button('Confirm withdrawal').press('Enter');
-      await expect(button('Try again')).toBeVisible();
+      await expect(button('Try again')).toBeInViewport();
       await expect(page.getByText(/Which name belongs/)).toHaveCount(0);
       await button('Try again').click();
       await expect(page.getByText(/Withdrawal recorded/)).toBeFocused();
+      await expect(
+        page.getByRole('heading', { name: 'Link withdrawn' }),
+      ).toBeInViewport();
       for (const width of [320, 1280]) {
         await page.setViewportSize({ width, height: 800 });
         await page.reload();
@@ -949,10 +964,17 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
       await reed.press('Enter');
       const heading = page.getByRole('heading', { name: title });
       await expect(heading).toBeFocused();
+      await expect(
+        page.getByRole('heading', { name: 'What to try next' }),
+      ).toBeInViewport();
       const resume = page.getByRole('region', { name: 'Where you left off' });
+      await expect(
+        resume.getByText(/Check alternate spellings/),
+      ).toBeInViewport({ ratio: 1 });
       for (const text of [
-        'employment as a clerk',
-        'Full identity and store ownership remain unresolved',
+        'Directory, page 118 lists M. Reed as a clerk',
+        'Who was M. Reed? Did they own the store?',
+        'What to try next',
         'Cedar Quay Goods · 18 Example Row',
         'Business license register',
         'Manual research only',
@@ -968,6 +990,28 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
           () => document.documentElement.scrollWidth <= innerWidth,
         ),
       ).toBe(true);
+      await page.keyboard.press('Tab');
+      await expect(button('Review search history')).toBeFocused();
+      await page.keyboard.press('Tab');
+      await expect(button('View directory')).toBeFocused();
+      await page.keyboard.press('Enter');
+      await expect(directory).toBeFocused();
+      await expect(directory).toBeInViewport();
+      await page.keyboard.press('Tab');
+      await expect(button('Back to summary').first()).toBeFocused();
+      await page.keyboard.press('Enter');
+      const summaryHeading = resume.getByRole('heading', {
+        name: 'Where you left off',
+      });
+      await expect(summaryHeading).toBeFocused();
+      await button('View report').click();
+      const report = page.getByRole('heading', { name: 'Cited print edition' });
+      await expect(report).toBeFocused();
+      await expect(report).toBeInViewport();
+      await page.keyboard.press('Shift+Tab');
+      await expect(button('Back to summary').last()).toBeFocused();
+      await page.keyboard.press('Enter');
+      await expect(summaryHeading).toBeFocused();
       await page.keyboard.press('Tab');
       await expect(button('Review search history')).toBeFocused();
       await expect(button('Review search history')).toBeInViewport();

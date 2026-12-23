@@ -83,7 +83,8 @@ records in one transaction. The two profiles retain separate IDs.
 Choose **Preview withdrawal**. Check that the mixed passage loses its
 employment attribution but keeps the residence citation. The annotation
 needs private reassignment. The household locator stays with the household.
-**Cancel preview** discards the comparison locally. **Check for changes**
+**Close preview** hides the comparison. Reopening the same preview keeps
+your unsent reason until the comparison changes or you leave the page. **Check for changes**
 rechecks the reviewed versions and remaining paths without writing.
 A stale result requires a fresh review. Applying a withdrawal is a
 separate operation in A.4.
@@ -166,11 +167,19 @@ Sign out, sign back in and open **Reed tree**. **Where you left off**
 uses fixed wording for the Reed v1 exercise. Its only accepted finding
 is employment as a clerk. Full identity and ownership remain open.
 The server makes that review available only after the mistaken link
-is withdrawn. The summary requires a current accepted review and shows
-both unverified leads and the latest permitted license and partnership
-searches. No chat or provider is needed.
+is withdrawn. The summary requires a current accepted review and access to the
+directory. It separates the recorded name and job from the questions of
+identity and ownership. **What to try next** shows search terms and the
+next step from each latest permitted attempt. Expand **What you’ve already
+checked** for the outcome and coverage. An inaccessible volume and a
+limited index cannot settle ownership. No chat or provider is needed.
 
 From the question heading, press Tab and Enter on **Review search history**.
+**View directory** and **View report** move focus to their headings.
+Use **Back to summary** near each destination to return without reloading.
+Decisions and retries show feedback near the task when the source remains
+available. A new correction proposal takes focus at its review.
+
 Filter the directory log by terms, collection, coverage, outcome or next
 step. Clearing the field shows every permitted attempt. The filter stays
 on the page and resets when you leave the question. Back reopens the

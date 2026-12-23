@@ -39,7 +39,13 @@ export function PrintEdition({
   return (
     <section className="edition-panel grid min-w-0 gap-4 rounded-xl border border-current/20 p-4">
       <header className="space-y-2">
-        <h5 className="font-serif text-2xl">{m.title()}</h5>
+        <h5
+          id={'edition-' + index.fragmentId}
+          tabIndex={-1}
+          className="font-serif text-2xl"
+        >
+          {m.title()}
+        </h5>
         <strong>{m.audience()}</strong>
         <p>{m.scope()}</p>
       </header>

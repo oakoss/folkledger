@@ -2,11 +2,16 @@ import { research } from '#/modules/research/messages';
 import { common } from '#/i18n/common';
 import { useQuestion } from '../hooks/use-question';
 import { SourceDesk } from './source-desk';
-import { ResumeQuestion } from './resume-question';
+import { ResumeQuestion, resumeEvidence } from './resume-question';
 
 function focusQuestion(heading: HTMLHeadingElement | null) {
   const active = document.activeElement;
-  if (active === document.body || active?.matches('nav a')) heading?.focus();
+  if (!heading || (active !== document.body && !active?.matches('nav a')))
+    return;
+  heading.focus();
+  const summary = document.getElementById('resume-title')?.parentElement;
+  if (summary && summary.getBoundingClientRect().bottom > window.innerHeight)
+    heading.scrollIntoView({ block: 'start' });
 }
 
 export function Question({
@@ -34,6 +39,7 @@ export function Question({
       </div>
     );
   const { question } = result;
+  const summary = resumeEvidence(question);
   return (
     <article className="grid gap-5">
       <p className="text-sm font-sans">
@@ -43,11 +49,11 @@ export function Question({
       <h2
         ref={focusQuestion}
         tabIndex={-1}
-        className="font-serif text-3xl leading-tight wrap-anywhere"
+        className="scroll-mt-4 font-serif text-3xl leading-tight wrap-anywhere"
       >
         {question.text}
       </h2>
-      <ResumeQuestion question={question} />
+      {summary && <ResumeQuestion evidence={summary} />}
       <h3 className="mt-3 font-sans font-semibold">
         {question.nextAction === 'reviewEvidence'
           ? research.question.reviewEvidence()
@@ -58,6 +64,7 @@ export function Question({
       {question.manageSources ||
       question.evidence.some((item) => item.source) ? (
         <SourceDesk
+          summary={!!summary}
           treeId={treeId}
           question={question}
           onChange={onChange}

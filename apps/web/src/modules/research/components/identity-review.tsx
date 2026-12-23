@@ -176,10 +176,7 @@ function WithdrawalPreview({
           className="justify-self-start"
           aria-expanded={open}
           isDisabled={disabled}
-          onPress={() => {
-            setReason('');
-            setOpen(!open);
-          }}
+          onPress={() => setOpen(!open)}
         >
           {open ? research.identity.cancel() : research.identity.preview()}
         </Button>

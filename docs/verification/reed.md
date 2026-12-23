@@ -32,7 +32,9 @@ actions on both hosts, including reload, retry, issuance and sign-in.
    the privacy label, references and page breaks are easy to follow.
 3. **Return (A.6).** On your usual device, sign out, sign back in and
    reopen Reed without guidance.
-   Can you tell what remains open and where to look next? Flag friction
+   Before getting hints, describe what the record supports, what is
+   uncertain and one next step in your own words. No genealogy terminology
+   is required. Flag friction
    with scrolling, keyboard use or any assistive technology you use.
 
 Record reviewer, revision, host, evidence, limitations and explicit

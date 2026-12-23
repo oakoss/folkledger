@@ -25,7 +25,12 @@ type Inputs = {
   'research.argument.accept': { occupation: string };
   'research.argument.aim': { occupation: string };
   'research.edition.archive': { place: string; year: string };
-  'research.search.finding': { occupation: string };
+  'research.search.uncertain': { name: string };
+  'research.search.finding': {
+    occupation: string;
+    locator: string;
+    name: string;
+  };
   'research.question.questionLabel': { tree: string };
   'research.source.date': SourceDate;
   'research.source.count': Count;
@@ -58,6 +63,17 @@ export const research = {
     loadQuestion: () => m['research.question.loadQuestion'](),
   },
   search: {
+    supported: () => m['research.search.supported'](),
+    open: () => m['research.search.open'](),
+    continue: () => m['research.search.continue'](),
+    background: () => m['research.search.background'](),
+    suggestions: () => m['research.search.suggestions'](),
+    back: () => m['research.search.back'](),
+    seeRecord: () => m['research.search.seeRecord'](),
+    seeReport: () => m['research.search.seeReport'](),
+    start: () => m['research.search.start'](),
+    uncertain: (input: Inputs['research.search.uncertain']) =>
+      m['research.search.uncertain'](input),
     manual: () => m['research.search.manual'](),
     resume: () => m['research.search.resume'](),
     finding: (input: Inputs['research.search.finding']) =>
