@@ -81,6 +81,40 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
   expect(
     await page.evaluate(() => JSON.stringify(sessionStorage)),
   ).not.toContain('Nashville');
+  await test.step('walk through the guide without sending or losing a draft', async () => {
+    const tour = page.getByRole('button', { name: 'Quick start' });
+    const dialog = page.getByRole('dialog', {
+      name: 'Your first research question',
+    });
+    await expect(dialog).toHaveCount(0);
+    await tour.press('Enter');
+    await expect(dialog).toContainText('Start with one question');
+    await page.keyboard.press('Escape');
+    await expect(tour).toBeFocused();
+    await tour.press('Enter');
+    const next = dialog.getByRole('button', { name: 'Next' });
+    await next.press('Enter');
+    await expect(dialog).toContainText('Read the original');
+    expect(
+      (
+        await new AxeBuilder({ page }).include('dialog[open]').analyze()
+      ).violations.map((v) => v.id),
+    ).toEqual([]);
+    await dialog.getByRole('button', { name: 'Previous' }).press('Enter');
+    await expect(dialog).toContainText('Start with one question');
+    await expect(next).toBeFocused();
+    await page.keyboard.press('Enter');
+    await next.click();
+    await expect(dialog).toContainText('Leave a trail');
+    await dialog.getByRole('button', { name: 'Finish' }).press('Enter');
+    await expect(tour).toBeFocused();
+    await tour.press('Enter');
+    await expect(dialog).toContainText('Start with one question');
+    await dialog.getByRole('button', { name: 'Close guide' }).click();
+    await expect(tour).toBeFocused();
+    await expect(field).toHaveValue(title);
+    expect(writes).toHaveLength(0);
+  });
   const scripts = /\.js(?:\?|$)/;
   await page.route(scripts, (route) => route.abort());
   await page.reload({ waitUntil: 'commit' });
@@ -371,6 +405,15 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
       page.getByText(/Cedar Quay Goods · 18 Example Row/),
     ).toBeVisible();
     await expect(page.getByText(/Identity uncertain/)).toBeVisible();
+    for (const [term, definition] of [
+      ['What is a transcription?', 'It’s a written copy'],
+      ['What counts as independent evidence?', 'Two references can repeat'],
+    ] as const) {
+      const help = page.getByText(term, { exact: true });
+      await help.press('Enter');
+      await expect(page.getByText(definition, { exact: false })).toBeVisible();
+      await help.press('Enter');
+    }
     const browser = page.context().browser();
     if (!browser) throw Error('Expected browser');
     await test.step('correct only the transcription and recover a lost acceptance', async () => {
@@ -590,9 +633,15 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
       await options.selectOption('license');
       await button('Save attempt').click();
       await expect(gaps).toHaveCount(2);
+      const tip = page.getByText('How can I follow up on this result?').first();
+      await tip.press('Enter');
+      await expect(page.getByText(/Ask the archive/)).toBeVisible();
       await options.selectOption('partnershipEmpty');
       await button('Save attempt').click();
       await expect(page.getByText(/Partial coverage only/)).toBeVisible();
+      await tip.press('Enter');
+      await expect(page.getByText(/An index can skip/)).toBeVisible();
+      await expect(page.getByText(/Ask the archive/)).toHaveCount(0);
       await expect(
         page
           .locator('li')
@@ -652,6 +701,13 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
         'Reed'.repeat(48) +
         '.';
       await page.getByLabel('Why does the evidence').fill(privateText);
+      const help = page.getByText('What is a research argument?');
+      await help.click();
+      await expect(page.getByText(/It’s your explanation/)).toBeVisible();
+      await help.click();
+      await expect(page.getByLabel('Why does the evidence')).toHaveValue(
+        privateText,
+      );
       await expect(button('Save private draft')).toBeDisabled();
       await page
         .getByLabel('Explain the name conflict')
@@ -1054,6 +1110,14 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
       );
       await page.goBack();
       await expect(heading).toBeFocused();
+      const advice = resume.getByText('What you checked and how to follow up');
+      await advice.press('Enter');
+      await expect(resume.getByText(/Ask the archive/)).toBeVisible();
+      await expect(resume.getByText(/An index can skip/)).toBeVisible();
+      await expect(resume.getByText(/Request the original filing/)).toHaveCount(
+        0,
+      );
+      await advice.press('Enter');
       await expect(filter).toHaveValue('');
       await expect(resume).toBeVisible();
       await page.goForward();

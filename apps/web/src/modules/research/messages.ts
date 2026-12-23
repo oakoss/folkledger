@@ -37,6 +37,38 @@ type Inputs = {
 };
 
 export const research = {
+  guide: {
+    tour: () => m['research.guide.tour'](),
+    title: () => m['research.guide.title'](),
+    ask: () => m['research.guide.ask'](),
+    askText: () => m['research.guide.askText'](),
+    askAction: () => m['research.guide.askAction'](),
+    compare: () => m['research.guide.compare'](),
+    compareText: () => m['research.guide.compareText'](),
+    compareAction: () => m['research.guide.compareAction'](),
+    plan: () => m['research.guide.plan'](),
+    planText: () => m['research.guide.planText'](),
+    planAction: () => m['research.guide.planAction'](),
+    back: () => m['research.guide.back'](),
+    next: () => m['research.guide.next'](),
+    done: () => m['research.guide.done'](),
+    close: () => m['research.guide.close'](),
+    transcription: () => m['research.guide.transcription'](),
+    transcriptionText: () => m['research.guide.transcriptionText'](),
+    origin: () => m['research.guide.origin'](),
+    originText: () => m['research.guide.originText'](),
+    argument: () => m['research.guide.argument'](),
+    argumentText: () => m['research.guide.argumentText'](),
+    follow: () => m['research.guide.follow'](),
+    tips: {
+      start: () => m['research.guide.tips.start'](),
+      inaccessible: () => m['research.guide.tips.inaccessible'](),
+      noResults: () => m['research.guide.tips.noResults'](),
+      unexamined: () => m['research.guide.tips.unexamined'](),
+      examined: () => m['research.guide.tips.examined'](),
+      discovered: () => m['research.guide.tips.discovered'](),
+    },
+  },
   question: {
     openQuestion: () => m['research.question.openQuestion'](),
     newQuestion: () => m['research.question.newQuestion'](),

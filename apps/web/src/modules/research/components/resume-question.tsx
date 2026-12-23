@@ -1,3 +1,4 @@
+import { ResearchGuide } from './research-guide';
 import type { Question } from '@folkledger/contracts';
 import { Button } from '#/components/ui/inputs/button';
 import { research } from '../messages';
@@ -108,20 +109,30 @@ export function ResumeQuestion({
             {m.seeReport()}
           </Button>
         )}
+        <ResearchGuide />
       </div>
-      <details>
-        <summary className="cursor-pointer py-2 underline">
-          {m.background()}
-        </summary>
-        {searches.map(({ collection, last }) => (
-          <p key={collection} className="mt-2">
-            <strong>{collection}</strong> ·{' '}
-            {last
-              ? m.outcome[last.outcome]() + ' · ' + last.coverage
-              : m.unsearched()}
-          </p>
-        ))}
-      </details>
+      {searches.length > 0 && (
+        <details>
+          <summary className="cursor-pointer py-2 underline">
+            {m.background()}
+          </summary>
+          <div className="mt-2 grid gap-4 sm:grid-cols-2">
+            {searches.map(({ collection, last }) => (
+              <div key={collection}>
+                <strong>{collection}</strong>
+                <p>
+                  {last
+                    ? m.outcome[last.outcome]() + ' · ' + last.coverage
+                    : m.unsearched()}
+                </p>
+                <p className="mt-2">
+                  {research.guide.tips[last?.outcome ?? 'start']()}
+                </p>
+              </div>
+            ))}
+          </div>
+        </details>
+      )}
       <p>{m.manual()}</p>
     </section>
   );

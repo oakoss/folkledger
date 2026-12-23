@@ -1,3 +1,4 @@
+import { TermHelp } from './research-guide';
 import { useState } from 'react';
 import { researchTextLimit, type Question } from '@folkledger/contracts';
 import { Button } from '#/components/ui/inputs/button';
@@ -67,6 +68,7 @@ export function ResearchArgument({
         <p>{research.argument.private()}</p>
         <p className="font-semibold">{research.argument.aim({ occupation })}</p>
       </header>
+      <TermHelp term="argument" />
       <dl className="grid min-w-0 gap-4">
         <div>
           <dt className="font-semibold">{research.argument.direct()}</dt>

@@ -42,6 +42,12 @@ acceptance or discrepancies in GEN-32. Missing evidence or unresolved
 acceptance discrepancies keep review open. Rerun affected checks after
 corrections. Automation cannot grant approval.
 
+For the beginner review, try returning before opening **Quick start**.
+Then try one explanation or search tip. Record which words or controls
+still need outside explanation. Playwright checks dismissal, focus,
+draft retention and changing suggestions. Only the owner can judge
+whether the guidance makes the next decision clear.
+
 ### Optional manual reproduction
 
 Use a disposable checkout of the revision containing this packet.

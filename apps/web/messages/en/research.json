@@ -1,5 +1,37 @@
 {
   "research": {
+    "guide": {
+      "tour": "Quick start",
+      "title": "Your first research question",
+      "ask": "Start with one question",
+      "askText": "Pick a person, a place and a year. Ask one thing you could check in a record, such as “Where did this person work in 1904?”",
+      "askAction": "Write your question and choose Open question. If you already have a question, open its tree.",
+      "compare": "Read the original",
+      "compareText": "An index helps you find a page. Someone may have filled in a name that the page gives only as an initial.",
+      "compareAction": "Compare the two spellings. Keep the initial if that’s all the page shows. Leave the person’s identity open until you find another clue.",
+      "plan": "Leave a trail",
+      "planText": "A job title can tell you what someone did. To check ownership, look for a record that names an owner or partner.",
+      "planAction": "Use Log a search or inspection under the relevant record. Save only the attempt that matches what you checked. An unavailable book leaves the question open.",
+      "back": "Previous",
+      "next": "Next",
+      "done": "Finish",
+      "close": "Close guide",
+      "transcription": "What is a transcription?",
+      "transcriptionText": "It’s a written copy of what you can read on the page. Keep the original spelling and initials. Put guesses in your reasoning.",
+      "origin": "What counts as independent evidence?",
+      "originText": "Two references can repeat one person’s account. Look for a record created separately, then check whether it describes the same person.",
+      "argument": "What is a research argument?",
+      "argumentText": "It’s your explanation of how the records answer a question. Say what you found, what disagrees and what you still can’t tell.",
+      "follow": "How can I follow up on this result?",
+      "tips": {
+        "start": "Try the business name first, then the address. Record which years and pages you checked.",
+        "inaccessible": "Ask the archive when you can see the volume. While you wait, look for the same address in another collection. You haven’t ruled out a record.",
+        "noResults": "An index can skip pages or spell a name differently. Try another spelling, then check the original pages for the same year.",
+        "unexamined": "Request the original filing. Check the names, roles and address before deciding who owned the business.",
+        "examined": "Write down the exact wording and page number. Check which role the record actually names.",
+        "discovered": "Use the index entry to locate the original page. Compare the names before drawing a conclusion."
+      }
+    },
     "question": {
       "openQuestion": "Open question",
       "newQuestion": "New question",
@@ -32,7 +64,7 @@
       "open": "Still unknown",
       "uncertain": "Who was {name}? Did they own the store? A job title alone can’t tell us either.",
       "continue": "What to try next",
-      "background": "What you’ve already checked",
+      "background": "What you checked and how to follow up",
       "suggestions": "Try these search terms",
       "back": "Back to summary",
       "seeRecord": "View directory",

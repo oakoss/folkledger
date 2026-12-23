@@ -1,3 +1,4 @@
+import { ResearchGuide } from './research-guide';
 import { research } from '#/modules/research/messages';
 import { common } from '#/i18n/common';
 import { useQuestion } from '../hooks/use-question';
@@ -54,6 +55,7 @@ export function Question({
         {question.text}
       </h2>
       {summary && <ResumeQuestion evidence={summary} />}
+      {!summary && <ResearchGuide />}
       <h3 className="mt-3 font-sans font-semibold">
         {question.nextAction === 'reviewEvidence'
           ? research.question.reviewEvidence()

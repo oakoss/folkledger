@@ -161,6 +161,21 @@ changes before issuing again. Withdrawing either source removes access
 to the dependent edition. No issue or print action publishes, changes
 a conclusion or contacts a provider.
 
+## Start a first investigation
+
+Choose **Quick start** on the new question form or in the open question.
+The three steps cover asking one question, comparing an index with a
+page and recording a search. **Previous** and **Next** move between steps.
+**Close guide**, Escape and **Finish** return to the launcher. The guide
+starts at the beginning each time. It stores no progress and submits
+no research.
+
+Expand the questions beside the directory, linked index and private
+argument to learn what a transcription, independent evidence and a
+research argument mean. Under the latest saved attempt for each source,
+**How can I follow up on this result?** explains what to do with that
+outcome. Filtering out the latest attempt hides its tip.
+
 ## Resume the Reed question
 
 Sign out, sign back in and open **Reed tree**. **Where you left off**
@@ -170,8 +185,10 @@ The server makes that review available only after the mistaken link
 is withdrawn. The summary requires a current accepted review and access to the
 directory. It separates the recorded name and job from the questions of
 identity and ownership. **What to try next** shows search terms and the
-next step from each latest permitted attempt. Expand **What you’ve already
-checked** for the outcome and coverage. An inaccessible volume and a
+next step from the latest permitted attempt for each collection. Expand
+**What you checked and how to follow up** for the outcome, coverage and
+a suggested way to continue. A collection with no recorded attempt
+offers a starting point. An inaccessible volume and a
 limited index cannot settle ownership. No chat or provider is needed.
 
 From the question heading, press Tab and Enter on **Review search history**.
