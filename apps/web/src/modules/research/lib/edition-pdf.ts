@@ -1,11 +1,6 @@
 // Vite supplies the URL export for this worker asset.
 // oxlint-disable-next-line import/default
 import workerUrl from './edition-pdf.worker.ts?worker&url';
-import engine from '@formepdf/core/pkg-web/forme_bg.wasm?url';
-import regular from '@expo-google-fonts/noto-serif/400Regular/NotoSerif_400Regular.ttf?url';
-import bold from '@expo-google-fonts/noto-sans/700Bold/NotoSans_700Bold.ttf?url';
-import arabic from '@expo-google-fonts/amiri/700Bold/Amiri_700Bold.ttf?url';
-import han from '@expo-google-fonts/noto-sans-sc/700Bold/NotoSansSC_700Bold.ttf?url';
 
 type Run = { text: string; link?: string; bold?: boolean };
 export type Paragraph = {
@@ -20,9 +15,7 @@ export type PdfRequest = {
   title: string;
   size: 'Letter' | 'A4';
   pages: Block[][];
-  assets: typeof assets;
 };
-const assets = { engine, regular, bold, arabic, han };
 
 function project(html: string) {
   const doc = new DOMParser().parseFromString(html, 'text/html');
@@ -102,7 +95,7 @@ export async function createPdf(
   signal: AbortSignal,
 ) {
   signal.throwIfAborted();
-  const request: PdfRequest = { ...project(html), size, assets };
+  const request: PdfRequest = { ...project(html), size };
   const worker = new Worker(workerUrl, { type: 'module' });
   const stop = AbortSignal.any([signal, AbortSignal.timeout(60000)]);
   try {

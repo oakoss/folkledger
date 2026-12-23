@@ -30,14 +30,21 @@ test.each([
     let postMessage!: (file: Blob | null) => void;
     const worker = {
       postMessage: (file: Blob | null) => postMessage(file),
-      onmessage: (_event: { data: PdfRequest }) => {
+      onmessage: (_event: {
+        data: PdfRequest;
+        origin: string;
+        source: null;
+      }) => {
         throw Error('Worker not loaded');
       },
     };
     vi.stubGlobal('self', worker);
     vi.stubGlobal('location', { origin: 'https://example.test' });
     vi.stubGlobal('fetch', (url: URL | string) => {
-      const path = new URL(url, 'https://example.test').pathname.slice(1);
+      const path =
+        root +
+        '/' +
+        new URL(url, 'https://example.test').pathname.split('/').pop();
       if (!Object.values(assets).includes(path)) throw Error('Unknown asset');
       return Promise.resolve(
         new Response(readFileSync(path), {
@@ -57,14 +64,16 @@ test.each([
       const result = new Promise<Blob | null>((resolve) => {
         postMessage = resolve;
       });
-      worker.onmessage({
-        data: {
-          assets,
-          title: 'Names',
-          size,
-          pages: [[{ tag: 'text', bookmark: undefined, runs: [{ text }] }]],
-        },
-      });
+      const data: PdfRequest = {
+        title: 'Names',
+        size,
+        pages: [[{ tag: 'text', bookmark: undefined, runs: [{ text }] }]],
+      };
+      const fetchAsset = vi.spyOn(globalThis, 'fetch');
+      worker.onmessage({ data, origin: 'https://other.test', source: null });
+      expect(fetchAsset).not.toHaveBeenCalled();
+      fetchAsset.mockRestore();
+      worker.onmessage({ data, origin: '', source: null });
       const pdf = await result;
       if (!pdf) throw Error('PDF generation failed');
       files.push(pdf);

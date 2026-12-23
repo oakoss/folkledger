@@ -16,6 +16,11 @@ import {
   ListItem,
   Strong,
 } from '@formepdf/react';
+import engine from '@formepdf/core/pkg-web/forme_bg.wasm?url';
+import regular from '@expo-google-fonts/noto-serif/400Regular/NotoSerif_400Regular.ttf?url';
+import bold from '@expo-google-fonts/noto-sans/700Bold/NotoSans_700Bold.ttf?url';
+import arabic from '@expo-google-fonts/amiri/700Bold/Amiri_700Bold.ttf?url';
+import han from '@expo-google-fonts/noto-sans-sc/700Bold/NotoSansSC_700Bold.ttf?url';
 import type { Block, Paragraph, PdfRequest } from './edition-pdf';
 
 async function font(family: string, fontWeight: number, url: string) {
@@ -152,16 +157,13 @@ function paginate(items: Block[], page: PageInfo, limit: number): Block[][] {
   return output;
 }
 
-async function generate({ pages, title, size, assets }: PdfRequest) {
-  await init(new URL(assets.engine, location.origin));
+async function generate({ pages, title, size }: PdfRequest) {
+  await init(new URL(engine, location.origin));
   const body = JSON.stringify(pages);
-  const requests = [
-    font('Report', 400, assets.regular),
-    font('Report', 700, assets.bold),
-  ];
-  if (/\p{Script=Han}/u.test(body)) requests.push(font('SC', 700, assets.han));
+  const requests = [font('Report', 400, regular), font('Report', 700, bold)];
+  if (/\p{Script=Han}/u.test(body)) requests.push(font('SC', 700, han));
   if (/\p{Script=Arabic}/u.test(body))
-    requests.push(font('Arabic', 700, assets.arabic));
+    requests.push(font('Arabic', 700, arabic));
   const fonts = await Promise.all(requests);
   function render(groups: Block[][], measure = false) {
     return renderDocumentWithLayout(
@@ -222,8 +224,10 @@ async function generate({ pages, title, size, assets }: PdfRequest) {
   return new Blob([result.pdf.slice()], { type: 'application/pdf' });
 }
 
-self.onmessage = ({ data }: MessageEvent<PdfRequest>) => {
-  void generate(data).then(
+self.onmessage = (event: MessageEvent<PdfRequest>) => {
+  // Dedicated worker messages have an empty origin and no window source.
+  if (event.origin !== '' || event.source !== null) return;
+  void generate(event.data).then(
     (file) => self.postMessage(file),
     () => self.postMessage(null),
   );
