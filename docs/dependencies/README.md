@@ -547,6 +547,14 @@ such mappings and produced the same names with either extraction mode.
 Keep the original Unicode, including marks. Avoid manual string reversal
 or rewriting PDF streams. PDF.js is a test-only dependency.
 
+Keep [Amiri Bold](https://github.com/aliftype/amiri) for Arabic.
+In a local Forme comparison of 44 font files, Apple PDFKit found four
+of five test strings with Amiri Bold. Only Noto Kufi Arabic Regular
+matched مُحَمَّد, but it missed مريم, ليلى and مريم أحمد. In a separate
+test of eight vocalized phrases, PDFKit found one with Amiri Bold and
+two with Noto Kufi Arabic Regular. Adding a second font solely for
+marked words would still leave most of these searches broken.
+
 #### EPUB evaluation
 
 Keep [EPUB 3](https://www.w3.org/TR/epub-33/) experimental. A local trial

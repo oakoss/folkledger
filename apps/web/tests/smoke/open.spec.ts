@@ -4,6 +4,40 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { expect, test } from '@playwright/test';
 import { inventory } from './cache';
 
+async function checkCitationLinks(path: string) {
+  const { getDocument } = await import('pdfjs-dist/legacy/build/pdf.mjs');
+  const task = getDocument({ data: new Uint8Array(readFileSync(path)) });
+  try {
+    const pdf = await task.promise;
+    const body = await pdf.getPage(1);
+    const notes = await pdf.getPage(pdf.numPages);
+    type Link = {
+      dest: [{ num: number }, unknown, number, number];
+      rect: number[];
+    };
+    const citations: Link[] = await body.getAnnotations();
+    const links: Link[] = await notes.getAnnotations();
+    expect(citations).toHaveLength(4);
+    expect(links).toHaveLength(6);
+    const returns = links.filter((link) => link.dest[0].num === body.ref?.num);
+    expect(returns).toHaveLength(4);
+    for (const [index, citation] of citations.entries()) {
+      const back = returns[index]!;
+      expect(citation.dest[0].num).toBe(notes.ref?.num);
+      expect(citation.dest[3]).toBeGreaterThanOrEqual(back.rect[3]!);
+      expect(citation.dest[3]).toBeLessThan(
+        returns[index - 1]?.rect[3] ?? notes.view[3]!,
+      );
+      expect(back.dest[3]).toBeGreaterThanOrEqual(citation.rect[3]!);
+      expect(back.dest[3]).toBeLessThan(
+        citations[index - 1]?.rect[3] ?? body.view[3]!,
+      );
+    }
+  } finally {
+    await task.destroy();
+  }
+}
+
 test('open a question on a blank Reed tree and reconcile a lost response across sessions', async ({
   page,
 }) => {
@@ -883,6 +917,7 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
         const path = test.info().outputPath('forme-' + size + '.pdf');
         await (await ready).saveAs(path);
         const raw = readFileSync(path, 'latin1');
+        await checkCitationLinks(path);
         expect(raw.startsWith('%PDF-')).toBe(true);
         expect(raw).toContain('/StructTreeRoot');
         expect(raw).not.toMatch(/127\.0\.0\.1|file:\/\//);

@@ -177,9 +177,25 @@ With it, PDF.js recovered the tested names, marks and adjacent year.
 All four issued Arabic PDFs passed veraPDF UA-1. PyMuPDF stopped
 duplicating letters but can move the year. Apple PDFKit found four of
 five search strings, up from one. It still inserted spaces in مُحَمَّد.
-Native Chromium print also missed that exact marked name. PDF.js still
-reported a font offset repair and returned visually to the first page
-while keyboard focus remained on the notes page in the Letter trial.
+PDF.js still reported a font offset repair.
+
+On both hosts, compare the same Reed Letter sample from Forme and
+Chromium print to distinguish file defects from reader behavior.
+
+- Apple PDFKit missed the marked name in both exports. It inserted
+  spaces even in an isolated Forme sample. Replacing the PDF's
+  `ActualText` with the logical spelling did not restore search.
+  Disabling mark positioning displaced vowels. Disabling required
+  ligatures split another name in PDF.js. Keep Arabic shaping intact.
+- PyMuPDF's default text extraction put 1904 before علي in both
+  exports. The digits appear to the left of the name on the page.
+  Keep the original Unicode order for readers that recover it.
+- In PDF.js 6.5.438, use Tab and Enter to follow the first citation
+  and its return. Both exports scrolled back to page one but left
+  focus on the notes page. Replaying the viewer's page-one text layer
+  event restored focus without changing the file. The smoke test
+  checks all four pairs of PDF destinations in both paper sizes.
+  Test keyboard focus separately in the viewer.
 
 For exact copying use the HTML edition. Test all four citation round
 trips in the reader. Chromium and Firefox followed the standalone links
