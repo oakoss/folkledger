@@ -7,7 +7,7 @@ import { EditionSheet } from './edition-sheet';
 
 type Issued = Editions['issued'][number];
 
-function editionDocument({ report, at }: Issued) {
+export function editionDocument({ report, at }: Issued) {
   const doc = document.implementation.createHTMLDocument(
     research.edition.document(),
   );
@@ -38,17 +38,21 @@ function editionDocument({ report, at }: Issued) {
   }
 }
 
+export function download(url: string, filename: string) {
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 export function exportEdition(edition: Issued, kind: 'print' | 'html') {
   if (edition.stale) return;
   const url = URL.createObjectURL(
     new Blob([editionDocument(edition)], { type: 'text/html;charset=utf-8' }),
   );
   if (kind === 'html') {
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'private-report.html';
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    download(url, 'private-report.html');
     return;
   }
   // Keep the dashboard URL and the rest of the workspace out of the print document.

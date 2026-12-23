@@ -3,7 +3,7 @@ import { Button } from '#/components/ui/inputs/button';
 import { research } from '../messages';
 import { changes, findings, type Copy, type Editions } from '../lib/edition';
 import { EditionSheet, when } from './edition-sheet';
-import { exportEdition } from './export-edition';
+import { EditionActions } from './edition-actions';
 
 const m = research.edition;
 type Props = {
@@ -16,7 +16,7 @@ type Props = {
   print: (
     id: string,
     run: (edition: Editions['issued'][number]) => void,
-  ) => void;
+  ) => Promise<void>;
 };
 
 export function PrintEdition({
@@ -101,25 +101,10 @@ export function PrintEdition({
             {row.report.readingRevision}
             {row.stale ? ' · ' + m.stale() : ''}
           </summary>
-          <EditionSheet report={row.report} at={row.at} stale={row.stale} />
-          {!row.stale && (
-            <>
-              <p>{m.privacy()}</p>
-              <div className="flex flex-wrap gap-3">
-                {(['html', 'print'] as const).map((kind) => (
-                  <Button
-                    key={kind}
-                    type="button"
-                    isDisabled={disabled}
-                    onPress={() =>
-                      print(row.id, (current) => exportEdition(current, kind))
-                    }
-                  >
-                    {m[kind]()}
-                  </Button>
-                ))}
-              </div>
-            </>
+          {row.stale ? (
+            <EditionSheet report={row.report} at={row.at} stale />
+          ) : (
+            <EditionActions id={row.id} disabled={disabled} print={print} />
           )}
         </details>
       ))}

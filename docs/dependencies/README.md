@@ -510,9 +510,44 @@ history. Use a table for coverage before considering Recharts.
 
 ### 5. Documents and citations
 
-Use [print CSS](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_media_queries/Printing)
-and stable citation identifiers for Reed. Keep the authorized HTML edition
-available alongside browser printing. Defer React PDF for GEN-26.
+**Decision for GEN-32.** The issued, versioned report remains the source
+for the HTML reader, standalone HTML, [browser printing](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_media_queries/Printing)
+and optional Letter or A4 PDF. The React edition sheet owns the wording,
+order, rights, historical uncertainty and citation pairs. Exporting does
+not issue another revision. Keep older or stale editions out of export.
+
+Use Forme Core and React 0.34.1 only in an on-demand browser worker.
+Project the authorized standalone article into text, headings, lists,
+bookmarks and local links. Recheck access and compare the rendered edition
+again before releasing the PDF. Reject incomplete citations, overflow
+and renderer warnings. Keep the HTML controls available on render failure.
+Never send the report to a conversion service.
+
+The local builds emitted a 7.70 MB WebAssembly asset and about 1.14 MB
+of Noto Serif and Sans fonts before compression. Only request Noto Naskh
+Arabic or Noto Sans SC for matching scripts. The latter adds roughly
+10.6 MB. Serve [the notices](../../apps/web/public/pdf-licenses.txt)
+with these assets. Neither server output contained the PDF worker,
+engine or these fonts. Recheck bundling, licensing and the
+[edition controls](../verification/reed.md#accessible-editions) on upgrades.
+
+#### EPUB evaluation
+
+Keep [EPUB 3](https://www.w3.org/TR/epub-33/) experimental. A local trial
+packaged each host's issued HTML as reflowable XHTML with a contents
+document, spine and private title. EPUBCheck 5.3.0 reported zero errors
+or warnings for both files under EPUB 3.3 rules. Chromium at 320 CSS
+pixels showed ten working fragment targets and no scripts or external
+assets in the extracted chapter. This checks packaging and the chapter
+in a browser. It leaves reading-system navigation, library sync privacy,
+screen reader use and [accessibility metadata](https://www.w3.org/TR/epub-a11y-11/)
+open. Test those in actual reading apps if offline book use warrants
+another download format. No EPUB dependency ships.
+
+#### Earlier renderer comparisons
+
+The following results describe isolated trials. Their font selections,
+transfer sizes and adoption recommendations predate the decision above.
 
 The isolated React PDF 4.9.2 trial downloaded the two-page edition in
 Chromium, Firefox and WebKit from local Node and Worker builds. A browser
@@ -744,7 +779,7 @@ exclude WebAssembly linear memory and can miss short peaks. Before any
 adoption, test generation in a browser worker and keep accessible HTML
 available when PDF output is unsafe.
 
-Keep adoption open. Verify keyboard return with a screen reader, semantic
+Verify keyboard return with a screen reader, semantic
 lists, glyph coverage, embedded font licenses, RTL text,
 accessible reading order, long notes, the unavailable register, page breaks
 and shortened references. Reopen the file in independent readers and test

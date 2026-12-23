@@ -109,6 +109,28 @@ p {
   widows: 3;
   orphans: 3;
 }
+@media screen {
+  html {
+    font-size: 112.5%;
+    line-height: 1.65;
+  }
+  body {
+    padding: clamp(1rem, 4vw, 2.5rem);
+    max-width: 46rem;
+  }
+  article > div {
+    margin-top: 2rem;
+  }
+  h1 {
+    font-size: clamp(1.7rem, 5vw, 2.4rem);
+  }
+  :target {
+    scroll-margin-block: 1rem;
+  }
+  li > a {
+    margin-inline-end: 0.6rem;
+  }
+}
 @media print {
   /* Block items keep multi-paragraph entries inside a PDF list body. */
   li {

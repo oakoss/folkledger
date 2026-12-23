@@ -112,8 +112,8 @@ A.1–A.6 share one history per host. Bell uses its own tree. Use the
 ## Reproduce and inspect
 
 Keep each host's `open` output in a separate Playwright output directory
-before running other suites. Collect `reed.html`, `reed-Letter.pdf`, `reed-A4.pdf`
-and `reed-resume-{320,1280}.png` with the build and host. The browser
+before running other suites. Collect `reed.html`, `reed-Letter.pdf`, `reed-A4.pdf`,
+`forme-Letter.pdf`, `forme-A4.pdf` and `reed-resume-{320,1280}.png` with the build and host. The browser
 compares the narrow view before and after a wide resize. Inspect the PDFs
 for legibility and compare the two hosts' screenshots under matching
 browser conditions. Keep private artifacts local.
@@ -147,12 +147,30 @@ with seeded inputs and no existing questions.
 
 ## Accessible editions
 
-Use **Save HTML edition** for adjustable text and keyboard reading.
-Both export actions refresh access and require a current private edition.
+Choose **Read edition** for a focused HTML reader. Follow a citation,
+press Escape from the note and check that focus returns to the opener.
+Use **Save HTML edition** for a portable copy with adjustable text.
+Reading and export refresh access and require a current private edition.
 Review and reissue earlier formats before exporting. The standalone file
 contains private notes and history. Keep it local. Revoking access cannot
 recall a copy. Print from the issued edition, disable browser headers and
 footers and check the author and path in the saved PDF before sharing.
+
+**Save PDF (Letter)** and **Save PDF (A4)** generate optional private
+copies on the device. The smoke test blocks the engine, saves HTML,
+retries both sizes and interrupts the second access check. Verify that
+the interruption releases no file. Check the PDFs independently with
+`verapdf -f ua1 --format text forme-Letter.pdf forme-A4.pdf`.
+
+On both local production builds, the issued Forme PDFs had three pages,
+ten links and eight distinct destinations. All four passed veraPDF 1.30.4
+UA-1 checks. Separate trials using each build's browser assets passed
+the same check for a 201-search list and a mixed-script title. Removing a
+note initially produced a broken PDF. Both builds now refuse that input,
+an oversized heading and the unsupported emoji sample. PyMuPDF repeated
+part of an Arabic name during extraction despite a correct visible title.
+Use HTML for reliable navigation and compare names against the source.
+Keep VoiceOver off unless the owner requests a new session.
 
 The Reed smoke test opens the downloaded file, checks citation destinations
 and keyboard return, runs axe at 320 CSS pixels with enlarged text and

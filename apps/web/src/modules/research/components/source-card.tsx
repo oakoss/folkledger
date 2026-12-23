@@ -197,9 +197,7 @@ export function SourceCard({
           copies={copies}
           editions={source.editions}
           disabled={disabled}
-          print={(id, run) =>
-            void actions.printEdition(item.fragmentId, id, run)
-          }
+          print={(id, run) => actions.printEdition(item.fragmentId, id, run)}
           issue={(snapshot) =>
             void send({
               ...target,

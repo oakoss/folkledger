@@ -20,10 +20,16 @@
     "typecheck": "pnpm run messages && tsc -b tsconfig.oakoss.json && tsc --noEmit && tsc -p tsconfig.tools.json --noEmit"
   },
   "dependencies": {
+    "@expo-google-fonts/noto-naskh-arabic": "0.4.5",
+    "@expo-google-fonts/noto-sans": "0.4.2",
+    "@expo-google-fonts/noto-sans-sc": "0.4.4",
+    "@expo-google-fonts/noto-serif": "0.4.2",
     "@folkledger/contracts": "workspace:*",
     "@folkledger/core": "workspace:*",
     "@folkledger/database": "workspace:*",
     "@folkledger/server": "workspace:*",
+    "@formepdf/core": "0.34.1",
+    "@formepdf/react": "0.34.1",
     "@inlang/paraglide-js": "3.5.1",
     "@tabler/icons-react": "3.60.0",
     "@tanstack/react-hotkeys": "1.0.1",

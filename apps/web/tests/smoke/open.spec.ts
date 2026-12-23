@@ -744,6 +744,8 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
           exact: true,
         }),
       ).toBeFocused();
+      await expect(button('Read edition')).toHaveCount(0);
+      await expect(button('Save PDF (Letter)')).toHaveCount(0);
       await expect(button('Print issued edition')).toHaveCount(0);
       await expect(button('Save HTML edition')).toHaveCount(0);
       await page.addInitScript(() => {
@@ -756,6 +758,31 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
       await page.reload();
       await expect(panel.locator('details')).toHaveCount(1);
       await panel.locator('summary').click();
+      const assets: string[] = [];
+      page.context().on('request', (request) => {
+        if (/\.(wasm|ttf)$/.test(request.url())) assets.push(request.url());
+      });
+      const read = button('Read edition');
+      await read.press('Enter');
+      const modal = page.getByRole('dialog', {
+        name: 'Private research report',
+      });
+      await expect(modal).toBeVisible();
+      const reading = modal.locator('iframe').contentFrame();
+      await expect(reading.getByRole('heading', { level: 1 })).toHaveText(
+        title,
+      );
+      await reading.getByRole('link', { name: /Reference 1/ }).press('Enter');
+      await expect(reading.locator('footer li').first()).toBeFocused();
+      await page.keyboard.press('Escape');
+      await expect(modal).toHaveCount(0);
+      await expect(read).toBeFocused();
+      expect(assets).toEqual([]);
+      const engine = '**/forme_bg*.wasm';
+      await page.route(engine, (route) => route.abort());
+      await button('Save PDF (Letter)').click();
+      await expect(panel).toContainText('PDF unavailable');
+      await page.unroute(engine);
       const saved = page.waitForEvent('download');
       await button('Save HTML edition').click();
       const file = test.info().outputPath('reed.html');
@@ -839,6 +866,34 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
         ),
       );
       await expect(frame).toHaveCount(0);
+      for (const size of ['Letter', 'A4']) {
+        const ready = page.waitForEvent('download', { timeout: 10000 });
+        await button('Save PDF (' + size + ')').press('Enter');
+        const path = test.info().outputPath('forme-' + size + '.pdf');
+        await (await ready).saveAs(path);
+        const raw = readFileSync(path, 'latin1');
+        expect(raw.startsWith('%PDF-')).toBe(true);
+        expect(raw).toContain('/StructTreeRoot');
+        expect(raw).not.toMatch(/127\.0\.0\.1|file:\/\//);
+      }
+      expect(assets.some((url) => url.includes('forme_bg'))).toBe(true);
+      expect(assets.some((url) => /NotoSansSC|NotoNaskhArabic/.test(url))).toBe(
+        false,
+      );
+      let checks = 0;
+      let leaked = false;
+      page.once('download', () => {
+        leaked = true;
+      });
+      await page.route('**/*_serverFn*/*', (route) =>
+        ++checks === 2 ? route.abort() : route.fallback(),
+      );
+      await button('Save PDF (A4)').click();
+      await expect.poll(() => checks).toBe(2);
+      await expect(button('Save PDF (A4)')).toHaveCount(0);
+      expect(leaked).toBe(false);
+      await page.reload();
+      await page.getByRole('link', { name: 'Reed tree' }).press('Enter');
     });
     await test.step('resume the reviewed question and filter private searches by keyboard', async () => {
       await button('Sign out').press('Enter');
