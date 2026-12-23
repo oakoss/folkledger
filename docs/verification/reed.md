@@ -16,7 +16,8 @@ After the summary and focus changes at `7af54d3` and beginner guidance at
 `2cf70ff`, the owner found the investigation easier to follow. They
 identified the clerk occupation, kept full identity and ownership open,
 and chose the license register and partnership filings as next searches.
-GEN-52 through GEN-58 track follow-ups. Record final acceptance in tm.
+The owner approved the fictional Reed review for A.2–A.6 in GEN-32.
+GEN-52 through GEN-58 track follow-ups.
 
 Protected use, invitations, distribution and release remain closed.
 Missing recovery, isolation or update evidence keeps its respective
