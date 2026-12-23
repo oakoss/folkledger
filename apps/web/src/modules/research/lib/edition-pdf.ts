@@ -4,7 +4,7 @@ import workerUrl from './edition-pdf.worker.ts?worker&url';
 import engine from '@formepdf/core/pkg-web/forme_bg.wasm?url';
 import regular from '@expo-google-fonts/noto-serif/400Regular/NotoSerif_400Regular.ttf?url';
 import bold from '@expo-google-fonts/noto-sans/700Bold/NotoSans_700Bold.ttf?url';
-import arabic from '@expo-google-fonts/noto-naskh-arabic/700Bold/NotoNaskhArabic_700Bold.ttf?url';
+import arabic from '@expo-google-fonts/amiri/700Bold/Amiri_700Bold.ttf?url';
 import han from '@expo-google-fonts/noto-sans-sc/700Bold/NotoSansSC_700Bold.ttf?url';
 
 type Run = { text: string; link?: string; bold?: boolean };

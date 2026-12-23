@@ -524,12 +524,28 @@ and renderer warnings. Keep the HTML controls available on render failure.
 Never send the report to a conversion service.
 
 The local builds emitted a 7.70 MB WebAssembly asset and about 1.14 MB
-of Noto Serif and Sans fonts before compression. Only request Noto Naskh
-Arabic or Noto Sans SC for matching scripts. The latter adds roughly
-10.6 MB. Serve [the notices](../../apps/web/public/pdf-licenses.txt)
+of Noto Serif and Sans fonts before compression. Load Amiri Bold (404 kB)
+or Noto Sans SC (10.6 MB) only for matching scripts. Serve [the notices](../../apps/web/public/pdf-licenses.txt)
 with these assets. Neither server output contained the PDF worker,
 engine or these fonts. Recheck bundling, licensing and the
 [edition controls](../verification/reed.md#accessible-editions) on upgrades.
+
+#### Arabic names in PDF
+
+Keep Arabic words with their marks, join controls and adjacent years in
+one font run. Use nonbreaking spaces within short runs so a line break
+cannot split the tested two-word name. The limit of 40 UTF-16 code units
+is a layout heuristic. Longer passages retain ordinary wrapping. The
+issued text and HTML keep their original spaces.
+
+[Forme's shaping changes](https://github.com/formepdf/forme/blob/2c1a62a/CHANGELOG.md)
+explain why a cluster can use both per-glyph Unicode mappings and a
+replacement string. In the original Letter trial the Arabic font mapped
+two glyphs to U+200B. Ignoring `ActualText` in PyMuPDF replaced duplicate
+letters with embedded zero-width spaces. With Amiri the sample had no
+such mappings and produced the same names with either extraction mode.
+Keep the original Unicode, including marks. Avoid manual string reversal
+or rewriting PDF streams. PDF.js is a test-only dependency.
 
 #### EPUB evaluation
 

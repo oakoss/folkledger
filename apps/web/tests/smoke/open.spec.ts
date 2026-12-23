@@ -772,8 +772,19 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
       await expect(reading.getByRole('heading', { level: 1 })).toHaveText(
         title,
       );
-      await reading.getByRole('link', { name: /Reference 1/ }).press('Enter');
-      await expect(reading.locator('footer li').first()).toBeFocused();
+      const notes = reading.locator('footer li');
+      await expect(notes).toHaveCount(4);
+      for (const [i, note] of (await notes.all()).entries()) {
+        const citation = reading.getByRole('link', {
+          name: new RegExp('^Reference ' + (i + 1) + ' ·'),
+        });
+        await citation.press('Enter');
+        await expect(note).toBeFocused();
+        await note
+          .getByRole('link', { name: /Return to passage/ })
+          .press('Enter');
+        await expect(citation).toBeFocused();
+      }
       await page.keyboard.press('Escape');
       await expect(modal).toHaveCount(0);
       await expect(read).toBeFocused();
@@ -877,9 +888,7 @@ test('open a question on a blank Reed tree and reconcile a lost response across 
         expect(raw).not.toMatch(/127\.0\.0\.1|file:\/\//);
       }
       expect(assets.some((url) => url.includes('forme_bg'))).toBe(true);
-      expect(assets.some((url) => /NotoSansSC|NotoNaskhArabic/.test(url))).toBe(
-        false,
-      );
+      expect(assets.some((url) => /NotoSansSC|Amiri/.test(url))).toBe(false);
       let checks = 0;
       let leaked = false;
       page.once('download', () => {

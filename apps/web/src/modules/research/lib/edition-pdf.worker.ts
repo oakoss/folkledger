@@ -31,36 +31,46 @@ async function font(family: string, fontWeight: number, url: string) {
   };
 }
 
+// Keep short names together but leave longer passages free to wrap.
+const shortPhraseLimit = 40;
+
 function inline(text: string): ReactNode[] {
-  return text
-    .split(/([\p{Script=Han}]+|[\p{Script=Arabic}\p{M}]+)/u)
-    .filter(Boolean)
-    .map((t) => {
-      const family = /\p{Script=Han}/u.test(t)
-        ? 'SC'
-        : /\p{Script=Arabic}/u.test(t)
-          ? 'Arabic'
-          : null;
-      return family
-        ? h(
-            Text,
-            {
-              style: {
-                fontFamily: family,
-                fontWeight: 700,
-                direction: family === 'Arabic' ? 'rtl' : 'ltr',
+  return (
+    text
+      // A font change at each space can reverse multiword names during extraction.
+      .split(
+        /(\p{Script=Han}+|\p{Script=Arabic}[\p{Script=Arabic}\p{M}\p{Join_Control}]*(?: [\p{Script=Arabic}\p{M}\p{Join_Control}0-9]+)*)/u,
+      )
+      .filter(Boolean)
+      .map((t) => {
+        const family = /\p{Script=Han}/u.test(t)
+          ? 'SC'
+          : /\p{Script=Arabic}/u.test(t)
+            ? 'Arabic'
+            : null;
+        return family
+          ? h(
+              Text,
+              {
+                style: {
+                  fontFamily: family,
+                  fontWeight: 700,
+                  direction: family === 'Arabic' ? 'rtl' : 'ltr',
+                },
               },
-            },
-            t,
-          )
-        : t;
-    });
+              family === 'Arabic' && t.length <= shortPhraseLimit
+                ? t.replaceAll(' ', '\u00a0')
+                : t,
+            )
+          : t;
+      })
+  );
 }
 
 function paragraph({ tag, bookmark, runs }: Paragraph) {
   const children = runs.flatMap<ReactNode>((run) => {
-    if (run.link) return h(Link, { href: '#' + run.link }, run.text);
-    if (run.bold) return h(Strong, {}, run.text);
+    if (run.link) return h(Link, { href: '#' + run.link }, ...inline(run.text));
+    if (run.bold) return h(Strong, {}, ...inline(run.text));
     return inline(run.text);
   });
   const arabic =

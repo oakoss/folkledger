@@ -167,9 +167,25 @@ ten links and eight distinct destinations. All four passed veraPDF 1.30.4
 UA-1 checks. Separate trials using each build's browser assets passed
 the same check for a 201-search list and a mixed-script title. Removing a
 note initially produced a broken PDF. Both builds now refuse that input,
-an oversized heading and the unsupported emoji sample. PyMuPDF repeated
-part of an Arabic name during extraction despite a correct visible title.
-Use HTML for reliable navigation and compare names against the source.
+an oversized heading and the unsupported emoji sample. The [Arabic font and layout
+trial](../dependencies/README.md#arabic-names-in-pdf) used a separate
+fictional draft on each host.
+
+The build test extracts Arabic text from Letter and A4 with PDF.js.
+Without the line-break protection both A4 outputs split مريم أحمد.
+With it, PDF.js recovered the tested names, marks and adjacent year.
+All four issued Arabic PDFs passed veraPDF UA-1. PyMuPDF stopped
+duplicating letters but can move the year. Apple PDFKit found four of
+five search strings, up from one. It still inserted spaces in مُحَمَّد.
+Native Chromium print also missed that exact marked name. PDF.js still
+reported a font offset repair and returned visually to the first page
+while keyboard focus remained on the notes page in the Letter trial.
+
+For exact copying use the HTML edition. Test all four citation round
+trips in the reader. Chromium and Firefox followed the standalone links
+with Tab. On the tested Mac, WebKit required Option+Tab. The original
+Unicode and ten named links remained present at 320 CSS pixels.
+Automated navigation does not establish spoken pronunciation.
 Keep VoiceOver off unless the owner requests a new session.
 
 The Reed smoke test opens the downloaded file, checks citation destinations
