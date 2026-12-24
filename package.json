@@ -27,7 +27,7 @@
     "check:build": "turbo run test:build"
   },
   "devDependencies": {
-    "@cloudflare/vitest-plugin": "1.13.0",
+    "@cloudflare/vitest-plugin": "1.13.2",
     "@commitlint/cli": "21.2.3",
     "@commitlint/config-conventional": "21.2.3",
     "@tanstack/intent": "0.5.7",
