@@ -145,13 +145,19 @@ The scaffold used 23 of the original 46 pins, including Playwright and the Drizz
 pair. Additional development tools include `@commitlint/cli` and
 `@commitlint/config-conventional` at 21.2.3, `miniflare` 5.20261216.0
 for local D1 setup and `@cloudflare/workers-types` 5.20261216.1 for the
-binding contract. On 24 December 2026, the workspace audit flagged
-[parse5 7.3.0](https://github.com/advisories/GHSA-wp8c-jm64-5g84)
-through `@formepdf/shared` 0.34.1. The patched 8.1.1 release falls
-outside its declared range. Recheck PDF exports before changing that graph.
-The separate markdownlint-cli2 0.24.2 hook
-audit reported one low-severity KaTeX advisory (GHSA-238p-pmpm-9mq7).
-Recheck both when upgrading.
+binding contract.
+
+The workspace pins [parse5 8.1.1](https://github.com/advisories/GHSA-wp8c-jm64-5g84)
+only for `@formepdf/shared` 0.34.1. Its declared range (`^7.2.1`) excludes
+the security fix. The application builds PDFs from React elements. The
+shared package also exposes a markup parser, so the override covers
+both Forme dependency paths. On the next Forme update, remove the
+override and check `pnpm -r why parse5`, `pnpm audit` and the PDF tests
+on both hosts. Keep the override only if the resolved parser still
+needs a fix and the new parent is compatible.
+
+The separate markdownlint-cli2 0.24.2 hook audit reported one
+low-severity KaTeX advisory (GHSA-238p-pmpm-9mq7). Recheck it separately.
 
 Use `pnpm lint:deps` for Syncpack detection of manifest drift in production
 and development dependencies. The private packages have no release versions.

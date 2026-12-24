@@ -15,6 +15,9 @@ minimumReleaseAge: 1440
 pmOnFail: error
 saveExact: true
 
+overrides:
+  '@formepdf/shared@0.34.1>parse5': '8.1.1'
+
 allowBuilds:
   esbuild: false
   lefthook: true
