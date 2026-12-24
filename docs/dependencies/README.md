@@ -92,8 +92,8 @@ trial used one directory. Run `pnpm check:workspace` after each addition.
 | apps/web | Runtime | `@tanstack/react-form` | 1.33.6 |
 | apps/web | Runtime | `@tanstack/react-hotkeys` | 1.0.1 |
 | apps/web | Runtime | `@tanstack/react-query` | 5.108.9 |
-| apps/web | Runtime | `@tanstack/react-router` | 1.171.0 |
-| apps/web | Runtime | `@tanstack/react-start` | 1.170.1 |
+| apps/web | Runtime | `@tanstack/react-router` | 1.172.1 |
+| apps/web | Runtime | `@tanstack/react-start` | 1.170.3 |
 | apps/web | Runtime | `@xstate/store-react` | 2.1.0 |
 | apps/web | Runtime | `@xstate/store` | 4.3.0 |
 | apps/web | Runtime | `react-aria-components` | 1.23.0 |
@@ -106,7 +106,7 @@ trial used one directory. Run `pnpm check:workspace` after each addition.
 | packages/server | Runtime | `@better-auth/passkey` | 1.7.31 |
 | packages/server | Runtime | `better-auth` | 1.7.31 |
 | packages/database | Runtime | `drizzle-orm` | 1.0.0-rc.6 |
-| Workspace | Development | `@cloudflare/vitest-plugin` | 1.13.0 |
+| Workspace | Development | `@cloudflare/vitest-plugin` | 1.13.2 |
 | Workspace | Development | `@types/node` | 26.6.12 |
 | Workspace | Development | `@vitest/coverage-v8` | 5.1.2 |
 | Workspace | Development | `eslint` | 10.17.0 |
@@ -121,7 +121,7 @@ trial used one directory. Run `pnpm check:workspace` after each addition.
 | Workspace | Development | `vitest` | 5.1.2 |
 | apps/web | Development | `@ark/aot` | 3.0.11 |
 | apps/web | Development | `@axe-core/playwright` | 4.14.1 |
-| apps/web | Development | `@cloudflare/vite-plugin` | 2.2.0 |
+| apps/web | Development | `@cloudflare/vite-plugin` | 2.2.3 |
 | apps/web | Development | `@inlang/plugin-message-format` | 4.6.4 |
 | apps/web | Development | `@playwright/test` | 1.66.1 |
 | apps/web | Development | `@storybook/addon-a11y` | 11.0.7 |
@@ -129,12 +129,12 @@ trial used one directory. Run `pnpm check:workspace` after each addition.
 | apps/web | Development | `@tailwindcss/vite` | 4.3.5 |
 | apps/web | Development | `@types/react-dom` | 19.3.0 |
 | apps/web | Development | `@types/react` | 19.3.4 |
-| apps/web | Development | `@vitejs/plugin-react` | 6.3.1 |
-| apps/web | Development | `cf` | 1.2.0 |
+| apps/web | Development | `@vitejs/plugin-react` | 6.4.0 |
+| apps/web | Development | `cf` | 1.4.0 |
 | apps/web | Development | `storybook` | 11.0.7 |
 | apps/web | Development | `tailwindcss` | 4.3.5 |
 | apps/web | Development | `nitro` | 3.0.26122300 |
-| apps/web | Development | `vite` | 8.4.4 |
+| apps/web | Development | `vite` | 8.4.5 |
 | packages/server | Development | `auth` | 1.7.31 |
 | packages/database | Development | `drizzle-kit` | 1.0.0-rc.6 |
 
@@ -143,9 +143,14 @@ with `ark.aot` so the web build can precompile its linked schemas.
 
 The scaffold used 23 of the original 46 pins, including Playwright and the Drizzle
 pair. Additional development tools include `@commitlint/cli` and
-`@commitlint/config-conventional` at 21.2.3, `miniflare` 5.20261216.0
-for local D1 setup and `@cloudflare/workers-types` 5.20261216.1 for the
+`@commitlint/config-conventional` at 21.2.3, `miniflare` 5.20261217.1
+for local D1 setup and `@cloudflare/workers-types` 5.20261217.1 for the
 binding contract.
+
+After updating `cf` or the Cloudflare plugins, run `pnpm -r why miniflare`
+and `pnpm -r why workerd`. Check that the CLI, local database setup and
+tests use the same runtime. Review `pnpm dedupe --check` for compatible
+resolutions before considering an override.
 
 The workspace pins [parse5 8.1.1](https://github.com/advisories/GHSA-wp8c-jm64-5g84)
 only for `@formepdf/shared` 0.34.1. Its declared range (`^7.2.1`) excludes
@@ -156,8 +161,10 @@ override and check `pnpm -r why parse5`, `pnpm audit` and the PDF tests
 on both hosts. Keep the override only if the resolved parser still
 needs a fix and the new parent is compatible.
 
-The separate markdownlint-cli2 0.24.2 hook audit reported one
-low-severity KaTeX advisory (GHSA-238p-pmpm-9mq7). Recheck it separately.
+Audit the Markdown hook separately from the workspace. On 24 December
+2026, isolated installs of markdownlint-cli2 0.24.2 and 0.25.0 both
+resolved KaTeX 0.16.47 through `micromark-extension-math`. Both reported
+the same [low-severity advisory](https://github.com/advisories/GHSA-238p-pmpm-9mq7).
 
 Use `pnpm lint:deps` for Syncpack detection of manifest drift in production
 and development dependencies. The private packages have no release versions.

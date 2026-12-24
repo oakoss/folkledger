@@ -54,6 +54,9 @@ Run from a Git checkout. External URLs and rendered HTML need separate review.
 Keep tests that need built files in `tests/integration`. A passing artifact
 scan does not exercise the Worker runtime. Run the
 [local host checks](dev-environment.md#exercise-each-host-in-gen-9) separately.
+Playwright clears its output directory when a run starts. Run the host
+suites in sequence as CI does, or give concurrent runs distinct
+`--output` directories so one cannot remove another's PDF downloads.
 
 ## Place tests and choose substitutes
 

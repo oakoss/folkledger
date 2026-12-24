@@ -76,7 +76,7 @@ jobs:
             ./node_modules/.bin/vite "${args[@]}" --host 127.0.0.1 --port "$FOLKLEDGER_PORT" --strictPort &
             pid=$!
             trap 'kill "$pid" || true' EXIT
-            curl --retry 12 --retry-all-errors --retry-delay 1 -fsS -o /dev/null "http://127.0.0.1:$FOLKLEDGER_PORT/"
+            curl --retry 45 --retry-all-errors --retry-delay 1 -fsS -o /dev/null "http://127.0.0.1:$FOLKLEDGER_PORT/"
             FOLKLEDGER_OWNER_PASSWORD="${password:-}" pnpm exec playwright test "tests/smoke/$1.spec.ts" --workers=1
             kill "$pid"
             wait "$pid" || true
