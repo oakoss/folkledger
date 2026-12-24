@@ -56,7 +56,7 @@
     "@vitejs/plugin-react": "6.3.1",
     "cf": "1.2.0",
     "miniflare": "5.20261216.0",
-    "nitro": "3.0.261211-rc",
+    "nitro": "3.0.26122300",
     "pdfjs-dist": "6.5.438",
     "tailwindcss": "4.3.5",
     "tailwindcss-react-aria-components": "2.2.0",

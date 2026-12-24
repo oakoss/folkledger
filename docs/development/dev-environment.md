@@ -255,6 +255,13 @@ docker compose up -d --no-build
 docker compose restart web
 ```
 
+Docker forwards loopback traffic through its network. If Nitro asks for
+[development access](https://nitro.build/docs/cli#nitro-approve), open the
+page in your browser and use the code from `docker compose logs web`.
+Keep the development server protected. CI runs `nitro approve --token`
+inside the development container for its readiness probe and Playwright
+checks. Production and Workers need no development token.
+
 Distroless starts Node directly, so pass only the script path in production.
 Both images use UID 1000 for the private volume. Migrate before starting
 each release. Confirm the store identity before reuse. For preview tests,
