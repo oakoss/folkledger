@@ -133,7 +133,7 @@ trial used one directory. Run `pnpm check:workspace` after each addition.
 | apps/web | Development | `cf` | 1.2.0 |
 | apps/web | Development | `storybook` | 11.0.7 |
 | apps/web | Development | `tailwindcss` | 4.3.5 |
-| apps/web | Development | `nitro` | 3.0.261211-rc |
+| apps/web | Development | `nitro` | 3.0.26122300 |
 | apps/web | Development | `vite` | 8.4.4 |
 | packages/server | Development | `auth` | 1.7.31 |
 | packages/database | Development | `drizzle-kit` | 1.0.0-rc.6 |
@@ -145,8 +145,11 @@ The scaffold used 23 of the original 46 pins, including Playwright and the Drizz
 pair. Additional development tools include `@commitlint/cli` and
 `@commitlint/config-conventional` at 21.2.3, `miniflare` 5.20261216.0
 for local D1 setup and `@cloudflare/workers-types` 5.20261216.1 for the
-binding contract. The workspace audit reported
-no known vulnerabilities. The separate markdownlint-cli2 0.24.2 hook
+binding contract. On 24 December 2026, the workspace audit flagged
+[parse5 7.3.0](https://github.com/advisories/GHSA-wp8c-jm64-5g84)
+through `@formepdf/shared` 0.34.1. The patched 8.1.1 release falls
+outside its declared range. Recheck PDF exports before changing that graph.
+The separate markdownlint-cli2 0.24.2 hook
 audit reported one low-severity KaTeX advisory (GHSA-238p-pmpm-9mq7).
 Recheck both when upgrading.
 
@@ -185,6 +188,14 @@ The [isolated controls](../development/testing.md#isolated-controls) exercise
 the workspace installation. Review generated imports and the lockfile on upgrades.
 
 ### Resolution and controls
+
+The Node production build uses [Nitro v3](https://github.com/nitrojs/nitro/releases/tag/v3.0.26122300)
+with the `node-server` preset and the SQLite lifecycle plugin. Workers
+use the Cloudflare Vite plugin and D1. When updating Nitro, check static
+assets, private responses and database readiness on both builds, then
+run the [local host checks](../development/dev-environment.md).
+The [GEN-9 comparison](../development/performance.md#gen-9-host-comparison)
+measured the release candidate.
 
 On macOS arm64, repeat the [Tabler sample](version-review.md#tabler-repeat)
 in fresh directories with strict peers and minimumReleaseAge 1440.

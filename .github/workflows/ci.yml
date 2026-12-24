@@ -109,12 +109,19 @@ jobs:
             fi
           done
       - name: Check Compose and SQLite
+        shell: bash
         run: |
           export FOLKLEDGER_PORT=3000
           smoke_compose() {
             docker compose up -d --no-build
-            curl --retry 12 --retry-all-errors --retry-delay 1 -fsS -o /dev/null "http://127.0.0.1:$FOLKLEDGER_PORT/"
-            pnpm --filter @folkledger/web exec playwright test "tests/smoke/$1.spec.ts" --workers=1
+            local token=''
+            if [[ "$target" == development ]]; then
+              token="$(docker compose exec -T web pnpm --filter @folkledger/web exec nitro approve --token | tail -n 1)"
+              test -n "$token"
+              echo "::add-mask::$token"
+            fi
+            curl --retry 12 --retry-all-errors --retry-delay 1 -fsS -o /dev/null -H "x-nitro-dev-token: $token" "http://127.0.0.1:$FOLKLEDGER_PORT/"
+            NITRO_SMOKE_TOKEN="$token" pnpm --filter @folkledger/web exec playwright test "tests/smoke/$1.spec.ts" --workers=1
             docker compose stop web
           }
           setup_image="reed-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-bootstrap"
